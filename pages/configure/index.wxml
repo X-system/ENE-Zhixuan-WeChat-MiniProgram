@@ -17,7 +17,7 @@
 <view wx:for="{{[0,1,2,3]}}" wx:key="*this" class="rail {{step>=item?'active':''}}">
 </view>
 </view>
-<view class="stage-wrap" wx:if="{{step===0}}">
+<view class="stage-wrap enter-{{direction}}" wx:if="{{step===0}}">
 <view class="stage screw-stage">
 <image src="/assets/images/config-screw.jpg" mode="aspectFill"/>
 <view class="stage-mask">
@@ -39,7 +39,7 @@
 <text>按 PS 计重</text>
 </view>
 <view class="option-grid">
-<view wx:for="{{screws}}" wx:key="*this" class="screw-option {{screwIndex===index?'active':''}}" data-index="{{index}}" bindtap="chooseScrew">
+<view wx:for="{{screws}}" wx:key="*this" class="screw-option option-arrive {{screwIndex===index?'active':''}}" style="animation-delay:{{index*45}}ms" data-index="{{index}}" bindtap="chooseScrew">
 <small>SCREW DIAMETER</small>
 <strong>Ø {{item}} <text>mm</text>
 </strong>
@@ -48,7 +48,7 @@
 </view>
 </view>
 </view>
-<view class="stage-wrap" wx:if="{{step===1}}">
+<view class="stage-wrap enter-{{direction}}" wx:if="{{step===1}}">
 <view class="stage industry-stage">
 <image src="/assets/images/industry-{{industries[industryIndex][1]}}.jpg" mode="aspectFill"/>
 <view class="cover-shade">
@@ -67,7 +67,7 @@
 <text>6 个行业</text>
 </view>
 <view class="industry-grid">
-<view wx:for="{{industries}}" wx:key="0" class="industry-card {{industryIndex===index?'active':''}}" data-index="{{index}}" bindtap="chooseIndustry">
+<view wx:for="{{industries}}" wx:key="0" class="industry-card option-arrive {{industryIndex===index?'active':''}}" style="animation-delay:{{index*45}}ms" data-index="{{index}}" bindtap="chooseIndustry">
 <image src="/assets/images/industry-{{item[1]}}.jpg" mode="aspectFill"/>
 <view class="industry-shade">
 </view>
@@ -77,7 +77,7 @@
 </view>
 </view>
 </view>
-<view class="stage-wrap" wx:if="{{step===2}}">
+<view class="stage-wrap enter-{{direction}}" wx:if="{{step===2}}">
 <view class="stage industry-stage">
 <image src="/assets/images/industry-{{industries[industryIndex][1]}}.jpg" mode="aspectFill"/>
 <view class="cover-shade">
@@ -96,7 +96,7 @@
 <text>20 种推荐</text>
 </view>
 <view class="material-grid">
-<view wx:for="{{materials}}" wx:key="code" class="material {{selected[item.code]?'selected':''}}" data-code="{{item.code}}" bindtap="toggle">
+<view wx:for="{{materials}}" wx:key="code" class="material option-arrive {{selected[item.code]?'selected':''}}" style="animation-delay:{{index*35}}ms" data-code="{{item.code}}" bindtap="toggle">
 <view class="pellet" style="background:{{item.color}}">
 <i>
 </i>
@@ -122,7 +122,7 @@
 </view>
 </view>
 </view>
-<view class="stage-wrap" wx:if="{{step===3}}">
+<view class="stage-wrap enter-{{direction}}" wx:if="{{step===3}}">
 <swiper class="gallery" autoplay="true" interval="3200" duration="720" circular="true" indicator-dots="true" indicator-color="rgba(20,60,52,.28)" indicator-active-color="#00a99d">
 <swiper-item wx:for="{{gallery}}" wx:key="*this">
 <image src="{{item}}" mode="aspectFit"/>
