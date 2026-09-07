@@ -1,1 +1,50 @@
-<view class="ambient safe"><view class="glass topbar"><image class="logo" src="/assets/images/ene-logo-light.png"/><view class="carttitle">购物车</view><view class="iconbtn" bindtap="products">＋</view></view><view wx:if="{{!cart.length}}" class="empty"><view class="emptyicon">▱</view><view class="title">还没有选配方案</view><view class="muted">先为工厂选一台合适的免烘干注塑机。</view><view class="primary emptybtn" bindtap="products">去购机</view></view><view wx:else class="machine-list section"><view wx:for="{{cart}}" wx:key="key" class="glass card item"><view class="machine"><image src="{{item.machine.image}}" mode="aspectFit"/><view><h3>{{item.machine.name}}</h3><p>Ø {{item.screw}} mm · {{item.application}}</p><view class="muted tiny">{{item.materials.join('、')}}{{item.other?('、'+item.other):''}}</view></view></view><view class="divider"></view><view class="row"><view class="qty"><view data-i="{{index}}" bindtap="minus">−</view><text>{{item.quantity}}</text><view data-i="{{index}}" bindtap="plus">＋</view></view><view class="delete" data-i="{{index}}" bindtap="del">删除</view></view></view><view class="checkout primary" bindtap="checkout">提交方案</view></view><view class="glass nav"><view class="navitem" bindtap="home"><view class="navicon">⌂</view><view>首页</view></view><view class="navitem" bindtap="products"><view class="navicon">▣</view><view>购机</view></view><view class="navitem active"><view class="navicon">▱</view><view>购物车</view></view></view></view>
+<view class="ambient safe">
+<view class="glass topbar">
+<view class="top-slot"><image class="logo" src="/assets/images/ene-logo.png" mode="aspectFit"/></view>
+<view class="header-copy"><view class="header-title">ENE智选</view><view class="header-subtitle">我的选配方案</view></view>
+<view class="iconbtn" bindtap="products">＋</view>
+</view>
+<view wx:if="{{!cart.length}}" class="empty">
+<view class="emptyicon">▱</view>
+<view class="title">还没有选配方案</view>
+<view class="muted">先为工厂选一台合适的免烘干注塑机。</view>
+<view class="primary emptybtn" bindtap="products">去购机</view>
+</view>
+<view wx:else class="machine-list section">
+<view wx:for="{{cart}}" wx:key="key" class="glass card item">
+<view class="machine">
+<image src="{{item.machine.image}}" mode="aspectFit"/>
+<view>
+<h3>{{item.machine.name}}</h3>
+<p>Ø {{item.screw}} mm · {{item.application}}</p>
+<view class="muted tiny">{{item.materialsText}}</view>
+</view>
+</view>
+<view class="divider">
+</view>
+<view class="row">
+<view class="qty">
+<view data-i="{{index}}" bindtap="minus">−</view>
+<text>{{item.quantity}}</text>
+<view data-i="{{index}}" bindtap="plus">＋</view>
+</view>
+<view class="delete" data-i="{{index}}" bindtap="del">删除</view>
+</view>
+</view>
+<view class="checkout primary" bindtap="checkout">提交方案</view>
+</view>
+<view class="glass nav">
+<view class="navitem" bindtap="home">
+<view class="navicon home"></view>
+<view>首页</view>
+</view>
+<view class="navitem" bindtap="products">
+<view class="navicon product"></view>
+<view>购机</view>
+</view>
+<view class="navitem active">
+<view class="navicon cart"></view>
+<view>购物车</view>
+</view>
+</view>
+</view>

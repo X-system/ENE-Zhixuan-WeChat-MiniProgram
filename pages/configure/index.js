@@ -2,15 +2,15 @@ const {industries,names,imgs}=require('../../utils/data');
 const {tap}=require('../../utils/haptic');
 const colorMap=['#62e5cc','#a9f0e0','#7dc7ba','#e3d3a2','#6daeb1'];
 Page({
- data:{step:0,machine:null,screws:[],screwIndex:0,industryIndex:0,industries,materials:[],selected:{},selectedLabels:'',other:'',gallery:[imgs.front,imgs.angle,imgs.side],pulse:0},
+ data:{step:0,machine:null,screws:[],screwIndex:0,industryIndex:0,industries,materials:[],selected:{},selectedLabels:'',selectedCount:0,other:'',gallery:[imgs.front,imgs.angle,imgs.side],pulse:0},
  onLoad(){const m=getApp().globalData.selectedMachine;if(!m){wx.navigateBack();return}let base=Math.max(20,Math.min(110,Math.round(parseInt(m.force)/48)));let screws=Array.from({length:m.screwCount},(_,i)=>base+i*5);let draft=wx.getStorageSync('ene-config-draft');this.setData({machine:m,screws,materials:this.materialsFor(0),...(draft&&draft.machineId===m.id?draft:{})},()=>this.drawScrew())},
  onReady(){this.drawScrew()},onUnload(){this.saveDraft()},
  materialsFor(i){return industries[i][2].map((code,n)=>({code,name:names[code]||code,color:colorMap[n%colorMap.length]}))},
  back(){tap();if(this.data.step>0){this.setData({step:this.data.step-1},()=>this.drawScrew())}else wx.navigateBack()},
  next(){if(this.data.step===2&&!Object.keys(this.data.selected).length&&!this.data.other.trim()){wx.showToast({title:'请选择至少一种原材料',icon:'none'});return}if(this.data.step<3)this.setData({step:this.data.step+1});else this.addCart()},
  chooseScrew(e){tap();this.setData({screwIndex:+e.currentTarget.dataset.index,pulse:Date.now()},()=>this.drawScrew())},
- chooseIndustry(e){tap();let i=+e.currentTarget.dataset.index;this.setData({industryIndex:i,materials:this.materialsFor(i),selected:{},selectedLabels:''})},
- toggle(e){tap();const code=e.currentTarget.dataset.code,s={...this.data.selected};s[code]?delete s[code]:s[code]=true;this.setData({selected:s,selectedLabels:Object.keys(s).join('、')})},
+ chooseIndustry(e){tap();let i=+e.currentTarget.dataset.index;this.setData({industryIndex:i,materials:this.materialsFor(i),selected:{},selectedLabels:'',selectedCount:0})},
+ toggle(e){tap();const code=e.currentTarget.dataset.code,s={...this.data.selected};s[code]?delete s[code]:s[code]=true;const keys=Object.keys(s);this.setData({selected:s,selectedLabels:keys.join('、'),selectedCount:keys.length})},
  other(e){this.setData({other:e.detail.value})},
  saveDraft(){let d={step:this.data.step,screwIndex:this.data.screwIndex,industryIndex:this.data.industryIndex,materials:this.data.materials,selected:this.data.selected,other:this.data.other,machineId:this.data.machine&&this.data.machine.id};wx.setStorageSync('ene-config-draft',d)},
  addCart(){const m=this.data.machine,app=industries[this.data.industryIndex][0],codes=Object.keys(this.data.selected),key=[m.id,this.data.screws[this.data.screwIndex],app,codes.sort().join(','),this.data.other].join('|');let cart=wx.getStorageSync('ene-cart')||[],at=cart.findIndex(x=>x.key===key);if(at>=0)cart[at].quantity++;else cart.push({key,machine:m,screw:this.data.screws[this.data.screwIndex],application:app,materials:codes,other:this.data.other,quantity:1});wx.setStorageSync('ene-cart',cart);wx.removeStorageSync('ene-config-draft');wx.showToast({title:'已加入购物车',icon:'success'});setTimeout(()=>wx.redirectTo({url:'/pages/cart/index'}),650)},
