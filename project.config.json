@@ -1,5 +1,5 @@
 {
-  "description": "ENE 智选微信小程序",
+  "description": "ENE 智选微信小程序 V0.0.01",
   "compileType": "miniprogram",
   "miniprogramRoot": "./",
   "setting": { "es6": true, "minified": false, "postcss": true, "urlCheck": false },
