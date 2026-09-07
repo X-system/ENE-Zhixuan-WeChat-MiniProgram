@@ -23,7 +23,8 @@
 <view class="stage-mask">
 </view>
 <view class="screw-highlight"></view>
-<view class="diameter">Ø {{screws[screwIndex]}}<text>mm</text>
+<view class="measure-connector pulse-{{pulse}}"><view class="measure-segment horizontal"></view><view class="measure-segment diagonal"></view><view class="measure-node"></view></view>
+<view class="diameter pulse-{{pulse}}">Ø {{screws[screwIndex]}}<text>mm</text>
 </view>
 <view class="stage-caption">
 <small>INJECTION SYSTEM</small>
@@ -50,7 +51,8 @@
 </view>
 <view class="stage-wrap enter-{{direction}}" wx:if="{{step===1}}">
 <view class="stage industry-stage">
-<image src="/assets/images/industry-{{industries[industryIndex][1]}}.jpg" mode="aspectFill"/>
+<image class="industry-image previous {{industryMotion?'out':''}}" src="/assets/images/industry-{{industries[previousIndustryIndex][1]}}.jpg" mode="aspectFill"/>
+<image class="industry-image current {{industryMotion?'in':''}}" src="/assets/images/industry-{{industries[industryIndex][1]}}.jpg" mode="aspectFill"/>
 <view class="cover-shade">
 </view>
 <view class="stage-caption">

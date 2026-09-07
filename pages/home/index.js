@@ -3,62 +3,146 @@ const { tap } = require('../../utils/haptic')
 
 Page({
   data: {
-    featured: [],
     layout: getApp().globalData.layout,
-    navIndex: 0,
+    activeTab: 0,
+    previousTab: 0,
+    pageMotion: 'settled',
+    series: 'ALL',
+    filterIndex: 0,
+    list: machines,
+    listVisible: true,
+    featured: [],
+    cart: [],
     seriesFlight: null
   },
 
-  onLoad() {
+  onLoad(query = {}) {
     const pool = [...machines]
     for (let i = pool.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]
+      const j = Math.floor(Math.random() * (i + 1))
+      ;[pool[i], pool[j]] = [pool[j], pool[i]]
     }
-    this.setData({ featured: pool.slice(0, 3) })
+    const tab = Math.max(0, Math.min(2, Number(query.tab) || 0))
+    this.setData({ featured: pool.slice(0, 3), activeTab: tab, previousTab: tab })
   },
 
   onShow() {
-    this._leaving = false
-    this.setData({ navIndex: 0, seriesFlight: null })
+    const requested = getApp().globalData.shellTab
+    getApp().globalData.shellTab = null
+    this.setData({ cart: this.decorateCart(wx.getStorageSync('ene-cart') || []) })
+    if (requested !== null && requested !== undefined) this.setTab(Number(requested), false)
   },
 
-  openSettings() { tap(); wx.navigateTo({ url: '/pages/settings/index' }) },
+  decorateCart(cart) {
+    return cart.map(x => ({ ...x, materialsText: [...(x.materials || []), x.other].filter(Boolean).join('、') }))
+  },
 
-  switchTab(index, url) {
-    if (this._leaving || index === this.data.navIndex) return
-    this._leaving = true
+  setTab(index, haptic = true) {
+    if (this._transitioning || index === this.data.activeTab) return
+    if (haptic) tap()
+    const previousTab = this.data.activeTab
+    const next = { previousTab, activeTab: index, pageMotion: 'switching' }
+    if (index === 1) Object.assign(next, { series: 'ALL', filterIndex: 0, list: machines, listVisible: true })
+    this.setData(next)
+    setTimeout(() => this.setData({ pageMotion: 'settled' }), 460)
+  },
+
+  navTap(e) { this.setTab(Number(e.currentTarget.dataset.index)) },
+  backHome() { this.setTab(0) },
+  openSettings() { tap(); wx.navigateTo({ url: '/pages/settings/index', animationType: 'fade-in', animationDuration: 360 }) },
+
+  selectSeries(e) {
+    const series = e.currentTarget.dataset.value
+    if (series === this.data.series) return
     tap()
-    this.setData({ navIndex: index })
-    setTimeout(() => wx.navigateTo({ url }), 360)
+    const filterIndex = { ALL: 0, EA: 1, MA: 2 }[series]
+    this.setData({ series, filterIndex, listVisible: false })
+    setTimeout(() => this.setData({
+      list: series === 'ALL' ? machines : machines.filter(x => x.series === series),
+      listVisible: true
+    }), 24)
   },
-
-  goProducts() { this.switchTab(1, '/pages/products/index') },
-  goCart() { this.switchTab(2, '/pages/cart/index') },
 
   goSeries(e) {
-    if (this._leaving) return
+    if (this._transitioning) return
     const series = e.currentTarget.dataset.series
+    const image = series === 'EA' ? '/assets/images/ene-machine-front.jpg' : '/assets/images/ene-machine-angle.jpg'
     tap(true)
     wx.createSelectorQuery().select('#series-' + series).boundingClientRect(rect => {
-      if (!rect) return wx.navigateTo({ url: '/pages/products/index?series=' + series })
-      this._leaving = true
+      if (!rect) return
+      this._transitioning = true
       this.setData({
         seriesFlight: {
           series,
+          count: series === 'EA' ? '5 款机型' : '11 款机型',
+          image,
           phase: 'start',
           style: `left:${rect.left}px;top:${rect.top}px;width:${rect.width}px;height:${rect.height}px`
         }
       })
-      setTimeout(() => this.setData({ 'seriesFlight.phase': 'expand' }), 24)
-      setTimeout(() => this.setData({ 'seriesFlight.phase': 'reveal' }), 100)
-      setTimeout(() => this.setData({ 'seriesFlight.phase': 'handoff', navIndex: 1 }), 1340)
-      setTimeout(() => wx.navigateTo({ url: `/pages/products/index?series=${series}&fromSeries=1` }), 1390)
+      setTimeout(() => this.setData({ 'seriesFlight.phase': 'expand' }), 16)
+      setTimeout(() => this.setData({ 'seriesFlight.phase': 'image-out' }), 190)
+      setTimeout(() => {
+        const filterIndex = series === 'EA' ? 1 : 2
+        this.setData({
+          previousTab: 0,
+          activeTab: 1,
+          pageMotion: 'settled',
+          series,
+          filterIndex,
+          list: machines.filter(x => x.series === series),
+          listVisible: true,
+          'seriesFlight.phase': 'handoff'
+        })
+      }, 360)
+      setTimeout(() => {
+        this._transitioning = false
+        this.setData({ seriesFlight: null })
+      }, 660)
     }).exec()
   },
 
   openMachine(e) {
     tap(true)
     getApp().globalData.selectedMachine = machines.find(x => x.id === e.currentTarget.dataset.id)
-    wx.navigateTo({ url: '/pages/configure/index' })
+    navigateSmooth('/pages/configure/index')
+  },
+
+  openCartItem(e) {
+    const key = e.currentTarget.dataset.key
+    const item = this.data.cart.find(x => x.key === key)
+    if (!item) return
+    tap(true)
+    getApp().globalData.selectedMachine = item.machine
+    navigateSmooth('/pages/configure/index?editKey=' + encodeURIComponent(key))
+  },
+
+  changeQuantity(e) {
+    tap()
+    const key = e.currentTarget.dataset.key
+    const delta = Number(e.currentTarget.dataset.delta)
+    const raw = wx.getStorageSync('ene-cart') || []
+    const index = raw.findIndex(x => x.key === key)
+    if (index < 0) return
+    raw[index].quantity = Math.max(1, raw[index].quantity + delta)
+    wx.setStorageSync('ene-cart', raw)
+    this.setData({ cart: this.decorateCart(raw) })
+  },
+
+  deleteCartItem(e) {
+    tap()
+    const key = e.currentTarget.dataset.key
+    const raw = (wx.getStorageSync('ene-cart') || []).filter(x => x.key !== key)
+    wx.setStorageSync('ene-cart', raw)
+    this.setData({ cart: this.decorateCart(raw) })
+  },
+
+  checkout() {
+    tap(true)
+    wx.showModal({ title: '敬请期待', content: '在线下单与订单同步服务正在准备中。当前选配方案已保存在本机。', showCancel: false })
   }
 })
+
+function navigateSmooth(url) {
+  wx.navigateTo({ url, animationType: 'fade-in', animationDuration: 420 })
+}
