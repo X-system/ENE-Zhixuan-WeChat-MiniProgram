@@ -5,14 +5,6 @@
 <view class="iconbtn"><text class="gear-glyph">⚙</text></view>
 </view>
 <view class="section">
-<view class="glass profile" bindtap="openLogin">
-<view class="avatar">ENE</view>
-<view>
-<view class="profiletitle">{{user?'ENE 用户':'登录 ENE 智选'}}</view>
-<view class="muted tiny">{{user?'本地体验账号':'登录后保存并管理选配方案'}}</view>
-</view>
-<view class="chev">›</view>
-</view>
 <view class="glass list">
 <view class="settingrow">
 <view>
@@ -39,14 +31,5 @@
 </view>
 </view>
 <view class="brand">ENE智能制造·免烤料注塑机</view>
-</view>
-<view wx:if="{{loginOpen}}" class="modalmask" bindtap="closeLogin">
-<view class="sheet" catchtap="stop">
-<view class="title">登录 ENE 智选</view>
-<view class="muted">当前为本地前端体验，不发送真实短信。</view>
-<input class="input" type="number" value="{{phone}}" placeholder="请输入手机号" placeholder-class="muted" bindinput="inputPhone" adjust-position="{{true}}" cursor-spacing="24"/>
-<input class="input" type="number" value="{{code}}" placeholder="请输入验证码" placeholder-class="muted" bindinput="inputCode" confirm-type="done" adjust-position="{{true}}" cursor-spacing="24"/>
-<view class="primary" bindtap="login">登录 / 注册</view>
-</view>
 </view>
 </view>
