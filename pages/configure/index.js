@@ -2,17 +2,34 @@ const {industries,names,imgs}=require('../../utils/data');
 const {tap}=require('../../utils/haptic');
 const colorMap=['#62e5cc','#a9f0e0','#7dc7ba','#e3d3a2','#6daeb1'];
 Page({
- data:{step:0,machine:null,screws:[],screwIndex:0,industryIndex:0,industries,materials:[],selected:{},selectedLabels:'',selectedCount:0,other:'',gallery:[imgs.front,imgs.angle,imgs.side],pulse:0},
- onLoad(){const m=getApp().globalData.selectedMachine;if(!m){wx.navigateBack();return}let base=Math.max(20,Math.min(110,Math.round(parseInt(m.force)/48)));let screws=Array.from({length:m.screwCount},(_,i)=>base+i*5);let draft=wx.getStorageSync('ene-config-draft');this.setData({machine:m,screws,materials:this.materialsFor(0),...(draft&&draft.machineId===m.id?draft:{})},()=>this.drawScrew())},
- onReady(){this.drawScrew()},onUnload(){this.saveDraft()},
+ data:{step:0,machine:null,screws:[],screwIndex:0,industryIndex:0,industries,materials:[],selected:{},selectedLabels:'',selectedCount:0,other:'',gallery:[imgs.front,imgs.angle,imgs.side],pulse:0,editingKey:'',layout:getApp().globalData.layout},
+ onLoad(query={}){
+  const editingKey=query.editKey?decodeURIComponent(query.editKey):''
+  const cart=wx.getStorageSync('ene-cart')||[]
+  const editingItem=editingKey?cart.find(item=>item.key===editingKey):null
+  const m=editingItem?editingItem.machine:getApp().globalData.selectedMachine
+  if(!m){wx.navigateBack();return}
+  const base=Math.max(20,Math.min(110,Math.round(parseInt(m.force)/48)))
+  const screws=Array.from({length:m.screwCount},(_,i)=>base+i*5)
+  const industryIndex=editingItem?Math.max(0,industries.findIndex(item=>item[0]===editingItem.application)):0
+  const selected=editingItem?(editingItem.materials||[]).reduce((map,code)=>{map[code]=true;return map},{}):{}
+  const draft=!editingItem&&wx.getStorageSync('ene-config-draft')
+  this.setData({
+   machine:m,screws,industryIndex,materials:this.materialsFor(industryIndex),
+   screwIndex:editingItem?Math.max(0,screws.indexOf(editingItem.screw)):0,
+   selected,selectedLabels:Object.keys(selected).join('、'),selectedCount:Object.keys(selected).length,
+   other:editingItem?(editingItem.other||''):'',editingKey,
+   ...(draft&&draft.machineId===m.id?draft:{})
+  })
+ },
+ onUnload(){this.saveDraft()},
  materialsFor(i){return industries[i][2].map((code,n)=>({code,name:names[code]||code,color:colorMap[n%colorMap.length]}))},
- back(){tap();if(this.data.step>0){this.setData({step:this.data.step-1},()=>this.drawScrew())}else wx.navigateBack()},
+ back(){tap();if(this.data.step>0){this.setData({step:this.data.step-1})}else wx.navigateBack()},
  next(){if(this.data.step===2&&!Object.keys(this.data.selected).length&&!this.data.other.trim()){wx.showToast({title:'请选择至少一种原材料',icon:'none'});return}if(this.data.step<3)this.setData({step:this.data.step+1});else this.addCart()},
- chooseScrew(e){tap();this.setData({screwIndex:+e.currentTarget.dataset.index,pulse:Date.now()},()=>this.drawScrew())},
+ chooseScrew(e){tap();this.setData({screwIndex:+e.currentTarget.dataset.index,pulse:Date.now()})},
  chooseIndustry(e){tap();let i=+e.currentTarget.dataset.index;this.setData({industryIndex:i,materials:this.materialsFor(i),selected:{},selectedLabels:'',selectedCount:0})},
  toggle(e){tap();const code=e.currentTarget.dataset.code,s={...this.data.selected};s[code]?delete s[code]:s[code]=true;const keys=Object.keys(s);this.setData({selected:s,selectedLabels:keys.join('、'),selectedCount:keys.length})},
  other(e){this.setData({other:e.detail.value})},
  saveDraft(){let d={step:this.data.step,screwIndex:this.data.screwIndex,industryIndex:this.data.industryIndex,materials:this.data.materials,selected:this.data.selected,other:this.data.other,machineId:this.data.machine&&this.data.machine.id};wx.setStorageSync('ene-config-draft',d)},
- addCart(){const m=this.data.machine,app=industries[this.data.industryIndex][0],codes=Object.keys(this.data.selected),key=[m.id,this.data.screws[this.data.screwIndex],app,codes.sort().join(','),this.data.other].join('|');let cart=wx.getStorageSync('ene-cart')||[],at=cart.findIndex(x=>x.key===key);if(at>=0)cart[at].quantity++;else cart.push({key,machine:m,screw:this.data.screws[this.data.screwIndex],application:app,materials:codes,other:this.data.other,quantity:1});wx.setStorageSync('ene-cart',cart);wx.removeStorageSync('ene-config-draft');wx.showToast({title:'已加入购物车',icon:'success'});setTimeout(()=>wx.redirectTo({url:'/pages/cart/index'}),650)},
- drawScrew(){if(this.data.step!==0)return;const q=wx.createSelectorQuery();q.select('#screwCanvas').fields({node:true,size:true}).exec(res=>{if(!res[0])return;const canvas=res[0].node,ctx=canvas.getContext('2d'),dpr=wx.getWindowInfo().pixelRatio,w=res[0].width,h=res[0].height;canvas.width=w*dpr;canvas.height=h*dpr;ctx.scale(dpr,dpr);ctx.clearRect(0,0,w,h);const grd=ctx.createLinearGradient(0,0,w,h);grd.addColorStop(0,'#123b33');grd.addColorStop(.5,'#225b50');grd.addColorStop(1,'#0d2a24');ctx.strokeStyle=grd;ctx.lineWidth=36;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(w*.12,h*.58);ctx.lineTo(w*.78,h*.42);ctx.stroke();ctx.strokeStyle='#8cffea';ctx.shadowColor='#2cf0c9';ctx.shadowBlur=16;ctx.lineWidth=12;ctx.beginPath();ctx.moveTo(w*.31,h*.53);ctx.lineTo(w*.59,h*.47);ctx.stroke();ctx.shadowBlur=0;ctx.strokeStyle='#102823';ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(w*.59,h*.47);ctx.lineTo(w*.84,h*.19);ctx.stroke();ctx.strokeStyle='#56e7cc';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(w*.59,h*.47);ctx.lineTo(w*.84,h*.19);ctx.stroke();ctx.fillStyle='#8effe8';ctx.beginPath();ctx.arc(w*.59,h*.47,8,0,Math.PI*2);ctx.fill();ctx.fillStyle='#dffff8';ctx.font='bold 16px sans-serif';ctx.fillText('Ø '+this.data.screws[this.data.screwIndex]+' mm',w*.63,h*.18)})}
+ addCart(){const m=this.data.machine,app=industries[this.data.industryIndex][0],codes=Object.keys(this.data.selected),key=[m.id,this.data.screws[this.data.screwIndex],app,codes.sort().join(','),this.data.other].join('|');let cart=wx.getStorageSync('ene-cart')||[],editingAt=this.data.editingKey?cart.findIndex(x=>x.key===this.data.editingKey):-1,at=cart.findIndex(x=>x.key===key);const item={key,machine:m,screw:this.data.screws[this.data.screwIndex],application:app,materials:codes,other:this.data.other,quantity:editingAt>=0?cart[editingAt].quantity:1};if(editingAt>=0){cart.splice(editingAt,1);at=cart.findIndex(x=>x.key===key)}if(at>=0)cart[at].quantity+=item.quantity;else cart.push(item);wx.setStorageSync('ene-cart',cart);wx.removeStorageSync('ene-config-draft');wx.showToast({title:this.data.editingKey?'配置已更新':'已加入购物车',icon:'success'});setTimeout(()=>wx.redirectTo({url:'/pages/cart/index'}),650)}
 })

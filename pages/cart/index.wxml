@@ -1,5 +1,5 @@
-<view class="ambient safe">
-<view class="glass topbar">
+<view class="ambient safe" style="padding-top:{{layout.contentTop}}px">
+<view class="glass topbar" style="top:{{layout.headerTop}}px;height:{{layout.headerHeight}}px">
 <view class="top-slot"><image class="logo" src="/assets/images/ene-logo.png" mode="aspectFit"/></view>
 <view class="header-copy"><view class="header-title">ENE智选</view><view class="header-subtitle">我的选配方案</view></view>
 <view class="iconbtn" bindtap="products">＋</view>
@@ -11,7 +11,7 @@
 <view class="primary emptybtn" bindtap="products">去购机</view>
 </view>
 <view wx:else class="machine-list section">
-<view wx:for="{{cart}}" wx:key="key" class="glass card item">
+<view wx:for="{{cart}}" wx:key="key" class="glass card item" data-key="{{item.key}}" bindtap="openItem">
 <view class="machine">
 <image src="{{item.machine.image}}" mode="aspectFit"/>
 <view>
@@ -24,11 +24,11 @@
 </view>
 <view class="row">
 <view class="qty">
-<view data-i="{{index}}" bindtap="minus">−</view>
+<view data-i="{{index}}" catchtap="minus">−</view>
 <text>{{item.quantity}}</text>
-<view data-i="{{index}}" bindtap="plus">＋</view>
+<view data-i="{{index}}" catchtap="plus">＋</view>
 </view>
-<view class="delete" data-i="{{index}}" bindtap="del">删除</view>
+<view class="delete" data-i="{{index}}" catchtap="del">删除</view>
 </view>
 </view>
 <view class="checkout primary" bindtap="checkout">提交方案</view>

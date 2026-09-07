@@ -1,4 +1,4 @@
-# ENE 智选微信小程序 V0.0.02
+# ENE 智选微信小程序 V0.0.03（开发中）
 
 用微信开发者工具导入本目录即可打开（项目类型：小程序）。发布前需把 `project.config.json` 中的 `touristappid` 换为 ENE 自己的 AppID。
 

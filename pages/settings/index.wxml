@@ -1,5 +1,5 @@
-<view class="ambient safe">
-<view class="glass topbar">
+<view class="ambient safe" style="padding-top:{{layout.contentTop}}px">
+<view class="glass topbar" style="top:{{layout.headerTop}}px;height:{{layout.headerHeight}}px">
 <view class="top-slot"><view class="iconbtn" bindtap="back"><view class="backmark"></view></view></view>
 <view class="header-copy"><view class="header-title">设置</view><view class="header-subtitle">ENE智选 · 本地偏好</view></view>
 <view class="iconbtn"><view class="gear"></view></view>
@@ -23,7 +23,7 @@
 </view>
 <view class="settingrow" data-type="version" bindtap="notice">
 <text>当前版本</text>
-<view class="muted">V0.0.02 ›</view>
+<view class="muted">V0.0.03 ›</view>
 </view>
 <view class="settingrow" data-type="about" bindtap="notice">
 <text>关于</text>
@@ -41,11 +41,11 @@
 <view class="brand">ENE智能制造·免烤料注塑机</view>
 </view>
 <view wx:if="{{loginOpen}}" class="modalmask" bindtap="closeLogin">
-<view class="sheet" catchtap="">
+<view class="sheet" catchtap="stop">
 <view class="title">登录 ENE 智选</view>
 <view class="muted">当前为本地前端体验，不发送真实短信。</view>
-<input class="input" placeholder="请输入手机号" placeholder-class="muted"/>
-<input class="input" placeholder="请输入验证码" placeholder-class="muted"/>
+<input class="input" type="number" value="{{phone}}" placeholder="请输入手机号" placeholder-class="muted" bindinput="inputPhone" adjust-position="{{true}}" cursor-spacing="24"/>
+<input class="input" type="number" value="{{code}}" placeholder="请输入验证码" placeholder-class="muted" bindinput="inputCode" confirm-type="done" adjust-position="{{true}}" cursor-spacing="24"/>
 <view class="primary" bindtap="login">登录 / 注册</view>
 </view>
 </view>

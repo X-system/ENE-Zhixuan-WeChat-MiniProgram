@@ -1,5 +1,5 @@
-<view class="ambient config-page">
-<view class="glass topbar">
+<view class="ambient config-page" style="padding-top:{{layout.contentTop}}px">
+<view class="glass topbar" style="top:{{layout.headerTop}}px;height:{{layout.headerHeight}}px">
 <view class="top-slot">
 <view class="iconbtn" bindtap="back">
 <view class="backmark">
@@ -19,11 +19,10 @@
 </view>
 <view class="stage-wrap" wx:if="{{step===0}}">
 <view class="stage screw-stage">
-<image src="/assets/images/config-screw.webp" mode="aspectFill"/>
+<image src="/assets/images/config-screw.jpg" mode="aspectFill"/>
 <view class="stage-mask">
 </view>
-<canvas type="2d" id="screwCanvas" class="screw-canvas">
-</canvas>
+<view class="screw-highlight"></view>
 <view class="diameter">Ø {{screws[screwIndex]}}<text>mm</text>
 </view>
 <view class="stage-caption">
@@ -51,7 +50,7 @@
 </view>
 <view class="stage-wrap" wx:if="{{step===1}}">
 <view class="stage industry-stage">
-<image src="/assets/images/industry-{{industries[industryIndex][1]}}.webp" mode="aspectFill"/>
+<image src="/assets/images/industry-{{industries[industryIndex][1]}}.jpg" mode="aspectFill"/>
 <view class="cover-shade">
 </view>
 <view class="stage-caption">
@@ -69,7 +68,7 @@
 </view>
 <view class="industry-grid">
 <view wx:for="{{industries}}" wx:key="0" class="industry-card {{industryIndex===index?'active':''}}" data-index="{{index}}" bindtap="chooseIndustry">
-<image src="/assets/images/industry-{{item[1]}}.webp" mode="aspectFill"/>
+<image src="/assets/images/industry-{{item[1]}}.jpg" mode="aspectFill"/>
 <view class="industry-shade">
 </view>
 <strong>{{item[0]}}</strong>
@@ -80,7 +79,7 @@
 </view>
 <view class="stage-wrap" wx:if="{{step===2}}">
 <view class="stage industry-stage">
-<image src="/assets/images/industry-{{industries[industryIndex][1]}}.webp" mode="aspectFill"/>
+<image src="/assets/images/industry-{{industries[industryIndex][1]}}.jpg" mode="aspectFill"/>
 <view class="cover-shade">
 </view>
 <view class="stage-caption">
