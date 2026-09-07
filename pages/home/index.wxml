@@ -5,7 +5,7 @@
       <view wx:else class="iconbtn header-control" bindtap="backHome"><view class="backmark"></view></view>
     </view>
     <view class="header-copy"><view class="header-title">ENE智选</view><view class="header-subtitle">注塑机智能选配</view></view>
-    <view class="iconbtn settings-button" bindtap="openSettings"><text class="gear-glyph">⚙</text></view>
+    <view class="iconbtn settings-button" bindtap="openSettings"><view class="gear-icon"><i></i></view></view>
   </view>
 
   <view class="shell-content" style="top:{{layout.contentTop}}px">
@@ -37,11 +37,22 @@
       </view>
     </scroll-view>
 
-    <scroll-view scroll-y enhanced show-scrollbar="{{false}}" class="shell-pane pane-2 {{activeTab===2?'active':'right'}}">
+    <scroll-view scroll-y enhanced show-scrollbar="{{false}}" class="shell-pane pane-2 {{activeTab===2?'active':(activeTab<2?'right':'left')}}">
       <view class="pane-inner cart-pane">
         <view class="intro"><view class="eyebrow">MY CONFIGURATIONS</view><view class="page-title">购物车</view><view class="page-desc">选配完成的设备方案会安全保存在本机。</view></view>
-        <view wx:if="{{!cart.length}}" class="empty"><view class="emptyicon"></view><view class="title">还没有选配方案</view><view class="muted">先为工厂选一台合适的免烘干注塑机。</view><view class="primary emptybtn" data-index="1" bindtap="navTap">去选品</view></view>
+        <view wx:if="{{!cart.length}}" class="empty"><view class="emptyicon"><view class="empty-cart"><i></i><b></b></view></view><view class="title">还没有选配方案</view><view class="muted">先为工厂选一台合适的免烘干注塑机。</view><view class="primary emptybtn" data-index="1" bindtap="navTap">去选品</view></view>
         <view wx:else class="machine-list cart-list"><view wx:for="{{cart}}" wx:key="key" class="glass card cart-item" data-key="{{item.key}}" bindtap="openCartItem"><view class="machine"><image src="{{item.machine.image}}" mode="aspectFit"/><view><view class="cart-name">{{item.machine.name}}</view><view class="cart-spec">Ø {{item.screw}} mm · {{item.application}}</view><view class="muted tiny">{{item.materialsText}}</view></view></view><view class="divider"></view><view class="row"><view class="qty"><view data-key="{{item.key}}" data-delta="-1" catchtap="changeQuantity">−</view><text>{{item.quantity}}</text><view data-key="{{item.key}}" data-delta="1" catchtap="changeQuantity">＋</view></view><view class="delete" data-key="{{item.key}}" catchtap="deleteCartItem">删除</view></view></view><view class="checkout primary" bindtap="checkout">提交方案</view></view>
+      </view>
+    </scroll-view>
+
+    <scroll-view scroll-y enhanced show-scrollbar="{{false}}" class="shell-pane pane-3 {{activeTab===3?'active':'right'}}">
+      <view class="pane-inner mine-pane">
+        <view class="intro"><view class="eyebrow">MY ENE</view><view class="page-title">我的</view><view class="page-desc">管理订单、售后服务与您的 ENE 智选账号。</view></view>
+        <view class="login-banner" bindtap="openLogin"><view class="avatar-mark">ENE</view><view class="login-copy"><strong>{{user?'ENE 用户':'登录'}}</strong><text>{{user?user.phone:'登录后查看订单与售后进度'}}</text></view><view class="login-arrow">›</view></view>
+        <view class="mine-actions">
+          <view class="mine-action" data-type="orders" bindtap="mineAction"><view class="mine-icon order-icon"><i></i></view><view><strong>我的订单</strong><text>查看设备方案与订单进度</text></view><view class="mine-chevron">›</view></view>
+          <view class="mine-action" data-type="service" bindtap="mineAction"><view class="mine-icon service-icon">＋</view><view><strong>申请售后</strong><text>提交设备服务与支持申请</text></view><view class="mine-chevron">›</view></view>
+        </view>
       </view>
     </scroll-view>
   </view>
@@ -50,11 +61,13 @@
     <view class="nav-indicator"></view>
     <view class="navitem {{activeTab===0?'active':''}}" data-index="0" bindtap="navTap"><view class="navicon"><view class="icon-home"></view></view><view>首页</view></view>
     <view class="navitem {{activeTab===1?'active':''}}" data-index="1" bindtap="navTap"><view class="navicon"><view class="icon-grid"><i></i><i></i><i></i><i></i></view></view><view>选品</view></view>
-    <view class="navitem {{activeTab===2?'active':''}}" data-index="2" bindtap="navTap"><view class="navicon"><view class="icon-cart"></view></view><view>购物车</view></view>
+    <view class="navitem {{activeTab===2?'active':''}}" data-index="2" bindtap="navTap"><view class="navicon"><view class="icon-cart"><i></i><b></b></view></view><view>购物车</view></view>
+    <view class="navitem {{activeTab===3?'active':''}}" data-index="3" bindtap="navTap"><view class="navicon"><view class="icon-person"></view></view><view>我的</view></view>
   </view>
 
   <view wx:if="{{seriesFlight}}" class="series-flight {{seriesFlight.phase}}" style="{{seriesFlight.style}}">
     <image class="flight-image" src="{{seriesFlight.image}}" mode="aspectFit"/>
     <view class="flight-copy"><view class="flight-label">{{seriesFlight.series}} SERIES</view><view class="flight-title">{{seriesFlight.series==='EA'?'精密高速单缸系列':'精密高速双缸系列'}}</view><view class="flight-count">{{seriesFlight.count}}</view></view>
   </view>
+  <view wx:if="{{loginOpen}}" class="modalmask login-mask" bindtap="closeLogin"><view class="sheet login-sheet" catchtap="stop"><view class="title">登录 ENE 智选</view><view class="muted login-note">当前为本地体验账号，不发送真实短信。</view><input class="input" type="number" value="{{phone}}" placeholder="请输入手机号" placeholder-class="muted" bindinput="inputPhone" adjust-position="{{true}}" cursor-spacing="24"/><input class="input" type="number" value="{{code}}" placeholder="请输入验证码" placeholder-class="muted" bindinput="inputCode" confirm-type="done" adjust-position="{{true}}" cursor-spacing="24"/><view class="primary" bindtap="login">登录 / 注册</view></view></view>
 </view>
