@@ -19,12 +19,12 @@
 </view>
 <view class="stage-wrap enter-{{direction}}" wx:if="{{step===0}}">
 <view class="stage screw-stage">
-<image src="/assets/images/config-screw.jpg" mode="aspectFill"/>
+<image class="screw-image {{screwPulse?'pulse':''}}" src="/assets/images/config-screw.jpg" mode="aspectFill"/>
 <view class="stage-mask">
 </view>
-<view class="screw-highlight"></view>
-<view class="measure-connector pulse-{{pulse}}"><view class="measure-segment horizontal"></view><view class="measure-segment diagonal"></view><view class="measure-node"></view></view>
-<view class="diameter pulse-{{pulse}}">Ø {{screws[screwIndex]}}<text>mm</text>
+<view class="screw-highlight {{screwPulse?'flash':''}}"></view>
+<view class="measure-connector {{screwPulse?'pulse':''}}"><view class="measure-segment horizontal"></view><view class="measure-segment diagonal"></view><view class="measure-node"></view></view>
+<view class="diameter {{screwPulse?'pulse':''}}">Ø {{screws[screwIndex]}}<text>mm</text>
 </view>
 <view class="stage-caption">
 <small>INJECTION SYSTEM</small>
@@ -44,7 +44,7 @@
 <small>SCREW DIAMETER</small>
 <strong>Ø {{item}} <text>mm</text>
 </strong>
-<view>注射重量约 {{item*4}} g</view>
+<view>注射重量 {{shots[index]}} g</view>
 <i wx:if="{{screwIndex===index}}">✓</i>
 </view>
 </view>
@@ -112,8 +112,8 @@
 <view>
 <view class="matcode">{{item.code}}</view>
 <view class="muted tiny">{{item.name}}</view>
-<view wx:if="{{selected[item.code]}}" class="dry">免烘干！</view>
 </view>
+<view wx:if="{{selected[item.code]}}" class="dry">免烘干</view>
 </view>
 <view class="material other">
 <view class="other-icon">＋</view>
@@ -149,6 +149,7 @@
 <text>螺杆规格</text>
 <strong>Ø {{screws[screwIndex]}} mm</strong>
 </view>
+<view class="summary-row"><text>注射重量（PS）</text><strong>{{shots[screwIndex]}} g</strong></view>
 <view class="summary-row">
 <text>应用方向</text>
 <strong>{{industries[industryIndex][0]}}</strong>
@@ -166,13 +167,16 @@
 <text>方案仅保存在本机，暂未接入订单后台</text>
 </view>
 </view>
+<view class="glass technical-panel">
+<view class="technical-head"><view><small>TECHNICAL DATA</small><strong>详细配置单</strong></view><text>{{machine.name}}</text></view>
+<view class="technical-grid"><view wx:for="{{machine.specs}}" wx:key="0" class="technical-item"><text>{{item[0]}}</text><strong>{{item[1]}}</strong></view></view>
+<view class="technical-note">设备固定参数，仅供选型参考，不参与当前选配</view>
+</view>
 </view>
 <view class="glass bottomaction">
-<view class="back-action" bindtap="back">
-<view class="backmark">
-</view>
-</view>
+<view class="back-action" bindtap="back"><view class="backmark"></view></view>
 <view class="primary" bindtap="next">{{step===3?'加入购物车':'下一步'}}<text>→</text>
 </view>
 </view>
+<view wx:if="{{successOpen}}" class="success-mask"><view class="success-card" catchtap="stop"><view class="success-check"><view>✓</view></view><strong>感谢您选择ENE免烤料注塑机</strong><small>选配方案已保存至购物车</small><view class="success-button" bindtap="finishSuccess">查看购物车</view></view></view>
 </view>
