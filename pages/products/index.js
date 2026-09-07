@@ -1,0 +1,2 @@
+const {machines}=require('../../utils/data');
+Page({data:{series:'ALL',list:machines},onLoad(q){if(q.series)this.select({currentTarget:{dataset:{value:q.series}}})},back(){wx.navigateBack()},select(e){let s=e.currentTarget.dataset.value;this.setData({series:s,list:s==='ALL'?machines:machines.filter(x=>x.series===s)})},open(e){getApp().globalData.selectedMachine=machines.find(x=>x.id===e.currentTarget.dataset.id);wx.navigateTo({url:'/pages/configure/index'})},cart(){wx.navigateTo({url:'/pages/cart/index'})}})

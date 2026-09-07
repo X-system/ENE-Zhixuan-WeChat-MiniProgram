@@ -1,0 +1,2 @@
+const {machines}=require('../../utils/data');
+Page({data:{machine:machines[2],loginOpen:false},onShow(){this.setData({machine:machines[2]})},goProducts(){wx.navigateTo({url:'/pages/products/index'})},goCart(){wx.navigateTo({url:'/pages/cart/index'})},openSettings(){wx.navigateTo({url:'/pages/settings/index'})},openLogin(){this.setData({loginOpen:true})},closeLogin(){this.setData({loginOpen:false})},login(){wx.setStorageSync('ene-user',{name:'ENE 用户'});this.closeLogin();wx.showToast({title:'已在本地登录',icon:'success'})}})

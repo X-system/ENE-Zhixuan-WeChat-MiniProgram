@@ -1,0 +1,7 @@
+{
+  "description": "ENE 智选微信小程序",
+  "compileType": "miniprogram",
+  "miniprogramRoot": "./",
+  "setting": { "es6": true, "minified": false, "postcss": true, "urlCheck": false },
+  "appid": "touristappid"
+}

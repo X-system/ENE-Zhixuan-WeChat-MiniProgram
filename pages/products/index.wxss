@@ -1,0 +1,1 @@
+.title{font-size:50rpx;font-weight:900;margin-top:8rpx}.filters{margin-top:22rpx;white-space:nowrap}.selectable:active{transform:scale(.985);opacity:.92}.selecttext{color:#55e5c8;font-size:23rpx;margin-top:14rpx;font-weight:800}
