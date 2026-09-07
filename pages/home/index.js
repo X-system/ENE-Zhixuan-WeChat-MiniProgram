@@ -13,7 +13,11 @@ Page({
     listVisible: true,
     featured: [],
     cart: [],
-    seriesFlight: null
+    seriesFlight: null,
+    user: null,
+    loginOpen: false,
+    phone: '',
+    code: ''
   },
 
   onLoad(query = {}) {
@@ -22,14 +26,14 @@ Page({
       const j = Math.floor(Math.random() * (i + 1))
       ;[pool[i], pool[j]] = [pool[j], pool[i]]
     }
-    const tab = Math.max(0, Math.min(2, Number(query.tab) || 0))
+    const tab = Math.max(0, Math.min(3, Number(query.tab) || 0))
     this.setData({ featured: pool.slice(0, 3), activeTab: tab, previousTab: tab })
   },
 
   onShow() {
     const requested = getApp().globalData.shellTab
     getApp().globalData.shellTab = null
-    this.setData({ cart: this.decorateCart(wx.getStorageSync('ene-cart') || []) })
+    this.setData({ cart: this.decorateCart(wx.getStorageSync('ene-cart') || []), user: wx.getStorageSync('ene-user') || null })
     if (requested !== null && requested !== undefined) this.setTab(Number(requested), false)
   },
 
@@ -140,6 +144,24 @@ Page({
   checkout() {
     tap(true)
     wx.showModal({ title: '敬请期待', content: '在线下单与订单同步服务正在准备中。当前选配方案已保存在本机。', showCancel: false })
+  },
+
+  openLogin(){ tap(); this.setData({loginOpen:true}) },
+  closeLogin(){ this.setData({loginOpen:false}) },
+  stop(){},
+  inputPhone(e){ this.setData({phone:e.detail.value}) },
+  inputCode(e){ this.setData({code:e.detail.value}) },
+  login(){
+    if(!this.data.phone.trim()){wx.showToast({title:'请输入手机号',icon:'none'});return}
+    const user={name:'ENE 用户',phone:this.data.phone,local:true}
+    wx.setStorageSync('ene-user',user)
+    this.setData({user,loginOpen:false})
+    wx.showToast({title:'已登录',icon:'success'})
+  },
+  mineAction(e){
+    tap()
+    const isOrders=e.currentTarget.dataset.type==='orders'
+    wx.showModal({title:isOrders?'我的订单':'申请售后',content:isOrders?'订单后台正在接入，当前选配方案可在购物车中查看。':'售后服务系统正在接入，正式上线后可在这里提交申请。',showCancel:false})
   }
 })
 
