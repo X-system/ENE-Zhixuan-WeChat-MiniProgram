@@ -2,7 +2,7 @@ const {industries,names,imgs}=require('../../utils/data');
 const {tap}=require('../../utils/haptic');
 const colorMap=['#62e5cc','#a9f0e0','#7dc7ba','#e3d3a2','#6daeb1'];
 Page({
- data:{step:0,direction:'forward',machine:null,screws:[],screwIndex:0,industryIndex:0,previousIndustryIndex:0,industryMotion:true,industries,materials:[],selected:{},selectedLabels:'',selectedCount:0,other:'',gallery:[imgs.front,imgs.angle,imgs.side],pulse:0,editingKey:'',layout:getApp().globalData.layout},
+ data:{step:0,direction:'forward',leaving:false,machine:null,screws:[],screwIndex:0,industryIndex:0,previousIndustryIndex:0,industryMotion:true,industries,materials:[],selected:{},selectedLabels:'',selectedCount:0,other:'',gallery:[imgs.front,imgs.angle,imgs.side],pulse:0,editingKey:'',layout:getApp().globalData.layout},
  onLoad(query={}){
   const editingKey=query.editKey?decodeURIComponent(query.editKey):''
   const cart=wx.getStorageSync('ene-cart')||[]
@@ -24,7 +24,7 @@ Page({
  },
  onUnload(){this.saveDraft()},
  materialsFor(i){return industries[i][2].map((code,n)=>({code,name:names[code]||code,color:colorMap[n%colorMap.length]}))},
- back(){tap();if(this.data.step>0){this.setData({direction:'back',step:this.data.step-1});wx.pageScrollTo({scrollTop:0,duration:260})}else wx.navigateBack()},
+ back(){tap();if(this.data.step>0){this.setData({direction:'back',step:this.data.step-1});wx.pageScrollTo({scrollTop:0,duration:260})}else{this.setData({leaving:true});setTimeout(()=>wx.navigateBack(),280)}},
  next(){if(this.data.step===2&&!Object.keys(this.data.selected).length&&!this.data.other.trim()){wx.showToast({title:'请选择至少一种原材料',icon:'none'});return}if(this.data.step<3){tap(true);this.setData({direction:'forward',step:this.data.step+1});wx.pageScrollTo({scrollTop:0,duration:260})}else this.addCart()},
  chooseScrew(e){const screwIndex=+e.currentTarget.dataset.index;if(screwIndex===this.data.screwIndex)return;tap();this.setData({screwIndex,pulse:Date.now()})},
  chooseIndustry(e){const industryIndex=+e.currentTarget.dataset.index;if(industryIndex===this.data.industryIndex)return;tap();this.setData({previousIndustryIndex:this.data.industryIndex,industryIndex,industryMotion:false,materials:this.materialsFor(industryIndex),selected:{},selectedLabels:'',selectedCount:0});setTimeout(()=>this.setData({industryMotion:true}),16)},

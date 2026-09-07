@@ -1,7 +1,7 @@
 Page({
- data:{vibrate:true,user:null,loginOpen:false,phone:'',code:'',layout:getApp().globalData.layout},
+ data:{vibrate:true,user:null,loginOpen:false,phone:'',code:'',leaving:false,layout:getApp().globalData.layout},
  onLoad(){this.setData({vibrate:wx.getStorageSync('ene-vibrate')!==false,user:wx.getStorageSync('ene-user')||null})},
- back(){wx.navigateBack()},
+ back(){this.setData({leaving:true});setTimeout(()=>wx.navigateBack(),280)},
  toggle(e){let v=e.detail.value;wx.setStorageSync('ene-vibrate',v);this.setData({vibrate:v})},
  openLogin(){this.setData({loginOpen:true})},
  closeLogin(){this.setData({loginOpen:false})},
