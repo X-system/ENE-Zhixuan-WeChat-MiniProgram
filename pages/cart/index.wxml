@@ -33,16 +33,17 @@
 </view>
 <view class="checkout primary" bindtap="checkout">提交方案</view>
 </view>
-<view class="glass nav">
-<view class="navitem" bindtap="home">
+<view class="glass nav nav-{{navIndex}}">
+<view class="nav-indicator"></view>
+<view class="navitem {{navIndex===0?'active':''}}" bindtap="home">
 <view class="navicon home"></view>
-<view>首页</view>
+<view>选品</view>
 </view>
-<view class="navitem" bindtap="products">
+<view class="navitem {{navIndex===1?'active':''}}" bindtap="products">
 <view class="navicon product"></view>
-<view>购机</view>
+<view>机型</view>
 </view>
-<view class="navitem active">
+<view class="navitem {{navIndex===2?'active':''}}">
 <view class="navicon cart"></view>
 <view>购物车</view>
 </view>

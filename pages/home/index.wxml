@@ -1,1 +1,69 @@
-<view class="ambient safe" style="padding-top:{{layout.contentTop}}px"><view class="glass topbar" style="top:{{layout.headerTop}}px;height:{{layout.headerHeight}}px"><view class="top-slot"><image class="logo" src="/assets/images/ene-logo.png" mode="aspectFit"/></view><view class="header-copy"><view class="header-title">ENE智选</view><view class="header-subtitle">注塑机智能选配</view></view><view class="iconbtn" bindtap="openSettings"><view class="gear"></view></view></view><view class="hero arrive"><view class="grid"></view><view class="hero-copy"><view class="hero-series">ENE · EA SERIES</view><view class="hero-tag">EA 168</view><view class="display-title">免烘干<br/>注塑才简单</view><view class="hero-desc">从需求出发，为制造匹配真正合适的注塑方案。</view></view><view class="machine-stage"><image src="/assets/images/ene-machine-front.jpg" mode="aspectFit"/></view><view class="hero-shade"></view><view class="metrics"><view><text>锁模力</text><strong>1680 <i>kN</i></strong></view><view><text>拉杆间距</text><strong>470×470 <i>mm</i></strong></view><view><text>产品系列</text><strong>EA <i>01</i></strong></view></view></view><view class="section"><view class="section-head"><view><view class="section-index">01 · PRODUCT LINE</view><view class="section-title">选择产品系列</view></view><view class="section-trailing">共 16 款机型</view></view><view class="series-row"><view class="series-card" data-series="EA" bindtap="goSeries"><text class="watermark">EA</text><view class="series-arrow">↗</view><view class="series-label">EA SERIES</view><view class="series-name">精密高速<br/>单缸系列</view><view class="series-count">5 款机型</view><image src="/assets/images/ene-machine-front.jpg" mode="aspectFit"/></view><view class="series-card" data-series="MA" bindtap="goSeries"><text class="watermark">MA</text><view class="series-arrow">↗</view><view class="series-label">MA SERIES</view><view class="series-name">精密高速<br/>双缸系列</view><view class="series-count">11 款机型</view><image src="/assets/images/ene-machine-angle.jpg" mode="aspectFit"/></view></view></view><view class="capabilities"><view><text>⌁</text><strong>精准选型</strong><small>按工艺需求</small></view><view><text>◴</text><strong>快速配置</strong><small>四步完成</small></view><view><text>◇</text><strong>本地保存</strong><small>方案不丢失</small></view></view><view class="section"><view class="section-head"><view><view class="section-index">02 · SELECTED MACHINES</view><view class="section-title">本次推荐</view></view><view class="section-trailing">每次启动更新</view></view><view class="machine-list"><view wx:for="{{featured}}" wx:key="id" class="glass machine-card machine-arrive" style="animation-delay:{{index*70}}ms" data-id="{{item.id}}" bindtap="openMachine"><view class="machine-code">{{item.series}} SERIES</view><view class="machine-name">{{item.name}}</view><view class="machine-subtitle">{{item.subtitle}}</view><view class="machine-spec">锁模力 {{item.force}}</view><image src="{{item.image}}" mode="aspectFit"/><view class="machine-link">开始选配 ↗</view></view></view></view><view class="glass nav"><view class="navitem active"><view class="navicon home"></view><view>首页</view></view><view class="navitem" bindtap="goProducts"><view class="navicon product"></view><view>购机</view></view><view class="navitem" bindtap="goCart"><view class="navicon cart"></view><view>购物车</view></view></view></view>
+<view class="ambient safe" style="padding-top:{{layout.contentTop}}px">
+  <view class="glass topbar" style="top:{{layout.headerTop}}px;height:{{layout.headerHeight}}px">
+    <view class="top-slot"><image class="logo" src="/assets/images/ene-logo.png" mode="aspectFit"/></view>
+    <view class="header-copy"><view class="header-title">ENE智选</view><view class="header-subtitle">注塑机智能选配</view></view>
+    <view class="iconbtn" bindtap="openSettings"><view class="gear"></view></view>
+  </view>
+
+  <view class="hero arrive">
+    <image class="hero-bg" src="/assets/images/ene-hero-cinematic.jpg" mode="aspectFill"/>
+    <view class="hero-grid"></view><view class="hero-shade"></view>
+    <view class="hero-copy">
+      <view class="hero-series">ENE · EA SERIES</view><view class="hero-tag">EA 168</view>
+      <view class="display-title">免烘干<br/>注塑才简单</view>
+      <view class="hero-desc">从需求出发，为制造匹配真正合适的注塑方案。</view>
+    </view>
+    <view class="metrics">
+      <view><text>锁模力</text><strong>1680 <i>kN</i></strong></view>
+      <view><text>拉杆间距</text><strong>470×470 <i>mm</i></strong></view>
+      <view><text>产品系列</text><strong>EA <i>01</i></strong></view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-head"><view><view class="section-index">01 · PRODUCT LINE</view><view class="section-title">选择产品系列</view></view><view class="section-trailing">共 16 款机型</view></view>
+    <view class="series-row">
+      <view id="series-EA" class="series-card" data-series="EA" bindtap="goSeries">
+        <text class="watermark">EA</text><view class="series-arrow">↗</view><view class="series-label">EA SERIES</view>
+        <view class="series-name">精密高速<br/>单缸系列</view><view class="series-count">5 款机型</view>
+        <image src="/assets/images/ene-machine-front.jpg" mode="aspectFit"/>
+      </view>
+      <view id="series-MA" class="series-card" data-series="MA" bindtap="goSeries">
+        <text class="watermark">MA</text><view class="series-arrow">↗</view><view class="series-label">MA SERIES</view>
+        <view class="series-name">精密高速<br/>双缸系列</view><view class="series-count">11 款机型</view>
+        <image src="/assets/images/ene-machine-angle.jpg" mode="aspectFit"/>
+      </view>
+    </view>
+  </view>
+
+  <view class="capabilities">
+    <view><text>⌁</text><strong>精准选型</strong><small>按工艺需求</small></view>
+    <view><text>◴</text><strong>快速配置</strong><small>四步完成</small></view>
+    <view><text>◇</text><strong>本地保存</strong><small>方案不丢失</small></view>
+  </view>
+
+  <view class="section">
+    <view class="section-head"><view><view class="section-index">02 · SELECTED MACHINES</view><view class="section-title">本次推荐</view></view><view class="section-trailing">每次启动更新</view></view>
+    <view class="machine-list">
+      <view wx:for="{{featured}}" wx:key="id" class="glass machine-card machine-arrive" style="animation-delay:{{index*70}}ms" data-id="{{item.id}}" bindtap="openMachine">
+        <view class="machine-code">{{item.series}} SERIES</view><view class="machine-name">{{item.name}}</view>
+        <view class="machine-subtitle">{{item.subtitle}}</view><view class="machine-spec">锁模力 {{item.force}}</view>
+        <image src="{{item.image}}" mode="aspectFit"/><view class="machine-link">开始选配 ↗</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="glass nav nav-{{navIndex}}">
+    <view class="nav-indicator"></view>
+    <view class="navitem {{navIndex===0?'active':''}}"><view class="navicon home"></view><view>选品</view></view>
+    <view class="navitem {{navIndex===1?'active':''}}" bindtap="goProducts"><view class="navicon product"></view><view>机型</view></view>
+    <view class="navitem {{navIndex===2?'active':''}}" bindtap="goCart"><view class="navicon cart"></view><view>购物车</view></view>
+  </view>
+
+  <view wx:if="{{seriesFlight}}" class="series-flight {{seriesFlight.phase}}" style="{{seriesFlight.style}}">
+    <view class="flight-watermark">{{seriesFlight.series}}</view>
+    <view class="flight-label">{{seriesFlight.series}} SERIES</view>
+    <view class="flight-title">{{seriesFlight.series==='EA'?'精密高速单缸系列':'精密高速双缸系列'}}</view>
+    <view class="flight-line"></view>
+  </view>
+</view>
