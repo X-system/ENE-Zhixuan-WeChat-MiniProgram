@@ -2,7 +2,7 @@
 <view class="glass topbar {{layout.headerCompact?'compact':''}}" style="top:{{layout.headerTop}}px;height:{{layout.headerHeight}}px;left:{{layout.headerLeft}}px;right:{{layout.headerRight}}px">
 <view class="top-slot"><image class="logo" src="/assets/images/ene-logo.png" mode="aspectFit"/></view>
 <view class="header-copy"><view class="header-title">ENE智选</view><view class="header-subtitle">我的选配方案</view></view>
-<view class="iconbtn" bindtap="products">＋</view>
+<view class="iconbtn" bindtap="products"><image class="header-icon" src="/assets/icons/plus.png"/></view>
 </view>
 <view wx:if="{{!cart.length}}" class="empty">
 <view class="emptyicon"><image src="/assets/icons/cart.png"/></view>
@@ -24,9 +24,9 @@
 </view>
 <view class="row">
 <view class="qty">
-<view data-i="{{index}}" catchtap="minus">−</view>
+<view data-i="{{index}}" catchtap="minus"><image class="qty-icon" src="/assets/icons/minus.png"/></view>
 <text>{{item.quantity}}</text>
-<view data-i="{{index}}" catchtap="plus">＋</view>
+<view data-i="{{index}}" catchtap="plus"><image class="qty-icon" src="/assets/icons/plus.png"/></view>
 </view>
 <view class="delete" data-i="{{index}}" catchtap="del">删除</view>
 </view>

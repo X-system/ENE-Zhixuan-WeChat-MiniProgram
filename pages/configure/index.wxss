@@ -86,3 +86,4 @@ to{opacity:1;transform:scaleX(1)}
 @keyframes catalogContent{from{opacity:0;transform:translateY(34rpx) scale(.985)}to{opacity:1;transform:none}}
 
 .stepcount,.diameter text,.stage-caption small,.heading small,.screw-option strong text,.screw-option>i,.industry-card>i,.dry,.other input,.summary-icon,.summary-head small,.price small,.price>text{font-size:20rpx}
+.screw-option>i,.industry-card>i{width:36rpx;height:36rpx;background:none}.screw-option>i image,.industry-card>i image{width:100%;height:100%}.other-icon{padding:15rpx}.other-icon image{width:100%;height:100%}.back-action>image{width:46rpx;height:46rpx}.bottomaction .next-icon{width:38rpx;height:38rpx;margin-left:18rpx}

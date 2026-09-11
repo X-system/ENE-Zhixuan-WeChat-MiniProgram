@@ -2,8 +2,7 @@
 <view class="glass topbar {{layout.headerCompact?'compact':''}}" style="top:{{layout.headerTop}}px;height:{{layout.headerHeight}}px;left:{{layout.headerLeft}}px;right:{{layout.headerRight}}px">
 <view class="top-slot">
 <view class="iconbtn" bindtap="back">
-<view class="backmark">
-</view>
+<image class="header-icon" src="/assets/icons/back.png"/>
 </view>
 </view>
 <view class="header-copy">
@@ -46,7 +45,7 @@
 <strong>Ø {{item}} <text>mm</text>
 </strong>
 <view>注射重量 {{shots[index]}} g</view>
-<i wx:if="{{screwIndex===index}}">✓</i>
+<i wx:if="{{screwIndex===index}}"><image src="/assets/icons/check.png"/></i>
 </view>
 </view>
 </view>
@@ -76,7 +75,7 @@
 </view>
 <strong>{{item[0]}}</strong>
 <small>{{industryIndex===index?'当前选择':'查看方案'}}</small>
-<i wx:if="{{industryIndex===index}}">✓</i>
+<i wx:if="{{industryIndex===index}}"><image src="/assets/icons/check.png"/></i>
 </view>
 </view>
 </view>
@@ -117,7 +116,7 @@
 <view wx:if="{{selected[item.code]}}" class="dry">免烘干</view>
 </view>
 <view class="material other">
-<view class="other-icon">＋</view>
+<view class="other-icon"><image src="/assets/icons/plus.png"/></view>
 <view>
 <view class="matcode">其他材料</view>
 <input value="{{other}}" placeholder="填写未列出的材料" bindinput="other" placeholder-class="muted"/>
@@ -175,8 +174,8 @@
 </view>
 </view>
 <view class="glass bottomaction {{bottomDense?'action-contrast':''}} {{fromCatalog?'catalog-morph':''}}">
-<view class="back-action" bindtap="back"><view class="backmark"></view></view>
-<view class="primary" bindtap="next">{{step===3?'加入购物车':'下一步'}}<text>→</text>
+<view class="back-action" bindtap="back"><image src="/assets/icons/back.png"/></view>
+<view class="primary" bindtap="next">{{step===3?'加入购物车':'下一步'}}<image class="next-icon" src="/assets/icons/arrow-right.png"/>
 </view>
 </view>
 <view wx:if="{{successOpen}}" class="success-mask"><view class="success-card" catchtap="stop"><view class="success-check"><view>✓</view></view><strong>感谢您选择ENE免烤料注塑机</strong><small>选配方案已保存至购物车</small><view class="success-button" bindtap="finishSuccess">查看购物车</view></view></view>
