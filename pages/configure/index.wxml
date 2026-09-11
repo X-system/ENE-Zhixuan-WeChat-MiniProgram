@@ -1,5 +1,5 @@
-<view class="ambient config-page route-page {{leaving?'route-leaving':''}}" style="padding-top:{{layout.contentTop}}px">
-<view class="glass topbar" style="top:{{layout.headerTop}}px;height:{{layout.headerHeight}}px">
+<view class="ambient config-page route-page {{fromCatalog?'catalog-enter':''}} {{leaving?'route-leaving':''}}" style="padding-top:{{layout.contentTop}}px">
+<view class="glass topbar {{layout.headerCompact?'compact':''}}" style="top:{{layout.headerTop}}px;height:{{layout.headerHeight}}px;left:{{layout.headerLeft}}px;right:{{layout.headerRight}}px">
 <view class="top-slot">
 <view class="iconbtn" bindtap="back">
 <view class="backmark">
@@ -19,11 +19,12 @@
 </view>
 <view class="stage-wrap enter-{{direction}}" wx:if="{{step===0}}">
 <view class="stage screw-stage">
-<image class="screw-image {{screwPulse?'pulse':''}}" src="/assets/images/config-screw.jpg" mode="aspectFill"/>
+<image class="screw-image" src="/assets/images/config-screw.jpg" mode="aspectFill"/>
+<image class="screw-cutout {{screwPulse?'pulse':''}}" src="/assets/images/config-screw.jpg" mode="aspectFill"/>
 <view class="stage-mask">
 </view>
 <view class="screw-highlight {{screwPulse?'flash':''}}"></view>
-<view class="measure-connector {{screwPulse?'pulse':''}}"><view class="measure-segment horizontal"></view><view class="measure-segment diagonal"></view><view class="measure-node"></view></view>
+<view class="measure-connector {{screwPulse?'pulse':''}}"><view class="measure-path"></view><view class="measure-node"></view></view>
 <view class="diameter {{screwPulse?'pulse':''}}">Ø {{screws[screwIndex]}}<text>mm</text>
 </view>
 <view class="stage-caption">
@@ -169,11 +170,11 @@
 </view>
 <view class="glass technical-panel">
 <view class="technical-head"><view><small>TECHNICAL DATA</small><strong>详细配置单</strong></view><text>{{machine.name}}</text></view>
-<view class="technical-grid"><view wx:for="{{machine.specs}}" wx:key="0" class="technical-item"><text>{{item[0]}}</text><strong>{{item[1]}}</strong></view></view>
+<view class="technical-grid"><view wx:for="{{machine.specs}}" wx:key="0" class="technical-item {{index===machine.specs.length-1?'wide':''}}"><view class="technical-icon"><image src="/assets/icons/spec-{{item[2]}}.png"/></view><view class="technical-copy"><text>{{item[0]}}</text><strong>{{item[1]}}</strong></view></view></view>
 <view class="technical-note">设备固定参数，仅供选型参考，不参与当前选配</view>
 </view>
 </view>
-<view class="glass bottomaction">
+<view class="glass bottomaction {{bottomDense?'action-contrast':''}} {{fromCatalog?'catalog-morph':''}}">
 <view class="back-action" bindtap="back"><view class="backmark"></view></view>
 <view class="primary" bindtap="next">{{step===3?'加入购物车':'下一步'}}<text>→</text>
 </view>

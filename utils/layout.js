@@ -8,18 +8,25 @@ function getLayout() {
     // Old base libraries fall back to conservative iPhone spacing.
   }
 
+  const windowWidth = windowInfo.windowWidth || 375
   const statusBarHeight = windowInfo.statusBarHeight || 20
-  const capsuleBottom = capsule && capsule.bottom
-    ? capsule.bottom
-    : statusBarHeight + 36
-  const headerTop = capsuleBottom + 10
-  const headerHeight = 60
+  const validCapsule = capsule && capsule.width > 0 && capsule.left > windowWidth * .45
+  const capsuleTop = validCapsule ? capsule.top : statusBarHeight + 6
+  const capsuleBottom = validCapsule ? capsule.bottom : capsuleTop + 34
+  const headerLeft = Math.max(10, Math.round(windowWidth * .032))
+  const headerRight = validCapsule ? Math.max(96, Math.round(windowWidth - capsule.left + 8)) : headerLeft
+  const headerTop = capsuleTop
+  const headerHeight = Math.max(34, validCapsule ? capsule.height : 36)
+  const availableWidth = windowWidth - headerLeft - headerRight
 
   return {
+    headerLeft,
+    headerRight,
     headerTop,
     headerHeight,
-    contentTop: headerTop + headerHeight + 18,
-    windowWidth: windowInfo.windowWidth || 375
+    headerCompact: availableWidth < 255,
+    contentTop: capsuleBottom + 18,
+    windowWidth
   }
 }
 

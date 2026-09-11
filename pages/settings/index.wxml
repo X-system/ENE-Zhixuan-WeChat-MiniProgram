@@ -1,8 +1,8 @@
 <view class="ambient safe route-page {{leaving?'route-leaving':''}}" style="padding-top:{{layout.contentTop}}px">
-<view class="glass topbar" style="top:{{layout.headerTop}}px;height:{{layout.headerHeight}}px">
+<view class="glass topbar {{layout.headerCompact?'compact':''}}" style="top:{{layout.headerTop}}px;height:{{layout.headerHeight}}px;left:{{layout.headerLeft}}px;right:{{layout.headerRight}}px">
 <view class="top-slot"><view class="iconbtn" bindtap="back"><view class="backmark"></view></view></view>
 <view class="header-copy"><view class="header-title">设置</view><view class="header-subtitle">ENE智选 · 本地偏好</view></view>
-<view class="iconbtn"><text class="gear-glyph">⚙</text></view>
+<view class="iconbtn"><image class="header-icon" src="/assets/icons/settings.png"/></view>
 </view>
 <view class="section">
 <view class="glass list">

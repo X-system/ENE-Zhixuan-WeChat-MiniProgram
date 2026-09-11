@@ -17,7 +17,9 @@ Page({
     user: null,
     loginOpen: false,
     phone: '',
-    code: ''
+    code: '',
+    navDense: false,
+    configTransition: false
   },
 
   onLoad(query = {}) {
@@ -52,6 +54,10 @@ Page({
   },
 
   navTap(e) { this.setTab(Number(e.currentTarget.dataset.index)) },
+  onShellScroll(e) {
+    const dense = (e.detail.scrollTop || 0) > 18
+    if (dense !== this.data.navDense) this.setData({ navDense: dense })
+  },
   backHome() { this.setTab(0) },
   openSettings() { tap(); wx.navigateTo({ url: '/pages/settings/index', animationType: 'fade-in', animationDuration: 360 }) },
 
@@ -84,8 +90,8 @@ Page({
           style: `left:${rect.left}px;top:${rect.top}px;width:${rect.width}px;height:${rect.height}px`
         }
       })
-      setTimeout(() => this.setData({ 'seriesFlight.phase': 'expand' }), 16)
-      setTimeout(() => this.setData({ 'seriesFlight.phase': 'image-out' }), 190)
+      setTimeout(() => this.setData({ 'seriesFlight.phase': 'image-blur' }), 16)
+      setTimeout(() => this.setData({ 'seriesFlight.phase': 'expand' }), 120)
       setTimeout(() => {
         const filterIndex = series === 'EA' ? 1 : 2
         this.setData({
@@ -98,18 +104,21 @@ Page({
           listVisible: true,
           'seriesFlight.phase': 'handoff'
         })
-      }, 360)
+      }, 500)
       setTimeout(() => {
         this._transitioning = false
         this.setData({ seriesFlight: null })
-      }, 660)
+      }, 760)
     }).exec()
   },
 
   openMachine(e) {
+    if (this.data.configTransition) return
     tap(true)
     getApp().globalData.selectedMachine = machines.find(x => x.id === e.currentTarget.dataset.id)
-    navigateSmooth('/pages/configure/index')
+    this.setData({ configTransition: true, navDense: true })
+    setTimeout(() => navigateSmooth('/pages/configure/index'), 390)
+    setTimeout(() => this.setData({ configTransition: false }), 900)
   },
 
   openCartItem(e) {
@@ -166,5 +175,5 @@ Page({
 })
 
 function navigateSmooth(url) {
-  wx.navigateTo({ url, animationType: 'fade-in', animationDuration: 420 })
+  wx.navigateTo({ url: url + (url.includes('?') ? '&' : '?') + 'fromCatalog=1', animationType: 'fade-in', animationDuration: 620 })
 }

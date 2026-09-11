@@ -2,7 +2,7 @@ const {machines,industries,names,imgs}=require('../../utils/data');
 const {tap,success}=require('../../utils/haptic');
 const colorMap=['#62e5cc','#a9f0e0','#7dc7ba','#e3d3a2','#6daeb1'];
 Page({
- data:{step:0,direction:'forward',leaving:false,machine:null,screws:[],shots:[],screwIndex:0,industryIndex:0,previousIndustryIndex:0,industryMotion:true,industries,materials:[],selected:{},selectedLabels:'',selectedCount:0,other:'',gallery:[imgs.front,imgs.angle,imgs.side],screwPulse:false,editingKey:'',successOpen:false,layout:getApp().globalData.layout},
+ data:{step:0,direction:'forward',leaving:false,machine:null,screws:[],shots:[],screwIndex:0,industryIndex:0,previousIndustryIndex:0,industryMotion:true,industries,materials:[],selected:{},selectedLabels:'',selectedCount:0,other:'',gallery:[imgs.front,imgs.angle,imgs.side],screwPulse:false,editingKey:'',successOpen:false,layout:getApp().globalData.layout,bottomDense:false,fromCatalog:false},
  onLoad(query={}){
   const editingKey=query.editKey?decodeURIComponent(query.editKey):''
   const cart=wx.getStorageSync('ene-cart')||[]
@@ -20,10 +20,11 @@ Page({
    machine:m,screws,shots,industryIndex,materials:this.materialsFor(industryIndex),
    screwIndex:editingItem?Math.max(0,screws.indexOf(editingItem.screw)):0,
    selected,selectedLabels:Object.keys(selected).join('、'),selectedCount:Object.keys(selected).length,
-   other:editingItem?(editingItem.other||''):'',editingKey,
+   other:editingItem?(editingItem.other||''):'',editingKey,fromCatalog:query.fromCatalog==='1',
    ...(draft&&draft.machineId===m.id?draft:{})
   })
  },
+ onPageScroll(e){const dense=(e.scrollTop||0)>12;if(dense!==this.data.bottomDense)this.setData({bottomDense:dense})},
  onUnload(){this.saveDraft()},
  materialsFor(i){return industries[i][2].map((code,n)=>({code,name:names[code]||code,color:colorMap[n%colorMap.length]}))},
  back(){tap();if(this.data.step>0){this.setData({direction:'back',step:this.data.step-1});wx.pageScrollTo({scrollTop:0,duration:260})}else{this.setData({leaving:true});setTimeout(()=>wx.navigateBack(),280)}},
