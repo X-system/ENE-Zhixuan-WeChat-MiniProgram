@@ -1,0 +1,77 @@
+# 素材索引
+
+清单覆盖范围见 [ASSETS.json](ASSETS.json)。原文件不等于聊天描述，已存在代码不等于已验收。
+
+## 原始素材与设计参照
+
+| 编号 | 原文件 | 用途 | 原图 |
+| --- | --- | --- | --- |
+| SRC-001 | 注塑机白底图.jpg | 生产用设备主体参考；仅EA168外形，衍生图保留真实结构 | [查看](references/SRC-001-machine-original.jpg) |
+| SRC-002 | 微信图片_20260308151914_33_97.png | ENE标志原图；透明衍生版本须另编号，不改原标志 | [查看](references/SRC-002-logo-original.png) |
+| REF-001 | 3f9199f6ec08bc3556354c22b207f54d.jpg | 图1：只参考微信胶囊左侧标题布局与空间利用 | [查看](references/REF-001-header-layout.jpg) |
+| REF-002 | 15d6cdb6f353259ccf18547f3d1a596d.jpg | 图2：参考实体、饱满、有层次的图标质感；不是线稿 | [查看](references/REF-002-solid-icons.jpg) |
+| REF-003 | 456468bc33bcd6b16a10b8746de4206a.jpg | 图3：参考产品与环境融合、主视觉层级与文字排版；不照搬汽车/品牌 | [查看](references/REF-003-hero-composition.jpg) |
+
+## 现有运行时素材
+
+46个文件已按当前远端目录全量登记（图标、图片、字体）。逐项哈希与路径在 ASSETS.json；使用前检查调用代码、实际画面和验收状态。
+
+| 编号 | 文件 | 职责/状态 |
+| --- | --- | --- |
+| RUN-001 | [EneSans-Bold.otf](../assets/fonts/EneSans-Bold.otf) | 现有字体文件；授权与跨端表现待核验 |
+| RUN-002 | [EneSans-Medium.otf](../assets/fonts/EneSans-Medium.otf) | 现有字体文件；授权与跨端表现待核验 |
+| RUN-003 | [EneSans-Regular.otf](../assets/fonts/EneSans-Regular.otf) | 现有字体文件；授权与跨端表现待核验 |
+| RUN-004 | [arrow-right.png](../assets/icons/arrow-right.png) | 现有运行时资源；使用前读取调用代码及实际预览 |
+| RUN-005 | [arrow-up-right.png](../assets/icons/arrow-up-right.png) | 现有运行时资源；使用前读取调用代码及实际预览 |
+| RUN-006 | [back.png](../assets/icons/back.png) | 现有运行时资源；使用前读取调用代码及实际预览 |
+| RUN-007 | [cart.png](../assets/icons/cart.png) | 现有运行时资源；使用前读取调用代码及实际预览 |
+| RUN-008 | [check.png](../assets/icons/check.png) | 现有运行时资源；使用前读取调用代码及实际预览 |
+| RUN-009 | [chevron.png](../assets/icons/chevron.png) | 现有运行时资源；使用前读取调用代码及实际预览 |
+| RUN-010 | [home.png](../assets/icons/home.png) | 现有运行时资源；使用前读取调用代码及实际预览 |
+| RUN-011 | [machines.png](../assets/icons/machines.png) | 现有运行时资源；使用前读取调用代码及实际预览 |
+| RUN-012 | [minus.png](../assets/icons/minus.png) | 现有运行时资源；使用前读取调用代码及实际预览 |
+| RUN-013 | [order.png](../assets/icons/order.png) | 现有运行时资源；使用前读取调用代码及实际预览 |
+| RUN-014 | [plus.png](../assets/icons/plus.png) | 现有运行时资源；使用前读取调用代码及实际预览 |
+| RUN-015 | [precision.png](../assets/icons/precision.png) | 现有运行时资源；使用前读取调用代码及实际预览 |
+| RUN-016 | [profile.png](../assets/icons/profile.png) | 现有运行时资源；使用前读取调用代码及实际预览 |
+| RUN-017 | [save.png](../assets/icons/save.png) | 现有运行时资源；使用前读取调用代码及实际预览 |
+| RUN-018 | [service.png](../assets/icons/service.png) | 现有运行时资源；使用前读取调用代码及实际预览 |
+| RUN-019 | [settings.png](../assets/icons/settings.png) | 现有运行时资源；使用前读取调用代码及实际预览 |
+| RUN-020 | [spec-clamp-stroke.png](../assets/icons/spec-clamp-stroke.png) | 配置参数图标（现有实现，待视觉验收） |
+| RUN-021 | [spec-clamp.png](../assets/icons/spec-clamp.png) | 配置参数图标（现有实现，待视觉验收） |
+| RUN-022 | [spec-dimension.png](../assets/icons/spec-dimension.png) | 配置参数图标（现有实现，待视觉验收） |
+| RUN-023 | [spec-ejector.png](../assets/icons/spec-ejector.png) | 配置参数图标（现有实现，待视觉验收） |
+| RUN-024 | [spec-heat.png](../assets/icons/spec-heat.png) | 配置参数图标（现有实现，待视觉验收） |
+| RUN-025 | [spec-mold.png](../assets/icons/spec-mold.png) | 配置参数图标（现有实现，待视觉验收） |
+| RUN-026 | [spec-power.png](../assets/icons/spec-power.png) | 配置参数图标（现有实现，待视觉验收） |
+| RUN-027 | [spec-spacing.png](../assets/icons/spec-spacing.png) | 配置参数图标（现有实现，待视觉验收） |
+| RUN-028 | [spec-speed.png](../assets/icons/spec-speed.png) | 配置参数图标（现有实现，待视觉验收） |
+| RUN-029 | [spec-stroke.png](../assets/icons/spec-stroke.png) | 配置参数图标（现有实现，待视觉验收） |
+| RUN-030 | [spec-weight.png](../assets/icons/spec-weight.png) | 配置参数图标（现有实现，待视觉验收） |
+| RUN-031 | [speed.png](../assets/icons/speed.png) | 现有运行时资源；使用前读取调用代码及实际预览 |
+| RUN-032 | [config-screw.jpg](../assets/images/config-screw.jpg) | 选配螺杆说明底图（现有实现） |
+| RUN-033 | [ene-app-icon.png](../assets/images/ene-app-icon.png) | 现有运行时资源；使用前读取调用代码及实际预览 |
+| RUN-034 | [ene-ea168-factory-hero-v2.jpg](../assets/images/ene-ea168-factory-hero-v2.jpg) | 首页工业场景主视觉（现有实现，未定版） |
+| RUN-035 | [ene-hero-cinematic.jpg](../assets/images/ene-hero-cinematic.jpg) | 现有运行时资源；使用前读取调用代码及实际预览 |
+| RUN-036 | [ene-logo-light.png](../assets/images/ene-logo-light.png) | 运行时ENE标志版本，原始身份以SRC-002为准 |
+| RUN-037 | [ene-logo.png](../assets/images/ene-logo.png) | 运行时ENE标志版本，原始身份以SRC-002为准 |
+| RUN-038 | [ene-machine-angle.jpg](../assets/images/ene-machine-angle.jpg) | 现有运行时资源；使用前读取调用代码及实际预览 |
+| RUN-039 | [ene-machine-front.jpg](../assets/images/ene-machine-front.jpg) | 现有运行时资源；使用前读取调用代码及实际预览 |
+| RUN-040 | [ene-machine-side.jpg](../assets/images/ene-machine-side.jpg) | 现有运行时资源；使用前读取调用代码及实际预览 |
+| RUN-041 | [industry-3c.jpg](../assets/images/industry-3c.jpg) | 行业场景图（现有实现） |
+| RUN-042 | [industry-electronics.jpg](../assets/images/industry-electronics.jpg) | 行业场景图（现有实现） |
+| RUN-043 | [industry-eyewear.jpg](../assets/images/industry-eyewear.jpg) | 行业场景图（现有实现） |
+| RUN-044 | [industry-general.jpg](../assets/images/industry-general.jpg) | 行业场景图（现有实现） |
+| RUN-045 | [industry-powder.jpg](../assets/images/industry-powder.jpg) | 行业场景图（现有实现） |
+| RUN-046 | [industry-toys.jpg](../assets/images/industry-toys.jpg) | 行业场景图（现有实现） |
+
+## 待核验的历史原图
+
+- CAND-001：智能工厂中的ENE注塑机.png。已有持久文件定位；尚未读取或确认采用。
+- CAND-002：ENE注塑机螺杆剖视图.png。已有持久文件定位；尚未读取或确认采用。
+- CAND-003：ENE EA 168工业旗舰主视觉.png。已有持久文件定位；尚未读取或确认采用。
+- CAND-004：透明背景上的 ENE 标志.png。已有持久文件定位；尚未读取或确认采用。
+
+- CAND-005：ENE注塑机螺杆料筒特写.png。已有持久文件定位；尚未读取或确认采用。
+
+没有登记或找不到原文件的素材必须标“缺失/待核验”，不能用相似生成图替代后声称已找回。参考截图仅用于项目设计研究，不自动取得第三方图片的商用权。音效/字体/品牌图的授权单独核验。

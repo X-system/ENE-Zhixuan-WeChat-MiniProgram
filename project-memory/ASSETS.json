@@ -1,0 +1,727 @@
+{
+  "assets": [
+    {
+      "approval_status": "reference_role_confirmed_not_implementation_approved",
+      "bytes": 58389,
+      "id": "SRC-001",
+      "inspection_status": "visually_inspected",
+      "kind": "original",
+      "original_name": "注塑机白底图.jpg",
+      "purpose": "生产用设备主体参考；仅EA168外形，衍生图保留真实结构",
+      "repo_path": "project-memory/references/SRC-001-machine-original.jpg",
+      "requirements": [
+        "D11"
+      ],
+      "sha256": "13454bee6ec6dd2c62c85bd4731272dc6953aee93bee3923881453b3d053e8a0",
+      "source": {
+        "library_file_id": "libfile_e161af0d19308191b188fc5b331ce75f"
+      },
+      "storage_status": "repo_archived",
+      "git_blob_sha": "291374460c3d33e71df2ca4eaa267c476346b66a"
+    },
+    {
+      "approval_status": "reference_role_confirmed_not_implementation_approved",
+      "bytes": 763949,
+      "id": "SRC-002",
+      "inspection_status": "visually_inspected",
+      "kind": "original",
+      "original_name": "微信图片_20260308151914_33_97.png",
+      "purpose": "ENE标志原图；透明衍生版本须另编号，不改原标志",
+      "repo_path": "project-memory/references/SRC-002-logo-original.png",
+      "requirements": [
+        "GLOBAL"
+      ],
+      "sha256": "32a96174b9b8a7b65110d85f9459bd5bfffa58b659f03c1f38c307d68cc74905",
+      "source": {
+        "library_file_id": "libfile_f2a862e647a48191a8acb98099f08c26"
+      },
+      "storage_status": "repo_archived",
+      "git_blob_sha": "23d2949f457e4eafa1c08a3fc19248626fe0da5c"
+    },
+    {
+      "approval_status": "reference_role_confirmed_not_implementation_approved",
+      "bytes": 285042,
+      "id": "REF-001",
+      "inspection_status": "visually_inspected",
+      "kind": "design_reference",
+      "original_name": "3f9199f6ec08bc3556354c22b207f54d.jpg",
+      "purpose": "图1：只参考微信胶囊左侧标题布局与空间利用",
+      "repo_path": "project-memory/references/REF-001-header-layout.jpg",
+      "requirements": [
+        "D10"
+      ],
+      "sha256": "dc469bfc2fa78b62baac4653f77ad28beb2794b4616da38929fe088f76c2ab43",
+      "source": {
+        "library_file_id": "libfile_947a08fefa008191974262d8c7ff0675"
+      },
+      "storage_status": "repo_archived",
+      "git_blob_sha": "6c3f3fe4e8bb7ce19c23253e6ffc9b9a5bf04000"
+    },
+    {
+      "approval_status": "reference_role_confirmed_not_implementation_approved",
+      "bytes": 50669,
+      "id": "REF-002",
+      "inspection_status": "visually_inspected",
+      "kind": "design_reference",
+      "original_name": "15d6cdb6f353259ccf18547f3d1a596d.jpg",
+      "purpose": "图2：参考实体、饱满、有层次的图标质感；不是线稿",
+      "repo_path": "project-memory/references/REF-002-solid-icons.jpg",
+      "requirements": [
+        "D01"
+      ],
+      "sha256": "833f7af3bbe656ef7eca961a288d800d8b6c6887a0f52e788e3326ce32c87652",
+      "source": {
+        "library_file_id": "libfile_968c2c60cca48191941835ac7d363f75"
+      },
+      "storage_status": "repo_archived",
+      "git_blob_sha": "d171d5f827041617f984c25a77292be53b07f5ed"
+    },
+    {
+      "approval_status": "reference_role_confirmed_not_implementation_approved",
+      "bytes": 196363,
+      "id": "REF-003",
+      "inspection_status": "visually_inspected",
+      "kind": "design_reference",
+      "original_name": "456468bc33bcd6b16a10b8746de4206a.jpg",
+      "purpose": "图3：参考产品与环境融合、主视觉层级与文字排版；不照搬汽车/品牌",
+      "repo_path": "project-memory/references/REF-003-hero-composition.jpg",
+      "requirements": [
+        "D11"
+      ],
+      "sha256": "924e4a229963fc47f60df42cb2ff67010c82d153980bb7dabd5896b47c1b6aed",
+      "source": {
+        "library_file_id": "libfile_bb07df17295481919836543b89f0007f"
+      },
+      "storage_status": "repo_archived",
+      "git_blob_sha": "a7fdea71a8034edeb6724c5b7e4f3b66ae21cfb4"
+    },
+    {
+      "approval_status": "existing_implementation_not_user_approved",
+      "bytes": 155776,
+      "git_blob_sha": "784579e5db9a2bb7eab57f50b7425eff3dbc10fb",
+      "id": "RUN-001",
+      "inspection_status": "tree_inventory_only",
+      "kind": "font",
+      "original_name": "EneSans-Bold.otf",
+      "purpose": "现有字体文件；授权与跨端表现待核验",
+      "repo_path": "assets/fonts/EneSans-Bold.otf",
+      "storage_status": "repo_archived"
+    },
+    {
+      "approval_status": "existing_implementation_not_user_approved",
+      "bytes": 151632,
+      "git_blob_sha": "20de4711c67c5cb1e6fa30bc1eac4211368d16b2",
+      "id": "RUN-002",
+      "inspection_status": "tree_inventory_only",
+      "kind": "font",
+      "original_name": "EneSans-Medium.otf",
+      "purpose": "现有字体文件；授权与跨端表现待核验",
+      "repo_path": "assets/fonts/EneSans-Medium.otf",
+      "storage_status": "repo_archived"
+    },
+    {
+      "approval_status": "existing_implementation_not_user_approved",
+      "bytes": 152004,
+      "git_blob_sha": "c1eec41c2fe52f56f82e8915ef42a7e377f3bd9a",
+      "id": "RUN-003",
+      "inspection_status": "tree_inventory_only",
+      "kind": "font",
+      "original_name": "EneSans-Regular.otf",
+      "purpose": "现有字体文件；授权与跨端表现待核验",
+      "repo_path": "assets/fonts/EneSans-Regular.otf",
+      "storage_status": "repo_archived"
+    },
+    {
+      "approval_status": "existing_implementation_not_user_approved",
+      "bytes": 697,
+      "git_blob_sha": "bfc639f897806bb89009040c88a38fda8c24187a",
+      "id": "RUN-004",
+      "inspection_status": "tree_inventory_only",
+      "kind": "icon",
+      "original_name": "arrow-right.png",
+      "purpose": "现有运行时资源；使用前读取调用代码及实际预览",
+      "repo_path": "assets/icons/arrow-right.png",
+      "storage_status": "repo_archived"
+    },
+    {
+      "approval_status": "existing_implementation_not_user_approved",
+      "bytes": 753,
+      "git_blob_sha": "55a31e8d85656fb98d97cc5b0f457b47b07d5c19",
+      "id": "RUN-005",
+      "inspection_status": "tree_inventory_only",
+      "kind": "icon",
+      "original_name": "arrow-up-right.png",
+      "purpose": "现有运行时资源；使用前读取调用代码及实际预览",
+      "repo_path": "assets/icons/arrow-up-right.png",
+      "storage_status": "repo_archived"
+    },
+    {
+      "approval_status": "existing_implementation_not_user_approved",
+      "bytes": 564,
+      "git_blob_sha": "459cb306053e584cb25f9c6a6d9b55238c93c21e",
+      "id": "RUN-006",
+      "inspection_status": "tree_inventory_only",
+      "kind": "icon",
+      "original_name": "back.png",
+      "purpose": "现有运行时资源；使用前读取调用代码及实际预览",
+      "repo_path": "assets/icons/back.png",
+      "storage_status": "repo_archived"
+    },
+    {
+      "approval_status": "existing_implementation_not_user_approved",
+      "bytes": 1455,
+      "git_blob_sha": "be53488c938a0c574aef28f28e045a035a0a53e6",
+      "id": "RUN-007",
+      "inspection_status": "tree_inventory_only",
+      "kind": "icon",
+      "original_name": "cart.png",
+      "purpose": "现有运行时资源；使用前读取调用代码及实际预览",
+      "repo_path": "assets/icons/cart.png",
+      "storage_status": "repo_archived"
+    },
+    {
+      "approval_status": "existing_implementation_not_user_approved",
+      "bytes": 2686,
+      "git_blob_sha": "0f6b3097b10d90c0f0b6b814ff4410b60291e05a",
+      "id": "RUN-008",
+      "inspection_status": "tree_inventory_only",
+      "kind": "icon",
+      "original_name": "check.png",
+      "purpose": "现有运行时资源；使用前读取调用代码及实际预览",
+      "repo_path": "assets/icons/check.png",
+      "storage_status": "repo_archived"
+    },
+    {
+      "approval_status": "existing_implementation_not_user_approved",
+      "bytes": 1202,
+      "git_blob_sha": "0700b95ca2276ace54760c338239397074e25716",
+      "id": "RUN-009",
+      "inspection_status": "tree_inventory_only",
+      "kind": "icon",
+      "original_name": "chevron.png",
+      "purpose": "现有运行时资源；使用前读取调用代码及实际预览",
+      "repo_path": "assets/icons/chevron.png",
+      "storage_status": "repo_archived"
+    },
+    {
+      "approval_status": "existing_implementation_not_user_approved",
+      "bytes": 1537,
+      "git_blob_sha": "534ccc13916ad1f29ebf39b910fc7fe635ecb2be",
+      "id": "RUN-010",
+      "inspection_status": "tree_inventory_only",
+      "kind": "icon",
+      "original_name": "home.png",
+      "purpose": "现有运行时资源；使用前读取调用代码及实际预览",
+      "repo_path": "assets/icons/home.png",
+      "storage_status": "repo_archived"
+    },
+    {
+      "approval_status": "existing_implementation_not_user_approved",
+      "bytes": 1423,
+      "git_blob_sha": "0c3a53029144e488a7ac1af42f2459bc3f926827",
+      "id": "RUN-011",
+      "inspection_status": "tree_inventory_only",
+      "kind": "icon",
+      "original_name": "machines.png",
+      "purpose": "现有运行时资源；使用前读取调用代码及实际预览",
+      "repo_path": "assets/icons/machines.png",
+      "storage_status": "repo_archived"
+    },
+    {
+      "approval_status": "existing_implementation_not_user_approved",
+      "bytes": 1932,
+      "git_blob_sha": "84efef0c97308d66cefd0c1eb463988674da413c",
+      "id": "RUN-012",
+      "inspection_status": "tree_inventory_only",
+      "kind": "icon",
+      "original_name": "minus.png",
+      "purpose": "现有运行时资源；使用前读取调用代码及实际预览",
+      "repo_path": "assets/icons/minus.png",
+      "storage_status": "repo_archived"
+    },
+    {
+      "approval_status": "existing_implementation_not_user_approved",
+      "bytes": 1406,
+      "git_blob_sha": "83cba0cc0b4e549d78e2238db9da8e000e9edad2",
+      "id": "RUN-013",
+      "inspection_status": "tree_inventory_only",
+      "kind": "icon",
+      "original_name": "order.png",
+      "purpose": "现有运行时资源；使用前读取调用代码及实际预览",
+      "repo_path": "assets/icons/order.png",
+      "storage_status": "repo_archived"
+    },
+    {
+      "approval_status": "existing_implementation_not_user_approved",
+      "bytes": 2015,
+      "git_blob_sha": "5bd99c76a4bb55b86f752625c3a1d9fa55360637",
+      "id": "RUN-014",
+      "inspection_status": "tree_inventory_only",
+      "kind": "icon",
+      "original_name": "plus.png",
+      "purpose": "现有运行时资源；使用前读取调用代码及实际预览",
+      "repo_path": "assets/icons/plus.png",
+      "storage_status": "repo_archived"
+    },
+    {
+      "approval_status": "existing_implementation_not_user_approved",
+      "bytes": 3541,
+      "git_blob_sha": "e16a357da5da390bb12ff87c410d5632b40fa226",
+      "id": "RUN-015",
+      "inspection_status": "tree_inventory_only",
+      "kind": "icon",
+      "original_name": "precision.png",
+      "purpose": "现有运行时资源；使用前读取调用代码及实际预览",
+      "repo_path": "assets/icons/precision.png",
+      "storage_status": "repo_archived"
+    },
+    {
+      "approval_status": "existing_implementation_not_user_approved",
+      "bytes": 2446,
+      "git_blob_sha": "4d752398b8d93604312472760411b19994c33fa4",
+      "id": "RUN-016",
+      "inspection_status": "tree_inventory_only",
+      "kind": "icon",
+      "original_name": "profile.png",
+      "purpose": "现有运行时资源；使用前读取调用代码及实际预览",
+      "repo_path": "assets/icons/profile.png",
+      "storage_status": "repo_archived"
+    },
+    {
+      "approval_status": "existing_implementation_not_user_approved",
+      "bytes": 1494,
+      "git_blob_sha": "16e6fa5768dc0906e26b8df57ef3fc3fa819751c",
+      "id": "RUN-017",
+      "inspection_status": "tree_inventory_only",
+      "kind": "icon",
+      "original_name": "save.png",
+      "purpose": "现有运行时资源；使用前读取调用代码及实际预览",
+      "repo_path": "assets/icons/save.png",
+      "storage_status": "repo_archived"
+    },
+    {
+      "approval_status": "existing_implementation_not_user_approved",
+      "bytes": 2400,
+      "git_blob_sha": "cfd1dc3a089abedc75e294175c810caf55d43fdb",
+      "id": "RUN-018",
+      "inspection_status": "tree_inventory_only",
+      "kind": "icon",
+      "original_name": "service.png",
+      "purpose": "现有运行时资源；使用前读取调用代码及实际预览",
+      "repo_path": "assets/icons/service.png",
+      "storage_status": "repo_archived"
+    },
+    {
+      "approval_status": "existing_implementation_not_user_approved",
+      "bytes": 2483,
+      "git_blob_sha": "c8870992cb80f32cc77a04612f4b5cdedb5b6690",
+      "id": "RUN-019",
+      "inspection_status": "tree_inventory_only",
+      "kind": "icon",
+      "original_name": "settings.png",
+      "purpose": "现有运行时资源；使用前读取调用代码及实际预览",
+      "repo_path": "assets/icons/settings.png",
+      "storage_status": "repo_archived"
+    },
+    {
+      "approval_status": "existing_implementation_not_user_approved",
+      "bytes": 1186,
+      "git_blob_sha": "075c4636ea34951ca8d8a72e5125382027cf638c",
+      "id": "RUN-020",
+      "inspection_status": "tree_inventory_only",
+      "kind": "icon",
+      "original_name": "spec-clamp-stroke.png",
+      "purpose": "配置参数图标（现有实现，待视觉验收）",
+      "repo_path": "assets/icons/spec-clamp-stroke.png",
+      "storage_status": "repo_archived"
+    },
+    {
+      "approval_status": "existing_implementation_not_user_approved",
+      "bytes": 757,
+      "git_blob_sha": "de003b704da77be14d13f84473c72d8efb83927b",
+      "id": "RUN-021",
+      "inspection_status": "tree_inventory_only",
+      "kind": "icon",
+      "original_name": "spec-clamp.png",
+      "purpose": "配置参数图标（现有实现，待视觉验收）",
+      "repo_path": "assets/icons/spec-clamp.png",
+      "storage_status": "repo_archived"
+    },
+    {
+      "approval_status": "existing_implementation_not_user_approved",
+      "bytes": 930,
+      "git_blob_sha": "0e3a65f7d0f9adda534d11f9655ec92b99ca238a",
+      "id": "RUN-022",
+      "inspection_status": "tree_inventory_only",
+      "kind": "icon",
+      "original_name": "spec-dimension.png",
+      "purpose": "配置参数图标（现有实现，待视觉验收）",
+      "repo_path": "assets/icons/spec-dimension.png",
+      "storage_status": "repo_archived"
+    },
+    {
+      "approval_status": "existing_implementation_not_user_approved",
+      "bytes": 755,
+      "git_blob_sha": "dab4de9605b67adb920279ef8e0742f3c2e554fc",
+      "id": "RUN-023",
+      "inspection_status": "tree_inventory_only",
+      "kind": "icon",
+      "original_name": "spec-ejector.png",
+      "purpose": "配置参数图标（现有实现，待视觉验收）",
+      "repo_path": "assets/icons/spec-ejector.png",
+      "storage_status": "repo_archived"
+    },
+    {
+      "approval_status": "existing_implementation_not_user_approved",
+      "bytes": 2458,
+      "git_blob_sha": "f9d1a7fa224673c382a84135d954123be9c21218",
+      "id": "RUN-024",
+      "inspection_status": "tree_inventory_only",
+      "kind": "icon",
+      "original_name": "spec-heat.png",
+      "purpose": "配置参数图标（现有实现，待视觉验收）",
+      "repo_path": "assets/icons/spec-heat.png",
+      "storage_status": "repo_archived"
+    },
+    {
+      "approval_status": "existing_implementation_not_user_approved",
+      "bytes": 830,
+      "git_blob_sha": "98ecc123294dcf7f7e5c05c9e8c7868fe812bad1",
+      "id": "RUN-025",
+      "inspection_status": "tree_inventory_only",
+      "kind": "icon",
+      "original_name": "spec-mold.png",
+      "purpose": "配置参数图标（现有实现，待视觉验收）",
+      "repo_path": "assets/icons/spec-mold.png",
+      "storage_status": "repo_archived"
+    },
+    {
+      "approval_status": "existing_implementation_not_user_approved",
+      "bytes": 2914,
+      "git_blob_sha": "80ae3d14beccdb6fade6c5cce313fe5959ae827f",
+      "id": "RUN-026",
+      "inspection_status": "tree_inventory_only",
+      "kind": "icon",
+      "original_name": "spec-power.png",
+      "purpose": "配置参数图标（现有实现，待视觉验收）",
+      "repo_path": "assets/icons/spec-power.png",
+      "storage_status": "repo_archived"
+    },
+    {
+      "approval_status": "existing_implementation_not_user_approved",
+      "bytes": 1022,
+      "git_blob_sha": "73a860055241d942b9954183635fd817a5b260f8",
+      "id": "RUN-027",
+      "inspection_status": "tree_inventory_only",
+      "kind": "icon",
+      "original_name": "spec-spacing.png",
+      "purpose": "配置参数图标（现有实现，待视觉验收）",
+      "repo_path": "assets/icons/spec-spacing.png",
+      "storage_status": "repo_archived"
+    },
+    {
+      "approval_status": "existing_implementation_not_user_approved",
+      "bytes": 1674,
+      "git_blob_sha": "bd3cfa6ec5e14d58e27a50cc8ea9a6727a16ae76",
+      "id": "RUN-028",
+      "inspection_status": "tree_inventory_only",
+      "kind": "icon",
+      "original_name": "spec-speed.png",
+      "purpose": "配置参数图标（现有实现，待视觉验收）",
+      "repo_path": "assets/icons/spec-speed.png",
+      "storage_status": "repo_archived"
+    },
+    {
+      "approval_status": "existing_implementation_not_user_approved",
+      "bytes": 1822,
+      "git_blob_sha": "22b6e7b2fe13e7b6b29bd3988e308337235ed833",
+      "id": "RUN-029",
+      "inspection_status": "tree_inventory_only",
+      "kind": "icon",
+      "original_name": "spec-stroke.png",
+      "purpose": "配置参数图标（现有实现，待视觉验收）",
+      "repo_path": "assets/icons/spec-stroke.png",
+      "storage_status": "repo_archived"
+    },
+    {
+      "approval_status": "existing_implementation_not_user_approved",
+      "bytes": 1947,
+      "git_blob_sha": "f96200b1b8cb6dd68a816455bf20093c9a4a1734",
+      "id": "RUN-030",
+      "inspection_status": "tree_inventory_only",
+      "kind": "icon",
+      "original_name": "spec-weight.png",
+      "purpose": "配置参数图标（现有实现，待视觉验收）",
+      "repo_path": "assets/icons/spec-weight.png",
+      "storage_status": "repo_archived"
+    },
+    {
+      "approval_status": "existing_implementation_not_user_approved",
+      "bytes": 3176,
+      "git_blob_sha": "df1869fc43cef39987d1646f8e088492bd45deec",
+      "id": "RUN-031",
+      "inspection_status": "tree_inventory_only",
+      "kind": "icon",
+      "original_name": "speed.png",
+      "purpose": "现有运行时资源；使用前读取调用代码及实际预览",
+      "repo_path": "assets/icons/speed.png",
+      "storage_status": "repo_archived"
+    },
+    {
+      "approval_status": "existing_implementation_not_user_approved",
+      "bytes": 104411,
+      "git_blob_sha": "0f202ca1d9d0355e66ae6dd0bc943dbb49afd550",
+      "id": "RUN-032",
+      "inspection_status": "tree_inventory_only",
+      "kind": "runtime_image",
+      "original_name": "config-screw.jpg",
+      "purpose": "选配螺杆说明底图（现有实现）",
+      "repo_path": "assets/images/config-screw.jpg",
+      "storage_status": "repo_archived"
+    },
+    {
+      "approval_status": "existing_implementation_not_user_approved",
+      "bytes": 42467,
+      "git_blob_sha": "b3f39fae81db556e39b1194091cb8f6e28102b02",
+      "id": "RUN-033",
+      "inspection_status": "tree_inventory_only",
+      "kind": "runtime_image",
+      "original_name": "ene-app-icon.png",
+      "purpose": "现有运行时资源；使用前读取调用代码及实际预览",
+      "repo_path": "assets/images/ene-app-icon.png",
+      "storage_status": "repo_archived"
+    },
+    {
+      "approval_status": "existing_implementation_not_user_approved",
+      "bytes": 139061,
+      "git_blob_sha": "be9a5fdd2de9fbc16f38ca824fcf6163f537e03d",
+      "id": "RUN-034",
+      "inspection_status": "tree_inventory_only",
+      "kind": "runtime_image",
+      "original_name": "ene-ea168-factory-hero-v2.jpg",
+      "purpose": "首页工业场景主视觉（现有实现，未定版）",
+      "repo_path": "assets/images/ene-ea168-factory-hero-v2.jpg",
+      "storage_status": "repo_archived"
+    },
+    {
+      "approval_status": "existing_implementation_not_user_approved",
+      "bytes": 146552,
+      "git_blob_sha": "e309ef9a26456174b2c2dc41e89eab7b75c0ee4c",
+      "id": "RUN-035",
+      "inspection_status": "tree_inventory_only",
+      "kind": "runtime_image",
+      "original_name": "ene-hero-cinematic.jpg",
+      "purpose": "现有运行时资源；使用前读取调用代码及实际预览",
+      "repo_path": "assets/images/ene-hero-cinematic.jpg",
+      "storage_status": "repo_archived"
+    },
+    {
+      "approval_status": "existing_implementation_not_user_approved",
+      "bytes": 36896,
+      "git_blob_sha": "c903f4cffd89904f919d0034f9c76f3f00cc2253",
+      "id": "RUN-036",
+      "inspection_status": "tree_inventory_only",
+      "kind": "runtime_image",
+      "original_name": "ene-logo-light.png",
+      "purpose": "运行时ENE标志版本，原始身份以SRC-002为准",
+      "repo_path": "assets/images/ene-logo-light.png",
+      "storage_status": "repo_archived"
+    },
+    {
+      "approval_status": "existing_implementation_not_user_approved",
+      "bytes": 59891,
+      "git_blob_sha": "c2fc417195a30020639838458db7b1d9e30d3696",
+      "id": "RUN-037",
+      "inspection_status": "tree_inventory_only",
+      "kind": "runtime_image",
+      "original_name": "ene-logo.png",
+      "purpose": "运行时ENE标志版本，原始身份以SRC-002为准",
+      "repo_path": "assets/images/ene-logo.png",
+      "storage_status": "repo_archived"
+    },
+    {
+      "approval_status": "existing_implementation_not_user_approved",
+      "bytes": 107293,
+      "git_blob_sha": "e4c7709953ef6b902257da3968b1b97070677968",
+      "id": "RUN-038",
+      "inspection_status": "tree_inventory_only",
+      "kind": "runtime_image",
+      "original_name": "ene-machine-angle.jpg",
+      "purpose": "现有运行时资源；使用前读取调用代码及实际预览",
+      "repo_path": "assets/images/ene-machine-angle.jpg",
+      "storage_status": "repo_archived"
+    },
+    {
+      "approval_status": "existing_implementation_not_user_approved",
+      "bytes": 105851,
+      "git_blob_sha": "472180bf791e87eec12613d18e359d2fc5c11295",
+      "id": "RUN-039",
+      "inspection_status": "tree_inventory_only",
+      "kind": "runtime_image",
+      "original_name": "ene-machine-front.jpg",
+      "purpose": "现有运行时资源；使用前读取调用代码及实际预览",
+      "repo_path": "assets/images/ene-machine-front.jpg",
+      "storage_status": "repo_archived"
+    },
+    {
+      "approval_status": "existing_implementation_not_user_approved",
+      "bytes": 79350,
+      "git_blob_sha": "5fa19bee3444e081a7bcb4224cae070d59b5073c",
+      "id": "RUN-040",
+      "inspection_status": "tree_inventory_only",
+      "kind": "runtime_image",
+      "original_name": "ene-machine-side.jpg",
+      "purpose": "现有运行时资源；使用前读取调用代码及实际预览",
+      "repo_path": "assets/images/ene-machine-side.jpg",
+      "storage_status": "repo_archived"
+    },
+    {
+      "approval_status": "existing_implementation_not_user_approved",
+      "bytes": 102435,
+      "git_blob_sha": "ff062c32531f9e1f7ed98db6bbcefbc25fdd868b",
+      "id": "RUN-041",
+      "inspection_status": "tree_inventory_only",
+      "kind": "runtime_image",
+      "original_name": "industry-3c.jpg",
+      "purpose": "行业场景图（现有实现）",
+      "repo_path": "assets/images/industry-3c.jpg",
+      "storage_status": "repo_archived"
+    },
+    {
+      "approval_status": "existing_implementation_not_user_approved",
+      "bytes": 99643,
+      "git_blob_sha": "e6144387fdce78c3dc05b4e6daa883f010c5d325",
+      "id": "RUN-042",
+      "inspection_status": "tree_inventory_only",
+      "kind": "runtime_image",
+      "original_name": "industry-electronics.jpg",
+      "purpose": "行业场景图（现有实现）",
+      "repo_path": "assets/images/industry-electronics.jpg",
+      "storage_status": "repo_archived"
+    },
+    {
+      "approval_status": "existing_implementation_not_user_approved",
+      "bytes": 97607,
+      "git_blob_sha": "64c49f45ef4ae40fd3acfb0ee330da37e30d4231",
+      "id": "RUN-043",
+      "inspection_status": "tree_inventory_only",
+      "kind": "runtime_image",
+      "original_name": "industry-eyewear.jpg",
+      "purpose": "行业场景图（现有实现）",
+      "repo_path": "assets/images/industry-eyewear.jpg",
+      "storage_status": "repo_archived"
+    },
+    {
+      "approval_status": "existing_implementation_not_user_approved",
+      "bytes": 117130,
+      "git_blob_sha": "4be02b3829d65b924a5a13770881c7a0b66702c2",
+      "id": "RUN-044",
+      "inspection_status": "tree_inventory_only",
+      "kind": "runtime_image",
+      "original_name": "industry-general.jpg",
+      "purpose": "行业场景图（现有实现）",
+      "repo_path": "assets/images/industry-general.jpg",
+      "storage_status": "repo_archived"
+    },
+    {
+      "approval_status": "existing_implementation_not_user_approved",
+      "bytes": 156949,
+      "git_blob_sha": "1b271d625e1333a5f116be4fa0bed37515e5b9ca",
+      "id": "RUN-045",
+      "inspection_status": "tree_inventory_only",
+      "kind": "runtime_image",
+      "original_name": "industry-powder.jpg",
+      "purpose": "行业场景图（现有实现）",
+      "repo_path": "assets/images/industry-powder.jpg",
+      "storage_status": "repo_archived"
+    },
+    {
+      "approval_status": "existing_implementation_not_user_approved",
+      "bytes": 134701,
+      "git_blob_sha": "13c9d5ffda2ba3bf25af9a7387fc5a74ebf3efb3",
+      "id": "RUN-046",
+      "inspection_status": "tree_inventory_only",
+      "kind": "runtime_image",
+      "original_name": "industry-toys.jpg",
+      "purpose": "行业场景图（现有实现）",
+      "repo_path": "assets/images/industry-toys.jpg",
+      "storage_status": "repo_archived"
+    }
+  ],
+  "historical_candidates": [
+    {
+      "approval_status": "unknown",
+      "bytes": 1776169,
+      "id": "CAND-001",
+      "inspection_status": "not_inspected",
+      "kind": "historical_candidate",
+      "original_name": "智能工厂中的ENE注塑机.png",
+      "purpose": "历史检索命中的候选原图；尚未读取核验，不能当作已恢复或已批准素材",
+      "source": {
+        "library_file_id": "libfile_68e2c59b9b308191926b980c5189062b",
+        "library_path": "/ENE软件项目/智能工厂中的ENE注塑机.png"
+      },
+      "storage_status": "library_catalog_located"
+    },
+    {
+      "approval_status": "unknown",
+      "bytes": 1608730,
+      "id": "CAND-002",
+      "inspection_status": "not_inspected",
+      "kind": "historical_candidate",
+      "original_name": "ENE注塑机螺杆剖视图.png",
+      "purpose": "历史检索命中的候选原图；尚未读取核验，不能当作已恢复或已批准素材",
+      "source": {
+        "library_file_id": "libfile_600b039e4da48191abd434b085fa67e9",
+        "library_path": "/ENE注塑机螺杆剖视图.png"
+      },
+      "storage_status": "library_catalog_located"
+    },
+    {
+      "approval_status": "unknown",
+      "bytes": 1588104,
+      "id": "CAND-003",
+      "inspection_status": "not_inspected",
+      "kind": "historical_candidate",
+      "original_name": "ENE EA 168工业旗舰主视觉.png",
+      "purpose": "历史检索命中的候选原图；尚未读取核验，不能当作已恢复或已批准素材",
+      "source": {
+        "library_file_id": "libfile_282939c674308191877a860a81b0e23a",
+        "library_path": "/ENE EA 168工业旗舰主视觉.png"
+      },
+      "storage_status": "library_catalog_located"
+    },
+    {
+      "approval_status": "unknown",
+      "bytes": 409476,
+      "id": "CAND-004",
+      "inspection_status": "not_inspected",
+      "kind": "historical_candidate",
+      "original_name": "透明背景上的 ENE 标志.png",
+      "purpose": "历史检索命中的候选原图；尚未读取核验，不能当作已恢复或已批准素材",
+      "source": {
+        "library_file_id": "libfile_6184bdc2bdb88191bbd25c19193e8959",
+        "library_path": "/透明背景上的 ENE 标志.png"
+      },
+      "storage_status": "library_catalog_located"
+    },
+    {
+      "approval_status": "unknown",
+      "bytes": 1670404,
+      "id": "CAND-005",
+      "inspection_status": "not_inspected",
+      "kind": "historical_candidate",
+      "original_name": "ENE注塑机螺杆料筒特写.png",
+      "purpose": "历史检索命中的候选原图；尚未读取核验，不能当作已恢复或已批准素材",
+      "source": {
+        "library_file_id": "libfile_d584b6fd09b88191a563184c86098a83",
+        "library_path": "/ENE注塑机螺杆料筒特写.png"
+      },
+      "storage_status": "library_catalog_located"
+    }
+  ],
+  "inventory_scope": "当前远端assets全部文件 + 已逐张核对的5张原素材/参考图；不声称穷尽历史所有会话上传",
+  "repository": "X-system/ENE-Zhixuan-WeChat-MiniProgram",
+  "schema_version": 1,
+  "updated_at": "2026-09-12"
+}

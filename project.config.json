@@ -2,6 +2,19 @@
   "description": "ENE 智选微信小程序 V0.0.03",
   "compileType": "miniprogram",
   "miniprogramRoot": "./",
-  "setting": { "es6": true, "minified": false, "postcss": true, "urlCheck": false },
-  "appid": "touristappid"
+  "setting": {
+    "es6": true,
+    "minified": false,
+    "postcss": true,
+    "urlCheck": false
+  },
+  "appid": "touristappid",
+  "packOptions": {
+    "ignore": [
+      {
+        "type": "folder",
+        "value": "project-memory"
+      }
+    ]
+  }
 }

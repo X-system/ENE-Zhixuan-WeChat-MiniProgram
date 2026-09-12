@@ -1,0 +1,35 @@
+{
+  "android_visual_baseline": "V1.1.12（历史记录；实物对照仍需核验）",
+  "asset_manifest": "project-memory/ASSETS.json",
+  "blocked_items": [
+    "历史Android视觉基准未在本轮实物复核",
+    "所有旧会话素材尚不能证明穷尽",
+    "整体V0.0.03用户不满意，不能标为已验收"
+  ],
+  "checkpoint_policy": "本技能执行期间新增普通项目素材与确认决策及时归档，结束时核验远端；失败如实标待同步；非后台监控",
+  "code_baseline_commit": "6d6517867e74bae89fd08bff1fbd41b921159c3f",
+  "implementation_status": "exists_requires_review",
+  "main_baseline_commit": "b2459db55ea8a5d18fb99cf15a853b387a1086f9",
+  "next_action": "先运行接管核验；视觉开发先确认一张代表页或一个组件，保留未定版标记",
+  "phase": "continuity_setup_then_design_alignment",
+  "platform_validation": "wechat_devtools_and_real_devices_not_verified",
+  "product_version": "V0.0.03",
+  "project": "ENE智选微信小程序",
+  "repository": "X-system/ENE-Zhixuan-WeChat-MiniProgram",
+  "requirements_source": "DESIGN.md D01-D11；用户最新明确要求优先",
+  "schema_version": 1,
+  "updated_at": "2026-09-12",
+  "user_acceptance_status": "not_approved",
+  "working_branch": "dev/V0.0.03",
+  "bootstrap_branch": "dev/V0.0.03",
+  "storage_policy": {
+    "ordinary_repo_max_bytes": 5242880,
+    "ordinary_repo_prefix": "project-memory/references",
+    "existing_runtime_prefix": "assets",
+    "large_media_and_documents_backend": "chatgpt_library",
+    "persistent_locator": "library_file_id (+ version_id when supplied)",
+    "sensitive_data": "do_not_auto_upload",
+    "failure_queue": "ASSETS.json storage_status=pending with reason; HANDOFF records blocker",
+    "readonly_requests": "no_external_writes"
+  }
+}
