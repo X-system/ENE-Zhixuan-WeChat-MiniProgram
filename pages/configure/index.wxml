@@ -1,4 +1,5 @@
-<view class="ambient config-page route-page {{fromCatalog?'catalog-enter':''}} {{leaving?'route-leaving':''}}" style="padding-top:{{layout.contentTop}}px">
+<view class="ambient config-page {{fromCatalog?'catalog-enter':''}} {{leaving?'route-leaving':''}}" style="padding-top:{{layout.contentTop}}px">
+<view class="header-backdrop" style="height:{{layout.contentTop}}px"></view>
 <view class="glass topbar {{layout.headerCompact?'compact':''}}" style="top:{{layout.headerTop}}px;height:{{layout.headerHeight}}px;left:{{layout.headerLeft}}px;right:{{layout.headerRight}}px">
 <view class="top-slot">
 <view class="iconbtn" bindtap="back">
@@ -11,12 +12,12 @@
 </view>
 <view class="stepcount">0{{step+1}} / 04</view>
 </view>
-<view class="config-body">
+<view class="config-body {{stepMotion?'':'initial-content'}} {{stepLeaving?'step-leaving':''}}">
 <view class="rails">
 <view wx:for="{{[0,1,2,3]}}" wx:key="*this" class="rail {{step>=item?'active':''}}">
 </view>
 </view>
-<view class="stage-wrap enter-{{direction}}" wx:if="{{step===0}}">
+<view class="stage-wrap {{stepMotion?'step-motion-'+direction:''}}" wx:if="{{step===0}}">
 <view class="stage screw-stage">
 <image class="screw-image" src="/assets/images/config-screw.jpg" mode="aspectFill"/>
 <image class="screw-cutout {{screwPulse?'pulse':''}}" src="/assets/images/config-screw.jpg" mode="aspectFill"/>
@@ -40,7 +41,7 @@
 <text>按 PS 计重</text>
 </view>
 <view class="option-grid">
-<view wx:for="{{screws}}" wx:key="*this" class="screw-option option-arrive {{screwIndex===index?'active':''}}" style="animation-delay:{{index*45}}ms" data-index="{{index}}" bindtap="chooseScrew">
+<view wx:for="{{screws}}" wx:key="*this" class="screw-option {{screwIndex===index?'active':''}}" data-index="{{index}}" bindtap="chooseScrew">
 <small>SCREW DIAMETER</small>
 <strong>Ø {{item}} <text>mm</text>
 </strong>
@@ -49,7 +50,7 @@
 </view>
 </view>
 </view>
-<view class="stage-wrap enter-{{direction}}" wx:if="{{step===1}}">
+<view class="stage-wrap {{stepMotion?'step-motion-'+direction:''}}" wx:if="{{step===1}}">
 <view class="stage industry-stage">
 <image class="industry-image previous {{industryMotion?'out':''}}" src="/assets/images/industry-{{industries[previousIndustryIndex][1]}}.jpg" mode="aspectFill"/>
 <image class="industry-image current {{industryMotion?'in':''}}" src="/assets/images/industry-{{industries[industryIndex][1]}}.jpg" mode="aspectFill"/>
@@ -69,7 +70,7 @@
 <text>6 个行业</text>
 </view>
 <view class="industry-grid">
-<view wx:for="{{industries}}" wx:key="0" class="industry-card option-arrive {{industryIndex===index?'active':''}}" style="animation-delay:{{index*45}}ms" data-index="{{index}}" bindtap="chooseIndustry">
+<view wx:for="{{industries}}" wx:key="0" class="industry-card {{industryIndex===index?'active':''}}" data-index="{{index}}" bindtap="chooseIndustry">
 <image src="/assets/images/industry-{{item[1]}}.jpg" mode="aspectFill"/>
 <view class="industry-shade">
 </view>
@@ -79,7 +80,7 @@
 </view>
 </view>
 </view>
-<view class="stage-wrap enter-{{direction}}" wx:if="{{step===2}}">
+<view class="stage-wrap {{stepMotion?'step-motion-'+direction:''}}" wx:if="{{step===2}}">
 <view class="stage industry-stage">
 <image src="/assets/images/industry-{{industries[industryIndex][1]}}.jpg" mode="aspectFill"/>
 <view class="cover-shade">
@@ -98,7 +99,7 @@
 <text>20 种推荐</text>
 </view>
 <view class="material-grid">
-<view wx:for="{{materials}}" wx:key="code" class="material option-arrive {{selected[item.code]?'selected':''}}" style="animation-delay:{{index*35}}ms" data-code="{{item.code}}" bindtap="toggle">
+<view wx:for="{{materials}}" wx:key="code" class="material {{selected[item.code]?'selected':''}}" data-code="{{item.code}}" bindtap="toggle">
 <view class="pellet" style="background:{{item.color}}">
 <i>
 </i>
@@ -109,22 +110,22 @@
 <i>
 </i>
 </view>
-<view>
+<view class="material-copy">
 <view class="matcode">{{item.code}}</view>
 <view class="muted tiny">{{item.name}}</view>
-</view>
 <view wx:if="{{selected[item.code]}}" class="dry">免烘干</view>
+</view>
 </view>
 <view class="material other">
 <view class="other-icon"><image src="/assets/icons/plus.png"/></view>
-<view>
+<view class="material-copy">
 <view class="matcode">其他材料</view>
 <input value="{{other}}" placeholder="填写未列出的材料" bindinput="other" placeholder-class="muted"/>
 </view>
 </view>
 </view>
 </view>
-<view class="stage-wrap enter-{{direction}}" wx:if="{{step===3}}">
+<view class="stage-wrap {{stepMotion?'step-motion-'+direction:''}}" wx:if="{{step===3}}">
 <swiper class="gallery" autoplay="true" interval="3200" duration="720" circular="true" indicator-dots="true" indicator-color="rgba(20,60,52,.28)" indicator-active-color="#00a99d">
 <swiper-item wx:for="{{gallery}}" wx:key="*this">
 <image src="{{item}}" mode="aspectFit"/>
@@ -156,7 +157,7 @@
 </view>
 <view class="summary-row materials">
 <text>常用材料</text>
-<strong>{{selectedLabels}}{{other?('、'+other):''}}</strong>
+<strong>{{selectedLabels}}{{other?((selectedLabels?'、':'')+other):''}}</strong>
 </view>
 </view>
 <view class="price">
@@ -169,11 +170,11 @@
 </view>
 <view class="glass technical-panel">
 <view class="technical-head"><view><small>TECHNICAL DATA</small><strong>详细配置单</strong></view><text>{{machine.name}}</text></view>
-<view class="technical-grid"><view wx:for="{{machine.specs}}" wx:key="0" class="technical-item {{index===machine.specs.length-1?'wide':''}}"><view class="technical-icon"><image src="/assets/icons/spec-{{item[2]}}.png"/></view><view class="technical-copy"><text>{{item[0]}}</text><strong>{{item[1]}}</strong></view></view></view>
+<view class="technical-grid"><view wx:for="{{machine.specs}}" wx:key="0" class="technical-item {{machine.specs.length%2===1&&index===machine.specs.length-1?'wide':''}}"><view class="technical-icon"><image src="/assets/icons/spec-{{item[2]}}.png" mode="aspectFit"/></view><view class="technical-copy"><text>{{item[0]}}</text><strong>{{item[1]}}</strong></view></view></view>
 <view class="technical-note">设备固定参数，仅供选型参考，不参与当前选配</view>
 </view>
 </view>
-<view class="glass bottomaction {{bottomDense?'action-contrast':''}} {{fromCatalog?'catalog-morph':''}}">
+<view class="glass bottomaction {{bottomDense?'action-contrast':''}}">
 <view class="back-action" bindtap="back"><image src="/assets/icons/back.png"/></view>
 <view class="primary" bindtap="next">{{step===3?'加入购物车':'下一步'}}<image class="next-icon" src="/assets/icons/arrow-right.png"/>
 </view>

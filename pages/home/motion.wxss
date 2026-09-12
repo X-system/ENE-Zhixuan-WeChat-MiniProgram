@@ -1,0 +1,15 @@
+/* A measured card copy keeps all content in its original coordinate space. */
+.series-flight{position:fixed;z-index:100;overflow:hidden;border-radius:44rpx;background:linear-gradient(145deg,#183d35,#071613);border:0;box-sizing:border-box;box-shadow:0 25rpx 47rpx rgba(0,0,0,.24);opacity:1;pointer-events:auto;transition:left .42s cubic-bezier(.22,.8,.24,1),top .42s cubic-bezier(.22,.8,.24,1),width .42s cubic-bezier(.22,.8,.24,1),height .42s cubic-bezier(.22,.8,.24,1),border-radius .42s cubic-bezier(.22,.8,.24,1),opacity .28s ease-out}
+.series-flight.start{opacity:0;transition:none}
+.series-flight .flight-content{position:absolute;left:0;top:0;overflow:hidden;box-sizing:border-box;box-shadow:none;opacity:1;transition:opacity .26s ease-out}
+.series-flight .flight-image{opacity:1;filter:blur(0);transform:none;transition:filter .36s cubic-bezier(.2,.6,.3,1),opacity .36s cubic-bezier(.2,.6,.3,1);will-change:filter,opacity}
+.series-flight.image-blur .flight-image,.series-flight.expand .flight-image,.series-flight.handoff .flight-image{opacity:0;filter:blur(14px);transform:none}
+.series-flight.expand,.series-flight.handoff{left:0!important;top:0!important;width:100vw!important;height:100vh!important;border-radius:0}
+.series-flight.expand .flight-content,.series-flight.handoff .flight-content{opacity:0}
+.series-flight.handoff{opacity:0;pointer-events:none}
+
+/* Route feedback leaves the real navigation intact until the real page arrives. */
+.shell-content{transition:opacity .14s ease-out}
+.route-exit .shell-content{opacity:.88;pointer-events:none}
+.route-exit .nav{pointer-events:none}
+.route-exit .navitem,.route-exit .nav-indicator{opacity:.8}

@@ -1,8 +1,10 @@
 const {tap}=require('../../utils/haptic');
+const {getLayout}=require('../../utils/layout');
 Page({
  data:{cart:[],layout:getApp().globalData.layout,navIndex:2},
  decorate(cart){return cart.map(x=>({...x,materialsText:[...(x.materials||[]),x.other].filter(Boolean).join('、')}))},
- onShow(){this._leaving=false;this.setData({cart:this.decorate(wx.getStorageSync('ene-cart')||[]),navIndex:2})},
+ onShow(){this._leaving=false;this.setData({cart:this.decorate(wx.getStorageSync('ene-cart')||[]),navIndex:2,layout:getLayout()})},
+ onResize(){this.setData({layout:getLayout()})},
  save(cart){const raw=cart.map(({materialsText,...x})=>x);wx.setStorageSync('ene-cart',raw);this.setData({cart:this.decorate(raw)})},
  openItem(e){tap(true);const key=e.currentTarget.dataset.key,item=this.data.cart.find(x=>x.key===key);if(!item)return;getApp().globalData.selectedMachine=item.machine;wx.navigateTo({url:'/pages/configure/index?editKey='+encodeURIComponent(key)})},
  minus(e){tap();let i=e.currentTarget.dataset.i,c=[...this.data.cart];if(c[i].quantity>1){c[i].quantity--;this.save(c)}},
