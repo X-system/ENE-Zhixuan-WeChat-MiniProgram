@@ -8,7 +8,7 @@
   ],
   "bootstrap_branch": "dev/V0.0.03",
   "checkpoint_policy": "本技能执行期间新增普通项目素材与确认决策及时归档，结束时核验远端；失败如实标待同步；非后台监控",
-  "code_baseline_commit": "09bb0aeae96a5cc67bf7c80b7661f8dce63b24fe",
+  "code_baseline_commit": "3832ca26c59ce3da63ae0536ec6565423993c3ac",
   "implementation_status": "feedback_f01_f06_implemented_requires_device_and_user_review",
   "main_baseline_commit": "b2459db55ea8a5d18fb99cf15a853b387a1086f9",
   "next_action": "从dev/V0.0.03实时HEAD接管，在微信开发者工具/真机按F01-F06复核；按用户反馈继续修复，不擅自重画整个项目",
@@ -35,7 +35,7 @@
   "current_feedback_batch": {
     "date": "2026-09-12",
     "base_remote_head": "8c77c513b1f88ee31a2676cb373cf23707b3fd8f",
-    "code_baseline_note": "功能提交20个变更文件blob已与本地核验；本轮原图提交已逐字节回读。当前开发分支位置以接管时实时HEAD为准",
+    "code_baseline_note": "续修草稿隔离、购物车连点与失效事件、长材料文本布局；原先20文件修复和5原图归档仍保留在提交历史中",
     "feedback_requirements": [
       "F01",
       "F02",
@@ -54,9 +54,9 @@
     "asset_status": "five_originals_remote_bytes_verified",
     "code_save_status": "remote_commit_verified",
     "home_vm_cases_passed": 15,
-    "configure_vm_cases_passed": 8,
+    "configure_vm_cases_passed": 10,
     "legacy_products_vm_cases_passed": 6,
-    "interaction_vm_cases_total_passed": 29,
+    "interaction_vm_cases_total_passed": 34,
     "layout_calculation_cases_passed": 7,
     "template_instances_checked": 51,
     "template_and_resource_checks": "passed_not_browser_rendering",
@@ -64,7 +64,8 @@
     "wechat_devtools_validation": "not_run",
     "real_device_validation": "not_run",
     "user_acceptance_status": "not_approved",
-    "assets_commit": "4796d1d4a656b954d47b83cef667e9149d6bb324"
+    "assets_commit": "4796d1d4a656b954d47b83cef667e9149d6bb324",
+    "cart_vm_cases_passed": 3
   },
   "continuity_validation": {
     "static_checks": "passed",
@@ -73,5 +74,16 @@
     "independent_context_handoff": "passed_readonly",
     "user_work_ui_entry": "not_yet_tested",
     "all_historical_assets": "not_claimed_complete"
+  },
+  "recheck": {
+    "source_commit": "3832ca26c59ce3da63ae0536ec6565423993c3ac",
+    "issues_fixed": [
+      "cart_edit_overwrites_or_clears_unfinished_draft",
+      "stale_cart_index_and_unguarded_navigation",
+      "long_cart_material_text_overflow"
+    ],
+    "interaction_cases_passed": 34,
+    "layout_cases_passed": 7,
+    "visual_validation": "not_run_no_browser_or_wechat_runtime"
   }
 }
