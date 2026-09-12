@@ -2,3 +2,6 @@
 
 .item p{font-size:22rpx}.emptyicon{display:flex;align-items:center;justify-content:center}.emptyicon:before{display:none}.emptyicon image{width:72rpx;height:72rpx}
 .qty-icon{width:30rpx;height:30rpx}
+.item .machine>image{flex:none;width:42%}
+.item .machine>view{min-width:0;overflow-wrap:anywhere;word-break:break-word}
+.item .tiny{line-height:1.5}

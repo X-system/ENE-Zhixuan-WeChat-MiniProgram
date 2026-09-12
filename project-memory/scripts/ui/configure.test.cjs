@@ -122,4 +122,20 @@ check('header and dock have no transformed root ancestor or fake route-preview b
   assert.ok(!wxml.includes('catalog-morph'));
   assert.ok(!wxml.includes('option-arrive'));
 });
+check('editing and cancelling a cart item preserve a separate unfinished draft', () => {
+  const draft = { machineId: machines[1].id, step: 2, selected: { ABS: true } };
+  const item = { key: 'edit-test', machine: machines[0], screw: machines[0].screws[0][0], application: industries[0][0], materials: ['PP'], quantity: 2 };
+  const { page, storage } = setup({ draft, cart: [item], query: { editKey: item.key } });
+  page.onHide(); page.onUnload();
+  assert.deepEqual(storage['ene-config-draft'], draft);
+});
+check('saving cart edits preserves unfinished draft and original quantity', () => {
+  const draft = { machineId: machines[1].id, step: 2, selected: { ABS: true } };
+  const item = { key: 'edit-test', machine: machines[0], screw: machines[0].screws[0][0], application: industries[0][0], materials: ['PP'], quantity: 2 };
+  const { page, storage } = setup({ draft, cart: [item], query: { editKey: item.key } });
+  page.addCart(); page.onHide();
+  assert.deepEqual(storage['ene-config-draft'], draft);
+  assert.equal(storage['ene-cart'].length, 1);
+  assert.equal(storage['ene-cart'][0].quantity, 2);
+});
 console.log(`${passed} configure checks passed`);

@@ -25,11 +25,11 @@
 </view>
 <view class="row">
 <view class="qty">
-<view data-i="{{index}}" catchtap="minus"><image class="qty-icon" src="/assets/icons/minus.png"/></view>
+<view data-key="{{item.key}}" catchtap="minus"><image class="qty-icon" src="/assets/icons/minus.png"/></view>
 <text>{{item.quantity}}</text>
-<view data-i="{{index}}" catchtap="plus"><image class="qty-icon" src="/assets/icons/plus.png"/></view>
+<view data-key="{{item.key}}" catchtap="plus"><image class="qty-icon" src="/assets/icons/plus.png"/></view>
 </view>
-<view class="delete" data-i="{{index}}" catchtap="del">删除</view>
+<view class="delete" data-key="{{item.key}}" catchtap="del">删除</view>
 </view>
 </view>
 <view class="checkout primary" bindtap="checkout">提交方案</view>

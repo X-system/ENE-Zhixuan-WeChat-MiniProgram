@@ -91,8 +91,10 @@
 .title{font-size:44rpx;font-weight:800;margin:28rpx 0 14rpx}
 .emptybtn{margin:47rpx auto 0;width:365rpx}
 .cart-list{margin-top:34rpx}
+.cart-item .machine>view{flex:1;min-width:0;overflow-wrap:anywhere;word-break:break-word}
+.cart-item .tiny{line-height:1.5}
 .cart-item{padding:25rpx;border-radius:44rpx}
-.cart-item .machine>image{width:250rpx;height:166rpx;border-radius:31rpx;background:linear-gradient(145deg,#edf3f1,#cddad7)}
+.cart-item .machine>image{flex:none;width:42%;height:166rpx;border-radius:31rpx;background:linear-gradient(145deg,#edf3f1,#cddad7)}
 .cart-name{font-size:37rpx;font-weight:800}
 .cart-spec{font-size:19rpx;color:#8ea7a2;margin:11rpx 0}
 .qty{display:flex;gap:15rpx;align-items:center;padding:7rpx;border-radius:22rpx;background:rgba(255,255,255,.05)}
