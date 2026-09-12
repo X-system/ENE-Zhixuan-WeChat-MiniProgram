@@ -12,6 +12,20 @@
 | REF-002 | 15d6cdb6f353259ccf18547f3d1a596d.jpg | 图2：参考实体、饱满、有层次的图标质感；不是线稿 | [查看](references/REF-002-solid-icons.jpg) |
 | REF-003 | 456468bc33bcd6b16a10b8746de4206a.jpg | 图3：参考产品与环境融合、主视觉层级与文字排版；不照搬汽车/品牌 | [查看](references/REF-003-hero-composition.jpg) |
 
+## 本轮问题反馈原截图（2026-09-12）
+
+以下五图是用户指出问题的证据，**不能作为已批准页面照搬**。修复要求见 DESIGN.md 的 F01–F06。原字节已保存于本轮工作树并校验；远端是否已保存以 ASSETS.json 的 storage_status 和提交回读记录为准。
+
+| 编号 | 原文件 | 指出的问题 | 原图 |
+| --- | --- | --- | --- |
+| FB-001 | IMG_4850.jpeg | F01：长胶囊标题栏风格不协调，需要调整品牌和标题层次 | [查看](references/FB-001-header-style.jpeg) |
+| FB-002 | IMG_4851.jpeg | F02：两张系列卡片内箭头向上漂移、不可见 | [查看](references/FB-002-series-arrows.jpeg) |
+| FB-003 | IMG_4852.jpeg | F03：推荐卡片“开始选配”和锁模力文字重叠 | [查看](references/FB-003-recommendation-overlap.jpeg) |
+| FB-004 | IMG_4853.jpeg | F04：进入选配前短暂闪出“开始智能选配”的过渡界面 | [查看](references/FB-004-configure-flash.jpeg) |
+| FB-005 | IMG_4855.jpeg | F05：配置参数图标和文字起点错位；顶部内容进入状态栏 | [查看](references/FB-005-technical-alignment.jpeg) |
+
+F06 来自同轮用户文字反馈：“选择产品系列点一下的时候，虽然那个图片会高斯模糊消失掉，但是会很突兀，一点都不丝滑”。本轮没有该过程的新录屏，不用静态图推定动效已通过。
+
 ## 现有运行时素材
 
 46个文件已按当前远端目录全量登记（图标、图片、字体）。逐项哈希与路径在 ASSETS.json；使用前检查调用代码、实际画面和验收状态。

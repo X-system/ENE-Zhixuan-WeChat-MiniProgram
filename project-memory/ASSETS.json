@@ -646,6 +646,150 @@
       "purpose": "行业场景图（现有实现）",
       "repo_path": "assets/images/industry-toys.jpg",
       "storage_status": "repo_archived"
+    },
+    {
+      "id": "FB-001",
+      "kind": "bug_reference",
+      "original_name": "IMG_4850.jpeg",
+      "repo_path": "project-memory/references/FB-001-header-style.jpeg",
+      "purpose": "用户图1：否决现有长胶囊标题栏的外观；修复标题层次与品牌协调。截图展示待修问题，不是目标设计。",
+      "requirements": [
+        "F01",
+        "D10",
+        "D07"
+      ],
+      "approval_status": "reported_problem_not_design_target",
+      "inspection_status": "visually_inspected",
+      "bytes": 436162,
+      "width": 1179,
+      "height": 2556,
+      "sha256": "982a33244cead08478e139dcbaf53aaf6d81ed4bb67b0a06b38551af8864d028",
+      "git_blob_sha": "ed9f25048453858c0595a3a945b13956ec564de8",
+      "source": {
+        "library_file_id": "libfile_19275de4fddc8191b14667a63deee540",
+        "user_message": "2026-09-12：图1标题栏与设计风格不搭，需要修改"
+      },
+      "storage_status": "repo_archived",
+      "remote_verification": {
+        "commit": "4796d1d4a656b954d47b83cef667e9149d6bb324",
+        "date": "2026-09-12",
+        "original_bytes_match": true
+      }
+    },
+    {
+      "id": "FB-002",
+      "kind": "bug_reference",
+      "original_name": "IMG_4851.jpeg",
+      "repo_path": "project-memory/references/FB-002-series-arrows.jpeg",
+      "purpose": "用户图2：EA/MA系列入口箭头向上漂移、按钮内缺图；用来复核箭头定位及图像样式作用范围。不是目标设计。",
+      "requirements": [
+        "F02",
+        "D01"
+      ],
+      "approval_status": "reported_problem_not_design_target",
+      "inspection_status": "visually_inspected",
+      "bytes": 382594,
+      "width": 1179,
+      "height": 2556,
+      "sha256": "c9f1d7f98150476f16ff9c56b2b860e40bb688fa4bc867416502f69bf9757bef",
+      "git_blob_sha": "5f02f2a148e6279ebf5e8e1cb530ebece07c9c78",
+      "source": {
+        "library_file_id": "libfile_38bb22a490f88191a84e5875fcac1647",
+        "user_message": "2026-09-12：图2圈出的两个箭头不见了，飞到上面"
+      },
+      "storage_status": "repo_archived",
+      "remote_verification": {
+        "commit": "4796d1d4a656b954d47b83cef667e9149d6bb324",
+        "date": "2026-09-12",
+        "original_bytes_match": true
+      }
+    },
+    {
+      "id": "FB-003",
+      "kind": "bug_reference",
+      "original_name": "IMG_4852.jpeg",
+      "repo_path": "project-memory/references/FB-003-recommendation-overlap.jpeg",
+      "purpose": "用户图3：首页推荐机型的开始选配与锁模力文字重叠；复核卡片信息顺序、按钮间距及长名称换行。不是目标设计。",
+      "requirements": [
+        "F03",
+        "D02"
+      ],
+      "approval_status": "reported_problem_not_design_target",
+      "inspection_status": "visually_inspected",
+      "bytes": 359415,
+      "width": 1179,
+      "height": 2556,
+      "sha256": "372f8307ab3239c2bb654467976a5ccdd93c9c679ea92513efa7ece9b83fd789",
+      "git_blob_sha": "9e1c2f1d71a6142116325c6841be32272d99eaff",
+      "source": {
+        "library_file_id": "libfile_e7072e968e908191ac9f4b9f81619bfe",
+        "user_message": "2026-09-12：图3开始选配跟锁模力重合"
+      },
+      "storage_status": "repo_archived",
+      "remote_verification": {
+        "commit": "4796d1d4a656b954d47b83cef667e9149d6bb324",
+        "date": "2026-09-12",
+        "original_bytes_match": true
+      }
+    },
+    {
+      "id": "FB-004",
+      "kind": "bug_reference",
+      "original_name": "IMG_4853.jpeg",
+      "repo_path": "project-memory/references/FB-004-configure-flash.jpeg",
+      "purpose": "用户图4：点型号后短暂出现开始智能选配与遮罩，随后自动跳页；该闪现是问题证据，不是需要保留的新页面或功能步骤。",
+      "requirements": [
+        "F04",
+        "D08",
+        "D09"
+      ],
+      "approval_status": "reported_problem_not_design_target",
+      "inspection_status": "visually_inspected",
+      "bytes": 278265,
+      "width": 1179,
+      "height": 2556,
+      "sha256": "b716f24a902d81e2a5be901980e0e4ecdbe1659808a68ed9668aed6b4a687ab9",
+      "git_blob_sha": "fbcdfd74048fc60d7a701bd80edbda1c67b33e87",
+      "source": {
+        "library_file_id": "libfile_4579571039548191a416eddc8a762678",
+        "user_message": "2026-09-12：进入选配前的开始智能选配界面只闪一下，需要修复"
+      },
+      "storage_status": "repo_archived",
+      "remote_verification": {
+        "commit": "4796d1d4a656b954d47b83cef667e9149d6bb324",
+        "date": "2026-09-12",
+        "original_bytes_match": true
+      }
+    },
+    {
+      "id": "FB-005",
+      "kind": "bug_reference",
+      "original_name": "IMG_4855.jpeg",
+      "repo_path": "project-memory/references/FB-005-technical-alignment.jpeg",
+      "purpose": "用户图5：详细配置单各卡片图标与文字起点不齐，末项整体居中；同时可见内容进入系统状态栏区域，供顶部遮挡回归。不是目标设计。",
+      "requirements": [
+        "F05",
+        "D03",
+        "D07",
+        "D10"
+      ],
+      "approval_status": "reported_problem_not_design_target",
+      "inspection_status": "visually_inspected",
+      "bytes": 319632,
+      "width": 1179,
+      "height": 2556,
+      "sha256": "07e6d911c07b70ae3d60a36efc5c9435739b5c6b3960de3f094cb46d01b4d9e1",
+      "git_blob_sha": "6bb1953cb2a61133b0b018091d4e2f52fae14c42",
+      "source": {
+        "library_file_id": "libfile_3ef6375ccc248191a054a671770bd659",
+        "user_message": "2026-09-12：图5详情配置单完全没有对齐"
+      },
+      "storage_status": "repo_archived",
+      "remote_verification": {
+        "commit": "4796d1d4a656b954d47b83cef667e9149d6bb324",
+        "date": "2026-09-12",
+        "original_bytes_match": true
+      }
     }
   ],
   "historical_candidates": [
@@ -720,7 +864,7 @@
       "storage_status": "library_catalog_located"
     }
   ],
-  "inventory_scope": "当前远端assets全部文件 + 已逐张核对的5张原素材/参考图；不声称穷尽历史所有会话上传",
+  "inventory_scope": "现有46项运行资源 + 5张原素材/设计参考 + 本轮5张问题反馈原截图（各条目单独标明保存状态）；不声称穷尽历史所有会话上传",
   "repository": "X-system/ENE-Zhixuan-WeChat-MiniProgram",
   "schema_version": 1,
   "updated_at": "2026-09-12"

@@ -30,7 +30,7 @@ python3 project-memory/scripts/check_handoff.py --runtime-tree /path/to/current-
 
 树模式只能核实目录/哈希记录和已下载原图；不能据此宣称所有运行资源在当前机器已下载或真机显示正常。
 
-## 本轮实际结果
+## 接管系统初建实际结果（历史）
 
 - `check_handoff.py --runtime-tree`：通过；`test_check_handoff.py`：5项通过（2026-09-12）。
 - 个人技能格式校验：通过；已安装“ENE项目接管”，安装后内容一致性已核对。
@@ -45,3 +45,39 @@ python3 project-memory/scripts/check_handoff.py --runtime-tree /path/to/current-
 
 同一账号新建Work会话，选择“ENE项目接管”，发送：“先只读接管ENE智选小程序，告诉我目前进度、三张参考图的用途和下一步。”
 对照上述测试结果即可；不用重新上传已经归档的五张图。若入口未出现在当前列表，刷新技能页后查找；连接失效须先恢复授权。
+
+## 2026-09-12：V0.0.03截图反馈修复
+
+范围：F01–F06 以及关联的导航/草稿回归；不等于全项目设计已定稿。修复前远端 HEAD 为 `8c77c513b1f88ee31a2676cb373cf23707b3fd8f`。
+
+| 检查 | 结果 | 能说明什么 |
+| --- | --- | --- |
+| 首页系列动画与导航 VM | 15项通过 | 镜像图加载/超时、阶段时序、离屏回退、连点锁、退出/返回与失败状态处理 |
+| 配置页 VM | 8项通过 | 16机型×11参数、草稿摘要恢复、步骤锁、局部切换、购物车编辑/防重复与成功后草稿清理 |
+| 独立产品兼容页 VM | 6项通过 | 无伪 handoff、导航锁与失败/退出恢复 |
+| 顶部布局计算 | 7项通过 | 窗口/胶囊数据的尺寸约束及 API 回退；不代表像素级视觉验证 |
+| 模板与资源结构 | 51个模板实例通过 | 条件/循环展开及资源引用结构；未测浏览器边界框 |
+| JS/JSON/WXML/WXSS 基础检查 | 通过 | 语法/结构完整性；不等同于微信编译 |
+| 接管档案完整检查及负面用例 | `--full-local` 与5项负面测试通过 | 当前台账/文件一致性；五张新原件另有远端原字节回读记录 |
+| 浏览器截图/布局坐标 | 未运行 | 环境没有 Chromium；官方下载超时，已停止；不能声称视觉截图测试通过 |
+| 微信开发者工具与真实设备 | 未运行 | 仍需 iPhone/安卓/iPad 实际验收，尤其连续转场和滚动固定区域 |
+| 用户设计/动效验收 | 未获批准 | 不把逻辑检查、提交成功或实现参数当作用户满意 |
+
+可在完整源码根目录复跑本轮 Node 检查：
+
+```bash
+node project-memory/scripts/ui/catalog-motion.test.js
+node project-memory/scripts/ui/configure.test.cjs
+node project-memory/scripts/ui/products-motion.test.js
+node project-memory/scripts/ui/layout.test.cjs
+python3 project-memory/scripts/check_handoff.py --full-local
+python3 -m unittest discover -s project-memory/scripts -p 'test_*.py'
+```
+
+### 五张反馈原件与写回检查点
+
+- FB-001–FB-005 已复制原字节至 `project-memory/references/`，实际大小、SHA256 与 Git blob SHA 写入 ASSETS.json；合计 1,776,068 字节。
+- 功能提交 `09bb0aeae96a5cc67bf7c80b7661f8dce63b24fe` 的20个变更文件 blob 与本地一致；基于完整原树构建，没有删除原文件。
+- 原图提交 `4796d1d4a656b954d47b83cef667e9149d6bb324` 中 FB-001–FB-005 已全部读取原始 base64，与本地原件逐字节相等且 Git blob SHA 相同；台账改为 repo_archived。开发分支采用非强制快进，最新 HEAD 由接管时实时查询，不在文档内循环引用自身提交。
+
+真机复核顺序：标题与微信胶囊同排 → EA/MA箭头 → 推荐卡长文本与入口 → 进入选配无中间伪界面 → 11项参数左对齐与末项跨列 → 系列图渐进模糊展开 → 快速连点/返回及草稿恢复。失败项继续保持待修，不能用一次首页截图替代全部验收。
