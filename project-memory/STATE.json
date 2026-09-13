@@ -8,7 +8,7 @@
   ],
   "bootstrap_branch": "dev/V0.0.03",
   "checkpoint_policy": "本技能执行期间新增普通项目素材与确认决策及时归档，结束时核验远端；失败如实标待同步；非后台监控",
-  "code_baseline_commit": "3832ca26c59ce3da63ae0536ec6565423993c3ac",
+  "code_baseline_commit": "ff0f61985887d998d3ffa4db6e96b26db77e099a",
   "implementation_status": "restored_motion_and_parameter_guides_require_review",
   "main_baseline_commit": "b2459db55ea8a5d18fb99cf15a853b387a1086f9",
   "next_action": "在0.0.03开发核验R01-R05，优先真机录屏对照系列动效及螺杆端点；未经用户明确保存不得推进定稿",
@@ -52,7 +52,9 @@
     "interaction_cases_passed": 37,
     "layout_calculation_cases_passed": 7,
     "platform_validation": "not_run_no_wechat_or_browser_runtime",
-    "user_acceptance_status": "not_approved"
+    "user_acceptance_status": "not_approved",
+    "source_commit": "ff0f61985887d998d3ffa4db6e96b26db77e099a",
+    "asset_status": "five_originals_remote_bytes_verified"
   },
   "continuity_validation": {
     "static_checks": "passed",
@@ -111,5 +113,10 @@
     "user_acceptance_status": "not_approved",
     "assets_commit": "4796d1d4a656b954d47b83cef667e9149d6bb324",
     "cart_vm_cases_passed": 3
+  },
+  "installed_skill_update": {
+    "commit": "45f879d",
+    "status": "pushed_and_remote_content_verified",
+    "rule": "development_stable_branch_workflow"
   }
 }
