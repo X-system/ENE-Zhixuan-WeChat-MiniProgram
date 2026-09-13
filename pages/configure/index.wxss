@@ -1,4 +1,5 @@
 @import "./fixes.wxss";
+@import "./details.wxss";
 .config-page{min-height:100vh;padding-top:calc(env(safe-area-inset-top) + 158rpx)}
 .config-body{padding:20rpx 29rpx calc(env(safe-area-inset-bottom) + 190rpx);transition:opacity .14s ease,transform .14s ease}
 .config-body.initial-content{animation:configContentIn .24s ease-out both}
@@ -128,3 +129,14 @@ to{opacity:1;transform:scaleX(1)}
 .config-page .summary-row>text{flex:none}
 .config-page .summary-row>strong{min-width:0;text-align:right;line-height:1.45;word-break:break-word}
 .config-page .summary-row.materials strong{max-width:none;flex:1}
+/* Label and line share coordinates; the image-cover anchor is refined onReady. */
+.config-page .diameter{box-sizing:border-box;width:196rpx;min-width:0;height:78rpx;display:flex;align-items:center;justify-content:center;padding:0 8rpx}
+.config-page .measure-connector{left:229rpx;top:155rpx;width:241rpx;height:149rpx;animation:none;transform:none}
+.config-page .measure-connector.pulse{animation:guideGlow .52s ease both;transform:none}
+.config-page .measure-path{box-sizing:border-box;border-width:4rpx;border-radius:0 18rpx 0 0;animation:none;transform:none}
+.config-page .measure-node{right:2rpx;bottom:0;width:20rpx;height:20rpx;border-width:5rpx;transform:translate(50%,50%);animation:none}
+@keyframes guideGlow{0%{opacity:.55}65%,100%{opacity:1}}
+.config-page .material.selected{align-items:center;gap:10rpx}
+.config-page .material.selected .material-copy{flex:1;min-width:0}
+.config-page .material>.dry{position:static;flex:0 0 auto;align-self:center;transform:none;margin:0;padding:8rpx 7rpx;font-size:18rpx;line-height:1.3;white-space:nowrap}
+.technical-pressed{opacity:.72}

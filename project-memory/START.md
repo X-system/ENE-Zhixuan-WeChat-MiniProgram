@@ -10,7 +10,7 @@
 | 所有已建立素材可找到并调用 | ASSETS.json + 原文件 + 用途/引用/版本 | 打开本次所需文件；原图缺失不拿缩略图冒充 |
 | 对齐全部设计指标和思路 | DESIGN、原始参考、功能图、验收记录 | 说清“参考什么、不参考什么、用户是否认可”；有冲突先处理 |
 
-仓库：X-system/ENE-Zhixuan-WeChat-MiniProgram；固定接管入口分支：dev/V0.0.03。实际开发分支从该入口的 STATE.json.working_branch 读取；初始也为 dev/V0.0.03。
+仓库：X-system/ENE-Zhixuan-WeChat-MiniProgram；固定接管入口分支：dev/V0.0.03。实际开发分支从该入口的 STATE.json.working_branch 读取；当前为 `0.0.03开发`，基准为 `0.0.03-定稿`；完整双分支规则见 BRANCHES.md。
 当前功能代码基线记录于 STATE.json；文档最新提交以远程分支 HEAD 为准，不将提交自身的 SHA 写进它自己。
 
 ## 新会话入口
@@ -23,7 +23,7 @@
 ## 读取顺序（控制上下文体积）
 
 1. 查询固定入口分支最新HEAD，读取 STATE.json.working_branch；再查询实际工作分支HEAD，以同一提交读 AGENTS.md、STATE.json、HANDOFF.md。入口及目标状态互相矛盾就停止，并报告给用户。
-2. DESIGN.md、FUNCTION_MAP.md、STORAGE.md（规范和语义）。
+2. DESIGN.md、FUNCTION_MAP.md、STORAGE.md、BRANCHES.md（规范、语义及定稿/开发纪律）。
 3. ASSET_INDEX.md 查用途/编号，ASSETS.json 查准确路径和内容哈希。
 4. 只加载本次涉及页面的源码、原图/录屏和数据；改到哪里看哪里的参照。
 5. 根据证据报告接管结果，再执行用户授权的任务。

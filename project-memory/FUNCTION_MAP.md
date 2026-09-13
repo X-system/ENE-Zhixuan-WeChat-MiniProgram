@@ -44,3 +44,9 @@
 
 
 复查续修：购物车编辑不写普通草稿，保存编辑不清普通草稿；仅普通选配提交成功后清除同机型草稿。独立购物车事件使用稳定key，导航有连点锁和生命周期保护。
+
+## R05 参数详情
+
+`pages/configure/index.js openSpec` 从 `machine.specs` 的稳定ID取当前值，`utils/spec-details.js` 提供11项含义与提示。`details.wxss` 绘制不同原理动画。详情为独立固定遮罩与可滚动面板；暂停/关闭不更改步骤、螺杆、材料或草稿。页隐藏关闭动画，返回键先关详情，详情打开时下一步无效。
+
+螺杆路径由 `utils/screw-guide.js` 按原图aspectFill坐标映射，onReady/onResize和返回第一步时刷新。系列飞行图片沿初始卡片坐标淡出，文案单独移动；型号图片不再渲染箭头。

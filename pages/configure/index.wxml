@@ -24,7 +24,7 @@
 <view class="stage-mask">
 </view>
 <view class="screw-highlight {{screwPulse?'flash':''}}"></view>
-<view class="measure-connector {{screwPulse?'pulse':''}}"><view class="measure-path"></view><view class="measure-node"></view></view>
+<view class="measure-connector {{screwPulse?'pulse':''}}" style="{{guideStyle}}"><view class="measure-path"></view><view class="measure-node"></view></view>
 <view class="diameter {{screwPulse?'pulse':''}}">Ø {{screws[screwIndex]}}<text>mm</text>
 </view>
 <view class="stage-caption">
@@ -113,8 +113,8 @@
 <view class="material-copy">
 <view class="matcode">{{item.code}}</view>
 <view class="muted tiny">{{item.name}}</view>
-<view wx:if="{{selected[item.code]}}" class="dry">免烘干</view>
 </view>
+<view wx:if="{{selected[item.code]}}" class="dry">免烘干！</view>
 </view>
 <view class="material other">
 <view class="other-icon"><image src="/assets/icons/plus.png"/></view>
@@ -170,8 +170,8 @@
 </view>
 <view class="glass technical-panel">
 <view class="technical-head"><view><small>TECHNICAL DATA</small><strong>详细配置单</strong></view><text>{{machine.name}}</text></view>
-<view class="technical-grid"><view wx:for="{{machine.specs}}" wx:key="0" class="technical-item {{machine.specs.length%2===1&&index===machine.specs.length-1?'wide':''}}"><view class="technical-icon"><image src="/assets/icons/spec-{{item[2]}}.png" mode="aspectFit"/></view><view class="technical-copy"><text>{{item[0]}}</text><strong>{{item[1]}}</strong></view></view></view>
-<view class="technical-note">设备固定参数，仅供选型参考，不参与当前选配</view>
+<view class="technical-grid"><view wx:for="{{machine.specs}}" wx:key="0" bindtap="openSpec" data-spec="{{item[2]}}" hover-class="technical-pressed" class="technical-item {{machine.specs.length%2===1&&index===machine.specs.length-1?'wide':''}}"><view class="technical-icon"><image src="/assets/icons/spec-{{item[2]}}.png" mode="aspectFit"/></view><view class="technical-copy"><text>{{item[0]}}</text><strong>{{item[1]}}</strong></view></view></view>
+<view class="technical-note">点击参数查看介绍与原理示意；参数仅供选型参考</view>
 </view>
 </view>
 <view class="glass bottomaction {{bottomDense?'action-contrast':''}}">
@@ -179,5 +179,28 @@
 <view class="primary" bindtap="next">{{step===3?'加入购物车':'下一步'}}<image class="next-icon" src="/assets/icons/arrow-right.png"/>
 </view>
 </view>
+
+<view wx:if="{{specDetail}}" class="spec-overlay">
+ <view class="spec-mask" bindtap="closeSpec" catchtouchmove="stop"></view>
+ <view class="spec-sheet">
+  <view class="spec-head"><view><text class="spec-eyebrow">PARAMETER GUIDE</text><view class="spec-title">{{specDetail.title}}</view><view class="spec-value">{{specDetail.value}}</view></view><button class="spec-close" bindtap="closeSpec" aria-label="关闭参数介绍">×</button></view>
+  <scroll-view scroll-y="true" class="spec-scroll">
+   <view class="spec-demo demo-{{specDetail.id}} {{demoPaused?'paused':''}}">
+    <view wx:if="{{specDetail.id==='clamp'||specDetail.id==='clamp-stroke'||specDetail.id==='mold'}}" class="mold-scene"><view class="mold-rail"></view><view class="plate fixed-plate"></view><view class="plate moving-plate"></view><view class="mold-block"></view><view class="force-mark left-force">→</view><view class="force-mark right-force">←</view></view>
+    <view wx:elif="{{specDetail.id==='spacing'}}" class="spacing-scene"><view class="tie-rod rod-1"></view><view class="tie-rod rod-2"></view><view class="tie-rod rod-3"></view><view class="tie-rod rod-4"></view><view class="space-x">水平间距</view><view class="space-y">垂直间距</view></view>
+    <view wx:elif="{{specDetail.id==='speed'||specDetail.id==='stroke'||specDetail.id==='heat'}}" class="barrel-scene"><view class="barrel"><view class="demo-screw">///////</view><view class="heat-band band-1"></view><view class="heat-band band-2"></view><view class="heat-band band-3"></view></view><view class="stroke-ruler">轴向移动距离</view><view class="flow-dot"></view></view>
+    <view wx:elif="{{specDetail.id==='ejector'}}" class="eject-scene"><view class="eject-mold"></view><view class="eject-pin"></view><view class="eject-part"></view></view>
+    <view wx:elif="{{specDetail.id==='power'}}" class="power-scene"><view class="energy-dot"></view><view class="motor">✦</view><view class="power-shaft"></view></view>
+    <view wx:else class="size-scene"><view class="mini-machine"><view class="mini-cabin"></view><view class="mini-drive"></view></view><view wx:if="{{specDetail.id==='dimension'}}" class="dimensions"><text class="length-label">长</text><text class="height-label">高</text><text class="width-label">宽</text></view><view wx:else class="weight-load"><text>↓</text><text>↓</text><view class="foundation"></view></view></view>
+   </view>
+   <view class="demo-description">{{specDetail.demoLabel}}</view>
+   <view class="demo-controls"><text>原理示意 · 非实机录像 · 不按比例</text><button bindtap="toggleDemo">{{demoPaused?'播放':'暂停'}}</button></view>
+   <view class="spec-section"><view>这个参数是什么</view><text>{{specDetail.meaning}}</text></view>
+   <view class="spec-section"><view>选型时怎么看</view><text>{{specDetail.selection}}</text></view>
+   <view class="spec-caution">{{specDetail.caution}}</view>
+  </scroll-view>
+ </view>
+</view>
+
 <view wx:if="{{successOpen}}" class="success-mask"><view class="success-card" catchtap="stop"><view class="success-check"><view>✓</view></view><strong>感谢您选择ENE免烤料注塑机</strong><small>选配方案已保存至购物车</small><view class="success-button" bindtap="finishSuccess">查看购物车</view></view></view>
 </view>

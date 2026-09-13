@@ -1,11 +1,17 @@
-/* A measured card copy keeps all content in its original coordinate space. */
-.series-flight{position:fixed;z-index:100;overflow:hidden;border-radius:44rpx;background:linear-gradient(145deg,#183d35,#071613);border:0;box-sizing:border-box;box-shadow:0 25rpx 47rpx rgba(0,0,0,.24);opacity:1;pointer-events:auto;transition:left .42s cubic-bezier(.22,.8,.24,1),top .42s cubic-bezier(.22,.8,.24,1),width .42s cubic-bezier(.22,.8,.24,1),height .42s cubic-bezier(.22,.8,.24,1),border-radius .42s cubic-bezier(.22,.8,.24,1),opacity .28s ease-out}
+/* Original expanding-card/copy motion; only the photo keeps its source frame. */
+.series-flight{position:fixed;z-index:100;overflow:hidden;border-radius:44rpx;background:linear-gradient(145deg,#183d35,#071613);border:0;box-sizing:border-box;box-shadow:0 25rpx 47rpx rgba(0,0,0,.24);opacity:1;pointer-events:auto;transition:left .46s cubic-bezier(.16,1,.3,1),top .46s cubic-bezier(.16,1,.3,1),width .46s cubic-bezier(.16,1,.3,1),height .46s cubic-bezier(.16,1,.3,1),border-radius .46s cubic-bezier(.16,1,.3,1),opacity .28s ease-out}
 .series-flight.start{opacity:0;transition:none}
 .series-flight .flight-content{position:absolute;left:0;top:0;overflow:hidden;box-sizing:border-box;box-shadow:none;opacity:1;transition:opacity .26s ease-out}
 .series-flight .flight-image{opacity:1;filter:blur(0);transform:none;transition:filter .36s cubic-bezier(.2,.6,.3,1),opacity .36s cubic-bezier(.2,.6,.3,1);will-change:filter,opacity}
 .series-flight.image-blur .flight-image,.series-flight.expand .flight-image,.series-flight.handoff .flight-image{opacity:0;filter:blur(14px);transform:none}
 .series-flight.expand,.series-flight.handoff{left:0!important;top:0!important;width:100vw!important;height:100vh!important;border-radius:0}
-.series-flight.expand .flight-content,.series-flight.handoff .flight-content{opacity:0}
+.series-flight .flight-content{overflow:visible;background:none;border:0;border-radius:0}
+.flight-copy{position:absolute;left:27rpx;top:27rpx;width:280rpx;transition:left .36s cubic-bezier(.16,1,.3,1),top .36s cubic-bezier(.16,1,.3,1)}
+.series-flight.expand .flight-copy,.series-flight.handoff .flight-copy{left:56rpx;top:43vh}
+.series-flight.expand .watermark,.series-flight.expand .series-arrow,.series-flight.handoff .watermark,.series-flight.handoff .series-arrow{opacity:0;transition:opacity .18s ease}
+.series-flight .flight-copy .series-label{position:static;display:inline-block}
+.series-flight .flight-copy .series-name{position:static;margin-top:31rpx}
+.series-flight .flight-copy .series-count{position:static;margin-top:13rpx}
 .series-flight.handoff{opacity:0;pointer-events:none}
 
 /* Route feedback leaves the real navigation intact until the real page arrives. */

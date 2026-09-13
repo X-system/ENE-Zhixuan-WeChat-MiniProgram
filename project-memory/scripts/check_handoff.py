@@ -7,7 +7,7 @@ import re
 from pathlib import Path, PurePosixPath
 
 REQUIRED = ["START.md", "STATE.json", "HANDOFF.md", "DESIGN.md", "FUNCTION_MAP.md",
-            "STORAGE.md", "ASSETS.json", "ASSET_INDEX.md", "VALIDATION.md"]
+            "STORAGE.md", "ASSETS.json", "ASSET_INDEX.md", "VALIDATION.md", "BRANCHES.md"]
 
 
 def check_manifest(data, root, runtime_tree=None, full_local=False):
@@ -84,6 +84,12 @@ def check(root, tree_path=None, full_local=False):
             errors.append("missing state key: " + key)
     if not re.fullmatch(r"[0-9a-f]{40}", state.get("code_baseline_commit", "")):
         errors.append("invalid code baseline SHA")
+    if not state.get("stable_branch") or state.get("stable_branch") == state.get("working_branch"):
+        errors.append("stable and development branches must be distinct")
+    if not re.fullmatch(r"[0-9a-f]{40}", state.get("stable_baseline_commit", "")):
+        errors.append("missing stable baseline SHA")
+    if state.get("branch_policy") != "project-memory/BRANCHES.md":
+        errors.append("missing branch policy locator")
     tree = None
     if tree_path:
         raw_tree = json.loads(tree_path.read_text())

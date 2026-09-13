@@ -210,7 +210,7 @@ Page({
     this.setData({ 'seriesFlight.phase': 'ready' }, () => {
       if (!this._visible || !this._transitioning || epoch !== this._motionEpoch || !this.data.seriesFlight || this.data.seriesFlight.phase !== 'ready') return
       this._scheduleMotion('series-blur', () => this.setData({ 'seriesFlight.phase': 'image-blur' }), 32)
-      this._scheduleMotion('series-expand', () => this.setData({ 'seriesFlight.phase': 'expand' }), 210)
+      this._scheduleMotion('series-expand', () => this.setData({ 'seriesFlight.phase': 'expand' }), 120)
       this._scheduleMotion('series-handoff', () => this.setData({
         previousTab: this.data.activeTab,
         activeTab: 1,
@@ -221,8 +221,8 @@ Page({
         listVisible: true,
         navDense: (this._scrollOffsets[1] || 0) > 18,
         'seriesFlight.phase': 'handoff'
-      }), 520)
-      this._scheduleMotion('series-finish', () => this._finishSeries(flight.series), 820)
+      }), 500)
+      this._scheduleMotion('series-finish', () => this._finishSeries(flight.series), 760)
     })
   },
 

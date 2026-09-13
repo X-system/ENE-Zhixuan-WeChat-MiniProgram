@@ -9,15 +9,15 @@
   "bootstrap_branch": "dev/V0.0.03",
   "checkpoint_policy": "本技能执行期间新增普通项目素材与确认决策及时归档，结束时核验远端；失败如实标待同步；非后台监控",
   "code_baseline_commit": "3832ca26c59ce3da63ae0536ec6565423993c3ac",
-  "implementation_status": "feedback_f01_f06_implemented_requires_device_and_user_review",
+  "implementation_status": "restored_motion_and_parameter_guides_require_review",
   "main_baseline_commit": "b2459db55ea8a5d18fb99cf15a853b387a1086f9",
-  "next_action": "从dev/V0.0.03实时HEAD接管，在微信开发者工具/真机按F01-F06复核；按用户反馈继续修复，不擅自重画整个项目",
-  "phase": "v0_0_03_feedback_fixes_awaiting_device_and_user_review",
+  "next_action": "在0.0.03开发核验R01-R05，优先真机录屏对照系列动效及螺杆端点；未经用户明确保存不得推进定稿",
+  "phase": "r01_r05_implemented_awaiting_device_and_user_review",
   "platform_validation": "wechat_devtools_and_real_devices_not_verified",
   "product_version": "V0.0.03",
   "project": "ENE智选微信小程序",
   "repository": "X-system/ENE-Zhixuan-WeChat-MiniProgram",
-  "requirements_source": "DESIGN.md D01-D11与本轮F01-F06；FB-001至FB-005是用户指出的问题截图，不是定稿设计；用户最新明确要求优先",
+  "requirements_source": "DESIGN D01-D11、F01-F06与最新R01-R05；最新反馈优先；FB006-010不是已认可设计",
   "schema_version": 1,
   "storage_policy": {
     "existing_runtime_prefix": "assets",
@@ -29,10 +29,55 @@
     "readonly_requests": "no_external_writes",
     "sensitive_data": "do_not_auto_upload"
   },
-  "updated_at": "2026-09-12",
+  "updated_at": "2026-09-13",
   "user_acceptance_status": "not_approved",
-  "working_branch": "dev/V0.0.03",
+  "working_branch": "0.0.03开发",
   "current_feedback_batch": {
+    "date": "2026-09-13",
+    "base_remote_head": "5da4fde23b2df9672c3a0f825cb1c60ba2b217eb",
+    "feedback_requirements": [
+      "R01",
+      "R02",
+      "R03",
+      "R04",
+      "R05"
+    ],
+    "new_asset_ids": [
+      "FB-006",
+      "FB-007",
+      "FB-008",
+      "FB-009",
+      "FB-010"
+    ],
+    "interaction_cases_passed": 37,
+    "layout_calculation_cases_passed": 7,
+    "platform_validation": "not_run_no_wechat_or_browser_runtime",
+    "user_acceptance_status": "not_approved"
+  },
+  "continuity_validation": {
+    "static_checks": "passed",
+    "negative_tests": 5,
+    "core_originals_remote_bytes_verified": 5,
+    "independent_context_handoff": "passed_readonly",
+    "user_work_ui_entry": "not_yet_tested",
+    "all_historical_assets": "not_claimed_complete"
+  },
+  "recheck": {
+    "source_commit": "3832ca26c59ce3da63ae0536ec6565423993c3ac",
+    "issues_fixed": [
+      "cart_edit_overwrites_or_clears_unfinished_draft",
+      "stale_cart_index_and_unguarded_navigation",
+      "long_cart_material_text_overflow"
+    ],
+    "interaction_cases_passed": 34,
+    "layout_cases_passed": 7,
+    "visual_validation": "not_run_no_browser_or_wechat_runtime"
+  },
+  "stable_branch": "0.0.03-定稿",
+  "stable_baseline_commit": "5da4fde23b2df9672c3a0f825cb1c60ba2b217eb",
+  "stable_acceptance_status": "initial_backup_not_full_acceptance",
+  "branch_policy": "project-memory/BRANCHES.md",
+  "previous_feedback_batch": {
     "date": "2026-09-12",
     "base_remote_head": "8c77c513b1f88ee31a2676cb373cf23707b3fd8f",
     "code_baseline_note": "续修草稿隔离、购物车连点与失效事件、长材料文本布局；原先20文件修复和5原图归档仍保留在提交历史中",
@@ -66,24 +111,5 @@
     "user_acceptance_status": "not_approved",
     "assets_commit": "4796d1d4a656b954d47b83cef667e9149d6bb324",
     "cart_vm_cases_passed": 3
-  },
-  "continuity_validation": {
-    "static_checks": "passed",
-    "negative_tests": 5,
-    "core_originals_remote_bytes_verified": 5,
-    "independent_context_handoff": "passed_readonly",
-    "user_work_ui_entry": "not_yet_tested",
-    "all_historical_assets": "not_claimed_complete"
-  },
-  "recheck": {
-    "source_commit": "3832ca26c59ce3da63ae0536ec6565423993c3ac",
-    "issues_fixed": [
-      "cart_edit_overwrites_or_clears_unfinished_draft",
-      "stale_cart_index_and_unguarded_navigation",
-      "long_cart_material_text_overflow"
-    ],
-    "interaction_cases_passed": 34,
-    "layout_cases_passed": 7,
-    "visual_validation": "not_run_no_browser_or_wechat_runtime"
   }
 }

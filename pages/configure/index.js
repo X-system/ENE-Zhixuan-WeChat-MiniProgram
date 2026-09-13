@@ -1,9 +1,11 @@
 const {machines,industries,names,imgs}=require('../../utils/data');
 const {tap,success}=require('../../utils/haptic');
 const {getLayout}=require('../../utils/layout');
+const {detailFor}=require('../../utils/spec-details');
+const {guideStyle}=require('../../utils/screw-guide');
 const colorMap=['#62e5cc','#a9f0e0','#7dc7ba','#e3d3a2','#6daeb1'];
 Page({
- data:{step:0,direction:'forward',stepMotion:false,stepLeaving:false,leaving:false,machine:null,screws:[],shots:[],screwIndex:0,industryIndex:0,previousIndustryIndex:0,industryMotion:true,industries,materials:[],selected:{},selectedLabels:'',selectedCount:0,other:'',gallery:[imgs.front,imgs.angle,imgs.side],screwPulse:false,editingKey:'',successOpen:false,layout:getApp().globalData.layout,bottomDense:false,fromCatalog:false},
+ data:{specDetail:null,demoPaused:true,guideStyle:'',step:0,direction:'forward',stepMotion:false,stepLeaving:false,leaving:false,machine:null,screws:[],shots:[],screwIndex:0,industryIndex:0,previousIndustryIndex:0,industryMotion:true,industries,materials:[],selected:{},selectedLabels:'',selectedCount:0,other:'',gallery:[imgs.front,imgs.angle,imgs.side],screwPulse:false,editingKey:'',successOpen:false,layout:getApp().globalData.layout,bottomDense:false,fromCatalog:false},
  onLoad(query={}){
   this._timers={}
   this._unloaded=false
@@ -31,21 +33,26 @@ Page({
    step:clamp(draft&&draft.step,3),layout:getLayout()
   })
  },
+ onReady(){this.measureScrew()},
+ measureScrew(){if(!wx.createSelectorQuery||this.data.step!==0)return;wx.createSelectorQuery().in(this).select('.screw-stage').boundingClientRect(rect=>{if(this._unloaded||!rect)return;const info=wx.getWindowInfo?wx.getWindowInfo():wx.getSystemInfoSync();const unit=info.windowWidth/750;this.setData({guideStyle:guideStyle(rect.width-2*unit,rect.height-2*unit,unit)})}).exec()},
+ openSpec(e){if(this._stepChanging||this.data.leaving)return;const spec=this.data.machine.specs.find(item=>item[2]===e.currentTarget.dataset.spec);const detail=detailFor(spec);if(detail){tap();this.setData({specDetail:detail,demoPaused:false})}},
+ closeSpec(){this.setData({specDetail:null,demoPaused:true})},
+ toggleDemo(){this.setData({demoPaused:!this.data.demoPaused})},
  onPageScroll(e){const dense=(e.scrollTop||0)>12;if(dense!==this.data.bottomDense)this.setData({bottomDense:dense})},
- onResize(){const layout=getLayout();getApp().globalData.layout=layout;this.setData({layout})},
- onHide(){this.saveDraft()},
+ onResize(){const layout=getLayout();getApp().globalData.layout=layout;this.setData({layout});this.later('measure',()=>this.measureScrew(),50)},
+ onHide(){this.saveDraft();this.closeSpec()},
  onUnload(){this.saveDraft();this._unloaded=true;Object.keys(this._timers||{}).forEach(name=>clearTimeout(this._timers[name]))},
  later(name,callback,delay){clearTimeout(this._timers[name]);this._timers[name]=setTimeout(()=>{delete this._timers[name];if(!this._unloaded)callback()},delay)},
  materialsFor(i){return industries[i][2].map((code,n)=>({code,name:names[code]||code,color:colorMap[n%colorMap.length]}))},
- back(){if(this._stepChanging||this.data.leaving||this.data.successOpen)return;tap();if(this.data.step>0)this.changeStep(this.data.step-1);else{this.setData({leaving:true});this.later('leave',()=>wx.navigateBack({fail:()=>this.setData({leaving:false})}),160)}},
- next(){if(this._stepChanging||this.data.leaving||this.data.successOpen)return;if(this.data.step===2&&!Object.keys(this.data.selected).length&&!this.data.other.trim()){wx.showToast({title:'请选择至少一种原材料',icon:'none'});return}if(this.data.step<3){tap(true);this.changeStep(this.data.step+1)}else this.addCart()},
+ back(){if(this.data.specDetail){this.closeSpec();return}if(this._stepChanging||this.data.leaving||this.data.successOpen)return;tap();if(this.data.step>0)this.changeStep(this.data.step-1);else{this.setData({leaving:true});this.later('leave',()=>wx.navigateBack({fail:()=>this.setData({leaving:false})}),160)}},
+ next(){if(this.data.specDetail)return;if(this._stepChanging||this.data.leaving||this.data.successOpen)return;if(this.data.step===2&&!Object.keys(this.data.selected).length&&!this.data.other.trim()){wx.showToast({title:'请选择至少一种原材料',icon:'none'});return}if(this.data.step<3){tap(true);this.changeStep(this.data.step+1)}else this.addCart()},
  changeStep(step){
   this._stepChanging=true
   const direction=step>this.data.step?'forward':'back'
   this.setData({stepLeaving:true,stepMotion:true})
   this.later('stepChange',()=>wx.pageScrollTo({scrollTop:0,duration:0,complete:()=>{
    if(this._unloaded)return
-   this.setData({step,direction,stepLeaving:false,bottomDense:false})
+   this.setData({step,direction,stepLeaving:false,bottomDense:false});this.later('measure',()=>this.measureScrew(),30)
    this.later('stepUnlock',()=>{this._stepChanging=false},320)
   }}),150)
  },

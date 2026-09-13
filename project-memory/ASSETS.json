@@ -790,6 +790,101 @@
         "date": "2026-09-12",
         "original_bytes_match": true
       }
+    },
+    {
+      "bytes": 84521,
+      "sha256": "19c25058517a8489f6243f2408eed2c3f84c230e58b1e3b507e3cb1fe3a02fd9",
+      "git_blob_sha": "48b552fa1d60fd107338bbc7d0556255d283b3f6",
+      "id": "FB-006",
+      "original_name": "8f55b4db599deb54279ac6b3bcb7b525.jpeg",
+      "repo_path": "project-memory/references/FB-006-series-motion.jpeg",
+      "purpose": "系列过渡反例：不要大矩形内套小卡片；恢复旧卡片展开和文字移动，保留图片模糊",
+      "kind": "original",
+      "inspection_status": "visually_inspected",
+      "approval_status": "feedback_not_approved_design",
+      "storage_status": "repo_archived",
+      "requirements": [
+        "R01"
+      ],
+      "source": {
+        "library_file_id": "libfile_e15e718c1d008191b70defdf3c4e2c44"
+      }
+    },
+    {
+      "bytes": 343236,
+      "sha256": "be04b72a5f9744f2c23e8fa6f633f8a5890edcfa645e05f94e4771204a7c29a4",
+      "git_blob_sha": "06fd4e3cfe194d2acf61e0468f98b93199089126",
+      "id": "FB-007",
+      "original_name": "20dba0120c151ba18673ccd78d27a239.jpeg",
+      "repo_path": "project-memory/references/FB-007-product-arrows.jpeg",
+      "purpose": "型号图片箭头需删除；系列箭头保留并光学校正居中",
+      "kind": "original",
+      "inspection_status": "visually_inspected",
+      "approval_status": "feedback_not_approved_design",
+      "storage_status": "repo_archived",
+      "requirements": [
+        "R02"
+      ],
+      "source": {
+        "library_file_id": "libfile_f85df19500948191aad8042eebdf66d1"
+      }
+    },
+    {
+      "bytes": 337794,
+      "sha256": "b3a231646fa8d836059ba008fe5d82029f5bbb0de6b416a5f3de8fcb89d3d962",
+      "git_blob_sha": "482f75e7b9e00dc51fd7b4cf6c3b8617da00ce16",
+      "id": "FB-008",
+      "original_name": "378b670493f61324b55122160fb1b371.jpeg",
+      "repo_path": "project-memory/references/FB-008-screw-anchor.jpeg",
+      "purpose": "螺杆引导线反例：端点需指向螺杆，路径连续水平垂直带圆角",
+      "kind": "original",
+      "inspection_status": "visually_inspected",
+      "approval_status": "feedback_not_approved_design",
+      "storage_status": "repo_archived",
+      "requirements": [
+        "R03"
+      ],
+      "source": {
+        "library_file_id": "libfile_238190c2cd408191aa4045b0c2d1c672"
+      }
+    },
+    {
+      "bytes": 362084,
+      "sha256": "0e01c92b5d395ba495010ac6762851b5e38ef08b55e4d089f6ac00e2751a5ba7",
+      "git_blob_sha": "4cffea71726625d5142b536a22b66a3d0591bb72",
+      "id": "FB-009",
+      "original_name": "IMG_4879.jpeg",
+      "repo_path": "project-memory/references/FB-009-material-badge.jpeg",
+      "purpose": "选中材料卡右侧展示免烘干！；预留空间不覆盖名称",
+      "kind": "original",
+      "inspection_status": "visually_inspected",
+      "approval_status": "feedback_not_approved_design",
+      "storage_status": "repo_archived",
+      "requirements": [
+        "R04"
+      ],
+      "source": {
+        "library_file_id": "libfile_2a0d32081d9481919935d311c4ce1e51"
+      }
+    },
+    {
+      "bytes": 178463,
+      "sha256": "dc5633a7866a010422ddcf935378d0f47c0ea0dffda2d9f9416b99e00a2c1abe",
+      "git_blob_sha": "93f7a0ac544a6faad7276b98d94aaf0a5bfd160b",
+      "id": "FB-010",
+      "original_name": "fcec19de621193bf2e913c8f350d46c2.jpeg",
+      "repo_path": "project-memory/references/FB-010-spec-details.jpeg",
+      "purpose": "11项配置参数都可点击查看详细含义及原理演示",
+      "kind": "original",
+      "inspection_status": "visually_inspected",
+      "approval_status": "feedback_not_approved_design",
+      "storage_status": "repo_archived",
+      "requirements": [
+        "R05"
+      ],
+      "source": {
+        "library_file_id": "libfile_b0261d623a188191974aad08f1891cdc"
+      }
     }
   ],
   "historical_candidates": [

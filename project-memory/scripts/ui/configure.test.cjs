@@ -24,7 +24,7 @@ function setup({ draft, cart = [], machine = machines[1], query = {} } = {}) {
   };
   vm.runInNewContext(source, {
     Page: value => { definition = value; }, wx, getApp: () => app,
-    require: name => name.endsWith('/data') ? require(path.join(root, 'utils/data.js')) : name.endsWith('/layout') ? { getLayout: () => layout } : { tap() {}, success() {} },
+    require: name => /\/(data|spec-details|screw-guide)$/.test(name) ? require(path.join(root, 'utils', name.split('/').pop()+'.js')) : name.endsWith('/layout') ? { getLayout: () => layout } : { tap() {}, success() {} },
     setTimeout: (fn, delay) => { jobs.set(++id, { time: time + delay, fn }); return id; },
     clearTimeout: key => jobs.delete(key)
   });
@@ -44,6 +44,18 @@ function setup({ draft, cart = [], machine = machines[1], query = {} } = {}) {
 
 let passed = 0;
 function check(name, body) { body(); passed++; console.log('PASS', name); }
+
+check('every model parameter opens its own current value and closing preserves the selection',()=>{
+ for(const machine of machines){const {page}=setup({machine});page.setData({step:3,screwIndex:1,selected:{PC:true}});
+ for(const spec of machine.specs){page.openSpec({currentTarget:{dataset:{spec:spec[2]}}});assert.equal(page.data.specDetail.id,spec[2]);assert.equal(page.data.specDetail.value,spec[1]);assert.ok(page.data.specDetail.meaning.length>10);page.next();assert.equal(page.data.successOpen,false);page.toggleDemo();assert.equal(page.data.demoPaused,true);page.back();assert.equal(page.data.specDetail,null);assert.equal(page.data.step,3);assert.equal(page.data.screwIndex,1);assert.equal(page.data.selected.PC,true)}
+ }
+});
+check('invalid parameter and page hide cannot leave a running detail demo',()=>{const {page}=setup();page.openSpec({currentTarget:{dataset:{spec:'invalid'}}});assert.equal(page.data.specDetail,null);page.openSpec({currentTarget:{dataset:{spec:'clamp'}}});page.onHide();assert.equal(page.data.specDetail,null);assert.equal(page.data.demoPaused,true)});
+check('screw endpoint uses image aspectFill coordinates at phone and tablet sizes',()=>{
+ const {guideStyle}=require(path.join(root,'utils/screw-guide.js'));
+ for(const viewport of [320,375,393,430,768,1024]){const unit=viewport/750,w=690*unit,h=562*unit;const values=Object.fromEntries(guideStyle(w,h,unit).split(';').map(pair=>{const [k,v]=pair.split(':');return [k,parseFloat(v)]}));const scale=Math.max(w/1280,h/720);assert.ok(Math.abs(values.left+values.width-((w-1280*scale)/2+800*scale))<.001);assert.ok(Math.abs(values.top+values.height-390*scale)<.001);assert.ok(values.height>0);assert.equal(values.left,229*unit)}
+ assert.equal(guideStyle(0,0,0),'');
+});
 
 check('all sixteen machines expose eleven specification cards', () => {
   assert.equal(machines.length, 16);
