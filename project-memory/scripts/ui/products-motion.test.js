@@ -23,6 +23,9 @@ function setup(query = {}) {
 const event = dataset => ({ currentTarget: { dataset } })
 let passed = 0
 function test(name, run) { run(); passed++; process.stdout.write('PASS ' + name + '\n') }
+test('all filter directions create fresh arrival keys without navigation timers',()=>{
+ for(const from of ['ALL','EA','MA'])for(const to of ['ALL','EA','MA']){if(from===to)continue;const t=setup({series:from});const key=t.page.data.arrivalKey;t.page.select(event({value:to}));assert.equal(t.page.data.arrivalKey,key+1);assert.equal(t.page.data.catalogAnimated,true);assert.equal(t.page.data.list.length,to==='ALL'?16:to==='EA'?5:11);assert.equal(t.timers.size,0);t.page.select(event({value:to}));assert.equal(t.page.data.arrivalKey,key+1)}
+})
 test('fromSeries opens the filtered list without intermediate overlay or timer', () => {
   const t = setup({ fromSeries: '1', series: 'EA' })
   assert.equal(t.page.data.list.length, 5); assert.equal(t.timers.size, 0); assert.ok(!('handoff' in t.page.data))

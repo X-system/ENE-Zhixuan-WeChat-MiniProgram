@@ -885,6 +885,63 @@
       "source": {
         "library_file_id": "libfile_b0261d623a188191974aad08f1891cdc"
       }
+    },
+    {
+      "bytes": 232964,
+      "sha256": "cef919c64384694967e983587f1ac543a18ac2569fe7a044d33b7566332db7c8",
+      "git_blob_sha": "5ab14894cee80f9a33f7704c1a23678518585362",
+      "id": "FB-011",
+      "repo_path": "project-memory/references/FB-011-series-arrow-repeat.jpg",
+      "original_name": "e7f8e66892aa30754a33dd1737b7e049.jpg",
+      "kind": "original",
+      "purpose": "S01：系列箭头仍不符合预期；图中可见箭头，重点修复短小、不完整观感，不将问题简单归为未加载",
+      "approval_status": "feedback_not_approved_design",
+      "inspection_status": "visually_inspected",
+      "storage_status": "repo_archived",
+      "requirements": [
+        "S01"
+      ],
+      "source": {
+        "library_file_id": "libfile_38feeb64ecd08191853866c6de8965e7"
+      }
+    },
+    {
+      "bytes": 194407,
+      "sha256": "1bbb30341dcfab4e9045a28b4b8f9efde058014eb70b5c03a2a46c9c1d0541dd",
+      "git_blob_sha": "b15d16ad192cded4291883d8f8a0bb22c83d5b90",
+      "id": "FB-012",
+      "repo_path": "project-memory/references/FB-012-featured-arrow-repeat.jpg",
+      "original_name": "4d9cd0995a621789cd3e137b7c7fdfc6.jpg",
+      "kind": "original",
+      "purpose": "S02：本次推荐开始选配旁箭头显示不完整；与系列入口统一独立组件",
+      "approval_status": "feedback_not_approved_design",
+      "inspection_status": "visually_inspected",
+      "storage_status": "repo_archived",
+      "requirements": [
+        "S02"
+      ],
+      "source": {
+        "library_file_id": "libfile_ba66a9991d748191876aff492cc1fb91"
+      }
+    },
+    {
+      "bytes": 234739,
+      "sha256": "f6aa31fdf1f460bfea2efbeac03558218397671608aff4187c2d1984211d8d3d",
+      "git_blob_sha": "7c8ec33abec6241448ff1f0a42f774bb078d36d3",
+      "id": "FB-013",
+      "repo_path": "project-memory/references/FB-013-catalog-stagger.jpg",
+      "original_name": "11f7146118956e6ac7da6ccbca93aedc.jpg",
+      "kind": "original",
+      "purpose": "S03：全部、单缸、双缸切换统一从上到下依次由左向右快速阶梯滑入；截图不证明动画轨迹",
+      "approval_status": "feedback_not_approved_design",
+      "inspection_status": "visually_inspected",
+      "storage_status": "repo_archived",
+      "requirements": [
+        "S03"
+      ],
+      "source": {
+        "library_file_id": "libfile_0908495c24b081918e20a524f18b5b98"
+      }
     }
   ],
   "historical_candidates": [

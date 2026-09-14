@@ -9,15 +9,15 @@
   "bootstrap_branch": "dev/V0.0.03",
   "checkpoint_policy": "本技能执行期间新增普通项目素材与确认决策及时归档，结束时核验远端；失败如实标待同步；非后台监控",
   "code_baseline_commit": "ff0f61985887d998d3ffa4db6e96b26db77e099a",
-  "implementation_status": "restored_motion_and_parameter_guides_require_review",
+  "implementation_status": "isolated_arrows_and_unified_stagger_requires_visual_review",
   "main_baseline_commit": "b2459db55ea8a5d18fb99cf15a853b387a1086f9",
-  "next_action": "在0.0.03开发核验R01-R05，优先真机录屏对照系列动效及螺杆端点；未经用户明确保存不得推进定稿",
-  "phase": "r01_r05_implemented_awaiting_device_and_user_review",
+  "next_action": "从0.0.03开发实时HEAD检查S01-S03；重点微信下箭头轮廓及三筛选六组合动效，未经用户要求不推进定稿",
+  "phase": "s01_s03_implemented_awaiting_device_review",
   "platform_validation": "wechat_devtools_and_real_devices_not_verified",
   "product_version": "V0.0.03",
   "project": "ENE智选微信小程序",
   "repository": "X-system/ENE-Zhixuan-WeChat-MiniProgram",
-  "requirements_source": "DESIGN D01-D11、F01-F06与最新R01-R05；最新反馈优先；FB006-010不是已认可设计",
+  "requirements_source": "DESIGN最新S01-S03、FB011-013覆盖冲突旧实现；此前未验收要求保留",
   "schema_version": 1,
   "storage_policy": {
     "existing_runtime_prefix": "assets",
@@ -29,32 +29,28 @@
     "readonly_requests": "no_external_writes",
     "sensitive_data": "do_not_auto_upload"
   },
-  "updated_at": "2026-09-13",
+  "updated_at": "2026-09-14",
   "user_acceptance_status": "not_approved",
   "working_branch": "0.0.03开发",
   "current_feedback_batch": {
-    "date": "2026-09-13",
-    "base_remote_head": "5da4fde23b2df9672c3a0f825cb1c60ba2b217eb",
+    "date": "2026-09-14",
+    "base_remote_head": "6c29d894d93c30c4673a789e42f7528f97dbc7bb",
     "feedback_requirements": [
-      "R01",
-      "R02",
-      "R03",
-      "R04",
-      "R05"
+      "S01",
+      "S02",
+      "S03"
     ],
     "new_asset_ids": [
-      "FB-006",
-      "FB-007",
-      "FB-008",
-      "FB-009",
-      "FB-010"
+      "FB-011",
+      "FB-012",
+      "FB-013"
     ],
-    "interaction_cases_passed": 37,
-    "layout_calculation_cases_passed": 7,
-    "platform_validation": "not_run_no_wechat_or_browser_runtime",
-    "user_acceptance_status": "not_approved",
-    "source_commit": "ff0f61985887d998d3ffa4db6e96b26db77e099a",
-    "asset_status": "five_originals_remote_bytes_verified"
+    "interaction_cases_passed": 39,
+    "header_layout_cases_passed": 7,
+    "arrow_and_catalog_contract": "passed_geometry_not_rendering",
+    "wechat_devtools_validation": "not_run",
+    "browser_visual_validation": "unavailable",
+    "user_acceptance_status": "not_approved"
   },
   "continuity_validation": {
     "static_checks": "passed",
@@ -80,39 +76,28 @@
   "stable_acceptance_status": "initial_backup_not_full_acceptance",
   "branch_policy": "project-memory/BRANCHES.md",
   "previous_feedback_batch": {
-    "date": "2026-09-12",
-    "base_remote_head": "8c77c513b1f88ee31a2676cb373cf23707b3fd8f",
-    "code_baseline_note": "续修草稿隔离、购物车连点与失效事件、长材料文本布局；原先20文件修复和5原图归档仍保留在提交历史中",
+    "date": "2026-09-13",
+    "base_remote_head": "5da4fde23b2df9672c3a0f825cb1c60ba2b217eb",
     "feedback_requirements": [
-      "F01",
-      "F02",
-      "F03",
-      "F04",
-      "F05",
-      "F06"
+      "R01",
+      "R02",
+      "R03",
+      "R04",
+      "R05"
     ],
     "new_asset_ids": [
-      "FB-001",
-      "FB-002",
-      "FB-003",
-      "FB-004",
-      "FB-005"
+      "FB-006",
+      "FB-007",
+      "FB-008",
+      "FB-009",
+      "FB-010"
     ],
-    "asset_status": "five_originals_remote_bytes_verified",
-    "code_save_status": "remote_commit_verified",
-    "home_vm_cases_passed": 15,
-    "configure_vm_cases_passed": 10,
-    "legacy_products_vm_cases_passed": 6,
-    "interaction_vm_cases_total_passed": 34,
+    "interaction_cases_passed": 37,
     "layout_calculation_cases_passed": 7,
-    "template_instances_checked": 51,
-    "template_and_resource_checks": "passed_not_browser_rendering",
-    "browser_visual_validation": "blocked_no_chromium_download_timed_out",
-    "wechat_devtools_validation": "not_run",
-    "real_device_validation": "not_run",
+    "platform_validation": "not_run_no_wechat_or_browser_runtime",
     "user_acceptance_status": "not_approved",
-    "assets_commit": "4796d1d4a656b954d47b83cef667e9149d6bb324",
-    "cart_vm_cases_passed": 3
+    "source_commit": "ff0f61985887d998d3ffa4db6e96b26db77e099a",
+    "asset_status": "five_originals_remote_bytes_verified"
   },
   "installed_skill_update": {
     "commit": "45f879d",

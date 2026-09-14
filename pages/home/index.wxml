@@ -21,8 +21,8 @@
         <view class="section">
           <view class="section-head"><view><view class="section-index">01 · PRODUCT LINE</view><view class="section-title">选择产品系列</view></view><view class="section-trailing">共 16 款机型</view></view>
           <view class="series-row">
-            <view id="series-EA" class="series-card" data-series="EA" bindtap="goSeries"><text class="watermark">EA</text><view class="series-arrow"><image class="series-arrow-icon" src="/assets/icons/arrow-up-right.png"/></view><view class="series-label">EA SERIES</view><view class="series-name"><view>精密高速</view><view>单缸系列</view></view><view class="series-count">5 款机型</view><image class="series-photo" src="/assets/images/ene-machine-front.jpg" mode="aspectFit"/></view>
-            <view id="series-MA" class="series-card" data-series="MA" bindtap="goSeries"><text class="watermark">MA</text><view class="series-arrow"><image class="series-arrow-icon" src="/assets/icons/arrow-up-right.png"/></view><view class="series-label">MA SERIES</view><view class="series-name"><view>精密高速</view><view>双缸系列</view></view><view class="series-count">11 款机型</view><image class="series-photo" src="/assets/images/ene-machine-angle.jpg" mode="aspectFit"/></view>
+            <view id="series-EA" class="series-card" data-series="EA" bindtap="goSeries"><text class="watermark">EA</text><view class="series-arrow"><direction-arrow size="{{38}}"/></view><view class="series-label">EA SERIES</view><view class="series-name"><view>精密高速</view><view>单缸系列</view></view><view class="series-count">5 款机型</view><image class="series-photo" src="/assets/images/ene-machine-front.jpg" mode="aspectFit"/></view>
+            <view id="series-MA" class="series-card" data-series="MA" bindtap="goSeries"><text class="watermark">MA</text><view class="series-arrow"><direction-arrow size="{{38}}"/></view><view class="series-label">MA SERIES</view><view class="series-name"><view>精密高速</view><view>双缸系列</view></view><view class="series-count">11 款机型</view><image class="series-photo" src="/assets/images/ene-machine-angle.jpg" mode="aspectFit"/></view>
           </view>
         </view>
         <view class="capabilities glass"><view><image src="/assets/icons/precision.png"/><strong>精准选型</strong><small>按工艺需求</small></view><view><image src="/assets/icons/speed.png"/><strong>快速配置</strong><small>四步完成</small></view><view><image src="/assets/icons/save.png"/><strong>本地保存</strong><small>方案不丢失</small></view></view>
@@ -35,7 +35,7 @@
                 <view class="machine-name">{{item.name}}</view>
                 <view class="machine-subtitle">{{item.subtitle}}</view>
                 <view class="machine-spec">锁模力 {{item.force}}</view>
-                <view class="machine-link"><text>开始选配</text><image class="machine-link-icon" src="/assets/icons/arrow-up-right.png"/></view>
+                <view class="machine-link"><text>开始选配</text><direction-arrow size="{{32}}"/></view>
               </view>
               <image class="machine-photo" src="{{item.image}}" mode="aspectFit"/>
             </view>
@@ -48,7 +48,7 @@
       <view class="pane-inner">
         <view class="intro"><view class="eyebrow">PRODUCT CATALOG</view><view class="page-title">选择您的机型</view><view class="page-desc">从锁模力、成型空间与工艺需求出发，选择更匹配的免烘干注塑设备。</view></view>
         <view class="filters filter-{{filterIndex}}"><view class="filter-indicator"></view><view class="filter {{series==='ALL'?'active':''}}" data-value="ALL" bindtap="selectSeries">全部<text>16</text></view><view class="filter {{series==='EA'?'active':''}}" data-value="EA" bindtap="selectSeries">EA 单缸<text>5</text></view><view class="filter {{series==='MA'?'active':''}}" data-value="MA" bindtap="selectSeries">MA 双缸<text>11</text></view></view>
-        <view class="machine-list {{listVisible?'list-visible':'list-hidden'}}"><view wx:for="{{list}}" wx:key="id" class="glass product-card" style="transition-delay:{{index*40}}ms" data-id="{{item.id}}" bindtap="openMachine"><view class="product-copy"><view class="machine-code">{{item.series}} SERIES</view><view class="product-name">{{item.name}}</view><view class="product-sub">{{item.subtitle}}</view><view class="product-force">锁模力 <text class="product-force-value">{{item.force}}</text></view><view class="product-space">拉杆间距 {{item.space}}</view><view class="product-cta">开始选配</view></view><view class="product-image"><image src="{{item.image}}" mode="aspectFit"/></view></view></view>
+        <block wx:for="{{[listRun]}}" wx:for-item="run" wx:key="*this"><view class="machine-list catalog-list {{catalogAnimated?'is-entering':''}}"><view wx:for="{{list}}" wx:key="id" class="glass product-card" style="animation-delay:{{index*28}}ms" data-id="{{item.id}}" bindtap="openMachine"><view class="product-copy"><view class="machine-code">{{item.series}} SERIES</view><view class="product-name">{{item.name}}</view><view class="product-sub">{{item.subtitle}}</view><view class="product-force">锁模力 <text class="product-force-value">{{item.force}}</text></view><view class="product-space">拉杆间距 {{item.space}}</view><view class="product-cta">开始选配</view></view><view class="product-image"><image src="{{item.image}}" mode="aspectFit"/></view></view></view></block>
       </view>
     </scroll-view>
 
@@ -83,7 +83,7 @@
   <view wx:if="{{seriesFlight}}" class="series-flight {{seriesFlight.phase}}" style="{{seriesFlight.style}}">
     <view class="flight-content" style="{{seriesFlight.contentStyle}}">
       <text class="watermark">{{seriesFlight.series}}</text>
-      <view class="series-arrow"><image class="series-arrow-icon" src="/assets/icons/arrow-up-right.png"/></view>
+      <view class="series-arrow"><direction-arrow size="{{38}}"/></view>
       <view class="flight-copy"><view class="series-label">{{seriesFlight.series}} SERIES</view>
       <view class="series-name"><view>精密高速</view><view>{{seriesFlight.series==='EA'?'单缸系列':'双缸系列'}}</view></view>
       <view class="series-count">{{seriesFlight.count}}</view></view>

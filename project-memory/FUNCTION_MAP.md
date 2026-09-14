@@ -50,3 +50,8 @@
 `pages/configure/index.js openSpec` 从 `machine.specs` 的稳定ID取当前值，`utils/spec-details.js` 提供11项含义与提示。`details.wxss` 绘制不同原理动画。详情为独立固定遮罩与可滚动面板；暂停/关闭不更改步骤、螺杆、材料或草稿。页隐藏关闭动画，返回键先关详情，详情打开时下一步无效。
 
 螺杆路径由 `utils/screw-guide.js` 按原图aspectFill坐标映射，onReady/onResize和返回第一步时刷新。系列飞行图片沿初始卡片坐标淡出，文案单独移动；型号图片不再渲染箭头。
+
+## S01–S03（2026-09-14）
+
+首页系列两入口、推荐开始选配、系列飞行副本使用components/direction-arrow隔离组件，不再使用旧arrow-up-right.png。机型图片已移除的箭头不恢复。
+首页listRun、独立产品页arrivalKey作为外层单项wx:for的真实key，每次有效筛选递增，确保全部卡片从共享catalogStaggerIn起点创建。首页不再120ms后显示的filter定时器，避免退场未完就换数据；onShow恢复不重播。无新增后台或资料云迁移。

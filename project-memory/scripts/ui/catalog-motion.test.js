@@ -82,6 +82,13 @@ test('missing rectangle falls back to requested series', () => {
   const t = setup(); t.page.goSeries(evt({ series: 'MA' })); t.queries[0](null)
   assert.equal(t.page.data.list.length, 11); assert.equal(t.page._transitioning, false); assert.equal(t.timers.size, 0)
 })
+test('all six filter directions remount a fresh generation immediately, with no competing timer',()=>{
+ for(const from of ['ALL','EA','MA'])for(const to of ['ALL','EA','MA']){if(from===to)continue;
+ const t=setup();t.page.setData({activeTab:1,series:from,list:t.page._listForSeries(from)});const previous=t.page.data.listRun;
+ t.page.selectSeries(evt({value:to}));assert.equal(t.page.data.listRun,previous+1);assert.equal(t.page.data.catalogAnimated,true);assert.equal(t.page.data.listVisible,true);assert.equal(t.page.data.list.length,to==='ALL'?16:to==='EA'?5:11);assert.equal(t.timers.size,0);
+ t.page.selectSeries(evt({value:to}));assert.equal(t.page.data.listRun,previous+1);
+ }
+})
 test('Hero series link never launches flight from an offscreen source card', () => {
   const t = setup(); t.page.goSeries(evt({ series: 'EA' })); t.queries[0]({ ...rect, top: 1000 })
   assert.equal(t.page.data.activeTab, 1); assert.equal(t.page.data.seriesFlight, null)

@@ -1,0 +1,4 @@
+<view class="arrow-box" style="width:{{size}}rpx;height:{{size}}rpx" aria-hidden="true">
+ <view class="arrow-shaft"></view>
+ <view class="arrow-head" style="border-top-width:{{size*0.16}}rpx;border-right-width:{{size*0.16}}rpx"></view>
+</view>

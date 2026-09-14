@@ -14,6 +14,8 @@ Page({
     filterIndex: 0,
     list: machines,
     listVisible: true,
+    listRun: 0,
+    catalogAnimated: false,
     featured: [],
     cart: [],
     seriesFlight: null,
@@ -54,6 +56,7 @@ Page({
       configTransition: false,
       pageMotion: 'settled',
       listVisible: true,
+      catalogAnimated: false,
       list: this._listForSeries(this.data.series),
       navDense: (this._scrollOffsets[this.data.activeTab] || 0) > 18
     })
@@ -137,7 +140,7 @@ Page({
     if (haptic) tap()
     const previousTab = this.data.activeTab
     const next = { previousTab, activeTab: index, pageMotion: 'switching', navDense: (this._scrollOffsets[index] || 0) > 18 }
-    if (index === 1) Object.assign(next, { series: 'ALL', filterIndex: 0, list: machines, listVisible: true })
+    if (index === 1) Object.assign(next, { series: 'ALL', filterIndex: 0, list: machines, listVisible: true, listRun: this.data.listRun + 1, catalogAnimated: true })
     this.setData(next)
     this._scheduleMotion('tab', () => this.setData({ pageMotion: 'settled' }), 460)
   },
@@ -160,11 +163,13 @@ Page({
     if (this._transitioning || this._routePending || !['ALL', 'EA', 'MA'].includes(series) || series === this.data.series) return
     tap()
     const filterIndex = { ALL: 0, EA: 1, MA: 2 }[series]
-    this.setData({ series, filterIndex, listVisible: false })
-    this._scheduleMotion('filter', () => this.setData({
+    this._cancelTimer('filter')
+    this.setData({ series, filterIndex,
       list: this._listForSeries(series),
-      listVisible: true
-    }), 120)
+      listVisible: true,
+      listRun: this.data.listRun + 1,
+      catalogAnimated: true
+    })
   },
 
   goSeries(e) {
@@ -219,6 +224,8 @@ Page({
         filterIndex: flight.series === 'EA' ? 1 : 2,
         list: this._listForSeries(flight.series),
         listVisible: true,
+        listRun: this.data.listRun + 1,
+        catalogAnimated: true,
         navDense: (this._scrollOffsets[1] || 0) > 18,
         'seriesFlight.phase': 'handoff'
       }), 500)
@@ -233,6 +240,7 @@ Page({
   _finishSeries(series) {
     this._clearMotion()
     if (!this._visible) return
+    const alreadyEntered = this.data.activeTab === 1 && this.data.series === series
     this.setData({
       activeTab: 1,
       previousTab: this.data.activeTab,
@@ -241,6 +249,8 @@ Page({
       filterIndex: series === 'EA' ? 1 : 2,
       list: this._listForSeries(series),
       listVisible: true,
+      listRun: this.data.listRun + (alreadyEntered ? 0 : 1),
+      catalogAnimated: true,
       seriesFlight: null,
       navDense: (this._scrollOffsets[1] || 0) > 18
     })

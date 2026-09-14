@@ -97,3 +97,11 @@ F06 来自同轮用户文字反馈：“选择产品系列点一下的时候，�
 - FB-008：[原图](references/FB-008-screw-anchor.jpeg)。螺杆引导线反例：端点需指向螺杆，路径连续水平垂直带圆角。
 - FB-009：[原图](references/FB-009-material-badge.jpeg)。选中材料卡右侧展示免烘干！；预留空间不覆盖名称。
 - FB-010：[原图](references/FB-010-spec-details.jpeg)。11项配置参数都可点击查看详细含义及原理演示。
+
+## 2026-09-14 重复问题反馈（不是定稿）
+
+- FB-011：[原图](references/FB-011-series-arrow-repeat.jpg)。S01：系列箭头仍不符合预期；图中可见箭头，重点修复短小、不完整观感，不将问题简单归为未加载
+- FB-012：[原图](references/FB-012-featured-arrow-repeat.jpg)。S02：本次推荐开始选配旁箭头显示不完整；与系列入口统一独立组件
+- FB-013：[原图](references/FB-013-catalog-stagger.jpg)。S03：全部、单缸、双缸切换统一从上到下依次由左向右快速阶梯滑入；截图不证明动画轨迹
+
+方向箭头现在由components/direction-arrow代码组件绘制，旧RUN-005原件保留用于历史追溯，不再用于首页系列/推荐入口。
