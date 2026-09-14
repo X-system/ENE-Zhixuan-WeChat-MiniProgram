@@ -8,7 +8,7 @@
   ],
   "bootstrap_branch": "dev/V0.0.03",
   "checkpoint_policy": "本技能执行期间新增普通项目素材与确认决策及时归档，结束时核验远端；失败如实标待同步；非后台监控",
-  "code_baseline_commit": "ff0f61985887d998d3ffa4db6e96b26db77e099a",
+  "code_baseline_commit": "090581f2d2c412adc45e8b955ec81e0aeba0afa0",
   "implementation_status": "isolated_arrows_and_unified_stagger_requires_visual_review",
   "main_baseline_commit": "b2459db55ea8a5d18fb99cf15a853b387a1086f9",
   "next_action": "从0.0.03开发实时HEAD检查S01-S03；重点微信下箭头轮廓及三筛选六组合动效，未经用户要求不推进定稿",
@@ -50,7 +50,9 @@
     "arrow_and_catalog_contract": "passed_geometry_not_rendering",
     "wechat_devtools_validation": "not_run",
     "browser_visual_validation": "unavailable",
-    "user_acceptance_status": "not_approved"
+    "user_acceptance_status": "not_approved",
+    "source_commit": "090581f2d2c412adc45e8b955ec81e0aeba0afa0",
+    "asset_status": "three_originals_remote_bytes_verified"
   },
   "continuity_validation": {
     "static_checks": "passed",
