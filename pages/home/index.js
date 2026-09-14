@@ -2,7 +2,7 @@ const { machines } = require('../../utils/data')
 const { tap } = require('../../utils/haptic')
 const { getLayout } = require('../../utils/layout')
 
-const SERIES = { EA: { image: '/assets/images/ene-machine-front.jpg', count: '5 款机型' }, MA: { image: '/assets/images/ene-machine-angle.jpg', count: '11 款机型' } }
+const SERIES = { EA: { image: '/assets/images/company-ea-overview.jpg', count: '5 款机型' }, MA: { image: '/assets/images/company-ma-overview.jpg', count: '11 款机型' } }
 
 Page({
   data: {

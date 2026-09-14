@@ -942,6 +942,500 @@
       "source": {
         "library_file_id": "libfile_0908495c24b081918e20a524f18b5b98"
       }
+    },
+    {
+      "id": "CORP-PACK-001",
+      "kind": "source_archive",
+      "original_name": "公司设备效果图.zip",
+      "purpose": "公司提供的EA/MA系列整机多角度及结构细节高清原件；作为来源档案，不进入小程序包",
+      "bytes": 25390193,
+      "sha256": "cf5cb54bc0bcd58af50bcb8dc2a11d3182ef23fda658a5d7d23b92a24288e6d3",
+      "source": {
+        "library_file_id": "libfile_242d1c23856c819181d544f6aafa350a"
+      },
+      "storage_status": "library_archived",
+      "inspection_status": "archive_listed_and_all_images_visually_inspected",
+      "approval_status": "company_supplied_source_not_model_specific"
+    },
+    {
+      "id": "CORP-IMG-001",
+      "kind": "archive_member_original",
+      "original_name": "EA单缸.1 拷贝.jpg",
+      "purpose": "EA单缸机构特写",
+      "bytes": 1551516,
+      "sha256": "ec82587754de1fe796063a44f733ad621d0f70ac2ceef4f9799683cb6601d289",
+      "parent_id": "CORP-PACK-001",
+      "source": {
+        "library_file_id": "libfile_242d1c23856c819181d544f6aafa350a",
+        "archive_member": "公司设备效果图/EA单缸.1 拷贝.jpg"
+      },
+      "storage_status": "library_archived_in_source_archive",
+      "inspection_status": "visually_inspected",
+      "approval_status": "company_supplied_source_not_model_specific"
+    },
+    {
+      "id": "CORP-IMG-002",
+      "kind": "archive_member_original",
+      "original_name": "EA右侧.1 拷贝.jpg",
+      "purpose": "EA系列右侧整机效果图",
+      "bytes": 795336,
+      "sha256": "3347886b9a36006e5a36f3c0956da92b92ca5d4ddae7d6341e688976ee0c1b1f",
+      "parent_id": "CORP-PACK-001",
+      "source": {
+        "library_file_id": "libfile_242d1c23856c819181d544f6aafa350a",
+        "archive_member": "公司设备效果图/EA右侧.1 拷贝.jpg"
+      },
+      "storage_status": "library_archived_in_source_archive",
+      "inspection_status": "visually_inspected",
+      "approval_status": "company_supplied_source_not_model_specific"
+    },
+    {
+      "id": "CORP-IMG-003",
+      "kind": "archive_member_original",
+      "original_name": "EA射台 拷贝.jpg",
+      "purpose": "EA射台结构效果图",
+      "bytes": 1781642,
+      "sha256": "3ba7d8dda50bbb2cbf2270c111517cfb748c2048c49749ff7f23a5acc0d3056f",
+      "parent_id": "CORP-PACK-001",
+      "source": {
+        "library_file_id": "libfile_242d1c23856c819181d544f6aafa350a",
+        "archive_member": "公司设备效果图/EA射台 拷贝.jpg"
+      },
+      "storage_status": "library_archived_in_source_archive",
+      "inspection_status": "visually_inspected",
+      "approval_status": "company_supplied_source_not_model_specific"
+    },
+    {
+      "id": "CORP-IMG-004",
+      "kind": "archive_member_original",
+      "original_name": "EA左侧.1 拷贝.jpg",
+      "purpose": "EA系列左侧整机效果图",
+      "bytes": 703524,
+      "sha256": "b12a7e5840a93b1397fdeede095e9e26615af971246eed73a4c84ad8c005f481",
+      "parent_id": "CORP-PACK-001",
+      "source": {
+        "library_file_id": "libfile_242d1c23856c819181d544f6aafa350a",
+        "archive_member": "公司设备效果图/EA左侧.1 拷贝.jpg"
+      },
+      "storage_status": "library_archived_in_source_archive",
+      "inspection_status": "visually_inspected",
+      "approval_status": "company_supplied_source_not_model_specific"
+    },
+    {
+      "id": "CORP-IMG-005",
+      "kind": "archive_member_original",
+      "original_name": "EA正 拷贝.jpg",
+      "purpose": "EA系列正面整机效果图",
+      "bytes": 664390,
+      "sha256": "3631e2acd0a141df9ee769b8c4f870d24b6a243d74b90213d1820a158347b10a",
+      "parent_id": "CORP-PACK-001",
+      "source": {
+        "library_file_id": "libfile_242d1c23856c819181d544f6aafa350a",
+        "archive_member": "公司设备效果图/EA正 拷贝.jpg"
+      },
+      "storage_status": "library_archived_in_source_archive",
+      "inspection_status": "visually_inspected",
+      "approval_status": "company_supplied_source_not_model_specific"
+    },
+    {
+      "id": "CORP-IMG-006",
+      "kind": "archive_member_original",
+      "original_name": "MA双缸 拷贝.jpg",
+      "purpose": "MA双缸机构特写",
+      "bytes": 1671753,
+      "sha256": "0807df66f769508e9c354f5fec91664b67e739367e87cdeca8bed0a586e3fe8e",
+      "parent_id": "CORP-PACK-001",
+      "source": {
+        "library_file_id": "libfile_242d1c23856c819181d544f6aafa350a",
+        "archive_member": "公司设备效果图/MA双缸 拷贝.jpg"
+      },
+      "storage_status": "library_archived_in_source_archive",
+      "inspection_status": "visually_inspected",
+      "approval_status": "company_supplied_source_not_model_specific"
+    },
+    {
+      "id": "CORP-IMG-007",
+      "kind": "archive_member_original",
+      "original_name": "MA右侧.1 拷贝.jpg",
+      "purpose": "MA系列右侧整机效果图",
+      "bytes": 746126,
+      "sha256": "282e520f271dd9df71fa4c9edd79eb95ab0daf5f8d05ed5f6fbc10dbac3e006f",
+      "parent_id": "CORP-PACK-001",
+      "source": {
+        "library_file_id": "libfile_242d1c23856c819181d544f6aafa350a",
+        "archive_member": "公司设备效果图/MA右侧.1 拷贝.jpg"
+      },
+      "storage_status": "library_archived_in_source_archive",
+      "inspection_status": "visually_inspected",
+      "approval_status": "company_supplied_source_not_model_specific"
+    },
+    {
+      "id": "CORP-IMG-008",
+      "kind": "archive_member_original",
+      "original_name": "MA射台 拷贝.jpg",
+      "purpose": "MA射台结构效果图",
+      "bytes": 1740610,
+      "sha256": "4f0bf1fe85722504d4eac1278fc9323cff2d89168f452d9ca429d92c29ab02e9",
+      "parent_id": "CORP-PACK-001",
+      "source": {
+        "library_file_id": "libfile_242d1c23856c819181d544f6aafa350a",
+        "archive_member": "公司设备效果图/MA射台 拷贝.jpg"
+      },
+      "storage_status": "library_archived_in_source_archive",
+      "inspection_status": "visually_inspected",
+      "approval_status": "company_supplied_source_not_model_specific"
+    },
+    {
+      "id": "CORP-IMG-009",
+      "kind": "archive_member_original",
+      "original_name": "MA左侧.1 拷贝.jpg",
+      "purpose": "MA系列左侧整机效果图",
+      "bytes": 689648,
+      "sha256": "c24f6645f7786fde559599912ffda683f191fd5b5bff5f12a780a78935b1d7ac",
+      "parent_id": "CORP-PACK-001",
+      "source": {
+        "library_file_id": "libfile_242d1c23856c819181d544f6aafa350a",
+        "archive_member": "公司设备效果图/MA左侧.1 拷贝.jpg"
+      },
+      "storage_status": "library_archived_in_source_archive",
+      "inspection_status": "visually_inspected",
+      "approval_status": "company_supplied_source_not_model_specific"
+    },
+    {
+      "id": "CORP-IMG-010",
+      "kind": "archive_member_original",
+      "original_name": "MA正 拷贝.jpg",
+      "purpose": "MA系列正面整机效果图",
+      "bytes": 639480,
+      "sha256": "1d02bbaf87872f2684c5717ed8333996733978d03828d51e53fe8d82fd8b2a13",
+      "parent_id": "CORP-PACK-001",
+      "source": {
+        "library_file_id": "libfile_242d1c23856c819181d544f6aafa350a",
+        "archive_member": "公司设备效果图/MA正 拷贝.jpg"
+      },
+      "storage_status": "library_archived_in_source_archive",
+      "inspection_status": "visually_inspected",
+      "approval_status": "company_supplied_source_not_model_specific"
+    },
+    {
+      "id": "CORP-IMG-011",
+      "kind": "archive_member_original",
+      "original_name": "中模板 拷贝.jpg",
+      "purpose": "中模板结构效果图",
+      "bytes": 1368678,
+      "sha256": "772d6ef7c7b0c934f87a79020e4287395770a3daa98a2edee94421886ab45019",
+      "parent_id": "CORP-PACK-001",
+      "source": {
+        "library_file_id": "libfile_242d1c23856c819181d544f6aafa350a",
+        "archive_member": "公司设备效果图/中模板 拷贝.jpg"
+      },
+      "storage_status": "library_archived_in_source_archive",
+      "inspection_status": "visually_inspected",
+      "approval_status": "company_supplied_source_not_model_specific"
+    },
+    {
+      "id": "CORP-IMG-012",
+      "kind": "archive_member_original",
+      "original_name": "公司logo.png",
+      "purpose": "公司Logo原件",
+      "bytes": 324761,
+      "sha256": "0cb9148dec04a6c2ae30701eb4895d54725c700f633a71602a81f85f51c1fc3d",
+      "parent_id": "CORP-PACK-001",
+      "source": {
+        "library_file_id": "libfile_242d1c23856c819181d544f6aafa350a",
+        "archive_member": "公司设备效果图/公司logo.png"
+      },
+      "storage_status": "library_archived_in_source_archive",
+      "inspection_status": "visually_inspected",
+      "approval_status": "company_supplied_source_not_model_specific"
+    },
+    {
+      "id": "CORP-IMG-013",
+      "kind": "archive_member_original",
+      "original_name": "前模板 拷贝.jpg",
+      "purpose": "前模板结构效果图",
+      "bytes": 1904815,
+      "sha256": "7825a7d4bbdbdf253ebfb20c8e9ffaaef4a6733b00a8db71b4388e838f88e285",
+      "parent_id": "CORP-PACK-001",
+      "source": {
+        "library_file_id": "libfile_242d1c23856c819181d544f6aafa350a",
+        "archive_member": "公司设备效果图/前模板 拷贝.jpg"
+      },
+      "storage_status": "library_archived_in_source_archive",
+      "inspection_status": "visually_inspected",
+      "approval_status": "company_supplied_source_not_model_specific"
+    },
+    {
+      "id": "CORP-IMG-014",
+      "kind": "archive_member_original",
+      "original_name": "双缸尾板 拷贝.jpg",
+      "purpose": "双缸尾板结构效果图",
+      "bytes": 1638825,
+      "sha256": "ae46c799ac9a82c07fa7707928dcb69ad533e1a26f170a2c4c44c2823241ba68",
+      "parent_id": "CORP-PACK-001",
+      "source": {
+        "library_file_id": "libfile_242d1c23856c819181d544f6aafa350a",
+        "archive_member": "公司设备效果图/双缸尾板 拷贝.jpg"
+      },
+      "storage_status": "library_archived_in_source_archive",
+      "inspection_status": "visually_inspected",
+      "approval_status": "company_supplied_source_not_model_specific"
+    },
+    {
+      "id": "CORP-IMG-015",
+      "kind": "archive_member_original",
+      "original_name": "控料系统 拷贝.jpg",
+      "purpose": "控料系统效果图",
+      "bytes": 2533000,
+      "sha256": "db32251214c11fdb6d92d64cdf11a401e7637f9385794b405815adada80d2887",
+      "parent_id": "CORP-PACK-001",
+      "source": {
+        "library_file_id": "libfile_242d1c23856c819181d544f6aafa350a",
+        "archive_member": "公司设备效果图/控料系统 拷贝.jpg"
+      },
+      "storage_status": "library_archived_in_source_archive",
+      "inspection_status": "visually_inspected",
+      "approval_status": "company_supplied_source_not_model_specific"
+    },
+    {
+      "id": "CORP-IMG-016",
+      "kind": "archive_member_original",
+      "original_name": "机铰 拷贝.jpg",
+      "purpose": "机铰结构效果图",
+      "bytes": 2139949,
+      "sha256": "670a06a2de3f6ce40bf777999825a5e8931498e599d61111ca136f13b5632700",
+      "parent_id": "CORP-PACK-001",
+      "source": {
+        "library_file_id": "libfile_242d1c23856c819181d544f6aafa350a",
+        "archive_member": "公司设备效果图/机铰 拷贝.jpg"
+      },
+      "storage_status": "library_archived_in_source_archive",
+      "inspection_status": "visually_inspected",
+      "approval_status": "company_supplied_source_not_model_specific"
+    },
+    {
+      "id": "CORP-IMG-017",
+      "kind": "archive_member_original",
+      "original_name": "系统 拷贝.jpg",
+      "purpose": "控制系统效果图",
+      "bytes": 1479506,
+      "sha256": "981311c19d06a609c4f410d58b6c1ff447e7caf94a7782954d23d1ba720e6f98",
+      "parent_id": "CORP-PACK-001",
+      "source": {
+        "library_file_id": "libfile_242d1c23856c819181d544f6aafa350a",
+        "archive_member": "公司设备效果图/系统 拷贝.jpg"
+      },
+      "storage_status": "library_archived_in_source_archive",
+      "inspection_status": "visually_inspected",
+      "approval_status": "company_supplied_source_not_model_specific"
+    },
+    {
+      "id": "CORP-IMG-018",
+      "kind": "archive_member_original",
+      "original_name": "系统油路 拷贝.jpg",
+      "purpose": "系统油路效果图",
+      "bytes": 1463206,
+      "sha256": "0af54d9387dc1816b7505820acbf440c2945c435e2da8d27d132d3f0d62fb380",
+      "parent_id": "CORP-PACK-001",
+      "source": {
+        "library_file_id": "libfile_242d1c23856c819181d544f6aafa350a",
+        "archive_member": "公司设备效果图/系统油路 拷贝.jpg"
+      },
+      "storage_status": "library_archived_in_source_archive",
+      "inspection_status": "visually_inspected",
+      "approval_status": "company_supplied_source_not_model_specific"
+    },
+    {
+      "id": "CORP-IMG-019",
+      "kind": "archive_member_original",
+      "original_name": "螺杆 拷贝.jpg",
+      "purpose": "螺杆结构效果图",
+      "bytes": 1893044,
+      "sha256": "35fc3ed2e0c34ad4d3c4fdb6b78eaded8b6c3539aea553c9902b5d4d2d5a0c45",
+      "parent_id": "CORP-PACK-001",
+      "source": {
+        "library_file_id": "libfile_242d1c23856c819181d544f6aafa350a",
+        "archive_member": "公司设备效果图/螺杆 拷贝.jpg"
+      },
+      "storage_status": "library_archived_in_source_archive",
+      "inspection_status": "visually_inspected",
+      "approval_status": "company_supplied_source_not_model_specific"
+    },
+    {
+      "id": "CORP-IMG-020",
+      "kind": "archive_member_original",
+      "original_name": "齿轮 拷贝.jpg",
+      "purpose": "齿轮结构效果图",
+      "bytes": 2256194,
+      "sha256": "ddb9677d1b2e9a0ee161d25ce23dc075f46102c0bf4c9f0be7e9aa80f65478f2",
+      "parent_id": "CORP-PACK-001",
+      "source": {
+        "library_file_id": "libfile_242d1c23856c819181d544f6aafa350a",
+        "archive_member": "公司设备效果图/齿轮 拷贝.jpg"
+      },
+      "storage_status": "library_archived_in_source_archive",
+      "inspection_status": "visually_inspected",
+      "approval_status": "company_supplied_source_not_model_specific"
+    },
+    {
+      "id": "RUN-047",
+      "kind": "company_image_derivative",
+      "original_name": "company-ea-overview.jpg",
+      "purpose": "EA/MA系列级产品展示与确认页多角度轮播；不得描述为具体吨位型号实拍",
+      "repo_path": "assets/images/company-ea-overview.jpg",
+      "parent_id": "CORP-IMG-002",
+      "bytes": 70870,
+      "sha256": "dd61c05f48bcf32b5b2a3fcf0426680fa0e14b13b7dc4eff5bf5b052f2ea92a8",
+      "git_blob_sha": "0a8e9adf2347df6928e1322cddca810c9c28dc34",
+      "storage_status": "repo_archived",
+      "inspection_status": "dimensions_and_mapping_verified",
+      "approval_status": "company_source_derivative_pending_ui_review",
+      "consumers": [
+        "pages/home",
+        "pages/products",
+        "pages/configure",
+        "utils/data.js"
+      ]
+    },
+    {
+      "id": "RUN-048",
+      "kind": "company_image_derivative",
+      "original_name": "company-ea-front.jpg",
+      "purpose": "EA/MA系列级产品展示与确认页多角度轮播；不得描述为具体吨位型号实拍",
+      "repo_path": "assets/images/company-ea-front.jpg",
+      "parent_id": "CORP-IMG-005",
+      "bytes": 54269,
+      "sha256": "ce032bd04caca80ccb49f06ff47d2ca3bf9d81f770f9992cb78cfb43b34d095d",
+      "git_blob_sha": "db9284c3599d912cd3fe967b3741e1f61956b9c4",
+      "storage_status": "repo_archived",
+      "inspection_status": "dimensions_and_mapping_verified",
+      "approval_status": "company_source_derivative_pending_ui_review",
+      "consumers": [
+        "pages/home",
+        "pages/products",
+        "pages/configure",
+        "utils/data.js"
+      ]
+    },
+    {
+      "id": "RUN-049",
+      "kind": "company_image_derivative",
+      "original_name": "company-ea-left.jpg",
+      "purpose": "EA/MA系列级产品展示与确认页多角度轮播；不得描述为具体吨位型号实拍",
+      "repo_path": "assets/images/company-ea-left.jpg",
+      "parent_id": "CORP-IMG-004",
+      "bytes": 57074,
+      "sha256": "73b56a80e5036811035549e660eb31639ae864c848b0b1c00b06b6d66963d496",
+      "git_blob_sha": "c58c59059198412361cc1669db1b1be0d9841708",
+      "storage_status": "repo_archived",
+      "inspection_status": "dimensions_and_mapping_verified",
+      "approval_status": "company_source_derivative_pending_ui_review",
+      "consumers": [
+        "pages/home",
+        "pages/products",
+        "pages/configure",
+        "utils/data.js"
+      ]
+    },
+    {
+      "id": "RUN-050",
+      "kind": "company_image_derivative",
+      "original_name": "company-ea-mechanism.jpg",
+      "purpose": "EA/MA系列级产品展示与确认页多角度轮播；不得描述为具体吨位型号实拍",
+      "repo_path": "assets/images/company-ea-mechanism.jpg",
+      "parent_id": "CORP-IMG-001",
+      "bytes": 184792,
+      "sha256": "b5f6fe1541601a99700787ffbc40498552dd2b10feda007c82a56426e4552a07",
+      "git_blob_sha": "7c8bd38b1fcd9077478538b700a59bb4bdea1d09",
+      "storage_status": "repo_archived",
+      "inspection_status": "dimensions_and_mapping_verified",
+      "approval_status": "company_source_derivative_pending_ui_review",
+      "consumers": [
+        "pages/home",
+        "pages/products",
+        "pages/configure",
+        "utils/data.js"
+      ]
+    },
+    {
+      "id": "RUN-051",
+      "kind": "company_image_derivative",
+      "original_name": "company-ma-overview.jpg",
+      "purpose": "EA/MA系列级产品展示与确认页多角度轮播；不得描述为具体吨位型号实拍",
+      "repo_path": "assets/images/company-ma-overview.jpg",
+      "parent_id": "CORP-IMG-007",
+      "bytes": 66118,
+      "sha256": "40b4330bd5459893d84a6c92900db28ac5e88d465c4e908a274d2945a0589b36",
+      "git_blob_sha": "407b3a76e9846a0d40e1f66a6b33ff8c9bd6d946",
+      "storage_status": "repo_archived",
+      "inspection_status": "dimensions_and_mapping_verified",
+      "approval_status": "company_source_derivative_pending_ui_review",
+      "consumers": [
+        "pages/home",
+        "pages/products",
+        "pages/configure",
+        "utils/data.js"
+      ]
+    },
+    {
+      "id": "RUN-052",
+      "kind": "company_image_derivative",
+      "original_name": "company-ma-front.jpg",
+      "purpose": "EA/MA系列级产品展示与确认页多角度轮播；不得描述为具体吨位型号实拍",
+      "repo_path": "assets/images/company-ma-front.jpg",
+      "parent_id": "CORP-IMG-010",
+      "bytes": 51702,
+      "sha256": "fac4171517c3924b90ad56d45100bb8c2903dd2b8cad1e1399ab9c24765e2b2c",
+      "git_blob_sha": "5e9b506f86fad7ad3b1ed142ed89c9b932e5ec6a",
+      "storage_status": "repo_archived",
+      "inspection_status": "dimensions_and_mapping_verified",
+      "approval_status": "company_source_derivative_pending_ui_review",
+      "consumers": [
+        "pages/home",
+        "pages/products",
+        "pages/configure",
+        "utils/data.js"
+      ]
+    },
+    {
+      "id": "RUN-053",
+      "kind": "company_image_derivative",
+      "original_name": "company-ma-left.jpg",
+      "purpose": "EA/MA系列级产品展示与确认页多角度轮播；不得描述为具体吨位型号实拍",
+      "repo_path": "assets/images/company-ma-left.jpg",
+      "parent_id": "CORP-IMG-009",
+      "bytes": 55914,
+      "sha256": "7574cbf447f9afd87bbe808fb54425b74c9a16e79fae2c5d1d807db7c66b7aab",
+      "git_blob_sha": "ab2996dcf61ae30d56be9ab61a0331e6b3a1e335",
+      "storage_status": "repo_archived",
+      "inspection_status": "dimensions_and_mapping_verified",
+      "approval_status": "company_source_derivative_pending_ui_review",
+      "consumers": [
+        "pages/home",
+        "pages/products",
+        "pages/configure",
+        "utils/data.js"
+      ]
+    },
+    {
+      "id": "RUN-054",
+      "kind": "company_image_derivative",
+      "original_name": "company-ma-mechanism.jpg",
+      "purpose": "EA/MA系列级产品展示与确认页多角度轮播；不得描述为具体吨位型号实拍",
+      "repo_path": "assets/images/company-ma-mechanism.jpg",
+      "parent_id": "CORP-IMG-006",
+      "bytes": 186818,
+      "sha256": "87e18ba1c76a99f8c47c1bd13c06716d2d0d220673cd6a7e3763696b1b087b28",
+      "git_blob_sha": "d28ab4fb7c95a108018c009c16c6e6f22087d948",
+      "storage_status": "repo_archived",
+      "inspection_status": "dimensions_and_mapping_verified",
+      "approval_status": "company_source_derivative_pending_ui_review",
+      "consumers": [
+        "pages/home",
+        "pages/products",
+        "pages/configure",
+        "utils/data.js"
+      ]
     }
   ],
   "historical_candidates": [

@@ -9,10 +9,10 @@
   "bootstrap_branch": "dev/V0.0.03",
   "checkpoint_policy": "本技能执行期间新增普通项目素材与确认决策及时归档，结束时核验远端；失败如实标待同步；非后台监控",
   "code_baseline_commit": "090581f2d2c412adc45e8b955ec81e0aeba0afa0",
-  "implementation_status": "isolated_arrows_and_unified_stagger_requires_visual_review",
+  "implementation_status": "company_series_images_integrated_requires_wechat_visual_review",
   "main_baseline_commit": "b2459db55ea8a5d18fb99cf15a853b387a1086f9",
-  "next_action": "从0.0.03开发实时HEAD检查S01-S03；重点微信下箭头轮廓及三筛选六组合动效，未经用户要求不推进定稿",
-  "phase": "s01_s03_implemented_awaiting_device_review",
+  "next_action": "从0.0.03开发实时HEAD检查公司EA/MA主图与四图轮播，并继续核对S01-S03真机观感；未经用户要求不推进定稿",
+  "phase": "company_assets_integrated_awaiting_device_review",
   "platform_validation": "wechat_devtools_and_real_devices_not_verified",
   "product_version": "V0.0.03",
   "project": "ENE智选微信小程序",
@@ -53,6 +53,27 @@
     "user_acceptance_status": "not_approved",
     "source_commit": "090581f2d2c412adc45e8b955ec81e0aeba0afa0",
     "asset_status": "three_originals_remote_bytes_verified"
+  },
+  "current_asset_batch": {
+    "date": "2026-09-14",
+    "base_remote_head": "f0a345532f27d24796bbd087469b2adf6c36aa3f",
+    "source_asset_id": "CORP-PACK-001",
+    "source_library_file_id": "libfile_242d1c23856c819181d544f6aafa350a",
+    "archive_members": 20,
+    "runtime_asset_ids": [
+      "RUN-047",
+      "RUN-048",
+      "RUN-049",
+      "RUN-050",
+      "RUN-051",
+      "RUN-052",
+      "RUN-053",
+      "RUN-054"
+    ],
+    "runtime_bytes": 727557,
+    "mapping": "EA/MA series-level: three machine views plus one mechanism view",
+    "wechat_devtools_validation": "not_run",
+    "user_acceptance_status": "not_approved"
   },
   "continuity_validation": {
     "static_checks": "passed",

@@ -2,6 +2,18 @@
 
 清单覆盖范围见 [ASSETS.json](ASSETS.json)。原文件不等于聊天描述，已存在代码不等于已验收。
 
+## 2026-09-14 公司设备效果图
+
+- `CORP-PACK-001`：`公司设备效果图.zip`，公司提供的高清来源包，约25.4MB，稳定文件身份为 `libfile_242d1c23856c819181d544f6aafa350a`。原包不进入小程序运行包。
+- `CORP-IMG-001`–`020`：压缩包内20张原图，逐项记录原文件名、成员路径、字节数及SHA256。它们包含EA/MA整机角度、机构特写、螺杆、模板、机铰、油路、系统和Logo。
+- `RUN-047`–`054`：8张1200×1200运行衍生图，共727,557字节；原图未覆盖。EA与MA各使用3张整机角度＋1张对应机构特写。
+- 这些图是**系列级效果图**，不是16个吨位型号逐一对应的实拍。页面可按EA/MA系列复用，但不得写成某台具体型号的独立实拍证据。
+
+| 系列 | 主图 | 轮播补充 | 机构特写 |
+| --- | --- | --- | --- |
+| EA | `company-ea-overview.jpg` | `company-ea-front.jpg`、`company-ea-left.jpg` | `company-ea-mechanism.jpg` |
+| MA | `company-ma-overview.jpg` | `company-ma-front.jpg`、`company-ma-left.jpg` | `company-ma-mechanism.jpg` |
+
 ## 原始素材与设计参照
 
 | 编号 | 原文件 | 用途 | 原图 |

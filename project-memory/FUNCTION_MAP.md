@@ -55,3 +55,9 @@
 
 首页系列两入口、推荐开始选配、系列飞行副本使用components/direction-arrow隔离组件，不再使用旧arrow-up-right.png。机型图片已移除的箭头不恢复。
 首页listRun、独立产品页arrivalKey作为外层单项wx:for的真实key，每次有效筛选递增，确保全部卡片从共享catalogStaggerIn起点创建。首页不再120ms后显示的filter定时器，避免退场未完就换数据；onShow恢复不重播。无新增后台或资料云迁移。
+# 2026-09-14 公司图片路由
+
+- `utils/data.js` 的 `productAssets` 是EA/MA图片单一映射源；每台机器新增稳定 `series`、系列主图 `image` 和4图 `gallery`。
+- 首页系列入口读取对应 `company-*-overview.jpg`；首页推荐、产品列表继续读机器的 `image`，因此按EA/MA一致切换。
+- 选配确认步骤读取当前机器 `gallery`；旧通用三图只保留为兼容回退，不再作为正常路径。
+- 当前图片是系列级代表图，不新增型号识别、云下载或后台接口。

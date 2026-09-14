@@ -26,7 +26,7 @@ Page({
   const industryIndex=editingItem?Math.max(0,industries.findIndex(item=>item[0]===editingItem.application)):clamp(draft&&draft.industryIndex,industries.length-1)
   const selected=editingItem?(editingItem.materials||[]).reduce((map,code)=>{map[code]=true;return map},{}):(draft&&draft.selected||{})
   this.setData({
-   machine:m,screws,shots,industryIndex,previousIndustryIndex:industryIndex,materials:this.materialsFor(industryIndex),
+   machine:m,gallery:m.gallery||[imgs.front,imgs.angle,imgs.side],screws,shots,industryIndex,previousIndustryIndex:industryIndex,materials:this.materialsFor(industryIndex),
    screwIndex:editingItem?Math.max(0,screws.indexOf(editingItem.screw)):clamp(draft&&draft.screwIndex,screws.length-1),
    selected,selectedLabels:Object.keys(selected).join('、'),selectedCount:Object.keys(selected).length,
    other:editingItem?(editingItem.other||''):(draft&&draft.other||''),editingKey,fromCatalog:query.fromCatalog==='1',
