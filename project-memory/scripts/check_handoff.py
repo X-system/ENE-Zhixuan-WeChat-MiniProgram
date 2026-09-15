@@ -61,7 +61,9 @@ def check_manifest(data, root, runtime_tree=None, full_local=False):
                 errors.append(f"{ident}: Git blob mismatch")
     if runtime_tree is not None:
         expected = {p for p, e in runtime_tree.items() if p.startswith("assets/") and e.get("type") == "blob"}
-        actual = {a.get("repo_path") for a in assets if a.get("repo_path", "").startswith("assets/")}
+        actual = {a.get("repo_path") for a in assets
+                  if a.get("storage_status") == "repo_archived"
+                  and a.get("repo_path", "").startswith("assets/")}
         if expected != actual:
             errors.append("runtime asset inventory incomplete or stale")
     return errors

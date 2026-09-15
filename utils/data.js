@@ -1,4 +1,6 @@
-const imgs={front:'/assets/images/ene-machine-front.jpg',angle:'/assets/images/ene-machine-angle.jpg',side:'/assets/images/ene-machine-side.jpg'};
+// Compatibility fallback uses the current official EA series assets, so the retired
+// generic machine renders do not need to occupy the upload package.
+const imgs={front:'/assets/images/company-ea-front.jpg',angle:'/assets/images/company-ea-overview.jpg',side:'/assets/images/company-ea-left.jpg'};
 const productAssets={
  EA:{overview:'/assets/images/company-ea-overview.jpg',front:'/assets/images/company-ea-front.jpg',left:'/assets/images/company-ea-left.jpg',mechanism:'/assets/images/company-ea-mechanism.jpg'},
  MA:{overview:'/assets/images/company-ma-overview.jpg',front:'/assets/images/company-ma-front.jpg',left:'/assets/images/company-ma-left.jpg',mechanism:'/assets/images/company-ma-mechanism.jpg'}

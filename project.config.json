@@ -14,6 +14,30 @@
       {
         "type": "folder",
         "value": "project-memory"
+      },
+      {
+        "type": "file",
+        "value": "AGENTS.md"
+      },
+      {
+        "type": "file",
+        "value": "MIGRATION_SPEC.md"
+      },
+      {
+        "type": "file",
+        "value": "PROJECT_STATE.md"
+      },
+      {
+        "type": "file",
+        "value": "README.md"
+      },
+      {
+        "type": "file",
+        "value": "VERSION_HISTORY.md"
+      },
+      {
+        "type": "file",
+        "value": "VERSION_METADATA.md"
       }
     ]
   }

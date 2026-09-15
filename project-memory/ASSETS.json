@@ -105,7 +105,7 @@
       "original_name": "EneSans-Bold.otf",
       "purpose": "现有字体文件；授权与跨端表现待核验",
       "repo_path": "assets/fonts/EneSans-Bold.otf",
-      "storage_status": "repo_archived"
+      "storage_status": "retired_from_current_runtime"
     },
     {
       "approval_status": "existing_implementation_not_user_approved",
@@ -117,7 +117,7 @@
       "original_name": "EneSans-Medium.otf",
       "purpose": "现有字体文件；授权与跨端表现待核验",
       "repo_path": "assets/fonts/EneSans-Medium.otf",
-      "storage_status": "repo_archived"
+      "storage_status": "retired_from_current_runtime"
     },
     {
       "approval_status": "existing_implementation_not_user_approved",
@@ -129,7 +129,7 @@
       "original_name": "EneSans-Regular.otf",
       "purpose": "现有字体文件；授权与跨端表现待核验",
       "repo_path": "assets/fonts/EneSans-Regular.otf",
-      "storage_status": "repo_archived"
+      "storage_status": "retired_from_current_runtime"
     },
     {
       "approval_status": "existing_implementation_not_user_approved",
@@ -487,9 +487,9 @@
       "inspection_status": "tree_inventory_only",
       "kind": "runtime_image",
       "original_name": "ene-app-icon.png",
-      "purpose": "现有运行时资源；使用前读取调用代码及实际预览",
+      "purpose": "历史应用图标；当前代码未引用，为控制微信主包体积从开发分支运行包移除，可从旧提交按Git blob恢复",
       "repo_path": "assets/images/ene-app-icon.png",
-      "storage_status": "repo_archived"
+      "storage_status": "retired_from_current_runtime"
     },
     {
       "approval_status": "existing_implementation_not_user_approved",
@@ -511,9 +511,9 @@
       "inspection_status": "tree_inventory_only",
       "kind": "runtime_image",
       "original_name": "ene-hero-cinematic.jpg",
-      "purpose": "现有运行时资源；使用前读取调用代码及实际预览",
+      "purpose": "历史未引用主视觉；当前首页使用ene-ea168-factory-hero-v2.jpg，为控制微信主包体积移除，可从旧提交按Git blob恢复",
       "repo_path": "assets/images/ene-hero-cinematic.jpg",
-      "storage_status": "repo_archived"
+      "storage_status": "retired_from_current_runtime"
     },
     {
       "approval_status": "existing_implementation_not_user_approved",
@@ -537,7 +537,7 @@
       "original_name": "ene-logo.png",
       "purpose": "运行时ENE标志版本，原始身份以SRC-002为准",
       "repo_path": "assets/images/ene-logo.png",
-      "storage_status": "repo_archived"
+      "storage_status": "retired_from_current_runtime"
     },
     {
       "approval_status": "existing_implementation_not_user_approved",
@@ -547,9 +547,9 @@
       "inspection_status": "tree_inventory_only",
       "kind": "runtime_image",
       "original_name": "ene-machine-angle.jpg",
-      "purpose": "现有运行时资源；使用前读取调用代码及实际预览",
+      "purpose": "历史通用设备角度图；已由公司EA/MA系列图替换，为控制微信主包体积移除，可从旧提交按Git blob恢复",
       "repo_path": "assets/images/ene-machine-angle.jpg",
-      "storage_status": "repo_archived"
+      "storage_status": "retired_from_current_runtime"
     },
     {
       "approval_status": "existing_implementation_not_user_approved",
@@ -559,9 +559,9 @@
       "inspection_status": "tree_inventory_only",
       "kind": "runtime_image",
       "original_name": "ene-machine-front.jpg",
-      "purpose": "现有运行时资源；使用前读取调用代码及实际预览",
+      "purpose": "历史通用设备正面图；已由公司EA/MA系列图替换，为控制微信主包体积移除，可从旧提交按Git blob恢复",
       "repo_path": "assets/images/ene-machine-front.jpg",
-      "storage_status": "repo_archived"
+      "storage_status": "retired_from_current_runtime"
     },
     {
       "approval_status": "existing_implementation_not_user_approved",
@@ -571,9 +571,9 @@
       "inspection_status": "tree_inventory_only",
       "kind": "runtime_image",
       "original_name": "ene-machine-side.jpg",
-      "purpose": "现有运行时资源；使用前读取调用代码及实际预览",
+      "purpose": "历史通用设备侧面图；已由公司EA/MA系列图替换，为控制微信主包体积移除，可从旧提交按Git blob恢复",
       "repo_path": "assets/images/ene-machine-side.jpg",
-      "storage_status": "repo_archived"
+      "storage_status": "retired_from_current_runtime"
     },
     {
       "approval_status": "existing_implementation_not_user_approved",

@@ -9,10 +9,10 @@
   "bootstrap_branch": "dev/V0.0.03",
   "checkpoint_policy": "本技能执行期间新增普通项目素材与确认决策及时归档，结束时核验远端；失败如实标待同步；非后台监控",
   "code_baseline_commit": "090581f2d2c412adc45e8b955ec81e0aeba0afa0",
-  "implementation_status": "company_series_images_integrated_requires_wechat_visual_review",
+  "implementation_status": "wechat_main_package_reduced_after_80051_requires_ide_retest",
   "main_baseline_commit": "b2459db55ea8a5d18fb99cf15a853b387a1086f9",
-  "next_action": "从0.0.03开发实时HEAD检查公司EA/MA主图与四图轮播，并继续核对S01-S03真机观感；未经用户要求不推进定稿",
-  "phase": "company_assets_integrated_awaiting_device_review",
+  "next_action": "下载0.0.03开发最新源码，在微信开发者工具重新预览并记录新的source size；通过后再检查EA/MA图片和S01-S03真机观感",
+  "phase": "wechat_80051_package_reduction_awaiting_ide_retest",
   "platform_validation": "wechat_devtools_and_real_devices_not_verified",
   "product_version": "V0.0.03",
   "project": "ENE智选微信小程序",
@@ -74,6 +74,25 @@
     "mapping": "EA/MA series-level: three machine views plus one mechanism view",
     "wechat_devtools_validation": "not_run",
     "user_acceptance_status": "not_approved"
+  },
+  "package_reduction_batch": {
+    "date": "2026-09-15",
+    "wechat_error": "80051 source size 2427KB exceed max limit 2MB",
+    "local_uncompressed_upload_bytes": 1897988,
+    "removed_current_runtime_bytes": 1000816,
+    "removed_asset_ids": [
+      "RUN-001",
+      "RUN-002",
+      "RUN-003",
+      "RUN-033",
+      "RUN-035",
+      "RUN-037",
+      "RUN-038",
+      "RUN-039",
+      "RUN-040"
+    ],
+    "functional_scope": "no feature removed; generic fallback remapped to company EA images",
+    "wechat_devtools_retest": "pending"
   },
   "continuity_validation": {
     "static_checks": "passed",
