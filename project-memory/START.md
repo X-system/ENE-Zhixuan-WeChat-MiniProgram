@@ -38,7 +38,7 @@
 - FUNCTION_MAP.md：代码中现存页面/数据流与产品目标的区别。
 - ASSETS.json：机器可读素材台账；运行素材、参考素材、候选历史素材分开。
 - ASSET_INDEX.md：人类可读导航，由台账同步更新。
-- STORAGE.md：自动接收、去重、保存、核验、敏感资料和故障规则。
+- STORAGE.md：自动接收、去重、保存、核验、敏感资料和故障规则。\n- QINIU.md：七牛私有空间、GitHub Actions、对象命名和跨会话接管规则。
 - scripts/check_handoff.py：静态检查资料引用、资产台账、远程覆盖和打包排除。
 - history/：旧状态快照，仅作追溯，不作当前指令。
 

@@ -9,10 +9,10 @@
   "bootstrap_branch": "dev/V0.0.03",
   "checkpoint_policy": "本技能执行期间新增普通项目素材与确认决策及时归档，结束时核验远端；失败如实标待同步；非后台监控",
   "code_baseline_commit": "090581f2d2c412adc45e8b955ec81e0aeba0afa0",
-  "implementation_status": "wechat_main_package_reduced_after_80051_requires_ide_retest",
+  "implementation_status": "qiniu_actions_probe_added_awaiting_workflow_result",
   "main_baseline_commit": "b2459db55ea8a5d18fb99cf15a853b387a1086f9",
-  "next_action": "下载0.0.03开发最新源码，在微信开发者工具重新预览并记录新的source size；通过后再检查EA/MA图片和S01-S03真机观感",
-  "phase": "wechat_80051_package_reduction_awaiting_ide_retest",
+  "next_action": "检查GitHub Actions的七牛探针运行结果；成功后建立运行素材清单和小程序统一资源解析器",
+  "phase": "qiniu_private_bucket_integration_testing",
   "platform_validation": "wechat_devtools_and_real_devices_not_verified",
   "product_version": "V0.0.03",
   "project": "ENE智选微信小程序",
@@ -29,7 +29,7 @@
     "readonly_requests": "no_external_writes",
     "sensitive_data": "do_not_auto_upload"
   },
-  "updated_at": "2026-09-14",
+  "updated_at": "2026-09-17",
   "user_acceptance_status": "not_approved",
   "working_branch": "0.0.03开发",
   "current_feedback_batch": {
@@ -145,5 +145,25 @@
     "commit": "45f879d",
     "status": "pushed_and_remote_content_verified",
     "rule": "development_stable_branch_workflow"
+  },
+  "qiniu": {
+    "bucket": "ene-wxapp",
+    "region": "z2",
+    "access": "private",
+    "test_domain": "tlhofy6m6.hn-bkt.clouddn.com",
+    "secrets": [
+      "QINIU_ACCESS_KEY",
+      "QINIU_SECRET_KEY"
+    ],
+    "variables": [
+      "QINIU_BUCKET",
+      "QINIU_REGION",
+      "QINIU_DOMAIN"
+    ],
+    "workflow": ".github/workflows/qiniu-sync.yml",
+    "probe_source": "cloud-assets/test/qiniu-probe.txt",
+    "probe_object_key": "ene/test/qiniu-probe.txt",
+    "status": "workflow_pending",
+    "rule_doc": "project-memory/QINIU.md"
   }
 }

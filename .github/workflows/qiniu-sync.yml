@@ -1,0 +1,59 @@
+name: 七牛素材同步测试
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_path:
+        description: 仓库内待上传文件
+        required: true
+        default: cloud-assets/test/qiniu-probe.txt
+      object_key:
+        description: 七牛对象路径
+        required: true
+        default: ene/test/qiniu-probe.txt
+  push:
+    branches:
+      - "0.0.03开发"
+    paths:
+      - ".github/workflows/qiniu-sync.yml"
+      - "scripts/qiniu-upload.mjs"
+      - "cloud-assets/test/qiniu-probe.txt"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: qiniu-sync-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  upload-and-verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      QINIU_ACCESS_KEY: ${{ secrets.QINIU_ACCESS_KEY }}
+      QINIU_SECRET_KEY: ${{ secrets.QINIU_SECRET_KEY }}
+      QINIU_BUCKET: ${{ vars.QINIU_BUCKET }}
+      QINIU_REGION: ${{ vars.QINIU_REGION }}
+      QINIU_DOMAIN: ${{ vars.QINIU_DOMAIN }}
+      QINIU_SOURCE_PATH: ${{ inputs.source_path || 'cloud-assets/test/qiniu-probe.txt' }}
+      QINIU_OBJECT_KEY: ${{ inputs.object_key || 'ene/test/qiniu-probe.txt' }}
+
+    steps:
+      - name: 检出开发分支
+        uses: actions/checkout@v4
+
+      - name: 检查七牛配置
+        shell: bash
+        run: |
+          test -n "$QINIU_ACCESS_KEY"
+          test -n "$QINIU_SECRET_KEY"
+          test -n "$QINIU_BUCKET"
+          test -n "$QINIU_REGION"
+          test -n "$QINIU_DOMAIN"
+
+      - name: 准备七牛 SDK
+        run: npm install --no-save --ignore-scripts qiniu@7.14.0
+
+      - name: 上传并回读校验
+        run: node scripts/qiniu-upload.mjs

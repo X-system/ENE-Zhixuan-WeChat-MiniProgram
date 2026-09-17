@@ -1,3 +1,9 @@
+# 当前交接 · 2026-09-17 七牛接入
+
+用户已在 GitHub 配置七牛 Secrets（AK/SK）和 Variables：空间 ene-wxapp、区域 z2、测试域名 tlhofy6m6.hn-bkt.clouddn.com。开发分支加入七牛私有空间探针工作流：上传小型测试文件、远端 stat、10分钟私有签名下载、SHA-256 回读校验。密钥和签名URL不写入仓库或日志。当前提交将触发 Actions，结果尚待远端运行验证；小程序 AppID 和 miniprogram-ci 暂未接入。
+
+详细规则见 project-memory/QINIU.md。
+
 # 当前交接 · 2026-09-15
 
 2026-09-15 微信开发者工具预览报错80051：工具报告source size 2427KB，超过主包2MB。开发树清理6个已无引用的历史图片（旧应用图标、旧Hero、旧Logo版本、3张已被公司EA/MA图替换的通用设备图）及3套实际为Noto Sans CJK的内置字体；字体改用iOS苹方/Windows雅黑/平台无衬线回退，字号与布局不变。兼容图库回退改指向现有公司EA图。另把根维护文档加入packOptions排除项。

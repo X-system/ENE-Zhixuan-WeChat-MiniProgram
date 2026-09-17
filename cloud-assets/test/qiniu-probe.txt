@@ -1,0 +1,3 @@
+ENE Qiniu private bucket integration probe
+project=ENE-Zhixuan-WeChat-MiniProgram
+purpose=upload-stat-signed-download-sha256

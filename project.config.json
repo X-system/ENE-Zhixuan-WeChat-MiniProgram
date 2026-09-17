@@ -38,6 +38,18 @@
       {
         "type": "file",
         "value": "VERSION_METADATA.md"
+      },
+      {
+        "type": "folder",
+        "value": ".github"
+      },
+      {
+        "type": "folder",
+        "value": "scripts"
+      },
+      {
+        "type": "folder",
+        "value": "cloud-assets"
       }
     ]
   }
