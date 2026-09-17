@@ -87,9 +87,14 @@ if (Number(stat.fsize) !== bytes.length) {
   throw new Error(`远端大小不一致：本地 ${bytes.length}，远端 ${stat.fsize}`);
 }
 
-const domain = /^https?:\/\//.test(process.env.QINIU_DOMAIN)
+const hasScheme = /^https?:\/\//.test(process.env.QINIU_DOMAIN);
+const isTemporaryQiniuDomain = /\.clouddn\.com$/i.test(process.env.QINIU_DOMAIN);
+const domain = hasScheme
   ? process.env.QINIU_DOMAIN
-  : `https://${process.env.QINIU_DOMAIN}`;
+  : `${isTemporaryQiniuDomain ? "http" : "https"}://${process.env.QINIU_DOMAIN}`;
+if (domain.startsWith("http://") && !isTemporaryQiniuDomain) {
+  throw new Error("正式资源域名必须使用 HTTPS");
+}
 const deadline = Math.floor(Date.now() / 1000) + 600;
 const privateUrl = bucketManager.privateDownloadUrl(domain, objectKey, deadline);
 const response = await fetch(privateUrl);
@@ -105,4 +110,4 @@ if (downloadedSha256 !== sha256) {
   throw new Error("私有链接回读内容与上传文件不一致");
 }
 
-console.log(`Qiniu verification passed: key=${objectKey}, bytes=${bytes.length}, sha256=${sha256}`);
+console.log(`Qiniu verification passed: key=${objectKey}, bytes=${bytes.length}, sha256=${sha256}, transport=${domain.startsWith("https://") ? "https" : "http-test-only"}`);
