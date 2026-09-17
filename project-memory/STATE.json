@@ -9,10 +9,10 @@
   "bootstrap_branch": "dev/V0.0.03",
   "checkpoint_policy": "本技能执行期间新增普通项目素材与确认决策及时归档，结束时核验远端；失败如实标待同步；非后台监控",
   "code_baseline_commit": "090581f2d2c412adc45e8b955ec81e0aeba0afa0",
-  "implementation_status": "qiniu_actions_probe_added_awaiting_workflow_result",
+  "implementation_status": "qiniu_actions_upload_stat_signed_download_sha256_passed",
   "main_baseline_commit": "b2459db55ea8a5d18fb99cf15a853b387a1086f9",
-  "next_action": "检查GitHub Actions的七牛探针运行结果；成功后建立运行素材清单和小程序统一资源解析器",
-  "phase": "qiniu_private_bucket_integration_testing",
+  "next_action": "建立正式运行素材清单与统一资源解析器；取得自定义HTTPS域名后再接入小程序运行时",
+  "phase": "qiniu_private_bucket_probe_verified",
   "platform_validation": "wechat_devtools_and_real_devices_not_verified",
   "product_version": "V0.0.03",
   "project": "ENE智选微信小程序",
@@ -163,7 +163,13 @@
     "workflow": ".github/workflows/qiniu-sync.yml",
     "probe_source": "cloud-assets/test/qiniu-probe.txt",
     "probe_object_key": "ene/test/qiniu-probe.txt",
-    "status": "workflow_pending",
-    "rule_doc": "project-memory/QINIU.md"
+    "status": "verified",
+    "rule_doc": "project-memory/QINIU.md",
+    "verified_run_id": 35213193001,
+    "verified_commit": "9aa9bd60343a28c9ca20f8149da9c42c5bda8697",
+    "probe_bytes": 125,
+    "probe_sha256": "dc8e5b4b51408c3ff37f5173315733ea5a975af6318bbbdeacbf86d4c57d7c89",
+    "transport": "http-test-only",
+    "https_runtime_status": "blocked_until_custom_https_domain"
   }
 }

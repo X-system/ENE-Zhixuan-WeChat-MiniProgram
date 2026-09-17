@@ -1,6 +1,6 @@
 # 当前交接 · 2026-09-17 七牛接入
 
-用户已在 GitHub 配置七牛 Secrets（AK/SK）和 Variables：空间 ene-wxapp、区域 z2、测试域名 tlhofy6m6.hn-bkt.clouddn.com。开发分支加入七牛私有空间探针工作流：上传小型测试文件、远端 stat、10分钟私有签名下载、SHA-256 回读校验。密钥和签名URL不写入仓库或日志。当前提交将触发 Actions，结果尚待远端运行验证；小程序 AppID 和 miniprogram-ci 暂未接入。
+用户已在 GitHub 配置七牛 Secrets（AK/SK）和 Variables：空间 ene-wxapp、区域 z2、测试域名 tlhofy6m6.hn-bkt.clouddn.com。七牛私有空间探针已于 Actions 运行 35213193001 全部通过：上传、远端 stat、10分钟私有签名下载、125字节回读及 SHA-256 dc8e5b4b51408c3ff37f5173315733ea5a975af6318bbbdeacbf86d4c57d7c89 一致。临时域名仅以 HTTP 验证非敏感探针；正式小程序仍需自定义 HTTPS 域名。密钥和签名URL不写入仓库或日志；小程序 AppID 和 miniprogram-ci 暂未接入。
 
 详细规则见 project-memory/QINIU.md。
 
