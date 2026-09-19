@@ -86,7 +86,7 @@ jobs:
       - name: 安装微信 CI
         shell: bash
         run: |
-          npm install --no-save --ignore-scripts miniprogram-ci@latest
+          npm install --no-save --ignore-scripts miniprogram-ci@2.1.31
           npm list miniprogram-ci --depth=0
 
       - name: 生成预览或上传代码
