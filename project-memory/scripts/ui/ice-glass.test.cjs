@@ -24,10 +24,18 @@ for (const [name, markup] of Object.entries(pageWxml)) {
 const pageJs = Object.fromEntries(['home', 'products', 'cart', 'settings'].map(name => [name, read(`pages/${name}/index.js`)]))
 
 function ruleBody(css, selector) {
-  const match = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].find(entry =>
+  const clean = css.replace(/\/\*[\s\S]*?\*\//g, '')
+  const match = [...clean.matchAll(/([^{}]+)\{([^{}]*)\}/g)].find(entry =>
     entry[1].split(',').map(value => value.trim()).includes(selector))
   assert.ok(match, `missing rule: ${selector}`)
   return match[2]
+}
+
+function ruleBodies(css, selector) {
+  const clean = css.replace(/\/\*[\s\S]*?\*\//g, '')
+  return [...clean.matchAll(/([^{}]+)\{([^{}]*)\}/g)]
+    .filter(entry => entry[1].split(',').map(value => value.trim()).includes(selector))
+    .map(entry => entry[2]).join(';')
 }
 
 function viewNodesWithClass(wxml, className) {
@@ -156,5 +164,41 @@ assert.match(ruleBody(appWxss, '.glass'), /background:/,
   'the shared non-blur glass fallback still needs an opaque-enough painted surface')
 assert.match(ruleBody(appWxss, '.glass'), /border:/,
   'the shared non-blur glass fallback still needs an edge treatment')
+
+// The larger dock must reserve enough space on every page and the active lens
+// must be remounted on actual tab changes so its one-shot settle animation runs.
+assert.match(ruleBody(appWxss, '.nav'), /height:150rpx/)
+assert.match(ruleBody(appWxss, '.safe'), /218rpx/)
+assert.match(ruleBody(pageWxss.home, '.pane-inner'), /218rpx/)
+assert.match(ruleBodies(pageWxss.cart, '.cart-action'), /192rpx/)
+assert.match(ruleBodies(pageWxss.configure, '.config-body'), /202rpx/)
+for (const name of ['home', 'products', 'cart']) {
+  assert.ok(pageWxml[name].includes('class="liquid-lens"'), `${name} navigation needs a separate liquid lens`)
+}
+assert.ok(pageWxml.home.includes('wx:for="{{[activeTab]}}"'))
+assert.ok(pageWxml.products.includes('wx:for="{{[navIndex]}}"'))
+assert.ok(pageWxml.cart.includes('wx:for="{{[navIndex]}}"'))
+assert.match(glassWxss, /@keyframes liquidSettle/)
+assert.match(ruleBody(glassWxss, '.ice-theme.perf-standard .liquid-lens'), /animation:liquidSettle \.58s/)
+assert.ok(!/animation[^;}]*infinite/.test(glassWxss), 'glass motion must remain bounded, never perpetual')
+
+// Representative foreground/background pairs remain readable on the brighter
+// ice-blue surfaces. This is a source-level palette guard, not a renderer claim.
+function contrast(foreground, background) {
+  const channel = value => {
+    value /= 255
+    return value <= .04045 ? value / 12.92 : ((value + .055) / 1.055) ** 2.4
+  }
+  const rgb = hex => [1, 3, 5].map(index => parseInt(hex.slice(index, index + 2), 16))
+  const luminance = hex => {
+    const [r, g, b] = rgb(hex).map(channel)
+    return .2126 * r + .7152 * g + .0722 * b
+  }
+  const [high, low] = [luminance(foreground), luminance(background)].sort((a, b) => b - a)
+  return (high + .05) / (low + .05)
+}
+assert.ok(contrast('#142c40', '#e6f1fa') >= 4.5)
+assert.ok(contrast('#334f65', '#f8fbfe') >= 4.5)
+assert.ok(contrast('#12384f', '#a0dbfc') >= 4.5)
 
 console.log('PASS ice-glass tiering, native press feedback, blur budget and navigation contracts; no renderer or frame-rate claim')

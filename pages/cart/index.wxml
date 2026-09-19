@@ -53,7 +53,7 @@
   </view>
 
   <view class="glass nav nav-{{navIndex}}">
-    <view class="nav-indicator"></view>
+    <view class="nav-indicator"><block wx:for="{{[navIndex]}}" wx:for-item="lensKey" wx:key="*this"><view class="liquid-lens"></view></block></view>
     <view class="navitem {{navIndex===0?'active':''}} glass-press" hover-class="glass-pressed" hover-stay-time="80" bindtap="home"><view class="navicon"><image src="/assets/icons/home.png"/></view><view>首页</view></view>
     <view class="navitem {{navIndex===1?'active':''}} glass-press" hover-class="glass-pressed" hover-stay-time="80" bindtap="products"><view class="navicon"><image src="/assets/icons/machines.png"/></view><view>选品</view></view>
     <view class="navitem {{navIndex===2?'active':''}}"><view class="navicon"><image src="/assets/icons/cart.png"/></view><view>购物车</view></view>

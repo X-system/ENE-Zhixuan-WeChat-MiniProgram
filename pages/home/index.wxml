@@ -82,7 +82,7 @@
       </view>
     </scroll-view>
   </view>
-  <view class="glass nav nav-{{activeTab}} {{navDense?'nav-contrast':''}}"><view class="nav-indicator"></view>
+  <view class="glass nav nav-{{activeTab}} {{navDense?'nav-contrast':''}}"><view class="nav-indicator"><block wx:for="{{[activeTab]}}" wx:for-item="lensKey" wx:key="*this"><view class="liquid-lens"></view></block></view>
 <view class="navitem {{activeTab===0?'active':''}} glass-press" hover-class="glass-pressed" hover-stay-time="80" data-index="0" bindtap="navTap"><view class="navicon"><image src="/assets/icons/home.png"/></view><view>首页</view></view>
 <view class="navitem {{activeTab===1?'active':''}} glass-press" hover-class="glass-pressed" hover-stay-time="80" data-index="1" bindtap="navTap"><view class="navicon"><image src="/assets/icons/machines.png"/></view><view>选品</view></view>
 <view class="navitem {{activeTab===2?'active':''}} glass-press" hover-class="glass-pressed" hover-stay-time="80" data-index="2" bindtap="navTap"><view class="navicon"><image src="/assets/icons/cart.png"/></view><view>购物车</view></view>
