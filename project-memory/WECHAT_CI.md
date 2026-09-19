@@ -17,12 +17,12 @@ Repository Actions Variables：
 
 文件：`.github/workflows/wechat-ci.yml`
 
-- 推送运行代码到 `0.0.03开发` 时自动执行 `preview`。
+- 推送运行代码到 `KF` 时自动执行 `preview`。
 - 自动安装已验证的固定版本 `miniprogram-ci@2.1.31`（Node.js 22）。
 - 自动编译并生成预览二维码。
 - 二维码作为 GitHub Actions Artifact 保存，单个产物最长保留7天；每次新预览成功后自动删除旧二维码，只保留最新一个。
 - `upload` 只允许从 Actions 手动触发，并且必须填写版本号；不会自动提交审核或发布。完整人工闸门见 `project-memory/RELEASE.md`。
-- `0.0.03-定稿` 与 `main` 不触发，也不会被自动修改。
+- 纯版本号快照分支（如 `0.0.03`、`0.0.04`）与 `main` 不触发，也不会被自动修改。
 
 ## 微信平台前置条件
 
