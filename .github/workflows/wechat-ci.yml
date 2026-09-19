@@ -37,6 +37,7 @@ on:
 
 permissions:
   contents: read
+  actions: write
 
 concurrency:
   group: wechat-ci-${{ github.ref }}
@@ -103,6 +104,21 @@ jobs:
           path: ${{ runner.temp }}/wechat-ci-output/preview.png
           if-no-files-found: error
           retention-days: 7
+
+      - name: 只保留最新预览二维码
+        if: ${{ success() && env.WECHAT_CI_MODE == 'preview' }}
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          current_name="ENE微信预览二维码-${{ github.run_number }}"
+          gh api --paginate "repos/${{ github.repository }}/actions/artifacts?per_page=100" \
+            | jq -r --arg current "$current_name" \
+              '.artifacts[] | select(.name | startswith("ENE微信预览二维码-")) | select(.name != $current) | .id' \
+            | while read -r artifact_id; do
+                test -n "$artifact_id" || continue
+                gh api --method DELETE "repos/${{ github.repository }}/actions/artifacts/$artifact_id"
+              done
 
       - name: 清理临时私钥
         if: always()
