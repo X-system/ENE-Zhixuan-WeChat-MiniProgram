@@ -5,7 +5,7 @@
 ## 入口与范围
 
 - 先读 [项目入口](project-memory/START.md)、[当前状态](project-memory/STATE.json)、[交接](project-memory/HANDOFF.md)。
-- 再读 [设计与验收](project-memory/DESIGN.md)、[功能结构](project-memory/FUNCTION_MAP.md)、[保存规则](project-memory/STORAGE.md)；涉及云素材时同时读取 [七牛流程](project-memory/QINIU.md)；涉及自动构建、预览二维码或上传版本时读取 [微信CI流程](project-memory/WECHAT_CI.md)。素材先读索引，按本次任务读取相关原图/数据，不把全库塞进上下文。
+- 再读 [设计与验收](project-memory/DESIGN.md)、[功能结构](project-memory/FUNCTION_MAP.md)、[保存规则](project-memory/STORAGE.md)；涉及云素材时同时读取 [七牛流程](project-memory/QINIU.md)；涉及自动构建、预览二维码或上传版本时读取 [微信CI流程](project-memory/WECHAT_CI.md) 与 [版本发布流程](project-memory/RELEASE.md)。素材先读索引，按本次任务读取相关原图/数据，不把全库塞进上下文。
 - 仓库仅保存小程序及相关接管资料；不混入 Android/Flutter 源码或 APK。安卓 V1.1.12 仅作另仓只读参照。
 - 固定接管入口分支为 dev/V0.0.03；实际工作分支读取该入口的 STATE.json.working_branch（初始为 dev/V0.0.03）。切换产品开发版本时同步更新入口指针，不能让技能永远读旧代码。main 保留 V0.0.02，未经用户验收及明确授权不合并。旧条款“main 最新可继续开发版本”不是自动合并许可。
 - 版本使用大写 V；普通可验收功能版本递增末位，前两段仅按用户明确要求更改。文档整理不擅自升产品版本。
@@ -33,5 +33,6 @@
 - 密码、AppSecret、私钥、真实客户/员工/订单资料不得自动进 GitHub；先说明并选择合适的受控保存方式。
 - 仅提交本任务授权范围内的变化。新素材归档授权不等于可以更改业务、发布站点、开通付费云服务或覆盖分支。
 - 收尾更新 STATE/HANDOFF、涉及的设计决定/索引，以及 PROJECT_STATE/VERSION_HISTORY；无实际变化不制造空提交。
+- 每次完成会影响小程序运行结果的代码或运行素材修改后，必须等待对应微信CI完成；成功后主动下载最新预览Artifact并在同一回复直接显示二维码，不等用户再次索取。CI失败则报告真实错误，不得回传旧二维码冒充本次结果。纯讨论或仅项目档案更新不重复预览。
 - 以当前远程树为基底原子提交，通过非强制更新分支发布；回读远程确认提交与文件。失败记录未保存项目和具体下一步，不冒充成功。
 - 不能将永久定位建立在 scratch 绝对路径、聊天“图2”、临时签名URL或本地对话记录上。
