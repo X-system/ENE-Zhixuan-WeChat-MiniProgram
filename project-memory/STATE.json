@@ -8,10 +8,10 @@
   ],
   "bootstrap_branch": "dev/V0.0.03",
   "checkpoint_policy": "本技能执行期间新增普通项目素材与确认决策及时归档，结束时核验远端；失败如实标待同步；非后台监控",
-  "code_baseline_commit": "9f1168a44fa0f1c6b7317a8ccfd36ebc3bfe35e5",
-  "implementation_status": "preview13_readability_nav_height_liquid_feedback_fixed_locally_awaiting_ci",
+  "code_baseline_commit": "ea8d45d43c64a6e56f81faa6ec23dc9ba53b3c52",
+  "implementation_status": "preview14_readability_nav_height_liquid_feedback_ci_success_waiting_user_visual_review",
   "main_baseline_commit": "b2459db55ea8a5d18fb99cf15a853b387a1086f9",
-  "next_action": "将文字加深、150rpx导航与单次液态镜片回弹推送KF，等待本次微信CI成功并主动回传替换后的二维码；0.0.03不动。",
+  "next_action": "用户扫码预览14检查文字可读性、150rpx导航及液态镜片回弹；继续按反馈只改KF，0.0.03不动。",
   "phase": "v0.0.04_development",
   "platform_validation": "wechat_devtools_and_real_devices_not_verified",
   "product_version": "V0.0.04-dev",
@@ -187,9 +187,9 @@
     "miniprogram_ci_version": "2.1.31",
     "verified_run_id": 35434419366,
     "verified_commit": "9f1168a44fa0f1c6b7317a8ccfd36ebc3bfe35e5",
-    "verified_artifact_id": 10581672933,
-    "verified_artifact_name": "ENE微信预览二维码-13",
-    "verified_at": "2026-09-19T09:21:37Z",
+    "verified_artifact_id": 10583622684,
+    "verified_artifact_name": "ENE微信预览二维码-14",
+    "verified_at": "2026-09-19T11:54:44Z",
     "artifact_policy": "keep_latest_preview_only_max_7_days",
     "chat_delivery": "automatic_after_runtime_change_same_work_turn; also_on_request",
     "runner_temp_cleanup": "verified",
@@ -198,10 +198,10 @@
     "audit_and_release": "manual_explicit_user_authorization_required",
     "compile_settings_source": "project.config.json",
     "minify": false,
-    "upload_zip_bytes": 1781525,
+    "upload_zip_bytes": 1782430,
     "preflight": "all_10_UI_tests_passed",
     "latest_qr_library_file_id": "libfile_73a7607277108191b8aea013d23248ee",
-    "latest_qr_library_version": 1,
+    "latest_qr_library_version": 2,
     "latest_qr_file_name": "ENE-latest-preview.png"
   },
   "branch_model": "permanent_KF_with_version_snapshots",
@@ -322,5 +322,23 @@
     "ui_test_files_passed": 10,
     "preview_run_id": 35434419366,
     "preview_artifact_id": 10581672933
+  },
+  "visual_feedback_revision": {
+    "date": "2026-09-19",
+    "source_preview": 13,
+    "feedback": [
+      "文字偏淡看不清",
+      "底部导航过细",
+      "液态玻璃感不足，仍像只改颜色"
+    ],
+    "runtime_commit": "ea8d45d43c64a6e56f81faa6ec23dc9ba53b3c52",
+    "changes": "deep_text_palette; nav_114_to_150rpx; larger_icons_and_labels; separate_remounted_liquid_lens; bounded_asymmetric_settle_and_glint; thicker_optical_edges; page_bottom_clearance",
+    "performance": "standard_one_fixed_12px_blur_and_transform_only_bounded_motion; lite_no_blur_shorter_motion; no_infinite_animation",
+    "ui_test_files_passed": 10,
+    "preview_run_id": 35441340638,
+    "preview_artifact_id": 10583622684,
+    "upload_zip_bytes": 1782430,
+    "latest_qr_library_version": 2,
+    "status": "ci_success_waiting_user_visual_review"
   }
 }
