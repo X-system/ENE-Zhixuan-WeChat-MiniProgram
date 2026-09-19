@@ -61,7 +61,7 @@ jobs:
       - name: 设置 Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
 
       - name: 检查微信 CI 配置
         shell: bash
@@ -86,12 +86,8 @@ jobs:
       - name: 安装微信 CI
         shell: bash
         run: |
-          npm install --no-save --ignore-scripts miniprogram-ci@2.1.14 less@3.9.0
-          # miniprogram-ci 2.1.14 会安装不兼容的嵌套 Less，替换为其代码实际引用的 3.9.0。
-          rm -rf node_modules/miniprogram-ci/node_modules/less
-          mkdir -p node_modules/miniprogram-ci/node_modules
-          cp -R node_modules/less node_modules/miniprogram-ci/node_modules/less
-          test -f node_modules/miniprogram-ci/node_modules/less/lib/less/index.js
+          npm install --no-save --ignore-scripts miniprogram-ci@latest
+          npm list miniprogram-ci --depth=0
 
       - name: 生成预览或上传代码
         env:
