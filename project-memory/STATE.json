@@ -8,10 +8,10 @@
   ],
   "bootstrap_branch": "dev/V0.0.03",
   "checkpoint_policy": "本技能执行期间新增普通项目素材与确认决策及时归档，结束时核验远端；失败如实标待同步；非后台监控",
-  "code_baseline_commit": "f214f1e8182c2b7a26d30ef04dab9b9021902f99",
-  "implementation_status": "ice_blue_sample_static_and_behavior_checks_passed_ci_pending",
+  "code_baseline_commit": "d3a4a4bf71ffc62770c23f52e71227602904900c",
+  "implementation_status": "ice_blue_sample_ci_preview_success_waiting_user_visual_review",
   "main_baseline_commit": "b2459db55ea8a5d18fb99cf15a853b387a1086f9",
-  "next_action": "先完成静态/交互回归，再推送KF等待对应微信CI并回传二维码；用户验收样板后再扩展configure/settings等",
+  "next_action": "请用户扫码12验收首页/底栏/机型列表冰蓝方向；若认可再按同一规范扩展选配/设置，继续KF，不动0.0.03",
   "phase": "v0.0.04_development",
   "platform_validation": "wechat_devtools_and_real_devices_not_verified",
   "product_version": "V0.0.04-dev",
@@ -185,11 +185,11 @@
     "security": "private_key_temp_file_only_cleanup_verified",
     "node_version": "22",
     "miniprogram_ci_version": "2.1.31",
-    "verified_run_id": 35422661100,
-    "verified_commit": "b191ac8210235a0fdf8b765c57d27642fdcfa837",
-    "verified_artifact_id": 10579581713,
-    "verified_artifact_name": "ENE微信预览二维码-10",
-    "verified_at": "2026-09-19T06:37:31Z",
+    "verified_run_id": 35433033322,
+    "verified_commit": "d3a4a4bf71ffc62770c23f52e71227602904900c",
+    "verified_artifact_id": 10582290333,
+    "verified_artifact_name": "ENE微信预览二维码-12",
+    "verified_at": "2026-09-19T08:50:24Z",
     "artifact_policy": "keep_latest_preview_only_max_7_days",
     "chat_delivery": "automatic_after_runtime_change_same_work_turn; also_on_request",
     "runner_temp_cleanup": "verified",
@@ -198,8 +198,8 @@
     "audit_and_release": "manual_explicit_user_authorization_required",
     "compile_settings_source": "project.config.json",
     "minify": false,
-    "upload_zip_bytes": 1774916,
-    "preflight": "arrows_catalog_runtime_contract_passed"
+    "upload_zip_bytes": 1778808,
+    "preflight": "arrows_catalog_and_ice_glass_contracts_passed"
   },
   "branch_model": "permanent_KF_with_version_snapshots",
   "version_snapshot_policy": "日常仅写KF；用户明确确认并要求保存时建立或推进0.0.03、0.0.04等纯版本号快照；main仅在正式发布授权后推进",
@@ -288,6 +288,8 @@
     "render_validation": "blocked_browser_download_domain_not_allowed",
     "refraction": "simulated_highlight_not_real_optical_refraction",
     "tests": "8_UI_scripts_and_5_negative_tests_and_full_local_manifest_passed",
-    "reference_recovery": "FB-011–013 original bytes restored from historical commit 090581f; original Git blob hashes verified"
+    "reference_recovery": "FB-011–013 original bytes restored from historical commit 090581f; original Git blob hashes verified",
+    "preview_run_id": 35433033322,
+    "preview_artifact_id": 10582290333
   }
 }
