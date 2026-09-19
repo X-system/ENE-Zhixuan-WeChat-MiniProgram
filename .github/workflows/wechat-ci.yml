@@ -64,6 +64,9 @@ jobs:
         with:
           node-version: "22"
 
+      - name: 检查关键界面运行文件
+        run: node project-memory/scripts/ui/arrows-catalog.test.cjs
+
       - name: 检查微信 CI 配置
         shell: bash
         run: |
