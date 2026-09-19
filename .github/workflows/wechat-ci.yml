@@ -33,6 +33,7 @@ on:
       - "components/**"
       - "pages/**"
       - "utils/**"
+      - "styles/**"
       - "assets/**"
 
 permissions:
@@ -66,6 +67,9 @@ jobs:
 
       - name: 检查关键界面运行文件
         run: node project-memory/scripts/ui/arrows-catalog.test.cjs
+
+      - name: 检查冰蓝样板交互与性能约束
+        run: node project-memory/scripts/ui/ice-glass.test.cjs
 
       - name: 检查微信 CI 配置
         shell: bash

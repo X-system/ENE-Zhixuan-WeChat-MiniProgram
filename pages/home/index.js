@@ -1,11 +1,13 @@
 const { machines } = require('../../utils/data')
 const { tap } = require('../../utils/haptic')
 const { getLayout } = require('../../utils/layout')
+const { getGlassTier } = require('../../utils/glass')
 
 const SERIES = { EA: { image: '/assets/images/company-ea-overview.jpg', count: '5 款机型' }, MA: { image: '/assets/images/company-ma-overview.jpg', count: '11 款机型' } }
 
 Page({
   data: {
+    glassTier: 'lite',
     layout: getApp().globalData.layout,
     activeTab: 0,
     previousTab: 0,
@@ -38,7 +40,7 @@ Page({
       ;[pool[i], pool[j]] = [pool[j], pool[i]]
     }
     const tab = Math.max(0, Math.min(3, Number(query.tab) || 0))
-    this.setData({ featured: pool.slice(0, 3), activeTab: tab, previousTab: tab })
+    this.setData({ featured: pool.slice(0, 3), activeTab: tab, previousTab: tab, glassTier: getGlassTier(wx) })
   },
 
   onShow() {

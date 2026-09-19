@@ -4,6 +4,7 @@ const vm = require('node:vm')
 const path = require('node:path')
 const root = path.resolve(__dirname, '../../..')
 const machines = require(root + '/utils/data.js').machines
+const glass = require(root + '/utils/glass.js')
 const source = fs.readFileSync(root + '/pages/products/index.js', 'utf8')
 function setup(query = {}) {
   let definition, timerId = 0
@@ -12,7 +13,7 @@ function setup(query = {}) {
   const layout = { headerTop: 52, contentTop: 100 }
   const wx = { navigateTo: args => routes.push(args), navigateBack: args => routes.push(args), reLaunch: args => routes.push(args), showToast: args => messages.push(args), pageScrollTo() {} }
   vm.runInNewContext(source, {
-    require: name => name.endsWith('/data') ? { machines } : name.endsWith('/layout') ? { getLayout: () => layout } : { tap() {} },
+    require: name => name.endsWith('/data') ? { machines } : name.endsWith('/layout') ? { getLayout: () => layout } : name.endsWith('/glass') ? glass : { tap() {} },
     Page: obj => { definition = obj }, getApp: () => app, wx,
     setTimeout: fn => { timers.set(++timerId, fn); return timerId }, clearTimeout: id => timers.delete(id)
   })

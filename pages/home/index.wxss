@@ -1,5 +1,6 @@
 @import "./motion.wxss";
 @import "../../styles/catalog.wxss";
+@import "../../styles/ice-glass.wxss";
 
 .shell{height:100vh;overflow:hidden}
 .shell-header{z-index:60}
@@ -25,7 +26,7 @@
 .hero-tag{position:absolute;right:0;top:-4rpx;padding:11rpx 18rpx;border:1rpx solid rgba(255,255,255,.15);background:rgba(0,0,0,.35);border-radius:99rpx;font-size:20rpx;letter-spacing:2rpx}
 .hero .display-title{margin-top:34rpx;font-size:67rpx;line-height:1.02;text-shadow:0 7rpx 25rpx rgba(0,0,0,.48)}
 .hero-desc{margin-top:22rpx;color:#d0dedb;font-size:24rpx;line-height:1.55;max-width:540rpx;text-shadow:0 3rpx 12rpx rgba(0,0,0,.65)}
-.hero-link{display:inline-flex;align-items:center;margin-top:22rpx;padding:13rpx 18rpx;border-radius:17rpx;background:rgba(3,18,15,.48);border:1rpx solid rgba(255,255,255,.18);font-size:22rpx;color:#effffc;backdrop-filter:blur(14px)}.hero-link image{margin-left:13rpx;width:24rpx;height:24rpx}
+.hero-link{display:inline-flex;align-items:center;margin-top:22rpx;padding:13rpx 18rpx;border-radius:17rpx;background:rgba(3,18,15,.48);border:1rpx solid rgba(255,255,255,.18);font-size:22rpx;color:#effffc}.hero-link image{margin-left:13rpx;width:24rpx;height:24rpx}
 .metrics{position:absolute;z-index:5;left:36rpx;right:36rpx;bottom:33rpx;height:149rpx;padding:0 25rpx;border:1rpx solid rgba(255,255,255,.11);background:rgba(11,25,23,.86);border-radius:36rpx;display:flex;align-items:center}
 .metrics>view{flex:1;min-width:0;padding:0 13rpx;border-right:1rpx solid rgba(255,255,255,.1)}
 .metrics>view:first-child{padding-left:0}
@@ -132,3 +133,33 @@ to{opacity:1;transform:scale(1)}
 /* PNG alpha bounds (20,12)-(114,80), optical centre (67,46)/128. */
 .series-arrow{overflow:hidden}
 .series-arrow .series-arrow-icon{position:absolute;left:50%;top:50%;right:auto;bottom:auto;width:35rpx;height:35rpx;margin:0;display:block;transform:translate(-52.34375%,-35.9375%)}
+
+/* V0.0.04 ice-blue treatment: page-local only, keeping the existing geometry and motion. */
+.ice-theme.shell.ambient{background:linear-gradient(155deg,#fafdff 0%,#edf8fc 42%,#e2f2f8 100%);color:#17354a}
+.ice-theme.shell.ambient:before{content:"";position:fixed;top:8%;right:-28%;width:104vw;height:80vw;border-radius:50%;background:radial-gradient(circle,rgba(95,211,239,.19),rgba(95,211,239,0) 67%);pointer-events:none}
+
+.ice-theme .hero{height:960rpx;border-color:rgba(129,211,232,.6);background:linear-gradient(160deg,#f9feff 0%,#e4f5fa 100%);box-shadow:0 30rpx 75rpx rgba(40,112,142,.2)}
+.ice-theme .hero-bg{inset:auto;left:20rpx;right:20rpx;top:400rpx;width:auto;height:365rpx;border-radius:36rpx;background:linear-gradient(145deg,#fff,#e5f6fb);border:1rpx solid rgba(157,219,236,.52);box-shadow:inset 0 1rpx rgba(255,255,255,.98),0 14rpx 28rpx rgba(52,137,168,.08);object-position:center}
+.ice-theme .hero-grid{background-image:linear-gradient(rgba(26,118,151,.055) 1rpx,transparent 1rpx),linear-gradient(90deg,rgba(26,118,151,.055) 1rpx,transparent 1rpx)}
+.ice-theme .hero-shade{background:linear-gradient(180deg,rgba(251,254,255,.78),rgba(247,253,255,.1) 43%,rgba(221,244,251,.15) 100%),linear-gradient(90deg,rgba(250,254,255,.62),transparent 72%)}
+.ice-theme .hero-copy{top:40rpx}.ice-theme .hero-series{padding-right:145rpx;min-height:30rpx;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;line-height:1.4}.ice-theme .hero-series,.ice-theme .machine-code{color:#087eaa}.ice-theme .hero-tag{right:0;top:0;border-color:rgba(64,158,193,.34);background:rgba(255,255,255,.68);color:#21617f;box-shadow:inset 0 1rpx rgba(255,255,255,.9)}
+.ice-theme .hero .display-title{margin-top:26rpx;color:#16364a;text-shadow:0 5rpx 18rpx rgba(255,255,255,.78)}
+.ice-theme .hero-desc{margin-top:15rpx;color:#426579;text-shadow:none}.ice-theme .hero-link{margin-top:16rpx;border-color:rgba(82,176,207,.4);background:rgba(255,255,255,.64);color:#176282;box-shadow:inset 0 1rpx rgba(255,255,255,.95)}
+.ice-theme .metrics{border-color:rgba(173,227,240,.62);background:rgba(244,253,255,.78);box-shadow:inset 0 1rpx rgba(255,255,255,.95)}
+.ice-theme .metrics>view{border-right-color:rgba(76,149,178,.17)}.ice-theme .metrics>view>text,.ice-theme .metrics .metric-unit{color:#648496}.ice-theme .metrics .metric-value{color:#1c465d}
+
+.ice-theme .section-index,.ice-theme .eyebrow{color:#158db6}.ice-theme .section-title,.ice-theme .page-title{color:#17354a}.ice-theme .section-trailing,.ice-theme .page-desc{color:#6f8d9e}
+.ice-theme .series-card{border-color:rgba(154,218,235,.7);background:linear-gradient(145deg,rgba(255,255,255,.9),rgba(218,244,251,.92));box-shadow:0 21rpx 48rpx rgba(54,126,152,.14)}
+.ice-theme .watermark{color:rgba(23,146,187,.09)}.ice-theme .series-arrow{border:1rpx solid rgba(112,196,222,.3);background:rgba(255,255,255,.72);box-shadow:inset 0 1rpx rgba(255,255,255,.95)}
+.ice-theme .series-label{background:rgba(49,190,219,.12);color:#087eaa}.ice-theme .series-name{color:#17354a}.ice-theme .series-count{color:#7091a2}.ice-theme .capabilities{border:1rpx solid rgba(156,216,233,.64);background:rgba(255,255,255,.68);box-shadow:0 18rpx 40rpx rgba(50,123,151,.1)}
+.ice-theme .capabilities strong{color:#21475d}.ice-theme .capabilities small{color:#7897a8}
+
+.ice-theme .machine-card,.ice-theme .product-card{border:1rpx solid rgba(154,218,235,.68);background:linear-gradient(128deg,rgba(255,255,255,.92),rgba(233,248,252,.9));box-shadow:0 20rpx 46rpx rgba(50,123,151,.12)}
+.ice-theme .machine-name,.ice-theme .product-name{color:#18394e}.ice-theme .machine-subtitle,.ice-theme .machine-spec,.ice-theme .product-sub,.ice-theme .product-force,.ice-theme .product-space{color:#66889a}.ice-theme .machine-link,.ice-theme .product-cta{color:#087eaa}.ice-theme .product-force-value{color:#214d65}.ice-theme .product-image{border:1rpx solid rgba(143,211,231,.48);background:linear-gradient(145deg,#faffff,#d6f1f8);box-shadow:inset 0 1rpx rgba(255,255,255,.95)}
+
+.ice-theme .filters{border-color:rgba(148,213,231,.55);background:rgba(255,255,255,.62);box-shadow:inset 0 1rpx rgba(255,255,255,.92)}
+.ice-theme .filter-indicator{border-color:rgba(43,177,208,.36);background:linear-gradient(135deg,rgba(67,202,229,.24),rgba(182,239,249,.42))}.ice-theme .filter{color:#708fa0}.ice-theme .filter text{color:#7495a5}.ice-theme .filter.active{color:#17465e}.ice-theme .filter.active text{color:#087eaa}
+
+/* Cart and profile remain legible after the global shell changes. */
+.ice-theme .login-banner{background:linear-gradient(120deg,#e5f8fd,#bceaf5);color:#164157;box-shadow:0 18rpx 42rpx rgba(42,139,169,.16);border:1rpx solid rgba(119,203,226,.5)}
+.ice-theme .avatar-mark{background:rgba(29,139,170,.12)}.ice-theme .mine-actions{border-color:rgba(154,218,235,.62);background:rgba(255,255,255,.64);box-shadow:0 18rpx 42rpx rgba(50,123,151,.09)}.ice-theme .mine-action{border-bottom-color:rgba(99,170,195,.17)}.ice-theme .mine-icon,.ice-theme .emptyicon{background:rgba(49,190,219,.11);color:#087eaa;border-color:rgba(60,183,213,.25)}.ice-theme .mine-action strong,.ice-theme .title{color:#193c51}.ice-theme .mine-action text,.ice-theme .cart-spec{color:#7190a1}.ice-theme .mine-chevron{color:#4f91aa}.ice-theme .empty-cart,.ice-theme .empty-cart:before{border-color:#087eaa}.ice-theme .empty-cart i,.ice-theme .empty-cart b{background:#087eaa}.ice-theme .qty{background:rgba(49,190,219,.08)}.ice-theme .qty view{background:rgba(255,255,255,.78);color:#15516b}.ice-theme .delete{color:#cf6e69}

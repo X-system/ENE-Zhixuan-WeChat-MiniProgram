@@ -1,28 +1,28 @@
-<view class="shell ambient {{configTransition?'route-exit':''}}">
+<view class="shell ambient ice-theme perf-{{glassTier}} {{configTransition?'route-exit':''}}">
   <view class="header-backdrop" style="height:{{layout.contentTop}}px"></view>
   <view class="glass topbar shell-header {{layout.headerCompact?'compact':''}}" style="top:{{layout.headerTop}}px;height:{{layout.headerHeight}}px;left:{{layout.headerLeft}}px;right:{{layout.headerRight}}px">
     <view class="top-slot">
       <image wx:if="{{activeTab===0}}" class="logo header-control" src="/assets/images/ene-logo-light.png" mode="aspectFit"/>
-      <view wx:else class="iconbtn header-control" bindtap="backHome"><image class="header-icon" src="/assets/icons/back.png"/></view>
+      <view wx:else class="iconbtn header-control glass-press" hover-class="glass-pressed" hover-stay-time="80" bindtap="backHome"><image class="header-icon" src="/assets/icons/back.png"/></view>
     </view>
     <view class="header-copy"><view class="header-title">ENE智选</view><view class="header-subtitle">注塑机智能选配</view></view>
-    <view class="iconbtn settings-button" bindtap="openSettings"><image class="header-icon" src="/assets/icons/settings.png"/></view>
+    <view class="iconbtn settings-button glass-press" hover-class="glass-pressed" hover-stay-time="80" bindtap="openSettings"><image class="header-icon" src="/assets/icons/settings.png"/></view>
   </view>
 
   <view class="shell-content" style="top:{{layout.contentTop}}px">
     <scroll-view scroll-y enhanced show-scrollbar="{{false}}" bindscroll="onShellScroll" class="shell-pane pane-0 {{activeTab===0?'active':'left'}}">
       <view class="pane-inner">
         <view class="hero">
-          <image class="hero-bg" src="/assets/images/ene-ea168-factory-hero-v2.jpg" mode="aspectFill"/>
+          <image class="hero-bg" src="/assets/images/company-ea-overview.jpg" mode="aspectFill"/>
           <view class="hero-grid"></view><view class="hero-shade"></view>
-          <view class="hero-copy"><view class="hero-series">ENE · EA 168 单缸系列</view><view class="hero-tag">EA 168</view><view class="display-title"><view>让高效生产</view><view>率先发生</view></view><view class="hero-desc">免烘干 · 更稳定 · 为精密制造匹配真正合适的注塑方案</view><view class="hero-link" data-series="EA" bindtap="goSeries">查看系列参数 <image src="/assets/icons/chevron.png"/></view></view>
+          <view class="hero-copy"><view class="hero-series">ENE · EA 168 单缸系列</view><view class="hero-tag">EA 168</view><view class="display-title"><view>让高效生产</view><view>率先发生</view></view><view class="hero-desc">免烘干 · 更稳定 · 为精密制造匹配真正合适的注塑方案</view><view class="hero-link glass-press" hover-class="glass-pressed" hover-stay-time="80" data-series="EA" bindtap="goSeries">查看系列参数 <image src="/assets/icons/chevron.png"/></view></view>
           <view class="metrics"><view><text>锁模力</text><view class="metric-value">1680 <text class="metric-unit">kN</text></view></view><view><text>拉杆间距</text><view class="metric-value">470×470 <text class="metric-unit">mm</text></view></view><view><text>产品系列</text><view class="metric-value">EA <text class="metric-unit">01</text></view></view></view>
         </view>
         <view class="section">
           <view class="section-head"><view><view class="section-index">01 · PRODUCT LINE</view><view class="section-title">选择产品系列</view></view><view class="section-trailing">共 16 款机型</view></view>
           <view class="series-row">
-            <view id="series-EA" class="series-card" data-series="EA" bindtap="goSeries"><text class="watermark">EA</text><view class="series-arrow"><direction-arrow size="{{38}}"/></view><view class="series-label">EA SERIES</view><view class="series-name"><view>精密高速</view><view>单缸系列</view></view><view class="series-count">5 款机型</view><image class="series-photo" src="/assets/images/company-ea-overview.jpg" mode="aspectFit"/></view>
-            <view id="series-MA" class="series-card" data-series="MA" bindtap="goSeries"><text class="watermark">MA</text><view class="series-arrow"><direction-arrow size="{{38}}"/></view><view class="series-label">MA SERIES</view><view class="series-name"><view>精密高速</view><view>双缸系列</view></view><view class="series-count">11 款机型</view><image class="series-photo" src="/assets/images/company-ma-overview.jpg" mode="aspectFit"/></view>
+            <view id="series-EA" class="series-card" data-series="EA" bindtap="goSeries"><text class="watermark">EA</text><view class="series-arrow"><direction-arrow color="#2382b5" size="{{38}}"/></view><view class="series-label">EA SERIES</view><view class="series-name"><view>精密高速</view><view>单缸系列</view></view><view class="series-count">5 款机型</view><image class="series-photo" src="/assets/images/company-ea-overview.jpg" mode="aspectFit"/></view>
+            <view id="series-MA" class="series-card" data-series="MA" bindtap="goSeries"><text class="watermark">MA</text><view class="series-arrow"><direction-arrow color="#2382b5" size="{{38}}"/></view><view class="series-label">MA SERIES</view><view class="series-name"><view>精密高速</view><view>双缸系列</view></view><view class="series-count">11 款机型</view><image class="series-photo" src="/assets/images/company-ma-overview.jpg" mode="aspectFit"/></view>
           </view>
         </view>
         <view class="capabilities glass"><view><image src="/assets/icons/precision.png"/><strong>精准选型</strong><small>按工艺需求</small></view><view><image src="/assets/icons/speed.png"/><strong>快速配置</strong><small>四步完成</small></view><view><image src="/assets/icons/save.png"/><strong>本地保存</strong><small>方案不丢失</small></view></view>
@@ -35,7 +35,7 @@
                 <view class="machine-name">{{item.name}}</view>
                 <view class="machine-subtitle">{{item.subtitle}}</view>
                 <view class="machine-spec">锁模力 {{item.force}}</view>
-                <view class="machine-link"><text>开始选配</text><direction-arrow size="{{32}}"/></view>
+                <view class="machine-link"><text>开始选配</text><direction-arrow color="#2382b5" size="{{32}}"/></view>
               </view>
               <image class="machine-photo" src="{{item.image}}" mode="aspectFit"/>
             </view>
@@ -47,7 +47,7 @@
     <scroll-view scroll-y enhanced show-scrollbar="{{false}}" bindscroll="onShellScroll" class="shell-pane pane-1 {{activeTab===1?'active':(activeTab<1?'right':'left')}}">
       <view class="pane-inner">
         <view class="intro"><view class="eyebrow">PRODUCT CATALOG</view><view class="page-title">选择您的机型</view><view class="page-desc">从锁模力、成型空间与工艺需求出发，选择更匹配的免烘干注塑设备。</view></view>
-        <view class="filters filter-{{filterIndex}}"><view class="filter-indicator"></view><view class="filter {{series==='ALL'?'active':''}}" data-value="ALL" bindtap="selectSeries">全部<text>16</text></view><view class="filter {{series==='EA'?'active':''}}" data-value="EA" bindtap="selectSeries">EA 单缸<text>5</text></view><view class="filter {{series==='MA'?'active':''}}" data-value="MA" bindtap="selectSeries">MA 双缸<text>11</text></view></view>
+        <view class="filters filter-{{filterIndex}}"><view class="filter-indicator"></view><view class="filter {{series==='ALL'?'active':''}} glass-press" hover-class="glass-pressed" hover-stay-time="80" data-value="ALL" bindtap="selectSeries">全部<text>16</text></view><view class="filter {{series==='EA'?'active':''}} glass-press" hover-class="glass-pressed" hover-stay-time="80" data-value="EA" bindtap="selectSeries">EA 单缸<text>5</text></view><view class="filter {{series==='MA'?'active':''}} glass-press" hover-class="glass-pressed" hover-stay-time="80" data-value="MA" bindtap="selectSeries">MA 双缸<text>11</text></view></view>
         <block wx:for="{{[listRun]}}" wx:for-item="run" wx:key="*this"><view class="machine-list catalog-list {{catalogAnimated?'is-entering':''}}"><view wx:for="{{list}}" wx:key="id" class="glass product-card" style="animation-delay:{{index*28}}ms" data-id="{{item.id}}" bindtap="openMachine"><view class="product-copy"><view class="machine-code">{{item.series}} SERIES</view><view class="product-name">{{item.name}}</view><view class="product-sub">{{item.subtitle}}</view><view class="product-force">锁模力 <text class="product-force-value">{{item.force}}</text></view><view class="product-space">拉杆间距 {{item.space}}</view><view class="product-cta">开始选配</view></view><view class="product-image"><image src="{{item.image}}" mode="aspectFit"/></view></view></view></block>
       </view>
     </scroll-view>
@@ -74,16 +74,16 @@
 
   <view class="glass nav nav-{{activeTab}} {{navDense?'nav-contrast':''}}">
     <view class="nav-indicator"></view>
-    <view class="navitem {{activeTab===0?'active':''}}" data-index="0" bindtap="navTap"><view class="navicon"><image src="/assets/icons/home.png"/></view><view>首页</view></view>
-    <view class="navitem {{activeTab===1?'active':''}}" data-index="1" bindtap="navTap"><view class="navicon"><image src="/assets/icons/machines.png"/></view><view>选品</view></view>
-    <view class="navitem {{activeTab===2?'active':''}}" data-index="2" bindtap="navTap"><view class="navicon"><image src="/assets/icons/cart.png"/></view><view>购物车</view></view>
-    <view class="navitem {{activeTab===3?'active':''}}" data-index="3" bindtap="navTap"><view class="navicon"><image src="/assets/icons/profile.png"/></view><view>我的</view></view>
+    <view class="navitem {{activeTab===0?'active':''}} glass-press" hover-class="glass-pressed" hover-stay-time="80" data-index="0" bindtap="navTap"><view class="navicon"><image src="/assets/icons/home.png"/></view><view>首页</view></view>
+    <view class="navitem {{activeTab===1?'active':''}} glass-press" hover-class="glass-pressed" hover-stay-time="80" data-index="1" bindtap="navTap"><view class="navicon"><image src="/assets/icons/machines.png"/></view><view>选品</view></view>
+    <view class="navitem {{activeTab===2?'active':''}} glass-press" hover-class="glass-pressed" hover-stay-time="80" data-index="2" bindtap="navTap"><view class="navicon"><image src="/assets/icons/cart.png"/></view><view>购物车</view></view>
+    <view class="navitem {{activeTab===3?'active':''}} glass-press" hover-class="glass-pressed" hover-stay-time="80" data-index="3" bindtap="navTap"><view class="navicon"><image src="/assets/icons/profile.png"/></view><view>我的</view></view>
   </view>
 
   <view wx:if="{{seriesFlight}}" class="series-flight {{seriesFlight.phase}}" style="{{seriesFlight.style}}">
     <view class="flight-content" style="{{seriesFlight.contentStyle}}">
       <text class="watermark">{{seriesFlight.series}}</text>
-      <view class="series-arrow"><direction-arrow size="{{38}}"/></view>
+      <view class="series-arrow"><direction-arrow color="#2382b5" size="{{38}}"/></view>
       <view class="flight-copy"><view class="series-label">{{seriesFlight.series}} SERIES</view>
       <view class="series-name"><view>精密高速</view><view>{{seriesFlight.series==='EA'?'单缸系列':'双缸系列'}}</view></view>
       <view class="series-count">{{seriesFlight.count}}</view></view>

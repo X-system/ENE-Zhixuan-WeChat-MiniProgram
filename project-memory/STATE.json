@@ -8,16 +8,16 @@
   ],
   "bootstrap_branch": "dev/V0.0.03",
   "checkpoint_policy": "本技能执行期间新增普通项目素材与确认决策及时归档，结束时核验远端；失败如实标待同步；非后台监控",
-  "code_baseline_commit": "b191ac8210235a0fdf8b765c57d27642fdcfa837",
-  "implementation_status": "v0.0.03_snapshot_saved_v0.0.04_development_ready",
+  "code_baseline_commit": "f214f1e8182c2b7a26d30ef04dab9b9021902f99",
+  "implementation_status": "ice_blue_sample_static_and_behavior_checks_passed_ci_pending",
   "main_baseline_commit": "b2459db55ea8a5d18fb99cf15a853b387a1086f9",
-  "next_action": "在KF继续V0.0.04-dev开发；每次运行代码或素材改动后自动微信CI并回传二维码",
+  "next_action": "先完成静态/交互回归，再推送KF等待对应微信CI并回传二维码；用户验收样板后再扩展configure/settings等",
   "phase": "v0.0.04_development",
   "platform_validation": "wechat_devtools_and_real_devices_not_verified",
   "product_version": "V0.0.04-dev",
   "project": "ENE智选微信小程序",
   "repository": "X-system/ENE-Zhixuan-WeChat-MiniProgram",
-  "requirements_source": "DESIGN最新S01-S03、FB011-013覆盖冲突旧实现；此前未验收要求保留",
+  "requirements_source": "DESIGN V04-ICE + REF-004/005；保留S01-S03功能交互要求",
   "schema_version": 1,
   "storage_policy": {
     "existing_runtime_prefix": "assets",
@@ -266,5 +266,28 @@
     "started_from_v0_0_03_sha": "4f6ad942894f76de4d08a06cb73d5f53aa9d2185",
     "snapshot_branch_created": false,
     "rule": "继续在永久KF开发；用户明确保存V0.0.04时才建立或推进0.0.04版本快照"
+  },
+  "visual_sample": {
+    "reference_ids": [
+      "REF-004",
+      "REF-005"
+    ],
+    "scope": [
+      "home",
+      "home_tabs",
+      "products",
+      "bottom_navigation"
+    ],
+    "excluded": [
+      "configure",
+      "standalone_cart",
+      "settings"
+    ],
+    "palette": "ice_white_ice_blue_lake_blue_not_green",
+    "status": "not_user_approved",
+    "render_validation": "blocked_browser_download_domain_not_allowed",
+    "refraction": "simulated_highlight_not_real_optical_refraction",
+    "tests": "8_UI_scripts_and_5_negative_tests_and_full_local_manifest_passed",
+    "reference_recovery": "FB-011–013 original bytes restored from historical commit 090581f; original Git blob hashes verified"
   }
 }

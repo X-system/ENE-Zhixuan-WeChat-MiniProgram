@@ -1,0 +1,41 @@
+/* V0.0.04 sample theme. Scoped: configure/cart/settings keep their existing UI.
+ * Highlight layers simulate glass edges, not live optical refraction.
+ * Unknown devices get the opaque-enough lite fallback; only one nav blur layer.
+ */
+.ice-theme.ambient{color:#183b52;background:radial-gradient(ellipse at 92% 9%,rgba(154,212,239,.52),transparent 40%),linear-gradient(155deg,#f7fbfe 0%,#e8f3fa 48%,#dceef8 100%)}
+.ice-theme.ambient:before{background-image:none;background:radial-gradient(ellipse at 4% 74%,rgba(174,221,245,.25),transparent 45%)}
+.ice-theme .glass{color:#183b52;background:linear-gradient(135deg,rgba(255,255,255,.91),rgba(245,252,255,.62) 48%,rgba(220,241,252,.69));border:1rpx solid rgba(255,255,255,.94);box-shadow:inset 0 2rpx 0 #fff,inset 0 -2rpx 0 rgba(124,181,215,.16),0 8rpx 28rpx rgba(44,99,133,.08);backdrop-filter:none;-webkit-backdrop-filter:none}
+.ice-theme .header-backdrop{background:linear-gradient(180deg,#eff7fc 0%,rgba(239,247,252,.98) 82%,rgba(239,247,252,.94));border-color:rgba(255,255,255,.7)}
+.ice-theme .topbar.glass{background:transparent;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.ice-theme .header-title{color:#15394f;letter-spacing:.3px}
+.ice-theme .topbar .iconbtn{background:linear-gradient(145deg,#fff,rgba(216,237,249,.8));border:1rpx solid #fff;box-shadow:inset 0 -1rpx 2rpx rgba(91,156,196,.2),0 3rpx 10rpx rgba(38,102,140,.07)}
+.ice-theme .header-icon,.ice-theme .navicon image,.ice-theme .capabilities image,.ice-theme .mine-icon image,.ice-theme .mine-chevron image,.ice-theme .login-arrow image,.ice-theme .hero-link image{filter:grayscale(1) brightness(.50) sepia(1) saturate(3) hue-rotate(155deg)}
+.ice-theme .muted,.ice-theme .dim{color:#5b7589}
+.ice-theme .eyebrow,.ice-theme .section-index{color:#217eac}
+.ice-theme .section-trailing{color:#607c90}
+.ice-theme .primary{color:#fff;background:linear-gradient(120deg,#64c8ef,#248dcc);border:1rpx solid rgba(255,255,255,.95);box-shadow:inset 0 2rpx 2rpx rgba(255,255,255,.65),inset 0 -2rpx 3rpx rgba(19,104,163,.18),0 8rpx 20rpx rgba(48,139,190,.2)}
+.ice-theme .divider{background:rgba(59,109,140,.12)}
+.ice-theme .sheet{color:#183b52;background:#edf7fd;border-color:#fff}
+.ice-theme .input{color:#183b52;background:rgba(255,255,255,.85);border-color:#c5dfed}
+.ice-theme .modalmask{background:rgba(33,62,81,.26);backdrop-filter:none;-webkit-backdrop-filter:none}
+
+/* Keep column count and existing route behavior; shell=4, legacy catalog=3. */
+.ice-theme .nav.glass{height:118rpx;padding:9rpx;left:24rpx;right:24rpx;border-radius:62rpx;border:2rpx solid rgba(255,255,255,.97);background:linear-gradient(150deg,rgba(255,255,255,.79),rgba(216,239,252,.64) 50%,rgba(250,254,255,.87));box-shadow:inset 0 3rpx 3rpx #fff,inset 0 -3rpx 5rpx rgba(80,149,191,.2),0 12rpx 30rpx rgba(40,94,132,.14);overflow:hidden}
+.ice-theme .nav:before{content:"";position:absolute;inset:3rpx;border-radius:inherit;border:1rpx solid rgba(143,192,225,.35);pointer-events:none}
+.ice-theme .nav:after{left:12%;right:12%;height:2rpx;background:linear-gradient(90deg,transparent,#fff,transparent)}
+.ice-theme .nav .nav-indicator{left:9rpx;top:9rpx;bottom:9rpx;width:calc((100% - 18rpx)/3);border-radius:48rpx;background:radial-gradient(ellipse at 35% 10%,#fff,rgba(255,255,255,.18) 65%),linear-gradient(140deg,rgba(153,220,248,.73),rgba(215,240,252,.46));border:1rpx solid #fff;box-shadow:inset 0 2rpx 4rpx #fff,inset 0 -3rpx 7rpx rgba(59,143,192,.23),0 3rpx 12rpx rgba(42,129,180,.12);transition:transform .38s cubic-bezier(.22,1.22,.36,1)}
+.ice-theme.shell .nav .nav-indicator{width:calc((100% - 18rpx)/4)}
+.ice-theme .nav .navitem{flex-direction:column;gap:5rpx;color:#607e94;font-size:21rpx;font-weight:500;line-height:1.25;border:0;z-index:1}
+.ice-theme .nav .navitem.active{color:#126c9e;font-weight:700;background:none}
+.ice-theme .nav .navicon{width:35rpx;height:35rpx}
+.ice-theme .navitem.active .navicon{transform:scale(1.06)}
+.ice-theme.perf-standard .nav.glass{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.ice-theme.perf-standard .nav.glass.nav-contrast{background:linear-gradient(145deg,rgba(255,255,255,.93),rgba(218,240,252,.86));box-shadow:inset 0 3rpx 3rpx #fff,inset 0 -3rpx 5rpx rgba(80,149,191,.2),0 12rpx 30rpx rgba(40,94,132,.16)}
+.ice-theme.perf-lite .nav.glass{background:linear-gradient(135deg,rgba(250,254,255,.97),rgba(222,240,251,.95));backdrop-filter:none;-webkit-backdrop-filter:none}
+.ice-theme.perf-lite .glass,.ice-theme.perf-lite .hero-link{backdrop-filter:none;-webkit-backdrop-filter:none}
+.ice-theme.perf-lite .nav .nav-indicator{transition-timing-function:ease-out}
+.ice-theme .glass-press{transition:transform .36s cubic-bezier(.2,1.45,.35,1);transform-origin:center}
+.ice-theme .glass-press.glass-pressed{transform:scale(.96,.94);transition:transform .09s ease-out}
+.ice-theme.perf-lite .glass-press{transition:transform .16s ease-out}
+.ice-theme.perf-lite .glass-press.glass-pressed{transform:scale(.98)}
+@media (prefers-reduced-motion:reduce){.ice-theme .glass-press,.ice-theme .nav .nav-indicator{transition:none}.ice-theme .glass-press.glass-pressed{transform:none}.ice-theme .catalog-list.is-entering .product-card{animation:none;opacity:1;transform:none}}

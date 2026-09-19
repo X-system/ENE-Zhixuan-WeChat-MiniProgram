@@ -5,6 +5,7 @@ const vm = require('node:vm')
 
 const root = path.resolve(__dirname, '../../..')
 const machines = require(path.join(root, 'utils/data.js')).machines
+const glass = require(path.join(root, 'utils/glass.js'))
 const source = fs.readFileSync(path.join(root, 'pages/home/index.js'), 'utf8')
 function setup() {
   let time = 0, nextId = 1, definition
@@ -20,7 +21,7 @@ function setup() {
   }
   const layout = { headerLeft: 12, headerRight: 108, headerTop: 50, contentTop: 100 }
   const context = {
-    require: name => name.endsWith('/data') ? { machines } : name.endsWith('/haptic') ? { tap() {} } : { getLayout: () => layout },
+    require: name => name.endsWith('/data') ? { machines } : name.endsWith('/haptic') ? { tap() {} } : name.endsWith('/glass') ? glass : { getLayout: () => layout },
     getApp: () => app,
     wx,
     Page: value => { definition = value },

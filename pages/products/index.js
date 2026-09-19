@@ -1,14 +1,16 @@
 const { machines } = require('../../utils/data')
 const { tap } = require('../../utils/haptic')
 const { getLayout } = require('../../utils/layout')
+const { getGlassTier } = require('../../utils/glass')
 
 Page({
-  data: { series: 'ALL', list: machines, layout: getApp().globalData.layout, navIndex: 1, arrivalKey: 0, catalogAnimated: false },
+  data: { glassTier: 'lite', series: 'ALL', list: machines, layout: getApp().globalData.layout, navIndex: 1, arrivalKey: 0, catalogAnimated: false },
   onLoad(q = {}) {
     this._visible = true
     this._routeToken = 0
     const series = ['EA', 'MA'].includes(q.series) ? q.series : 'ALL'
     this.setData({
+      glassTier: getGlassTier(wx),
       series,
       list: series === 'ALL' ? machines : machines.filter(x => x.series === series)
     })

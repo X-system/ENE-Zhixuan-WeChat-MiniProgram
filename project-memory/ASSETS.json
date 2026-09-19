@@ -1436,6 +1436,40 @@
         "pages/configure",
         "utils/data.js"
       ]
+    },
+    {
+      "id": "REF-004",
+      "original_name": "93240907-68f4-4e6f-b34d-c0362a677164.png",
+      "bytes": 1745474,
+      "sha256": "69c8b0256897d4b63f9fecd6322fc87d0e1a07b62d651a91dabd35bc07b59e5c",
+      "source": {
+        "library_file_id": "libfile_fb77d1255e5881918d2edf4908c8ef9f"
+      },
+      "purpose": "仅参考底部导航的冰蓝液态玻璃厚度、高光、悬浮层次，不复制导航功能/品牌/手机边框",
+      "kind": "reference",
+      "storage_status": "library_existing",
+      "inspection_status": "visually_inspected_local_copy_hash_verified",
+      "approval_status": "reference_role_confirmed_not_implementation_approved",
+      "requirements": [
+        "V04-ICE"
+      ]
+    },
+    {
+      "id": "REF-005",
+      "original_name": "cdbdae69-196f-443b-8da2-178b6ba65715.png",
+      "bytes": 1635077,
+      "sha256": "7c16910a42c1e5a46913ea92d90505b8568723132ebf7461e24001032d2c3fe5",
+      "source": {
+        "library_file_id": "libfile_b3bbecaf57d4819181eae59f2f704361"
+      },
+      "purpose": "全局冰白/浅蓝玻璃、层级、留白和产品展示视觉；保留ENE当前全部功能及主要排版，用户明确不要界面绿色",
+      "kind": "reference",
+      "storage_status": "library_existing",
+      "inspection_status": "visually_inspected_local_copy_hash_verified",
+      "approval_status": "reference_role_confirmed_not_implementation_approved",
+      "requirements": [
+        "V04-ICE"
+      ]
     }
   ],
   "historical_candidates": [
