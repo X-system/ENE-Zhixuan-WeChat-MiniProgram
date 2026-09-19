@@ -1,0 +1,6 @@
+/* One filled, connected north-east arrow. No PNG transparent margins, font,
+ * aspect ratio stretching, remote load or parent-page image selectors. */
+:host{display:inline-flex;flex:none;vertical-align:middle;line-height:0}
+.arrow-box{position:relative;display:block;flex:none;overflow:visible}
+.arrow-shaft{position:absolute;left:24%;top:68%;width:73.54%;height:16%;border-radius:999rpx;background:#8ff5e2;transform:rotate(-45deg);transform-origin:left center}
+.arrow-head{position:absolute;box-sizing:border-box;right:16%;top:16%;width:50%;height:50%;border-style:solid;border-color:#8ff5e2;border-left-width:0;border-bottom-width:0;border-top-right-radius:2rpx}

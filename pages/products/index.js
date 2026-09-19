@@ -3,7 +3,7 @@ const { tap } = require('../../utils/haptic')
 const { getLayout } = require('../../utils/layout')
 
 Page({
-  data: { series: 'ALL', list: machines, layout: getApp().globalData.layout, navIndex: 1, arrivalKey: 0 },
+  data: { series: 'ALL', list: machines, layout: getApp().globalData.layout, navIndex: 1, arrivalKey: 0, catalogAnimated: false },
   onLoad(q = {}) {
     this._visible = true
     this._routeToken = 0
@@ -34,7 +34,7 @@ Page({
     const series = e.currentTarget.dataset.value
     if (this._leaving || !['ALL', 'EA', 'MA'].includes(series) || series === this.data.series) return
     tap()
-    this.setData({ series, list: series === 'ALL' ? machines : machines.filter(x => x.series === series), arrivalKey: this.data.arrivalKey + 1 })
+    this.setData({ series, list: series === 'ALL' ? machines : machines.filter(x => x.series === series), arrivalKey: this.data.arrivalKey + 1, catalogAnimated: true })
     wx.pageScrollTo({ scrollTop: 0, duration: 0 })
   },
   open(e) {

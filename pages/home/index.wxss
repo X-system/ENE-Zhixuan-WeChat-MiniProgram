@@ -1,4 +1,5 @@
 @import "./motion.wxss";
+@import "../../styles/catalog.wxss";
 
 .shell{height:100vh;overflow:hidden}
 .shell-header{z-index:60}
