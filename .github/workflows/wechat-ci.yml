@@ -1,0 +1,107 @@
+name: 微信小程序 CI
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 执行动作
+        required: true
+        type: choice
+        default: preview
+        options:
+          - preview
+          - upload
+      version:
+        description: 上传版本号（仅 upload，例如 0.0.03）
+        required: false
+        default: ""
+      description:
+        description: 本次构建说明
+        required: false
+        default: ENE 智选自动构建
+  push:
+    branches:
+      - "0.0.03开发"
+    paths:
+      - ".github/workflows/wechat-ci.yml"
+      - "scripts/wechat-ci.mjs"
+      - "app.js"
+      - "app.json"
+      - "app.wxss"
+      - "sitemap.json"
+      - "project.config.json"
+      - "components/**"
+      - "pages/**"
+      - "utils/**"
+      - "assets/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wechat-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-preview-or-upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      WECHAT_APPID: ${{ vars.WECHAT_APPID }}
+      WECHAT_CI_ROBOT: ${{ vars.WECHAT_CI_ROBOT || '1' }}
+      WECHAT_CI_PRIVATE_KEY: ${{ secrets.WECHAT_CI_PRIVATE_KEY }}
+      WECHAT_CI_MODE: ${{ inputs.mode || 'preview' }}
+      WECHAT_CI_VERSION: ${{ inputs.version || '' }}
+      WECHAT_CI_DESCRIPTION: ${{ inputs.description || 'ENE 智选自动预览' }}
+
+    steps:
+      - name: 检出开发分支
+        uses: actions/checkout@v4
+
+      - name: 设置 Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: 检查微信 CI 配置
+        shell: bash
+        run: |
+          test -n "$WECHAT_APPID" || { echo "缺少 Repository variable: WECHAT_APPID"; exit 1; }
+          test -n "$WECHAT_CI_PRIVATE_KEY" || { echo "缺少 Repository secret: WECHAT_CI_PRIVATE_KEY"; exit 1; }
+          case "$WECHAT_CI_ROBOT" in
+            ''|*[!0-9]*) echo "WECHAT_CI_ROBOT 必须是数字"; exit 1 ;;
+          esac
+          if [ "$WECHAT_CI_MODE" = "upload" ] && [ -z "$WECHAT_CI_VERSION" ]; then
+            echo "手动 upload 必须填写版本号"
+            exit 1
+          fi
+
+      - name: 写入临时私钥
+        shell: bash
+        run: |
+          umask 077
+          printf '%s\n' "$WECHAT_CI_PRIVATE_KEY" > "$RUNNER_TEMP/wechat-ci.key"
+          test -s "$RUNNER_TEMP/wechat-ci.key"
+
+      - name: 安装微信 CI
+        run: npm install --no-save --ignore-scripts miniprogram-ci@2.1.14
+
+      - name: 生成预览或上传代码
+        env:
+          WECHAT_CI_KEY_PATH: ${{ runner.temp }}/wechat-ci.key
+          WECHAT_CI_OUTPUT_DIR: ${{ runner.temp }}/wechat-ci-output
+        run: node scripts/wechat-ci.mjs
+
+      - name: 保存预览二维码
+        if: ${{ success() && env.WECHAT_CI_MODE == 'preview' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: ENE微信预览二维码-${{ github.run_number }}
+          path: ${{ runner.temp }}/wechat-ci-output/preview.png
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: 清理临时私钥
+        if: always()
+        shell: bash
+        run: rm -f "$RUNNER_TEMP/wechat-ci.key"

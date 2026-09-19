@@ -9,10 +9,10 @@
   "bootstrap_branch": "dev/V0.0.03",
   "checkpoint_policy": "本技能执行期间新增普通项目素材与确认决策及时归档，结束时核验远端；失败如实标待同步；非后台监控",
   "code_baseline_commit": "090581f2d2c412adc45e8b955ec81e0aeba0afa0",
-  "implementation_status": "qiniu_actions_upload_stat_signed_download_sha256_passed",
+  "implementation_status": "qiniu_verified_wechat_ci_workflow_added",
   "main_baseline_commit": "b2459db55ea8a5d18fb99cf15a853b387a1086f9",
-  "next_action": "建立正式运行素材清单与统一资源解析器；取得自定义HTTPS域名后再接入小程序运行时",
-  "phase": "qiniu_private_bucket_probe_verified",
+  "next_action": "等待微信CI首次预览运行；若失败，按日志核对Secret/Variables、私钥格式和微信代码上传IP白名单",
+  "phase": "wechat_ci_configured_pending_first_run",
   "platform_validation": "wechat_devtools_and_real_devices_not_verified",
   "product_version": "V0.0.03",
   "project": "ENE智选微信小程序",
@@ -29,7 +29,7 @@
     "readonly_requests": "no_external_writes",
     "sensitive_data": "do_not_auto_upload"
   },
-  "updated_at": "2026-09-17",
+  "updated_at": "2026-09-19",
   "user_acceptance_status": "not_approved",
   "working_branch": "0.0.03开发",
   "current_feedback_batch": {
@@ -171,5 +171,17 @@
     "probe_sha256": "dc8e5b4b51408c3ff37f5173315733ea5a975af6318bbbdeacbf86d4c57d7c89",
     "transport": "http-test-only",
     "https_runtime_status": "blocked_until_custom_https_domain"
+  },
+  "wechat_ci": {
+    "appid_source": "GitHub Actions variable WECHAT_APPID",
+    "private_key_source": "GitHub Actions secret WECHAT_CI_PRIVATE_KEY",
+    "robot_source": "GitHub Actions variable WECHAT_CI_ROBOT",
+    "workflow": ".github/workflows/wechat-ci.yml",
+    "script": "scripts/wechat-ci.mjs",
+    "push_mode": "preview",
+    "manual_mode": "preview_or_upload",
+    "preview_artifact_retention_days": 7,
+    "status": "configured_pending_first_run",
+    "security": "private_key_temp_file_only_and_cleanup"
   }
 }
