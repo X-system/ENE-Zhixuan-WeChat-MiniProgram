@@ -16,7 +16,7 @@
 </view>
 <view class="settingrow" data-type="version" bindtap="notice">
 <text>当前版本</text>
-<view class="setting-value"><text>V0.0.03</text><image src="/assets/icons/chevron.png"/></view>
+<view class="setting-value"><text>V0.0.04-dev</text><image src="/assets/icons/chevron.png"/></view>
 </view>
 <view class="settingrow" data-type="about" bindtap="notice">
 <text>关于</text>

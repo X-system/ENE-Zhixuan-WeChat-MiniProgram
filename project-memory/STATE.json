@@ -4,17 +4,17 @@
   "blocked_items": [
     "历史Android视觉基准未在本轮实物复核",
     "所有旧会话素材尚不能证明穷尽",
-    "整体V0.0.03用户不满意，不能标为已验收"
+    "V0.0.03已按用户指令保存为版本快照；该动作不扩大为所有历史细节逐项验收"
   ],
   "bootstrap_branch": "dev/V0.0.03",
   "checkpoint_policy": "本技能执行期间新增普通项目素材与确认决策及时归档，结束时核验远端；失败如实标待同步；非后台监控",
   "code_baseline_commit": "b191ac8210235a0fdf8b765c57d27642fdcfa837",
-  "implementation_status": "catalog_runtime_files_restored_awaiting_user_visual_recheck",
+  "implementation_status": "v0.0.03_snapshot_saved_v0.0.04_development_ready",
   "main_baseline_commit": "b2459db55ea8a5d18fb99cf15a853b387a1086f9",
-  "next_action": "扫描ENE微信预览二维码-10复核：16款机型列表、系列卡片与推荐卡片箭头、筛选按钮和产品卡片布局；若仍异常提供二维码10对应截图",
-  "phase": "wechat_ci_preview_verified",
+  "next_action": "在KF继续V0.0.04-dev开发；每次运行代码或素材改动后自动微信CI并回传二维码",
+  "phase": "v0.0.04_development",
   "platform_validation": "wechat_devtools_and_real_devices_not_verified",
-  "product_version": "V0.0.03",
+  "product_version": "V0.0.04-dev",
   "project": "ENE智选微信小程序",
   "repository": "X-system/ENE-Zhixuan-WeChat-MiniProgram",
   "requirements_source": "DESIGN最新S01-S03、FB011-013覆盖冲突旧实现；此前未验收要求保留",
@@ -30,7 +30,7 @@
     "sensitive_data": "do_not_auto_upload"
   },
   "updated_at": "2026-09-19",
-  "user_acceptance_status": "not_approved",
+  "user_acceptance_status": "v0.0.03_snapshot_saved_scope_limited",
   "working_branch": "KF",
   "current_feedback_batch": {
     "date": "2026-09-14",
@@ -114,8 +114,8 @@
     "visual_validation": "not_run_no_browser_or_wechat_runtime"
   },
   "stable_branch": "0.0.03",
-  "stable_baseline_commit": "4dc47aae7c38abc38896a609882cc27c44be1721",
-  "stable_acceptance_status": "user_explicitly_saved_current_KF_as_0.0.03_snapshot",
+  "stable_baseline_commit": "4f6ad942894f76de4d08a06cb73d5f53aa9d2185",
+  "stable_acceptance_status": "user_explicitly_saved_current_KF_as_0.0.03_snapshot_then_started_v0.0.04",
   "branch_policy": "project-memory/BRANCHES.md",
   "previous_feedback_batch": {
     "date": "2026-09-13",
@@ -187,9 +187,9 @@
     "miniprogram_ci_version": "2.1.31",
     "verified_run_id": 35422661100,
     "verified_commit": "b191ac8210235a0fdf8b765c57d27642fdcfa837",
-    "verified_artifact_id": 10578085750,
+    "verified_artifact_id": 10579581713,
     "verified_artifact_name": "ENE微信预览二维码-10",
-    "verified_at": "2026-09-19T04:58:41Z",
+    "verified_at": "2026-09-19T06:37:31Z",
     "artifact_policy": "keep_latest_preview_only_max_7_days",
     "chat_delivery": "automatic_after_runtime_change_same_work_turn; also_on_request",
     "runner_temp_cleanup": "verified",
@@ -225,10 +225,10 @@
   "latest_version_snapshot": {
     "version": "V0.0.03",
     "branch": "0.0.03",
-    "previous_sha": "5da4fde23b2df9672c3a0f825cb1c60ba2b217eb",
-    "saved_kf_sha": "4dc47aae7c38abc38896a609882cc27c44be1721",
-    "user_instruction": "将KF保存到0.0.03",
-    "save_scope": "当前KF完整状态作为V0.0.03版本快照；不扩大解释为此前所有视觉细节均逐项验收",
+    "previous_sha": "4dc47aae7c38abc38896a609882cc27c44be1721",
+    "saved_kf_sha": "4f6ad942894f76de4d08a06cb73d5f53aa9d2185",
+    "user_instruction": "推送到0.0.03，新开0.0.04，我们准备开发下一个版本",
+    "save_scope": "当前KF完整状态（含二维码10对应的云编译一致性与运行文件恢复）保存为V0.0.03；不扩大为所有历史细节逐项验收",
     "saved_at": "2026-09-19"
   },
   "compile_parity_fix": {
@@ -259,5 +259,12 @@
     "artifact_id": 10578085750,
     "artifact_name": "ENE微信预览二维码-10",
     "result": "ci_success_waiting_user_visual_recheck"
+  },
+  "development_target": {
+    "version": "V0.0.04-dev",
+    "branch": "KF",
+    "started_from_v0_0_03_sha": "4f6ad942894f76de4d08a06cb73d5f53aa9d2185",
+    "snapshot_branch_created": false,
+    "rule": "继续在永久KF开发；用户明确保存V0.0.04时才建立或推进0.0.04版本快照"
   }
 }
