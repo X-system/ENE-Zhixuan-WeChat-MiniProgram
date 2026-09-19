@@ -21,7 +21,7 @@ on:
         default: ENE 智选自动构建
   push:
     branches:
-      - "0.0.03开发"
+      - "KF"
     paths:
       - ".github/workflows/wechat-ci.yml"
       - "scripts/wechat-ci.mjs"
