@@ -8,10 +8,10 @@
   ],
   "bootstrap_branch": "dev/V0.0.03",
   "checkpoint_policy": "本技能执行期间新增普通项目素材与确认决策及时归档，结束时核验远端；失败如实标待同步；非后台监控",
-  "code_baseline_commit": "42c78b423dfffe71fe019088b5c4bc7c521df2ae",
-  "implementation_status": "wechat_ci_compile_settings_aligned_awaiting_user_visual_recheck",
+  "code_baseline_commit": "b191ac8210235a0fdf8b765c57d27642fdcfa837",
+  "implementation_status": "catalog_runtime_files_restored_awaiting_user_visual_recheck",
   "main_baseline_commit": "b2459db55ea8a5d18fb99cf15a853b387a1086f9",
-  "next_action": "扫描ENE微信预览二维码-8复核机型列表和按钮布局；若仍异常，提供同一页面截图以继续定位运行时状态或设备适配问题",
+  "next_action": "扫描ENE微信预览二维码-10复核：16款机型列表、系列卡片与推荐卡片箭头、筛选按钮和产品卡片布局；若仍异常提供二维码10对应截图",
   "phase": "wechat_ci_preview_verified",
   "platform_validation": "wechat_devtools_and_real_devices_not_verified",
   "product_version": "V0.0.03",
@@ -185,11 +185,11 @@
     "security": "private_key_temp_file_only_cleanup_verified",
     "node_version": "22",
     "miniprogram_ci_version": "2.1.31",
-    "verified_run_id": 35421512620,
-    "verified_commit": "42c78b423dfffe71fe019088b5c4bc7c521df2ae",
-    "verified_artifact_id": 10577448731,
-    "verified_artifact_name": "ENE微信预览二维码-8",
-    "verified_at": "2026-09-19T04:32:37Z",
+    "verified_run_id": 35422661100,
+    "verified_commit": "b191ac8210235a0fdf8b765c57d27642fdcfa837",
+    "verified_artifact_id": 10578085750,
+    "verified_artifact_name": "ENE微信预览二维码-10",
+    "verified_at": "2026-09-19T04:58:41Z",
     "artifact_policy": "keep_latest_preview_only_max_7_days",
     "chat_delivery": "automatic_after_runtime_change_same_work_turn; also_on_request",
     "runner_temp_cleanup": "verified",
@@ -198,7 +198,8 @@
     "audit_and_release": "manual_explicit_user_authorization_required",
     "compile_settings_source": "project.config.json",
     "minify": false,
-    "upload_zip_bytes": 1774046
+    "upload_zip_bytes": 1774916,
+    "preflight": "arrows_catalog_runtime_contract_passed"
   },
   "branch_model": "permanent_KF_with_version_snapshots",
   "version_snapshot_policy": "日常仅写KF；用户明确确认并要求保存时建立或推进0.0.03、0.0.04等纯版本号快照；main仅在正式发布授权后推进",
@@ -239,6 +240,24 @@
     "ci_run": 35421512620,
     "artifact_id": 10577448731,
     "upload_zip_bytes": 1774046,
+    "result": "ci_success_waiting_user_visual_recheck"
+  },
+  "runtime_file_recovery": {
+    "date": "2026-09-19",
+    "symptom": "云预览选品页无机型、系列及推荐模块箭头为空，用户反馈局部布局被拉长",
+    "root_cause": "e27c739接入公司效果图时意外删除direction-arrow组件和styles/catalog.wxss及相关注册/导入，但WXML仍引用；开发者工具旧缓存掩盖缺失，干净云构建暴露真实仓库状态",
+    "runtime_fix_commit": "b5576d1518fbd082781987898b728f5a3b54b862",
+    "ci_guard_commit": "b191ac8210235a0fdf8b765c57d27642fdcfa837",
+    "restored": [
+      "components/direction-arrow/*",
+      "pages/home/index.json组件注册",
+      "styles/catalog.wxss和两页导入",
+      "pages/products机型列表重挂载与快速阶梯动画契约"
+    ],
+    "preflight_result": "PASS arrow registration, 4 usages, isolation, 12 size/viewport geometries, two catalog mounting contracts and one shared left-to-right motion",
+    "ci_run": 35422661100,
+    "artifact_id": 10578085750,
+    "artifact_name": "ENE微信预览二维码-10",
     "result": "ci_success_waiting_user_visual_recheck"
   }
 }
