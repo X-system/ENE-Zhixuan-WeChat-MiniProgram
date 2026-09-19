@@ -1,8 +1,10 @@
 const {tap}=require('../../utils/haptic');
 const {getLayout}=require('../../utils/layout');
+const {getGlassTier}=require('../../utils/glass');
 Page({
- data:{cart:[],layout:getApp().globalData.layout,navIndex:2},
+ data:{cart:[],layout:getApp().globalData.layout,navIndex:2,glassTier:'lite'},
  decorate(cart){return cart.map(x=>({...x,materialsText:[...(x.materials||[]),x.other].filter(Boolean).join('、')}))},
+ onLoad(){this.setData({glassTier:getGlassTier(wx)})},
  onShow(){this._visible=true;this._routeToken=(this._routeToken||0)+1;this._leaving=false;this.setData({cart:this.decorate(wx.getStorageSync('ene-cart')||[]),navIndex:2,layout:getLayout()})},
  onHide(){this._visible=false;this._routeToken++;this._leaving=false},
  onUnload(){this.onHide()},

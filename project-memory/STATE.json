@@ -9,15 +9,15 @@
   "bootstrap_branch": "dev/V0.0.03",
   "checkpoint_policy": "本技能执行期间新增普通项目素材与确认决策及时归档，结束时核验远端；失败如实标待同步；非后台监控",
   "code_baseline_commit": "d3a4a4bf71ffc62770c23f52e71227602904900c",
-  "implementation_status": "ice_blue_sample_ci_preview_success_waiting_user_visual_review",
+  "implementation_status": "application_wide_ice_glass_rebuild_verified_locally_ci_pending",
   "main_baseline_commit": "b2459db55ea8a5d18fb99cf15a853b387a1086f9",
-  "next_action": "请用户扫码12验收首页/底栏/机型列表冰蓝方向；若认可再按同一规范扩展选配/设置，继续KF，不动0.0.03",
+  "next_action": "生成全界面KF微信预览并直接显示二维码；用户审核所有页面与细节，不推进0.0.03。",
   "phase": "v0.0.04_development",
   "platform_validation": "wechat_devtools_and_real_devices_not_verified",
   "product_version": "V0.0.04-dev",
   "project": "ENE智选微信小程序",
   "repository": "X-system/ENE-Zhixuan-WeChat-MiniProgram",
-  "requirements_source": "DESIGN V04-ICE + REF-004/005；保留S01-S03功能交互要求",
+  "requirements_source": "用户全界面重构最新指令 + DESIGN V04-ICE-FULL + REF-004/005；保留全部功能与S01-S03动效",
   "schema_version": 1,
   "storage_policy": {
     "existing_runtime_prefix": "assets",
@@ -284,12 +284,36 @@
       "settings"
     ],
     "palette": "ice_white_ice_blue_lake_blue_not_green",
-    "status": "not_user_approved",
+    "status": "rejected_by_user_as_recolor_only_and_incomplete_scope",
     "render_validation": "blocked_browser_download_domain_not_allowed",
     "refraction": "simulated_highlight_not_real_optical_refraction",
     "tests": "8_UI_scripts_and_5_negative_tests_and_full_local_manifest_passed",
     "reference_recovery": "FB-011–013 original bytes restored from historical commit 090581f; original Git blob hashes verified",
     "preview_run_id": 35433033322,
     "preview_artifact_id": 10582290333
+  },
+  "visual_rebuild": {
+    "reference_ids": [
+      "REF-004",
+      "REF-005"
+    ],
+    "scope": [
+      "home",
+      "products_embedded_and_route",
+      "cart_embedded_and_route",
+      "mine",
+      "configure_four_steps",
+      "all_11_parameter_detail_sheets",
+      "settings",
+      "login",
+      "empty_and_success_states"
+    ],
+    "layout_change_authorized": true,
+    "feature_preservation_required": true,
+    "palette": "ice_white_ice_blue_lake_blue_not_green",
+    "status": "local_verification_done_ci_pending_not_user_approved",
+    "base_commit": "c7f04434b7cd8ba50237e510e273e59c90025d1e",
+    "render_validation": "no_browser_or_wechat_device_available",
+    "performance": "single_standard_fixed_surface_blur; no_card_or_modal_blur; lite_fallback"
   }
 }

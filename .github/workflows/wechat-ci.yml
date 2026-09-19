@@ -35,6 +35,7 @@ on:
       - "utils/**"
       - "styles/**"
       - "assets/**"
+      - "project-memory/scripts/ui/**"
 
 permissions:
   contents: read
@@ -65,11 +66,12 @@ jobs:
         with:
           node-version: "22"
 
-      - name: 检查关键界面运行文件
-        run: node project-memory/scripts/ui/arrows-catalog.test.cjs
-
-      - name: 检查冰蓝样板交互与性能约束
-        run: node project-memory/scripts/ui/ice-glass.test.cjs
+      - name: 检查全页面功能与玻璃样式约束
+        shell: bash
+        run: |
+          for test_file in project-memory/scripts/ui/*.test.*; do
+            node "$test_file"
+          done
 
       - name: 检查微信 CI 配置
         shell: bash

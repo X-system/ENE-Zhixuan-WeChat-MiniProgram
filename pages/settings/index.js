@@ -1,7 +1,8 @@
 const {getLayout}=require('../../utils/layout');
+const {getGlassTier}=require('../../utils/glass');
 Page({
- data:{vibrate:true,leaving:false,layout:getApp().globalData.layout},
- onLoad(){this.setData({vibrate:wx.getStorageSync('ene-vibrate')!==false})},
+ data:{vibrate:true,leaving:false,layout:getApp().globalData.layout,glassTier:'lite'},
+ onLoad(){this.setData({vibrate:wx.getStorageSync('ene-vibrate')!==false,glassTier:getGlassTier(wx)})},
  onShow(){this.setData({layout:getLayout(),leaving:false})},
  onResize(){this.setData({layout:getLayout()})},
  onUnload(){clearTimeout(this._backTimer)},

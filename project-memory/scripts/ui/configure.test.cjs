@@ -24,7 +24,7 @@ function setup({ draft, cart = [], machine = machines[1], query = {} } = {}) {
   };
   vm.runInNewContext(source, {
     Page: value => { definition = value; }, wx, getApp: () => app,
-    require: name => /\/(data|spec-details|screw-guide)$/.test(name) ? require(path.join(root, 'utils', name.split('/').pop()+'.js')) : name.endsWith('/layout') ? { getLayout: () => layout } : { tap() {}, success() {} },
+    require: name => /\/(data|spec-details|screw-guide|configure-guide|glass)$/.test(name) ? require(path.join(root, 'utils', name.split('/').pop()+'.js')) : name.endsWith('/layout') ? { getLayout: () => layout } : { tap() {}, success() {} },
     setTimeout: (fn, delay) => { jobs.set(++id, { time: time + delay, fn }); return id; },
     clearTimeout: key => jobs.delete(key)
   });
@@ -55,6 +55,19 @@ check('screw endpoint uses image aspectFill coordinates at phone and tablet size
  const {guideStyle}=require(path.join(root,'utils/screw-guide.js'));
  for(const viewport of [320,375,393,430,768,1024]){const unit=viewport/750,w=690*unit,h=562*unit;const values=Object.fromEntries(guideStyle(w,h,unit).split(';').map(pair=>{const [k,v]=pair.split(':');return [k,parseFloat(v)]}));const scale=Math.max(w/1280,h/720);assert.ok(Math.abs(values.left+values.width-((w-1280*scale)/2+800*scale))<.001);assert.ok(Math.abs(values.top+values.height-390*scale)<.001);assert.ok(values.height>0);assert.equal(values.left,229*unit)}
  assert.equal(guideStyle(0,0,0),'');
+});
+check('compact screw guide stays inside the redesigned stage at target widths',()=>{
+ const {compactGuideStyle}=require(path.join(root,'utils/configure-guide.js'));
+ for(const viewport of [320,375,430,768,1024]){
+  const unit=viewport/750,w=698*unit,h=288*unit;
+  const values=Object.fromEntries(compactGuideStyle(w,h,unit).split(';').map(pair=>{const [k,v]=pair.split(':');return [k,parseFloat(v)]}));
+  const scale=Math.max(w/1280,h/720);
+  const endX=(w-1280*scale)/2+800*scale,endY=(h-720*scale)/2+390*scale;
+  assert.equal(values.left,174*unit);assert.equal(values.top,64*unit);
+  assert.ok(Math.abs(values.left+values.width-endX)<.001);assert.ok(Math.abs(values.top+values.height-endY)<.001);
+  assert.ok(values.width>0&&values.height>0);assert.ok(endX<w&&endY<h&&endX>0&&endY>0);
+ }
+ assert.equal(compactGuideStyle(0,0,0),'');
 });
 
 check('all sixteen machines expose eleven specification cards', () => {
