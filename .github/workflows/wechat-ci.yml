@@ -106,6 +106,7 @@ jobs:
         run: node scripts/wechat-ci.mjs
 
       - name: 保存预览二维码
+        id: upload-qr
         if: ${{ success() && env.WECHAT_CI_MODE == 'preview' }}
         uses: actions/upload-artifact@v4
         with:
@@ -120,10 +121,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          current_name="ENE微信预览二维码-${{ github.run_number }}"
+          current_id="${{ steps.upload-qr.outputs.artifact-id }}"
+          test -n "$current_id" || { echo "未取得当前二维码 Artifact ID"; exit 1; }
           gh api --paginate "repos/${{ github.repository }}/actions/artifacts?per_page=100" \
-            | jq -r --arg current "$current_name" \
-              '.artifacts[] | select(.name | startswith("ENE微信预览二维码-")) | select(.name != $current) | .id' \
+            | jq -r --argjson current "$current_id" \
+              '.artifacts[] | select(.name | startswith("ENE微信预览二维码-")) | select(.id != $current) | .id' \
             | while read -r artifact_id; do
                 test -n "$artifact_id" || continue
                 gh api --method DELETE "repos/${{ github.repository }}/actions/artifacts/$artifact_id"

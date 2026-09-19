@@ -21,7 +21,7 @@ Repository Actions Variables：
 - 自动安装已验证的固定版本 `miniprogram-ci@2.1.31`（Node.js 22）。
 - 自动编译并生成预览二维码。
 - 编译设置读取 `project.config.json`；不得绕过项目配置强制压缩 JS/WXML/WXSS。当前 `minified:false`，用于保持云预览与开发者工具一致。
-- 二维码作为 GitHub Actions Artifact 保存，单个产物最长保留7天；每次新预览成功后自动删除旧二维码，只保留最新一个。
+- 二维码作为 GitHub Actions Artifact 保存，单个产物最长保留7天；每次新预览成功后按唯一Artifact ID删除旧二维码，只保留最新一个。同一run重新执行、名称重复时也不会残留旧产物。
 - `upload` 只允许从 Actions 手动触发，并且必须填写版本号；不会自动提交审核或发布。完整人工闸门见 `project-memory/RELEASE.md`。
 - 纯版本号快照分支（如 `0.0.03`、`0.0.04`）与 `main` 不触发，也不会被自动修改。
 
