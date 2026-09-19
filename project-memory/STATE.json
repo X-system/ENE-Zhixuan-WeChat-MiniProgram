@@ -11,7 +11,7 @@
   "code_baseline_commit": "090581f2d2c412adc45e8b955ec81e0aeba0afa0",
   "implementation_status": "qiniu_and_wechat_ci_verified_latest_qr_only",
   "main_baseline_commit": "b2459db55ea8a5d18fb99cf15a853b387a1086f9",
-  "next_action": "后续每次运行代码或运行素材修改：等待CI成功并主动在同一回复显示最新二维码；真机验收后才按RELEASE.md人工上传、审核和发布",
+  "next_action": "后续所有开发继续写KF；运行代码或运行素材修改后等待微信CI成功并主动回传最新二维码；用户明确保存版本时按BRANCHES.md建立或推进纯版本号快照",
   "phase": "wechat_ci_preview_verified",
   "platform_validation": "wechat_devtools_and_real_devices_not_verified",
   "product_version": "V0.0.03",
@@ -31,7 +31,7 @@
   },
   "updated_at": "2026-09-19",
   "user_acceptance_status": "not_approved",
-  "working_branch": "0.0.03开发",
+  "working_branch": "KF",
   "current_feedback_batch": {
     "date": "2026-09-14",
     "base_remote_head": "6c29d894d93c30c4673a789e42f7528f97dbc7bb",
@@ -113,9 +113,9 @@
     "layout_cases_passed": 7,
     "visual_validation": "not_run_no_browser_or_wechat_runtime"
   },
-  "stable_branch": "0.0.03-定稿",
+  "stable_branch": "0.0.03",
   "stable_baseline_commit": "5da4fde23b2df9672c3a0f825cb1c60ba2b217eb",
-  "stable_acceptance_status": "initial_backup_not_full_acceptance",
+  "stable_acceptance_status": "0.0.03由旧0.0.03-定稿原样迁移，当前仍是历史备份，待用户明确确认后才升级为认可快照",
   "branch_policy": "project-memory/BRANCHES.md",
   "previous_feedback_batch": {
     "date": "2026-09-13",
@@ -196,5 +196,7 @@
     "release_guide": "project-memory/RELEASE.md",
     "formal_upload": "manual_workflow_dispatch_only",
     "audit_and_release": "manual_explicit_user_authorization_required"
-  }
+  },
+  "branch_model": "permanent_KF_with_version_snapshots",
+  "version_snapshot_policy": "日常仅写KF；用户明确确认并要求保存时建立或推进0.0.03、0.0.04等纯版本号快照；main仅在正式发布授权后推进"
 }
