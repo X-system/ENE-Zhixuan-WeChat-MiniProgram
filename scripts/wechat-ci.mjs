@@ -48,16 +48,25 @@ const project = new ci.Project({
   ]
 });
 
+const projectConfigPath = path.join(process.cwd(), 'project.config.json');
+const projectConfig = JSON.parse(fs.readFileSync(projectConfigPath, 'utf8'));
+const projectSetting = projectConfig.setting || {};
+const shouldMinify = projectSetting.minified === true;
+
+// 云端预览必须与微信开发者工具的项目配置一致。
+// 强制压缩 WXML/WXSS 会让云预览和本地预览产生不一致，尤其容易影响动态类名与复杂布局。
 const setting = {
-  es6: true,
-  es7: true,
-  minify: true,
-  minifyJS: true,
-  minifyWXML: true,
-  minifyWXSS: true,
+  es6: projectSetting.es6 !== false,
+  es7: projectSetting.es7 !== false,
+  minify: shouldMinify,
+  minifyJS: shouldMinify,
+  minifyWXML: shouldMinify,
+  minifyWXSS: shouldMinify,
   codeProtect: false,
-  autoPrefixWXSS: true
+  autoPrefixWXSS: projectSetting.postcss !== false
 };
+
+console.log(`微信 CI 编译设置：minify=${shouldMinify}, postcss=${setting.autoPrefixWXSS}`);
 
 if (mode === 'preview') {
   const qrcodeOutputDest = path.join(outputDir, 'preview.png');
