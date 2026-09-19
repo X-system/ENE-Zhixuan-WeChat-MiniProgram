@@ -84,7 +84,7 @@ jobs:
           test -s "$RUNNER_TEMP/wechat-ci.key"
 
       - name: 安装微信 CI
-        run: npm install --no-save --ignore-scripts miniprogram-ci@2.1.14
+        run: npm install --no-save --ignore-scripts miniprogram-ci@2.1.14 less@3.9.0
 
       - name: 生成预览或上传代码
         env:
