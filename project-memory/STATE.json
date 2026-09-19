@@ -9,10 +9,10 @@
   "bootstrap_branch": "dev/V0.0.03",
   "checkpoint_policy": "本技能执行期间新增普通项目素材与确认决策及时归档，结束时核验远端；失败如实标待同步；非后台监控",
   "code_baseline_commit": "090581f2d2c412adc45e8b955ec81e0aeba0afa0",
-  "implementation_status": "qiniu_verified_wechat_ci_workflow_added",
+  "implementation_status": "qiniu_and_wechat_ci_verified",
   "main_baseline_commit": "b2459db55ea8a5d18fb99cf15a853b387a1086f9",
-  "next_action": "等待微信CI首次预览运行；若失败，按日志核对Secret/Variables、私钥格式和微信代码上传IP白名单",
-  "phase": "wechat_ci_configured_pending_first_run",
+  "next_action": "扫码验证最新预览二维码；后续运行代码推送到0.0.03开发会自动生成新的预览二维码",
+  "phase": "wechat_ci_preview_verified",
   "platform_validation": "wechat_devtools_and_real_devices_not_verified",
   "product_version": "V0.0.03",
   "project": "ENE智选微信小程序",
@@ -181,7 +181,14 @@
     "push_mode": "preview",
     "manual_mode": "preview_or_upload",
     "preview_artifact_retention_days": 7,
-    "status": "configured_pending_first_run",
-    "security": "private_key_temp_file_only_and_cleanup"
+    "status": "verified",
+    "security": "private_key_temp_file_only_cleanup_verified",
+    "node_version": "22",
+    "miniprogram_ci_version": "2.1.31",
+    "verified_run_id": 35418167779,
+    "verified_commit": "8159d8c57091fceecc5c3abe9f5d453645a343b5",
+    "verified_artifact_id": 10576108745,
+    "verified_artifact_name": "ENE微信预览二维码-5",
+    "verified_at": "2026-09-19T03:19:27Z"
   }
 }
