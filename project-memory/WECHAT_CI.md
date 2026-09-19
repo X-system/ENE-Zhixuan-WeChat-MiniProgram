@@ -20,6 +20,7 @@ Repository Actions Variables：
 - 推送运行代码到 `KF` 时自动执行 `preview`。
 - 自动安装已验证的固定版本 `miniprogram-ci@2.1.31`（Node.js 22）。
 - 自动编译并生成预览二维码。
+- 编译设置读取 `project.config.json`；不得绕过项目配置强制压缩 JS/WXML/WXSS。当前 `minified:false`，用于保持云预览与开发者工具一致。
 - 二维码作为 GitHub Actions Artifact 保存，单个产物最长保留7天；每次新预览成功后自动删除旧二维码，只保留最新一个。
 - `upload` 只允许从 Actions 手动触发，并且必须填写版本号；不会自动提交审核或发布。完整人工闸门见 `project-memory/RELEASE.md`。
 - 纯版本号快照分支（如 `0.0.03`、`0.0.04`）与 `main` 不触发，也不会被自动修改。
@@ -46,3 +47,7 @@ Repository Actions Variables：
 运行器临时目录会在任务结束后销毁，私钥另有 `if: always()` 清理步骤。Actions 的运行记录/日志属于 GitHub 构建元数据，不进入源码仓库；二维码 Artifact 保持“仅最新一个”。
 
 CI 成功只证明微信服务接受了构建/预览请求并生成二维码，不代表页面动效、布局、真机兼容性或用户体验已经验收。扫码后仍需在 iPhone、安卓和必要时 iPad 检查。
+
+## 2026-09-19 编译一致性修复
+
+用户反馈云预览内机型列表与按钮布局错乱。对比相邻二维码提交未发现任何业务页面或样式差异，但发现 CI 强制 `minify=true`，与项目配置 `minified:false` 冲突。提交 `42c78b423dfffe71fe019088b5c4bc7c521df2ae` 已改为从 `project.config.json` 读取设置。运行 `35421512620` 成功，日志确认 `minify=false, postcss=true`；上传包 1,774,046 字节，未超过 2MB，产物为 `ENE微信预览二维码-8`（Artifact `10577448731`）。不得恢复强制全量压缩，除非先完成全页面真机回归并由用户确认。
