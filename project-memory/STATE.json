@@ -114,8 +114,8 @@
     "visual_validation": "not_run_no_browser_or_wechat_runtime"
   },
   "stable_branch": "0.0.03",
-  "stable_baseline_commit": "5da4fde23b2df9672c3a0f825cb1c60ba2b217eb",
-  "stable_acceptance_status": "0.0.03由旧0.0.03-定稿原样迁移，当前仍是历史备份，待用户明确确认后才升级为认可快照",
+  "stable_baseline_commit": "4dc47aae7c38abc38896a609882cc27c44be1721",
+  "stable_acceptance_status": "user_explicitly_saved_current_KF_as_0.0.03_snapshot",
   "branch_policy": "project-memory/BRANCHES.md",
   "previous_feedback_batch": {
     "date": "2026-09-13",
@@ -217,5 +217,14 @@
     "qiniu_ci_run": 35420488486,
     "qiniu_ci_conclusion": "success",
     "legacy_branches": "retained_as_migration_history_not_active"
+  },
+  "latest_version_snapshot": {
+    "version": "V0.0.03",
+    "branch": "0.0.03",
+    "previous_sha": "5da4fde23b2df9672c3a0f825cb1c60ba2b217eb",
+    "saved_kf_sha": "4dc47aae7c38abc38896a609882cc27c44be1721",
+    "user_instruction": "将KF保存到0.0.03",
+    "save_scope": "当前KF完整状态作为V0.0.03版本快照；不扩大解释为此前所有视觉细节均逐项验收",
+    "saved_at": "2026-09-19"
   }
 }
