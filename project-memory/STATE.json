@@ -198,5 +198,24 @@
     "audit_and_release": "manual_explicit_user_authorization_required"
   },
   "branch_model": "permanent_KF_with_version_snapshots",
-  "version_snapshot_policy": "日常仅写KF；用户明确确认并要求保存时建立或推进0.0.03、0.0.04等纯版本号快照；main仅在正式发布授权后推进"
+  "version_snapshot_policy": "日常仅写KF；用户明确确认并要求保存时建立或推进0.0.03、0.0.04等纯版本号快照；main仅在正式发布授权后推进",
+  "branch_migration": {
+    "date": "2026-09-19",
+    "development_branch": "KF",
+    "development_base_from": "0.0.03开发@cfe22ac49587428af3ace44dd9fd9ea90b88ff6d",
+    "version_snapshot_branch": "0.0.03",
+    "version_snapshot_base_from": "0.0.03-定稿@5da4fde23b2df9672c3a0f825cb1c60ba2b217eb",
+    "bootstrap_commit": "ec49f1fe02fe519212b654ad52ae3678eced13cc",
+    "handoff_skill_commit": "69db921",
+    "wechat_ci_run": 35420488225,
+    "wechat_ci_conclusion": "success",
+    "latest_preview_artifact": {
+      "id": 10576952711,
+      "name": "ENE微信预览二维码-7",
+      "expires_at": "2026-09-26T04:10:14Z"
+    },
+    "qiniu_ci_run": 35420488486,
+    "qiniu_ci_conclusion": "success",
+    "legacy_branches": "retained_as_migration_history_not_active"
+  }
 }
