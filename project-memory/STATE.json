@@ -8,11 +8,11 @@
   ],
   "bootstrap_branch": "dev/V0.0.03",
   "checkpoint_policy": "本技能执行期间新增普通项目素材与确认决策及时归档，结束时核验远端；失败如实标待同步；非后台监控",
-  "code_baseline_commit": "ea8d45d43c64a6e56f81faa6ec23dc9ba53b3c52",
-  "implementation_status": "preview15_refreshed_and_duplicate_artifact_cleanup_fixed_waiting_user_visual_review",
+  "code_baseline_commit": "0232543338360fd33a97b8a10a2c35fe2770540b",
+  "implementation_status": "webgl_nav_prototype_static_checks_passed_waiting_ci_and_device_review",
   "main_baseline_commit": "b2459db55ea8a5d18fb99cf15a853b387a1086f9",
-  "next_action": "下一轮仅在KF尝试Canvas/WebGL液态玻璃关键控件样板，保留低性能降级；0.0.04快照不承接开发。本轮不编译。",
-  "phase": "v0.0.04_snapshot_saved_webgl_experiment_planned",
+  "next_action": "等待KF微信CI成功并主动回传二维码；用户仅审核底部导航WebGL液态透镜的材质、回弹和流畅度，其他页面暂不扩展。",
+  "phase": "v0.0.04_webgl_navigation_prototype_waiting_preview",
   "platform_validation": "wechat_devtools_and_real_devices_not_verified",
   "product_version": "V0.0.04-dev",
   "project": "ENE智选微信小程序",
@@ -270,8 +270,27 @@
     "started_from_v0_0_03_sha": "4f6ad942894f76de4d08a06cb73d5f53aa9d2185",
     "snapshot_branch_created": true,
     "snapshot_sha": "e1cbee79bf56c11d235383924225aeed6a81f233",
-    "next_experiment": "Canvas/WebGL liquid glass prototype on KF only; no runtime changes or compile in snapshot turn",
+    "next_experiment": "WebGL liquid navigation prototype implemented on KF; waiting CI and device review before expanding",
     "rule": "0.0.04仅作快照；后续仍在永久KF开发，快照不承接日常修改"
+  },
+  "webgl_navigation_prototype": {
+    "date": "2026-09-21",
+    "scope": [
+      "home_four_item_bottom_navigation",
+      "products_three_item_bottom_navigation",
+      "cart_three_item_bottom_navigation"
+    ],
+    "runtime_commit": "0232543338360fd33a97b8a10a2c35fe2770540b",
+    "snapshot_0_0_04_unchanged": "e1cbee79bf56c11d235383924225aeed6a81f233",
+    "renderer": "transparent_WebGL_fragment_shader_with_CSS_fallback",
+    "effects": "rounded_SDF_thick_edge_highlight_subtle_dispersion_procedural_caustic_velocity_stretch_press_squash_spring",
+    "performance": "render_on_change_only_max_90_frames_standard_dpr_2_lite_dpr_1_35_no_infinite_loop",
+    "business_scope": "navigation_visual_only_existing_labels_layout_hit_targets_and_routes_preserved",
+    "ui_test_files_passed": 11,
+    "runtime_source_bytes": 1937963,
+    "wechat_ci": "pending",
+    "device_validation": "pending",
+    "optical_limit": "does_not_sample_live_page_pixels_and_is_not_native_iOS_compositor_refraction"
   },
   "visual_sample": {
     "reference_ids": [
