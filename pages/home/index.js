@@ -26,6 +26,7 @@ Page({
     phone: '',
     code: '',
     navDense: false,
+    navPressed: -1,
     configTransition: false
   },
 
@@ -148,6 +149,13 @@ Page({
   },
 
   navTap(e) { this.setTab(Number(e.currentTarget.dataset.index)) },
+  navTouchStart(e) {
+    const index = Number(e.currentTarget.dataset.index)
+    if (Number.isInteger(index)) this.setData({ navPressed: index })
+  },
+  navTouchEnd() {
+    if (this.data.navPressed !== -1) this.setData({ navPressed: -1 })
+  },
   onShellScroll(e) {
     const dense = (e.detail.scrollTop || 0) > 18
     this._scrollOffsets[this.data.activeTab] = e.detail.scrollTop || 0

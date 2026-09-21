@@ -2,10 +2,10 @@ const {tap}=require('../../utils/haptic');
 const {getLayout}=require('../../utils/layout');
 const {getGlassTier}=require('../../utils/glass');
 Page({
- data:{cart:[],layout:getApp().globalData.layout,navIndex:2,glassTier:'lite'},
+ data:{cart:[],layout:getApp().globalData.layout,navIndex:2,navPressed:-1,glassTier:'lite'},
  decorate(cart){return cart.map(x=>({...x,materialsText:[...(x.materials||[]),x.other].filter(Boolean).join('、')}))},
  onLoad(){this.setData({glassTier:getGlassTier(wx)})},
- onShow(){this._visible=true;this._routeToken=(this._routeToken||0)+1;this._leaving=false;this.setData({cart:this.decorate(wx.getStorageSync('ene-cart')||[]),navIndex:2,layout:getLayout()})},
+ onShow(){this._visible=true;this._routeToken=(this._routeToken||0)+1;this._leaving=false;this.setData({cart:this.decorate(wx.getStorageSync('ene-cart')||[]),navIndex:2,navPressed:-1,layout:getLayout()})},
  onHide(){this._visible=false;this._routeToken++;this._leaving=false},
  onUnload(){this.onHide()},
  onResize(){this.setData({layout:getLayout()})},
@@ -26,5 +26,7 @@ Page({
  },
  products(){this.switchTab(1,'/pages/products/index')},
  home(){this.switchTab(0,'/pages/home/index',true)},
+ navTouchStart(e){const index=Number(e.currentTarget.dataset.index);if(Number.isInteger(index))this.setData({navPressed:index})},
+ navTouchEnd(){if(this.data.navPressed!==-1)this.setData({navPressed:-1})},
  checkout(){tap(true);wx.showModal({title:'敬请期待',content:'在线下单与订单同步服务正在准备中。当前选配方案已保存在本机。',showCancel:false})}
 })

@@ -4,7 +4,7 @@ const { getLayout } = require('../../utils/layout')
 const { getGlassTier } = require('../../utils/glass')
 
 Page({
-  data: { glassTier: 'lite', series: 'ALL', list: machines, layout: getApp().globalData.layout, navIndex: 1, arrivalKey: 0, catalogAnimated: false },
+  data: { glassTier: 'lite', series: 'ALL', list: machines, layout: getApp().globalData.layout, navIndex: 1, navPressed: -1, arrivalKey: 0, catalogAnimated: false },
   onLoad(q = {}) {
     this._visible = true
     this._routeToken = 0
@@ -15,7 +15,7 @@ Page({
       list: series === 'ALL' ? machines : machines.filter(x => x.series === series)
     })
   },
-  onShow() { this._visible = true; this._cancelNavigation(); this._refreshLayout(); this.setData({ navIndex: 1 }) },
+  onShow() { this._visible = true; this._cancelNavigation(); this._refreshLayout(); this.setData({ navIndex: 1, navPressed: -1 }) },
   onHide() { this._visible = false; this._cancelNavigation() },
   onUnload() { this._visible = false; this._cancelNavigation() },
   onResize() { this._refreshLayout() },
@@ -77,5 +77,12 @@ Page({
     else navigate()
   },
   cart() { this.switchTab(2, '/pages/cart/index') },
-  home() { this.switchTab(0, '/pages/home/index', true) }
+  home() { this.switchTab(0, '/pages/home/index', true) },
+  navTouchStart(e) {
+    const index = Number(e.currentTarget.dataset.index)
+    if (Number.isInteger(index)) this.setData({ navPressed: index })
+  },
+  navTouchEnd() {
+    if (this.data.navPressed !== -1) this.setData({ navPressed: -1 })
+  }
 })

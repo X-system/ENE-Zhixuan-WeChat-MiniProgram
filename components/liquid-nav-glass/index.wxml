@@ -1,0 +1,10 @@
+<view class="liquid-nav-root count-{{count}} fallback-{{activeIndex}} {{ready?'webgl-ready':''}}">
+  <view class="liquid-nav-fallback"></view>
+  <canvas
+    id="liquidNavCanvas"
+    class="liquid-nav-canvas"
+    type="webgl"
+    disable-scroll="true"
+    binderror="onCanvasError"
+  ></canvas>
+</view>
