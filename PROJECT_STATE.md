@@ -1,6 +1,6 @@
 ## 2026-09-21 独立液态实验 LAB 01
 
-R3仍未达到用户要求，用户批准在 `lab/liquid-glass-nav` 制作独立小样，以第二个参考项目 `dashersw/liquid-glass-js` 验证真实背景取样与双层折射。只运行 `experiments/liquid-glass-miniprogram/`，正式项目KF和0.0.04不改。规则与编译入口见 `experiments/LIQUID_GLASS_LAB.md`；当前测试结果不代表用户已认可真机质感。
+R3仍未达到用户要求，用户批准在 `lab/liquid-glass-nav` 制作独立小样，以第二个参考项目 `dashersw/liquid-glass-js` 验证真实背景取样与双层折射。只运行 `experiments/liquid-glass-miniprogram/`，正式项目KF和0.0.04不改。规则与编译入口见 `experiments/LIQUID_GLASS_LAB.md`。本地像素/生命周期检查与微信CI run `35561530368`成功；运行提交 `b13e42d200d596c72385040a829e9ff8df6053c7`，实验二维码1已生成。等待用户真机质感验收。
 
 ## 2026-09-21 WebGL液态导航R3（后续已被否决）
 
