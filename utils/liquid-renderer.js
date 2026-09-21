@@ -1,5 +1,5 @@
 /*
- * ENE production liquid material, ported from the seam-fixed LAB01 renderer.
+ * ENE bottom-navigation liquid material, ported from the seam-fixed LAB01 renderer.
  *
  * Refraction layering is inspired by dashersw/liquid-glass-js at
  * 78cb6ccb0b9987bb60a88b14ccbd13a9e6e8ab2a (MIT).  This is an independent,
