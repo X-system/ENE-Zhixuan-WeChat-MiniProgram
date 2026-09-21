@@ -1,0 +1,6 @@
+{
+  "pages": ["pages/glass-lab/index"],
+  "window": {"navigationStyle": "custom", "backgroundColor": "#eef4f8", "backgroundTextStyle": "dark"},
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

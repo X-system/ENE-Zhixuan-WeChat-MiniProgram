@@ -1,0 +1,8 @@
+{
+  "description": "ENE 独立液态玻璃 LAB 01 — 非正式应用",
+  "compileType": "miniprogram",
+  "miniprogramRoot": "./",
+  "appid": "touristappid",
+  "setting": {"es6": true, "minified": false, "postcss": true, "urlCheck": true},
+  "packOptions": {"ignore": [{"type": "file", "value": "THIRD_PARTY_NOTICES.md"}]}
+}

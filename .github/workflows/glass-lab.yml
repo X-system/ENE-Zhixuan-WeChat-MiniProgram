@@ -1,0 +1,81 @@
+name: ENE 独立玻璃小样
+
+on:
+  push:
+    branches: ["lab/liquid-glass-nav"]
+    paths:
+      - "experiments/liquid-glass-miniprogram/**"
+      - "experiments/liquid-glass-tests/**"
+      - "scripts/wechat-glass-lab-ci.mjs"
+      - ".github/workflows/glass-lab.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: glass-lab-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  standalone-preview:
+    if: github.ref == 'refs/heads/lab/liquid-glass-nav'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: 安装固定版本测试与编译依赖
+        run: npm install --no-save --ignore-scripts @napi-rs/canvas@0.1.100 miniprogram-ci@2.1.31
+      - name: 实验 JS 与生命周期测试
+        shell: bash
+        run: |
+          for test_file in experiments/liquid-glass-tests/*.test.cjs; do
+            node "$test_file"
+          done
+      - name: 写入临时预览私钥
+        shell: bash
+        env:
+          WECHAT_APPID: ${{ vars.WECHAT_APPID }}
+          WECHAT_CI_PRIVATE_KEY: ${{ secrets.WECHAT_CI_PRIVATE_KEY }}
+        run: |
+          test -n "$WECHAT_APPID" || { echo "缺少 WECHAT_APPID"; exit 1; }
+          test -n "$WECHAT_CI_PRIVATE_KEY" || { echo "缺少微信 CI 私钥"; exit 1; }
+          umask 077
+          printf '%s\n' "$WECHAT_CI_PRIVATE_KEY" > "$RUNNER_TEMP/ene-glass-lab.key"
+      - name: 仅编译独立子项目并生成二维码
+        env:
+          WECHAT_APPID: ${{ vars.WECHAT_APPID }}
+          WECHAT_KF_ROBOT: ${{ vars.WECHAT_CI_ROBOT || '1' }}
+          WECHAT_CI_KEY_PATH: ${{ runner.temp }}/ene-glass-lab.key
+          WECHAT_CI_OUTPUT_DIR: ${{ runner.temp }}/ene-glass-lab-output
+        run: node scripts/wechat-glass-lab-ci.mjs
+      - name: 保存独立实验二维码
+        id: lab-qr
+        uses: actions/upload-artifact@v4
+        with:
+          name: ENE玻璃实验二维码-${{ github.run_number }}
+          path: ${{ runner.temp }}/ene-glass-lab-output/
+          retention-days: 7
+          if-no-files-found: error
+      - name: 只清理同一实验的旧二维码
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CURRENT_ARTIFACT_ID: ${{ steps.lab-qr.outputs.artifact-id }}
+        run: |
+          test -n "$CURRENT_ARTIFACT_ID"
+          gh api --paginate "repos/${{ github.repository }}/actions/artifacts?per_page=100" \
+            | jq -r --argjson current "$CURRENT_ARTIFACT_ID" \
+              '.artifacts[] | select(.name | startswith("ENE玻璃实验二维码-")) | select(.workflow_run.head_branch == "lab/liquid-glass-nav") | select(.id != $current) | .id' \
+            | while read -r artifact_id; do
+                test -n "$artifact_id" || continue
+                gh api --method DELETE "repos/${{ github.repository }}/actions/artifacts/$artifact_id"
+              done
+      - name: 清理实验私钥
+        if: always()
+        shell: bash
+        run: rm -f "$RUNNER_TEMP/ene-glass-lab.key"

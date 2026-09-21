@@ -1,5 +1,9 @@
 # ENE 智选微信小程序维护规则
 
+## 本分支的明确实验例外（2026-09-21）
+
+当前若位于 `lab/liquid-glass-nav`，按用户特批仅开发 `experiments/liquid-glass-miniprogram/` 独立小样及其测试/CI/交接。详见 `experiments/LIQUID_GLASS_LAB.md`。不改根业务运行文件，不向 KF/版本快照合并。本例外优先于下文常规“只写KF”；正式项目工作分支仍是KF。
+
 本文件是项目规则，不是后台自动程序；Work 通过“ENE项目接管”技能显式读取。没有读取、执行和远程回执，不得声称已经交接或保存。
 
 ## 入口与范围

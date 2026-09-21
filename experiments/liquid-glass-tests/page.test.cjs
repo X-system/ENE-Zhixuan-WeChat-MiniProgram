@@ -1,0 +1,142 @@
+'use strict'
+
+const assert = require('node:assert/strict')
+const path = require('node:path')
+
+let definition = null
+global.Page = value => { definition = value }
+global.wx = {
+  getWindowInfo: () => ({
+    windowWidth: 375,
+    windowHeight: 844,
+    screenHeight: 844,
+    statusBarHeight: 47,
+    pixelRatio: 3,
+    safeArea: { bottom: 810 }
+  }),
+  getMenuButtonBoundingClientRect: () => ({ top: 54, height: 32, left: 281 })
+}
+
+require(path.resolve(__dirname, '../liquid-glass-miniprogram/pages/glass-lab/index.js'))
+assert.ok(definition, 'Page definition was not registered')
+
+function page() {
+  const instance = Object.assign({}, definition)
+  instance.data = JSON.parse(JSON.stringify(definition.data))
+  instance.setData = function setData(patch, done) {
+    Object.assign(this.data, patch)
+    if (done) done()
+  }
+  return instance
+}
+
+function run() {
+  const subject = page()
+  subject.onLoad()
+  assert.equal(subject._width, 375)
+  assert.equal(subject._dpr, 1.5, 'page must cap DPR to protect the WebGL memory budget')
+  assert.equal(subject._navY, subject.data.stageHeight - 34 - 88)
+  assert.equal(subject._scrollY, 0)
+
+  let requested = 0
+  subject.requestFrame = () => { requested += 1 }
+  subject.data.ready = true
+  subject._height = 600
+  subject.onSceneStart({ touches: [{ clientY: 300 }] })
+  subject.onSceneMove({ touches: [{ clientY: -1000 }] })
+  assert.equal(subject._scrollY, 1000, 'drag must clamp to sceneHeight-stageHeight')
+  subject.onSceneMove({ touches: [{ clientY: 2000 }] })
+  assert.equal(subject._scrollY, 0, 'drag must not scroll above the scene')
+  assert.equal(requested, 2)
+  subject.onSceneEnd()
+  assert.equal(subject._drag, null)
+
+  subject._active = 0.4
+  subject.selectTab({ currentTarget: { dataset: { index: '3' } } })
+  assert.equal(subject.data.selected, 3)
+  assert.deepEqual({ from: subject._motion.from, to: subject._motion.to }, { from: 0.4, to: 3 })
+  const validMotion = subject._motion
+  subject.selectTab({ currentTarget: { dataset: { index: '9' } } })
+  assert.equal(subject._motion, validMotion, 'invalid tab selection must be ignored')
+
+  let uploaded = 0
+  subject.uploadScene = () => { uploaded += 1 }
+  subject._scrollY = 41
+  subject.changeMode({ currentTarget: { dataset: { mode: 'grid' } } })
+  assert.equal(subject.data.mode, 'grid')
+  assert.equal(subject._scrollY, 0)
+  assert.equal(uploaded, 1)
+  subject.changeMode({ currentTarget: { dataset: { mode: 'bogus' } } })
+  assert.equal(uploaded, 1)
+
+  const animation = page()
+  animation.onLoad()
+  animation.data.ready = true
+  animation._hidden = false
+  animation._renderer = { renderCalls: [], render(state) { this.renderCalls.push(state); return true } }
+  let callback = null
+  let cancelled = null
+  animation._canvas = {
+    requestAnimationFrame(fn) { callback = fn; return 77 },
+    cancelAnimationFrame(id) { cancelled = id }
+  }
+  animation._motion = { from: 0, to: 2, start: Date.now() - 300 }
+  animation.requestFrame()
+  assert.equal(animation._frame, 77)
+  callback()
+  assert.equal(animation._active, 2)
+  assert.equal(animation._press, 0)
+  assert.equal(animation._motion, null)
+  assert.equal(animation._renderer.renderCalls.length, 1)
+  assert.equal(animation._renderer.renderCalls[0].active, 2)
+
+  animation.requestFrame()
+  assert.equal(animation._frame, 77)
+  animation.onHide()
+  assert.equal(cancelled, 77)
+  assert.equal(animation._frame, null)
+  assert.equal(animation._hidden, true)
+  assert.equal(animation._active, animation.data.selected)
+  let showRequested = 0
+  animation.requestFrame = () => { showRequested += 1 }
+  animation.onShow()
+  assert.equal(showRequested, 1)
+
+  const failed = page()
+  failed.onLoad()
+  let disposed = 0
+  failed._renderer = { dispose() { disposed += 1 } }
+  failed._frame = null
+  failed._motion = { from: 0, to: 1, start: 0 }
+  failed._drag = { y: 2, scroll: 0 }
+  const oldGeneration = failed._generation
+  failed.fail('x'.repeat(300))
+  assert.equal(disposed, 1)
+  assert.equal(failed._renderer, null)
+  assert.equal(failed.data.ready, false)
+  assert.equal(failed.data.error.length, 180)
+  assert.equal(failed._generation, oldGeneration + 1)
+  assert.equal(failed._motion, null)
+  assert.equal(failed._drag, null)
+
+  const unloaded = page()
+  unloaded.onLoad()
+  let unloadDisposed = 0
+  unloaded._renderer = { dispose() { unloadDisposed += 1 } }
+  unloaded._canvas = {}
+  unloaded._scene = {}
+  unloaded._image = { onload() {}, onerror() {} }
+  const unloadGeneration = unloaded._generation
+  unloaded.onUnload()
+  assert.equal(unloadDisposed, 1)
+  assert.equal(unloaded._destroyed, true)
+  assert.equal(unloaded._generation, unloadGeneration + 1)
+  assert.equal(unloaded._renderer, null)
+  assert.equal(unloaded._canvas, null)
+  assert.equal(unloaded._scene, null)
+  assert.equal(unloaded._image, null)
+
+  console.log('PASS page layout/gesture/motion/error/unload lifecycle checks')
+}
+
+run()

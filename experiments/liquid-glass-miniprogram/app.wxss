@@ -1,0 +1,4 @@
+page { background: #eef4f8; color: #193747; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
+view, button, text { box-sizing: border-box; }
+button { margin: 0; padding: 0; border: 0; line-height: normal; }
+button::after { border: 0; }
