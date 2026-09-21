@@ -52,3 +52,4 @@
 .submit-button{width:250rpx;height:82rpx;border-radius:28rpx;font-size:24rpx}
 .cart-page .nav{z-index:18}
 @media (prefers-reduced-motion:reduce){.cart-content{animation:none}}
+@import "../../styles/nav-material.wxss";

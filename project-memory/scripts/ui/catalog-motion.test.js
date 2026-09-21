@@ -21,7 +21,7 @@ function setup() {
   }
   const layout = { headerLeft: 12, headerRight: 108, headerTop: 50, contentTop: 100 }
   const context = {
-    require: name => name.endsWith('/data') ? { machines } : name.endsWith('/haptic') ? { tap() {} } : name.endsWith('/glass') ? glass : { getLayout: () => layout },
+    require: name => name.endsWith('/liquid-page') ? require(path.join(root, 'utils/liquid-page.js')) : name.endsWith('/data') ? { machines } : name.endsWith('/haptic') ? { tap() {} } : name.endsWith('/glass') ? glass : { getLayout: () => layout },
     getApp: () => app,
     wx,
     Page: value => { definition = value },

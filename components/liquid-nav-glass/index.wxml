@@ -1,10 +1,1 @@
-<view class="liquid-nav-root count-{{count}} fallback-{{activeIndex}} {{ready?'webgl-ready':''}}">
-  <view class="liquid-nav-fallback"></view>
-  <canvas
-    id="liquidNavCanvas"
-    class="liquid-nav-canvas"
-    type="webgl"
-    disable-scroll="true"
-    binderror="onCanvasError"
-  ></canvas>
-</view>
+<liquid-surface id="navSurface" scope="{{scope}}" kind="floating" radius="{{999}}" count="{{count}}" active-index="{{activeIndex}}" pressed-index="{{pressedIndex}}"/>

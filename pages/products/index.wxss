@@ -2,3 +2,4 @@
 @import "../../styles/ice-glass.wxss";
 @import "../../styles/catalog-layout.wxss";
 .catalog-page{position:relative}.catalog-heading{margin-top:34rpx}
+@import "../../styles/nav-material.wxss";

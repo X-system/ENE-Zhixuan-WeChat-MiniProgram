@@ -9,15 +9,15 @@
   "bootstrap_branch": "dev/V0.0.03",
   "checkpoint_policy": "本技能执行期间新增普通项目素材与确认决策及时归档，结束时核验远端；失败如实标待同步；非后台监控",
   "code_baseline_commit": "b403867b6ddb1474456bc76687277b86952ef69b",
-  "implementation_status": "liquid_nav_r3_artifact_fixes_ci_success_waiting_device_review",
+  "implementation_status": "nav_material_application_wide_local_validated_ci_pending",
   "main_baseline_commit": "b2459db55ea8a5d18fb99cf15a853b387a1086f9",
-  "next_action": "用户扫码审核二维码20：回弹是否只剩轻微反馈、静止彩虹边是否消失、首页与购物车切换是否无背景色块。",
-  "phase": "v0.0.04_webgl_navigation_r3_waiting_device_review",
+  "next_action": "等待本次 KF 微信 CI，交付对应二维码；请用户真机检查全页面 NAV 玻璃风格与操作。不得取旧二维码替代。",
+  "phase": "v0.0.04_nav_material_full_application",
   "platform_validation": "wechat_devtools_and_real_devices_not_verified",
   "product_version": "V0.0.04-dev",
   "project": "ENE智选微信小程序",
   "repository": "X-system/ENE-Zhixuan-WeChat-MiniProgram",
-  "requirements_source": "用户全界面重构指令 + REF-004/005 + REF-006失败证据 + REF-007静态液态玻璃 + REF-008/009运动液态玻璃；保留全部功能与S01-S03动效",
+  "requirements_source": "2026-09-21 用户明确要求：将上一版 NAV 风格统一到整个小程序，最高效果规格，不考虑低端机降级；RDEV 已否决并由用户自行删除。",
   "schema_version": 1,
   "storage_policy": {
     "existing_runtime_prefix": "assets",
@@ -270,7 +270,7 @@
     "started_from_v0_0_03_sha": "4f6ad942894f76de4d08a06cb73d5f53aa9d2185",
     "snapshot_branch_created": true,
     "snapshot_sha": "e1cbee79bf56c11d235383924225aeed6a81f233",
-    "next_experiment": "WebGL liquid navigation prototype compiled successfully and QR delivered; waiting device review before expanding",
+    "next_experiment": "NAV material integration into latest KF; preserve NAV and 0.0.04 snapshot",
     "rule": "0.0.04仅作快照；后续仍在永久KF开发，快照不承接日常修改"
   },
   "webgl_navigation_prototype": {
@@ -365,5 +365,40 @@
     "upload_zip_bytes": 1782430,
     "latest_qr_library_version": 2,
     "status": "ci_success_waiting_user_visual_review"
+  },
+  "current_nav_material_batch": {
+    "date": "2026-09-21",
+    "base_commit": "29c3f7622532faebe910dd65aa9bd8bc89d99ff4",
+    "source_branch": "lab/liquid-glass-nav",
+    "source_commit": "45e49364c68210004a84eb8cf2a326802c5bf817",
+    "scope": [
+      "home_and_four_tabs",
+      "products",
+      "cart",
+      "configure_four_steps_and_11_details",
+      "settings",
+      "login_notice_success_empty_states"
+    ],
+    "quality": "native_DPR_up_to_3_no_benchmark_downgrade",
+    "renderer": "shared_page_WebGL_processor_blits_to_native_2D_control_canvases",
+    "optical_sampling": "authored_page_background_and_measured_image_text_mirror_for_floating_controls_not_arbitrary_native_page_capture",
+    "center_seam": "continuous_normal_preserved_from_NAV",
+    "validation": {
+      "ui_test_files": 11,
+      "optical_captures": 39,
+      "mesa_gpu_error": "none",
+      "center_axis_mean_delta": 0.218519,
+      "wechat_compile": "pending",
+      "wechat_device": "not_tested",
+      "full_page_browser": "unavailable_download_timeout"
+    },
+    "protected_heads": {
+      "NAV": "45e49364c68210004a84eb8cf2a326802c5bf817",
+      "0.0.04": "e1cbee79bf56c11d235383924225aeed6a81f233",
+      "0.0.03": "4f6ad942894f76de4d08a06cb73d5f53aa9d2185",
+      "main": "b2459db55ea8a5d18fb99cf15a853b387a1086f9"
+    },
+    "routing_note": "dev/V0.0.03 absent in current remote branch list; current conversation explicitly authorizes KF. Do not recreate deleted branches without a request.",
+    "user_acceptance": "pending"
   }
 }

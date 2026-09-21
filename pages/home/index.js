@@ -1,3 +1,4 @@
+const { withLiquidPage } = require('../../utils/liquid-page')
 const { machines } = require('../../utils/data')
 const { tap } = require('../../utils/haptic')
 const { getLayout } = require('../../utils/layout')
@@ -5,7 +6,10 @@ const { getGlassTier } = require('../../utils/glass')
 
 const SERIES = { EA: { image: '/assets/images/company-ea-overview.jpg', count: '5 款机型' }, MA: { image: '/assets/images/company-ma-overview.jpg', count: '11 款机型' } }
 
-Page({
+Page(withLiquidPage({
+ showLiquidNotice(options) { this.setData({ liquidNotice: { title: options.title, content: options.content } }) },
+ closeLiquidNotice() { this.setData({ liquidNotice: null }) },
+ keepLiquidNotice() {},
   data: {
     glassTier: 'lite',
     layout: getApp().globalData.layout,
@@ -335,7 +339,7 @@ Page({
 
   checkout() {
     tap(true)
-    wx.showModal({ title: '敬请期待', content: '在线下单与订单同步服务正在准备中。当前选配方案已保存在本机。', showCancel: false })
+    this.showLiquidNotice({ title: '敬请期待', content: '在线下单与订单同步服务正在准备中。当前选配方案已保存在本机。', showCancel: false })
   },
 
   openLogin(){ tap(); this.setData({loginOpen:true}) },
@@ -353,6 +357,6 @@ Page({
   mineAction(e){
     tap()
     const isOrders=e.currentTarget.dataset.type==='orders'
-    wx.showModal({title:isOrders?'我的订单':'申请售后',content:isOrders?'订单后台正在接入，当前选配方案可在购物车中查看。':'售后服务系统正在接入，正式上线后可在这里提交申请。',showCancel:false})
+    this.showLiquidNotice({title:isOrders?'我的订单':'申请售后',content:isOrders?'订单后台正在接入，当前选配方案可在购物车中查看。':'售后服务系统正在接入，正式上线后可在这里提交申请。',showCancel:false})
   }
-})
+}))

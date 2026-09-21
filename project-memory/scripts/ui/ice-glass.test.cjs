@@ -15,7 +15,7 @@ const glassWxss = read('styles/ice-glass.wxss')
 const windowConfig = JSON.parse(read('app.json')).window
 assert.equal(windowConfig.navigationBarTextStyle, 'black', 'the light header needs dark system status text')
 assert.equal(windowConfig.backgroundTextStyle, 'dark', 'the light page needs dark pull-down indicators')
-const supportedTags = new Set(['view', 'text', 'image', 'input', 'button', 'switch', 'scroll-view', 'swiper', 'swiper-item', 'block', 'direction-arrow', 'liquid-nav-glass'])
+const supportedTags = new Set(['view', 'text', 'image', 'input', 'button', 'switch', 'scroll-view', 'swiper', 'swiper-item', 'block', 'direction-arrow', 'liquid-nav-glass', 'liquid-surface', 'liquid-engine'])
 for (const [name, markup] of Object.entries(pageWxml)) {
   for (const match of markup.matchAll(/<([a-z][a-z0-9-]*)\b/g)) {
     assert.ok(supportedTags.has(match[1]), `${name} contains an unregistered WXML element: ${match[1]}`)
@@ -57,6 +57,7 @@ function pageDefinition(source, file, tier) {
   }
   vm.runInNewContext(source, {
     require(name) {
+      if (name.endsWith('/liquid-page')) return require(path.join(root, 'utils/liquid-page.js'))
       if (name.endsWith('/data')) return { machines: [] }
       if (name.endsWith('/haptic')) return { tap() {} }
       if (name.endsWith('/layout')) return { getLayout: () => layout }
@@ -77,19 +78,18 @@ function pageDefinition(source, file, tier) {
   return { page, tierReads: () => tierReads }
 }
 
-// Unknown and low-score devices degrade conservatively. Recent known iPhones
-// use the standard tier when WeChat reports benchmarkLevel as unavailable.
+// Highest visual specification is explicit for this KF iteration; never benchmark-downgrade.
 const { getGlassTier } = require(path.join(root, 'utils/glass.js'))
-assert.equal(getGlassTier(), 'lite')
-assert.equal(getGlassTier({}), 'lite')
-assert.equal(getGlassTier({ getDeviceInfo: () => ({}) }), 'lite')
-assert.equal(getGlassTier({ getDeviceInfo: () => ({ benchmarkLevel: 19 }) }), 'lite')
-assert.equal(getGlassTier({ getDeviceInfo: () => ({ benchmarkLevel: 20 }) }), 'standard')
-assert.equal(getGlassTier({ getDeviceInfo: () => ({ benchmarkLevel: -1, model: 'iPhone 15 Pro' }) }), 'standard')
-assert.equal(getGlassTier({ getDeviceInfo: () => ({ model: 'iPhone 12' }) }), 'standard')
-assert.equal(getGlassTier({ getDeviceInfo: () => ({ benchmarkLevel: -1, model: 'iPhone X' }) }), 'lite')
-assert.equal(getGlassTier({ getDeviceInfo: () => ({ benchmarkLevel: -1, model: 'unknown' }) }), 'lite')
-assert.equal(getGlassTier({ getDeviceInfo() { throw Error('unsupported') } }), 'lite')
+assert.equal(getGlassTier(), 'ultra')
+assert.equal(getGlassTier({}), 'ultra')
+assert.equal(getGlassTier({ getDeviceInfo: () => ({}) }), 'ultra')
+assert.equal(getGlassTier({ getDeviceInfo: () => ({ benchmarkLevel: 19 }) }), 'ultra')
+assert.equal(getGlassTier({ getDeviceInfo: () => ({ benchmarkLevel: 20 }) }), 'ultra')
+assert.equal(getGlassTier({ getDeviceInfo: () => ({ benchmarkLevel: -1, model: 'iPhone 15 Pro' }) }), 'ultra')
+assert.equal(getGlassTier({ getDeviceInfo: () => ({ model: 'iPhone 12' }) }), 'ultra')
+assert.equal(getGlassTier({ getDeviceInfo: () => ({ benchmarkLevel: -1, model: 'iPhone X' }) }), 'ultra')
+assert.equal(getGlassTier({ getDeviceInfo: () => ({ benchmarkLevel: -1, model: 'unknown' }) }), 'ultra')
+assert.equal(getGlassTier({ getDeviceInfo() { throw Error('unsupported') } }), 'ultra')
 
 for (const name of ['home', 'products', 'cart', 'settings']) {
   const source = pageJs[name]
@@ -147,20 +147,12 @@ for (const selector of ['.ice-theme .glass-press', '.ice-theme .glass-press.glas
     `${selector} must not animate layout, filters or opacity`)
 }
 
-const blurUses = [...glassWxss.matchAll(/(?:-webkit-)?backdrop-filter\s*:\s*blur\(([^)]+)\)/g)]
-assert.equal(blurUses.length, 4, 'only the shared dock and bottom-action blur pairs are allowed')
-assert.deepEqual(blurUses.map(match => match[1]).sort(), ['12px', '12px', '22px', '22px'])
-const localControlBlur = Object.entries(pageWxss).filter(([, css]) =>
-  /perf-standard[^{}]*(?:nav|bottomaction)[^{]*\{[^{}]*(?:-webkit-)?backdrop-filter\s*:\s*blur\(/.test(css))
-assert.deepEqual(localControlBlur.map(([name]) => name), [],
-  'page styles must not duplicate the shared fixed-control blur')
-const standardNav = ruleBody(glassWxss, '.ice-theme.perf-standard .nav.glass')
-assert.match(standardNav, /backdrop-filter:blur\(22px\)/)
-assert.match(ruleBody(glassWxss, '.ice-theme.perf-standard .bottomaction.glass'), /backdrop-filter:blur\(12px\)/)
-for (const selector of ['.ice-theme.perf-lite .nav.glass', '.ice-theme.perf-lite .glass']) {
-  const body = ruleBody(glassWxss, selector)
-  assert.match(body, /backdrop-filter:none/)
-  assert.match(body, /-webkit-backdrop-filter:none/)
+const material = read('styles/nav-material.wxss')
+assert.match(ruleBody(material, '.ice-theme .liquid-host'), /backdrop-filter:none!important/)
+for (const name of pageNames) {
+  assert.ok(pageWxss[name].includes('@import "../../styles/nav-material.wxss";'))
+  assert.match(pageWxml[name], /<liquid-engine/)
+  assert.match(pageWxml[name], /<liquid-surface/)
 }
 assert.match(ruleBody(appWxss, '.glass'), /background:/,
   'the shared non-blur glass fallback still needs an opaque-enough painted surface')
@@ -202,4 +194,4 @@ assert.ok(contrast('#142c40', '#e6f1fa') >= 4.5)
 assert.ok(contrast('#334f65', '#f8fbfe') >= 4.5)
 assert.ok(contrast('#12384f', '#a0dbfc') >= 4.5)
 
-console.log('PASS ice-glass tiering, native press feedback, blur budget and navigation contracts; no renderer or frame-rate claim')
+console.log('PASS NAV ultra material, native press feedback, readable palette and navigation contracts; no device frame-rate claim')

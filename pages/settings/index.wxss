@@ -30,3 +30,4 @@
 .app-version{color:#334f65;font-size:18rpx}
 .brand{margin-top:37rpx;text-align:center;color:#334f65;font-size:19rpx;letter-spacing:.5rpx}
 @media (prefers-reduced-motion:reduce){.settings-content{animation:none;transition:none}}
+@import "../../styles/nav-material.wxss";

@@ -13,7 +13,7 @@ function setup(query = {}) {
   const layout = { headerTop: 52, contentTop: 100 }
   const wx = { navigateTo: args => routes.push(args), navigateBack: args => routes.push(args), reLaunch: args => routes.push(args), showToast: args => messages.push(args), pageScrollTo() {} }
   vm.runInNewContext(source, {
-    require: name => name.endsWith('/data') ? { machines } : name.endsWith('/layout') ? { getLayout: () => layout } : name.endsWith('/glass') ? glass : { tap() {} },
+    require: name => name.endsWith('/liquid-page') ? require(path.join(root, 'utils/liquid-page.js')) : name.endsWith('/data') ? { machines } : name.endsWith('/layout') ? { getLayout: () => layout } : name.endsWith('/glass') ? glass : { tap() {} },
     Page: obj => { definition = obj }, getApp: () => app, wx,
     setTimeout: fn => { timers.set(++timerId, fn); return timerId }, clearTimeout: id => timers.delete(id)
   })

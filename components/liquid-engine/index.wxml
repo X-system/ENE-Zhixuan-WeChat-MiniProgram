@@ -1,0 +1,3 @@
+<canvas id="background" type="2d" class="scene-background"/>
+<canvas id="processor" type="webgl" class="scene-processor"/>
+<canvas id="paint" type="2d" class="scene-processor"/>
