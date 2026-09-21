@@ -1470,6 +1470,74 @@
       "requirements": [
         "V04-ICE"
       ]
+    },
+    {
+      "id": "REF-006",
+      "original_name": "cf783ab272fdc01657fdd60a1583dba6.jpg",
+      "bytes": null,
+      "sha256": null,
+      "source": {
+        "library_file_id": "libfile_bcc52dc769cc81918b4ff2f4e4c9ff3d"
+      },
+      "purpose": "用户否决的WebGL导航预览证据：仅用于定位白色发光胶囊、缺少液态折射和运动融合的问题，不作为正向视觉参考",
+      "kind": "feedback_reference",
+      "storage_status": "library_existing",
+      "inspection_status": "visually_inspected_conversation_render_metadata_pending",
+      "approval_status": "rejected_current_implementation_evidence",
+      "requirements": [
+        "V04-WEBGL-NAV-R2"
+      ]
+    },
+    {
+      "id": "REF-007",
+      "original_name": "fc1f77ad31efd0d98086168e8f2dd8bc.jpg",
+      "bytes": null,
+      "sha256": null,
+      "source": {
+        "library_file_id": "libfile_66fbc2a0f2ac81918300ff749a3e8c42"
+      },
+      "purpose": "底部导航静态液态玻璃参照：烟灰透明底座、清晰厚边、内高光、背景可见与凸透镜选中态；不复制图库功能和栏目布局",
+      "kind": "reference",
+      "storage_status": "library_existing",
+      "inspection_status": "visually_inspected_conversation_render_metadata_pending",
+      "approval_status": "reference_role_confirmed_not_implementation_approved",
+      "requirements": [
+        "V04-WEBGL-NAV-R2"
+      ]
+    },
+    {
+      "id": "REF-008",
+      "original_name": "47b43b720a29097f024c51f9afdb153a.jpg",
+      "bytes": null,
+      "sha256": null,
+      "source": {
+        "library_file_id": "libfile_1e08e3f94a9481919620fe212b7f1b7f"
+      },
+      "purpose": "底部导航移动中液态玻璃参照：镜片横向延展、拖尾融合、局部彩边、反光带和被放大的凸透镜轮廓",
+      "kind": "reference",
+      "storage_status": "library_existing",
+      "inspection_status": "visually_inspected_conversation_render_metadata_pending",
+      "approval_status": "reference_role_confirmed_not_implementation_approved",
+      "requirements": [
+        "V04-WEBGL-NAV-R2"
+      ]
+    },
+    {
+      "id": "REF-009",
+      "original_name": "16438c3c43417ff19d8fa224212811bb.jpg",
+      "bytes": null,
+      "sha256": null,
+      "source": {
+        "library_file_id": "libfile_7a04d719b818819186478b47fa76ada5"
+      },
+      "purpose": "底部导航移动末段液态玻璃参照：宽镜片过渡、圆润收束、紫蓝与虹彩边缘以及稳定透明层次",
+      "kind": "reference",
+      "storage_status": "library_existing",
+      "inspection_status": "visually_inspected_conversation_render_metadata_pending",
+      "approval_status": "reference_role_confirmed_not_implementation_approved",
+      "requirements": [
+        "V04-WEBGL-NAV-R2"
+      ]
     }
   ],
   "historical_candidates": [
@@ -1544,8 +1612,8 @@
       "storage_status": "library_catalog_located"
     }
   ],
-  "inventory_scope": "现有46项运行资源 + 5张原素材/设计参考 + 本轮5张问题反馈原截图（各条目单独标明保存状态）；不声称穷尽历史所有会话上传",
+  "inventory_scope": "现有46项运行资源 + 已登记原素材/设计参考 + 问题反馈原截图（各条目单独标明保存状态）；新增REF-006至009用于液态导航R2，不声称穷尽历史所有会话上传",
   "repository": "X-system/ENE-Zhixuan-WeChat-MiniProgram",
   "schema_version": 1,
-  "updated_at": "2026-09-12"
+  "updated_at": "2026-09-21"
 }

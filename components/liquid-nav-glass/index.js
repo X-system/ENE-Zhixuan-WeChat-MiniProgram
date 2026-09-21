@@ -12,6 +12,7 @@ varying vec2 v_uv;
 uniform vec2 u_resolution;
 uniform float u_count;
 uniform float u_position;
+uniform float u_target;
 uniform float u_velocity;
 uniform float u_press;
 uniform float u_time;
@@ -22,53 +23,68 @@ float roundedBox(vec2 p, vec2 halfSize, float radius) {
   return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - radius;
 }
 
+float smoothUnion(float a, float b, float softness) {
+  float h = clamp(0.5 + 0.5 * (b - a) / max(softness, 0.001), 0.0, 1.0);
+  return mix(b, a, h) - softness * h * (1.0 - h);
+}
+
 void main() {
   vec2 pixel = vec2(v_uv.x, 1.0 - v_uv.y) * u_resolution;
   float padding = 5.0;
   float slot = (u_resolution.x - padding * 2.0) / max(u_count, 1.0);
-  float speed = min(abs(u_velocity) * 1.55, 1.0);
-  float direction = sign(u_velocity + 0.0001);
+  float travel = min(abs(u_target - u_position), 1.25);
+  float speed = min(abs(u_velocity) * 5.4 + travel * 0.38, 1.0);
+  float direction = sign((u_target - u_position) + u_velocity * 1.8 + 0.0001);
   vec2 center = vec2(padding + slot * (u_position + 0.5), u_resolution.y * 0.5);
-  center.x += direction * speed * 2.2;
+  center.x += direction * speed * slot * 0.055;
 
-  float squeeze = speed * 0.075 + u_press * 0.075;
-  vec2 halfSize = vec2((slot - 4.0) * 0.5 * (1.0 + speed * 0.18 + u_press * 0.035), (u_resolution.y - 10.0) * 0.5 * (1.0 - squeeze));
-  float radius = min(halfSize.y, halfSize.x) * (0.82 + speed * 0.08);
+  float squeeze = speed * 0.115 + u_press * 0.09;
+  vec2 halfSize = vec2((slot - 5.0) * 0.5 * (1.0 + speed * 0.66 + u_press * 0.05), (u_resolution.y - 13.0) * 0.5 * (1.0 - squeeze));
+  float radius = min(halfSize.y, halfSize.x) * (0.9 + speed * 0.05);
   vec2 local = pixel - center;
-  local.y += sin(local.x * 0.045 + u_time * 7.0) * speed * 1.2;
-  float dist = roundedBox(local, halfSize, radius);
+  local.y += sin(local.x * 0.055 + u_time * 8.0) * speed * 1.55;
+  float core = roundedBox(local, halfSize, radius);
+  vec2 tailLocal = local + vec2(direction * halfSize.x * 0.55 * speed, -sin(u_time * 7.0) * speed * 0.7);
+  vec2 tailSize = vec2(halfSize.x * mix(0.56, 0.72, speed), halfSize.y * 0.88);
+  float tail = roundedBox(tailLocal, tailSize, radius * 0.78);
+  float dist = smoothUnion(core, tail, mix(0.4, 9.5, speed));
   float aa = mix(1.5, 1.0, u_quality);
   float body = 1.0 - smoothstep(-aa, aa, dist);
-  float outer = (1.0 - smoothstep(0.0, 11.0, max(dist, 0.0))) * step(0.0, dist);
-  float rim = 1.0 - smoothstep(0.0, 3.1, abs(dist + 0.25));
-  float innerRim = (1.0 - smoothstep(0.0, 5.5, abs(dist + 5.2))) * body;
+  float outer = (1.0 - smoothstep(0.0, 12.0, max(dist, 0.0))) * step(0.0, dist);
+  float rim = 1.0 - smoothstep(0.0, 2.2, abs(dist + 0.15));
+  float prismRim = 1.0 - smoothstep(0.0, 1.35, abs(dist + 2.1));
+  float innerRim = (1.0 - smoothstep(0.0, 4.4, abs(dist + 5.6))) * body;
 
   vec2 n = local / max(halfSize, vec2(1.0));
-  float topLight = pow(clamp(1.0 - (n.y + 1.0) * 0.5, 0.0, 1.0), 2.2);
-  float sideLight = pow(clamp(1.0 - abs(n.x + 0.62), 0.0, 1.0), 4.0);
-  float caustic = 0.5 + 0.5 * sin((n.x * 5.2 + n.y * 2.4) + u_time * 5.0);
-  caustic *= 0.5 + 0.5 * sin((n.x - n.y) * 7.0 - u_time * 3.0);
-  float glint = pow(clamp(1.0 - length(n - vec2(-0.42, -0.58)) * 1.15, 0.0, 1.0), 5.0);
+  float topLight = pow(clamp(1.0 - (n.y + 1.0) * 0.5, 0.0, 1.0), 2.5);
+  float bottomShade = pow(clamp((n.y + 1.0) * 0.5, 0.0, 1.0), 3.0);
+  float caustic = 0.5 + 0.5 * sin(n.x * 8.5 + n.y * 3.2 + u_time * 5.5);
+  caustic *= 0.5 + 0.5 * sin((n.x - n.y) * 10.0 - u_time * 3.5);
+  float glint = pow(clamp(1.0 - length(n - vec2(-0.38, -0.68)) * 1.1, 0.0, 1.0), 6.0);
+  float reflectionBand = pow(0.5 + 0.5 * sin(n.x * 12.0 + n.y * 2.4 - u_time * speed * 4.0), 7.0);
+  float angle = atan(n.y, n.x);
+  vec3 spectrum = 0.58 + 0.42 * cos(angle * 2.7 + vec3(0.0, 2.1, 4.2) + u_time * speed * 1.7);
 
-  vec3 coolBlue = vec3(0.22, 0.62, 0.91);
-  vec3 iceBlue = vec3(0.55, 0.84, 1.0);
-  vec3 pearl = vec3(0.96, 0.99, 1.0);
-  vec3 bodyColor = mix(coolBlue, iceBlue, 0.36 + caustic * 0.16);
-  bodyColor = mix(bodyColor, pearl, topLight * 0.55 + glint * 0.75);
-  bodyColor += vec3(0.02, 0.09, 0.14) * sideLight;
+  vec3 smoke = vec3(0.22, 0.39, 0.52);
+  vec3 ice = vec3(0.54, 0.82, 0.96);
+  vec3 pearl = vec3(0.98, 1.0, 1.0);
+  vec3 bodyColor = mix(smoke, ice, 0.44 + caustic * 0.13);
+  bodyColor = mix(bodyColor, pearl, topLight * 0.34 + glint * 0.68 + reflectionBand * 0.2);
+  bodyColor = mix(bodyColor, vec3(0.10, 0.28, 0.43), bottomShade * 0.22);
 
-  vec3 rimColor = mix(vec3(0.18, 0.66, 0.98), pearl, topLight * 0.85 + glint);
-  rimColor += vec3(0.11, 0.03, 0.12) * smoothstep(0.25, 1.0, n.x) * (1.0 - topLight) * 0.32;
+  vec3 rimColor = mix(spectrum, pearl, topLight * 0.62 + glint * 0.75);
   vec3 color = bodyColor;
-  color = mix(color, rimColor, rim * 0.92);
-  color = mix(color, pearl, innerRim * (0.13 + topLight * 0.2));
+  color = mix(color, spectrum, prismRim * (0.48 + speed * 0.26));
+  color = mix(color, rimColor, rim * 0.95);
+  color = mix(color, pearl, innerRim * (0.2 + topLight * 0.22));
 
-  float bodyAlpha = body * (0.24 + topLight * 0.13 + caustic * 0.055 + u_press * 0.035);
-  float rimAlpha = rim * (0.62 + glint * 0.25);
-  float shadowAlpha = outer * 0.12;
-  vec3 shadowColor = vec3(0.08, 0.28, 0.46);
-  float alpha = max(max(bodyAlpha, rimAlpha), shadowAlpha);
-  color = mix(shadowColor, color, max(body, rim));
+  float bodyAlpha = body * (0.19 + topLight * 0.12 + caustic * 0.055 + reflectionBand * 0.075 + u_press * 0.025);
+  float prismAlpha = prismRim * (0.28 + speed * 0.3);
+  float rimAlpha = rim * (0.72 + glint * 0.22);
+  float shadowAlpha = outer * 0.18;
+  vec3 shadowColor = vec3(0.05, 0.16, 0.25);
+  float alpha = max(max(max(bodyAlpha, prismAlpha), rimAlpha), shadowAlpha);
+  color = mix(shadowColor, color, max(max(body, rim), prismRim));
   gl_FragColor = vec4(color, alpha);
 }`
 
@@ -142,6 +158,7 @@ Component({
           resolution: gl.getUniformLocation(program, 'u_resolution'),
           count: gl.getUniformLocation(program, 'u_count'),
           position: gl.getUniformLocation(program, 'u_position'),
+          target: gl.getUniformLocation(program, 'u_target'),
           velocity: gl.getUniformLocation(program, 'u_velocity'),
           press: gl.getUniformLocation(program, 'u_press'),
           time: gl.getUniformLocation(program, 'u_time'),
@@ -224,6 +241,7 @@ Component({
       gl.uniform2f(this._uniforms.resolution, width, height)
       gl.uniform1f(this._uniforms.count, Math.max(1, Number(this.properties.count) || 4))
       gl.uniform1f(this._uniforms.position, this._position)
+      gl.uniform1f(this._uniforms.target, this._targetPosition)
       gl.uniform1f(this._uniforms.velocity, this._velocity)
       gl.uniform1f(this._uniforms.press, this._press)
       gl.uniform1f(this._uniforms.time, this._time)
