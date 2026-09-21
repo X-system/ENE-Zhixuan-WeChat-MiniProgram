@@ -6,20 +6,34 @@ Component({
   lifetimes: {
     ready() {
       this._alive = true; this._hidden = false; this._images = {}; this._loading = {}; this._revision = 0
-      this.createSelectorQuery().selectAll('canvas').fields({ node: true, size: true }).exec(results => {
+      // WeChat SelectorQuery accepts IDs/classes, not HTML tag selectors.
+      const query = this.createSelectorQuery()
+      query.select('#background').fields({ node: true, size: true })
+      query.select('#processor').fields({ node: true, size: true })
+      query.select('#paint').fields({ node: true, size: true })
+      query.exec(nodes => {
         if (!this._alive) return
-        const nodes = results && results[0]
-        if (!nodes || nodes.length !== 3) { attach(this.properties.scope, this); this.fail(Error('Canvas nodes missing')); return }
+        if (!nodes || nodes.length !== 3 || nodes.some(item => !item || !item.node)) {
+          attach(this.properties.scope, this); this.fail(Error('Canvas nodes missing'), 'G01'); return
+        }
         this._background = nodes[0].node; this._gpu = nodes[1].node; this._paint = nodes[2].node
         attach(this.properties.scope, this)
         try { this._renderer = createRenderer(this._gpu, { width: 1, height: 1, dpr: 1 }); this.requestPaint(600) }
-        catch (error) { this.fail(error) }
+        catch (error) { this.fail(error, 'G02') }
       })
     },
     detached() { this._alive = false; this.pause(); detach(this.properties.scope, this); if (this._renderer) this._renderer.dispose(); this._images = {}; this._renderer = null }
   },
   methods: {
-    fail(error) { console.error('ENE NAV optical renderer:', error); this.pause(); if (this.page && !this._reported) { this._reported = true; this.page.setData({ liquidNotice: { title: '玻璃材质加载失败', content: '当前设备未能创建液态玻璃画布，请退出小程序后重新打开。' } }) } },
+    fail(error, code = 'G03') {
+      console.error('ENE NAV optical renderer [' + code + ']:', error)
+      this.pause()
+      if (this.page && !this._reported) {
+        this._reported = true
+        const stage = { G01: '画布节点未就绪', G02: '玻璃渲染器初始化未完成', G03: '玻璃材质绘制中断' }[code] || '玻璃材质绘制中断'
+        this.page.setData({ liquidNotice: { title: '玻璃材质加载失败', content: stage + '（' + code + '）。请保留此提示以便定位问题。' } })
+      }
+    },
     pause() { this._hidden = true; this._epoch = (this._epoch || 0) + 1; if (this._frame && this._gpu) this._gpu.cancelAnimationFrame(this._frame); this._frame = null },
     resume() { this._hidden = false; this.requestPaint(600) },
     requestPaint(duration) {

@@ -1,5 +1,14 @@
 ## V0.0.04-dev WebGL液态导航R3（2026-09-21）
 
+## 2026-09-21：预览 22 真机初始化失败修复
+
+- 用户截图 FB-014 显示“玻璃材质加载失败”；本次版本不能记为真机通过。
+- 已确认的代码错误：组件 ready 使用 `selectAll('canvas')`。微信 SelectorQuery 只支持 ID/class 等规定语法，不支持标签选择器；节点结果为空时直接进入统一错误弹窗，尚未创建渲染器。官方契约：[wechat-miniprogram/api-typings](https://github.com/wechat-miniprogram/api-typings/blob/master/types/wx/lib.wx.api.d.ts) 的 SelectorQuery.select/selectAll（本轮已读取原始类型声明）。
+- 改为对 `#background`、`#processor`、`#paint` 分别查询，验证每个 node。初始化/节点/绘制错误区分 G01/G02/G03，不再把所有失败描述为手机无法创建画布。修复同截图里提示框下方圆角被 sheet 样式覆盖的问题。
+- 新增组件 ready 回归：原代码稳定失败（渲染器初始化调用次数为 0）；修复后通过，还覆盖缺失节点、真实 GL 初始化错误、查询中卸载。全部 12 组 UI 测试通过。之前只测着色器和业务，漏测微信节点查询接入；编译成功不等于真机可用。
+- NAV 着色器、玻璃参数、分辨率、功能路由均不变，只更新 KF。未作低端机降级。等待本次微信 CI 并交付对应新二维码；真机复测仍待用户反馈。
+
+
 ## 2026-09-21：全小程序采用 NAV 材质（本轮最新授权）
 
 ### 本轮构建回执（2026-09-21）

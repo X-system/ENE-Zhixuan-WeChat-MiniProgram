@@ -9,9 +9,9 @@
   "bootstrap_branch": "dev/V0.0.03",
   "checkpoint_policy": "本技能执行期间新增普通项目素材与确认决策及时归档，结束时核验远端；失败如实标待同步；非后台监控",
   "code_baseline_commit": "ec988c902bb1e6a2d5dfa4261554e0474e032fc5",
-  "implementation_status": "nav_material_application_wide_ci_success_waiting_device_review",
+  "implementation_status": "nav_canvas_selector_fix_local_passed_ci_pending",
   "main_baseline_commit": "b2459db55ea8a5d18fb99cf15a853b387a1086f9",
-  "next_action": "聪哥扫码预览 22，检查全界面 NAV 玻璃、滚动折射、按压、选配与购物车；真机视觉和帧率待反馈。只继续 KF，不改 NAV/版本快照。",
+  "next_action": "交付修复预览22初始化错误的新二维码；请用户复测是否进入首页并正常绘制，保留G01/G02/G03定位码。",
   "phase": "v0.0.04_nav_material_full_application",
   "platform_validation": "wechat_devtools_and_real_devices_not_verified",
   "product_version": "V0.0.04-dev",
@@ -389,7 +389,7 @@
       "mesa_gpu_error": "none",
       "center_axis_mean_delta": 0.218519,
       "wechat_compile": "success_run_35583436807",
-      "wechat_device": "not_tested",
+      "wechat_device": "preview_22_failed_initialization_screenshot_FB014",
       "full_page_browser": "unavailable_download_timeout"
     },
     "protected_heads": {
@@ -399,7 +399,7 @@
       "main": "b2459db55ea8a5d18fb99cf15a853b387a1086f9"
     },
     "routing_note": "dev/V0.0.03 absent in current remote branch list; current conversation explicitly authorizes KF. Do not recreate deleted branches without a request.",
-    "user_acceptance": "pending",
+    "user_acceptance": "preview_22_device_initialization_failed_reported",
     "runtime_commit": "ec988c902bb1e6a2d5dfa4261554e0474e032fc5",
     "runtime_source_bytes": 2005556,
     "preview": {
@@ -410,5 +410,16 @@
       "library_version": 7,
       "upload_zip_bytes": 1818447
     }
+  },
+  "canvas_init_fix": {
+    "date": "2026-09-21",
+    "base_commit": "dd462c5ce5c6a305517ad62b42534bc2b1002700",
+    "evidence": "FB-014",
+    "root_cause": "unsupported_tag_selector_selectAll_canvas_returns_no_canvas_nodes",
+    "fix": "three_explicit_ID_queries_and_node_validation",
+    "regression": "production_ready_lifecycle_fails_before_fix_passes_after_12_UI_suites",
+    "graphics_quality": "unchanged_no_shader_or_quality_downgrade",
+    "device_retest": "pending",
+    "ci": "pending"
   }
 }

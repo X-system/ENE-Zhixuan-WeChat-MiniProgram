@@ -1538,6 +1538,23 @@
       "requirements": [
         "V04-WEBGL-NAV-R2"
       ]
+    },
+    {
+      "id": "FB-014",
+      "original_name": "a80e763fa547b1454e54f541a3429dca.jpg",
+      "bytes": 127187,
+      "sha256": "580e35f3cd5bf8f6406acdfe247325c167232a20b34b321e2fd96804efec6e69",
+      "source": {
+        "library_file_id": "libfile_8d4da86eb6448191a8f400bff5a318ed"
+      },
+      "purpose": "KF预览22真机玻璃材质加载失败，记录画布初始化错误和提示框下角方形；问题证据，不作正向设计参照",
+      "kind": "feedback_reference",
+      "storage_status": "library_existing",
+      "inspection_status": "visually_inspected_local_original_hash_verified",
+      "approval_status": "runtime_failure_report_not_accepted",
+      "requirements": [
+        "V04-NAV-CANVAS-INIT"
+      ]
     }
   ],
   "historical_candidates": [

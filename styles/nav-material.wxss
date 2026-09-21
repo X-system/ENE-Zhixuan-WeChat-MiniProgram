@@ -64,7 +64,7 @@ page{background:#d9edf9;color:#122f46}
 .ice-theme .input{background:rgba(255,255,255,.34);border:1px solid rgba(255,255,255,.9);box-shadow:inset 0 2px 5px rgba(27,77,116,.09),0 1px 0 rgba(255,255,255,.75);border-radius:18px}
 .ice-theme .sheet-close,.ice-theme .spec-close{color:#1e4d6e}
 .liquid-notice-mask{position:fixed;inset:0;z-index:300;background:rgba(22,45,66,.24);backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:center;padding:28px}
-.liquid-notice{width:100%;max-width:360px;padding:28px;border-radius:30px}
+.ice-theme .liquid-notice{width:100%;max-width:360px;padding:28px;border-radius:30px}
 .liquid-notice-title{font-size:21px;font-weight:650;color:#12364f;margin-bottom:14px}
 .liquid-notice-copy{font-size:16px;line-height:1.65;color:#34556e;margin-bottom:24px}
 .liquid-notice .primary{min-height:48px}
