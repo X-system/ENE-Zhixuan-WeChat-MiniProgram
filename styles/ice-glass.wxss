@@ -53,8 +53,8 @@
 .ice-theme.perf-lite .nav.glass{background:linear-gradient(135deg,rgba(219,235,245,.94),rgba(178,209,227,.91));backdrop-filter:none;-webkit-backdrop-filter:none}
 
 /* Native hover restores automatically on cancelled taps; no touch timers. */
-.ice-theme .glass-press{transition:transform .48s cubic-bezier(.16,1.65,.3,1);transform-origin:center}
-.ice-theme .glass-press.glass-pressed{transform:scale(.96,.91);transition:transform .095s ease-out}
+.ice-theme .glass-press{transition:transform .28s cubic-bezier(.2,.92,.3,1.08);transform-origin:center}
+.ice-theme .glass-press.glass-pressed{transform:scale(.985,.97);transition:transform .08s ease-out}
 .ice-theme.perf-lite .glass-press{transition:transform .22s cubic-bezier(.2,1.15,.35,1)}
 .ice-theme.perf-lite .glass-press.glass-pressed{transform:scale(.98)}
 .ice-theme .glass-tile,.ice-theme .iconbtn,.ice-theme .back-action{

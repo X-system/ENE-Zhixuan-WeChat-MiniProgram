@@ -33,21 +33,27 @@ void main() {
   float padding = 5.0;
   float slot = (u_resolution.x - padding * 2.0) / max(u_count, 1.0);
   float travel = min(abs(u_target - u_position), 1.25);
-  float speed = min(abs(u_velocity) * 5.4 + travel * 0.38, 1.0);
+  float speed = min(abs(u_velocity) * 3.2 + travel * 0.22, 1.0);
   float direction = sign((u_target - u_position) + u_velocity * 1.8 + 0.0001);
   vec2 center = vec2(padding + slot * (u_position + 0.5), u_resolution.y * 0.5);
-  center.x += direction * speed * slot * 0.055;
+  center.x += direction * speed * slot * 0.028;
 
-  float squeeze = speed * 0.115 + u_press * 0.09;
-  vec2 halfSize = vec2((slot - 5.0) * 0.5 * (1.0 + speed * 0.66 + u_press * 0.05), (u_resolution.y - 13.0) * 0.5 * (1.0 - squeeze));
+  float baseHalfWidth = (slot - 7.0) * 0.5;
+  float expandedHalfWidth = baseHalfWidth * (1.0 + speed * 0.27 + u_press * 0.015);
+  float leftEdge = 1.0 - smoothstep(0.08, 0.82, u_position);
+  float rightEdge = smoothstep(u_count - 1.82, u_count - 1.08, u_position);
+  center.x += (leftEdge - rightEdge) * (expandedHalfWidth - baseHalfWidth) * 0.92;
+  float squeeze = speed * 0.052 + u_press * 0.035;
+  vec2 halfSize = vec2(expandedHalfWidth, (u_resolution.y - 13.0) * 0.5 * (1.0 - squeeze));
   float radius = min(halfSize.y, halfSize.x) * (0.9 + speed * 0.05);
   vec2 local = pixel - center;
-  local.y += sin(local.x * 0.055 + u_time * 8.0) * speed * 1.55;
+  local.y += sin(local.x * 0.055 + u_time * 8.0) * speed * 0.62;
   float core = roundedBox(local, halfSize, radius);
-  vec2 tailLocal = local + vec2(direction * halfSize.x * 0.55 * speed, -sin(u_time * 7.0) * speed * 0.7);
-  vec2 tailSize = vec2(halfSize.x * mix(0.56, 0.72, speed), halfSize.y * 0.88);
+  float tailAmount = speed * (1.0 - max(leftEdge, rightEdge) * 0.72);
+  vec2 tailLocal = local + vec2(direction * halfSize.x * 0.36 * tailAmount, -sin(u_time * 7.0) * tailAmount * 0.35);
+  vec2 tailSize = vec2(halfSize.x * mix(0.5, 0.62, tailAmount), halfSize.y * 0.92);
   float tail = roundedBox(tailLocal, tailSize, radius * 0.78);
-  float dist = smoothUnion(core, tail, mix(0.4, 9.5, speed));
+  float dist = smoothUnion(core, tail, mix(0.25, 5.2, tailAmount));
   float aa = mix(1.5, 1.0, u_quality);
   float body = 1.0 - smoothstep(-aa, aa, dist);
   float outer = (1.0 - smoothstep(0.0, 12.0, max(dist, 0.0))) * step(0.0, dist);
@@ -72,18 +78,21 @@ void main() {
   bodyColor = mix(bodyColor, pearl, topLight * 0.34 + glint * 0.68 + reflectionBand * 0.2);
   bodyColor = mix(bodyColor, vec3(0.10, 0.28, 0.43), bottomShade * 0.22);
 
-  vec3 rimColor = mix(spectrum, pearl, topLight * 0.62 + glint * 0.75);
+  float chroma = speed * speed;
+  vec3 rimColor = mix(mix(ice, pearl, topLight * 0.72 + glint * 0.8), spectrum, chroma * 0.72);
   vec3 color = bodyColor;
-  color = mix(color, spectrum, prismRim * (0.48 + speed * 0.26));
+  color = mix(color, spectrum, prismRim * chroma * 0.58);
   color = mix(color, rimColor, rim * 0.95);
   color = mix(color, pearl, innerRim * (0.2 + topLight * 0.22));
 
-  float bodyAlpha = body * (0.19 + topLight * 0.12 + caustic * 0.055 + reflectionBand * 0.075 + u_press * 0.025);
-  float prismAlpha = prismRim * (0.28 + speed * 0.3);
+  float bodyAlpha = body * (0.16 + topLight * 0.1 + caustic * 0.045 + reflectionBand * 0.06 + u_press * 0.015);
+  float prismAlpha = prismRim * chroma * 0.38;
   float rimAlpha = rim * (0.72 + glint * 0.22);
   float shadowAlpha = outer * 0.18;
   vec3 shadowColor = vec3(0.05, 0.16, 0.25);
   float alpha = max(max(max(bodyAlpha, prismAlpha), rimAlpha), shadowAlpha);
+  float edgeFade = smoothstep(0.0, 7.0, pixel.x) * smoothstep(0.0, 7.0, u_resolution.x - pixel.x);
+  alpha *= edgeFade;
   color = mix(shadowColor, color, max(max(body, rim), prismRim));
   gl_FragColor = vec4(color, alpha);
 }`
@@ -211,15 +220,15 @@ Component({
         const elapsed = this._lastFrame ? Math.min(2, Math.max(.35, (now - this._lastFrame) / 16.667)) : 1
         this._lastFrame = now
         this._frameCount += 1
-        const pull = (this._targetPosition - this._position) * .19 * elapsed
-        this._velocity = (this._velocity + pull) * Math.pow(.72, elapsed)
+        const pull = (this._targetPosition - this._position) * .12 * elapsed
+        this._velocity = (this._velocity + pull) * Math.pow(.56, elapsed)
         this._position += this._velocity * elapsed
         const pressEase = 1 - Math.pow(.56, elapsed)
         this._press += (this._targetPress - this._press) * pressEase
         this._time += elapsed / 60
         this._draw()
         const moving = Math.abs(this._targetPosition - this._position) > .001 || Math.abs(this._velocity) > .001 || Math.abs(this._targetPress - this._press) > .006
-        if (moving && this._frameCount < 90) this._frame = this._canvas.requestAnimationFrame(animate)
+        if (moving && this._frameCount < 70) this._frame = this._canvas.requestAnimationFrame(animate)
         else {
           this._position = this._targetPosition
           this._velocity = 0
