@@ -233,3 +233,18 @@ lens.properties.enabled=false;lens.measure(r=>assert.equal(r,null))
 surface.lifetimes.detached.call(lens);assert.equal(lens._alive,false)
 assert.ok(!/setInterval/.test(read('components/liquid-engine/index.js')))
 console.log('PASS seam continuity, page scope refresh/disposal, native routes, bounded lens movement and hidden-surface exclusion')
+
+let engineDefinition, pendingQuery, queued=0
+vm.runInNewContext(read('components/liquid-engine/index.js'),{
+ Component:x=>engineDefinition=x,
+ require:name=>name.includes('scene')?{visible:()=>true}:name.includes('page')?{attach(){},detach(){}}:{createRenderer(){}},
+ wx:{getWindowInfo:()=>({windowWidth:375,windowHeight:812,pixelRatio:3}),createSelectorQuery:()=>({in(){return this},selectAll(){return this},fields(){return this},exec(cb){pendingQuery=cb}})},
+ Date,Math,Number,console
+})
+const rendering={...engineDefinition.methods,_alive:true,_hidden:false,_sizeKey:'375/812/3',_renderer:{},
+ _gpu:{requestAnimationFrame(){queued++;return queued},cancelAnimationFrame(){}},
+ page:{data:{},selectAllComponents:()=>[]}}
+rendering.capture();assert.equal(rendering._busy,true)
+rendering.pause();rendering.resume();assert.equal(queued,0)
+pendingQuery([[]]);assert.equal(rendering._busy,false);assert.equal(queued,1,'returning before an old measurement finishes must restart painting')
+console.log('PASS hide/return while measurement is pending resumes the shared renderer')

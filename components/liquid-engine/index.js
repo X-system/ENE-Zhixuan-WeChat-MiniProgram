@@ -45,7 +45,11 @@ Component({
       const sourceSelector = Number.isInteger(this.page.data.activeTab) ? '.pane-' + this.page.data.activeTab + ' .optical-source' : '.optical-source'
       query.selectAll(sourceSelector).fields({ rect: true, size: true, dataset: true, computedStyle: ['font-size', 'line-height', 'font-weight', 'text-align', 'color', 'opacity'] })
       query.exec(results => {
-        if (!this._alive || this._hidden || epoch !== (this._epoch || 0)) { this._busy = false; return }
+        if (!this._alive || this._hidden || epoch !== (this._epoch || 0)) {
+          this._busy = false
+          if (this._alive && !this._hidden) this.requestPaint(0)
+          return
+        }
         const sources = ((results && results[0]) || []).filter(r => visible(r, width, height) && r.opacity !== '0')
         for (const r of sources) {
           const src = r.dataset && r.dataset.opticalSrc
