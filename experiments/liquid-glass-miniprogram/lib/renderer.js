@@ -47,11 +47,9 @@ vec2 roundedBoxNormal(vec2 point, vec2 halfSize, float radius) {
   vec2 inner = max(halfSize - vec2(radius), vec2(0.0));
   vec2 nearest = clamp(point, -inner, inner);
   vec2 delta = point - nearest;
-  if (dot(delta, delta) > 0.000001) return safeNormalize(delta);
-  float horizontal = halfSize.x - abs(point.x);
-  float vertical = halfSize.y - abs(point.y);
-  if (horizontal < vertical) return vec2(point.x < 0.0 ? -1.0 : 1.0, 0.0);
-  return vec2(0.0, point.y < 0.0 ? -1.0 : 1.0);
+  // A unit normal jumps at the medial axis. Keep its continuous magnitude:
+  // zero in the center, reaching one at the rounded boundary.
+  return delta / max(radius, 0.001);
 }
 
 vec4 blur9(vec2 uv, float radius) {
