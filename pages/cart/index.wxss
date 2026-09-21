@@ -1,4 +1,5 @@
 @import "../../styles/ice-glass.wxss";
+@import "../../styles/hybrid-glass.wxss";
 
 .cart-page{position:relative;min-height:100vh;overflow-x:hidden;padding-left:29rpx;padding-right:29rpx;padding-bottom:calc(env(safe-area-inset-bottom) + 228rpx);color:#142c40}
 .cart-page:after{content:"";position:fixed;z-index:0;right:-160rpx;top:240rpx;width:480rpx;height:480rpx;border-radius:50%;background:radial-gradient(circle,rgba(80,185,231,.18),rgba(80,185,231,0) 68%);pointer-events:none}
@@ -52,4 +53,3 @@
 .submit-button{width:250rpx;height:82rpx;border-radius:28rpx;font-size:24rpx}
 .cart-page .nav{z-index:18}
 @media (prefers-reduced-motion:reduce){.cart-content{animation:none}}
-@import "../../styles/nav-material.wxss";

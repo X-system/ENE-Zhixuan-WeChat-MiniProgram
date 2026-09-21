@@ -1,5 +1,5 @@
 @import "../../styles/catalog.wxss";
 @import "../../styles/ice-glass.wxss";
 @import "../../styles/catalog-layout.wxss";
+@import "../../styles/hybrid-glass.wxss";
 .catalog-page{position:relative}.catalog-heading{margin-top:34rpx}
-@import "../../styles/nav-material.wxss";

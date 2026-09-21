@@ -1,11 +1,7 @@
-const { withLiquidPage } = require('../../utils/liquid-page')
 const {tap}=require('../../utils/haptic');
 const {getLayout}=require('../../utils/layout');
 const {getGlassTier}=require('../../utils/glass');
-Page(withLiquidPage({
- showLiquidNotice(options) { this.setData({ liquidNotice: { title: options.title, content: options.content } }) },
- closeLiquidNotice() { this.setData({ liquidNotice: null }) },
- keepLiquidNotice() {},
+Page({
  data:{cart:[],layout:getApp().globalData.layout,navIndex:2,navPressed:-1,glassTier:'lite'},
  decorate(cart){return cart.map(x=>({...x,materialsText:[...(x.materials||[]),x.other].filter(Boolean).join('、')}))},
  onLoad(){this.setData({glassTier:getGlassTier(wx)})},
@@ -32,5 +28,6 @@ Page(withLiquidPage({
  home(){this.switchTab(0,'/pages/home/index',true)},
  navTouchStart(e){const index=Number(e.currentTarget.dataset.index);if(Number.isInteger(index))this.setData({navPressed:index})},
  navTouchEnd(){if(this.data.navPressed!==-1)this.setData({navPressed:-1})},
- checkout(){tap(true);this.showLiquidNotice({title:'敬请期待',content:'在线下单与订单同步服务正在准备中。当前选配方案已保存在本机。',showCancel:false})}
-}))
+ checkout(){tap(true);wx.showModal({title:'敬请期待',content:'在线下单与订单同步服务正在准备中。当前选配方案已保存在本机。',showCancel:false})}
+})
+

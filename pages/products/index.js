@@ -1,13 +1,9 @@
-const { withLiquidPage } = require('../../utils/liquid-page')
 const { machines } = require('../../utils/data')
 const { tap } = require('../../utils/haptic')
 const { getLayout } = require('../../utils/layout')
 const { getGlassTier } = require('../../utils/glass')
 
-Page(withLiquidPage({
- showLiquidNotice(options) { this.setData({ liquidNotice: { title: options.title, content: options.content } }) },
- closeLiquidNotice() { this.setData({ liquidNotice: null }) },
- keepLiquidNotice() {},
+Page({
   data: { glassTier: 'lite', series: 'ALL', list: machines, layout: getApp().globalData.layout, navIndex: 1, navPressed: -1, arrivalKey: 0, catalogAnimated: false },
   onLoad(q = {}) {
     this._visible = true
@@ -89,4 +85,5 @@ Page(withLiquidPage({
   navTouchEnd() {
     if (this.data.navPressed !== -1) this.setData({ navPressed: -1 })
   }
-}))
+})
+

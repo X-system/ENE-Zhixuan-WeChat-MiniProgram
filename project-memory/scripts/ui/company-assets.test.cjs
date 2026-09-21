@@ -35,3 +35,4 @@ assert.match(homeWxml, /company-ma-overview\.jpg/)
 assert.match(configureJs, /gallery:m\.gallery\|\|/)
 
 console.log('company assets: 16 machines, 2 series and 8 runtime images verified')
+

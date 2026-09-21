@@ -9,15 +9,15 @@
   "bootstrap_branch": "dev/V0.0.03",
   "checkpoint_policy": "本技能执行期间新增普通项目素材与确认决策及时归档，结束时核验远端；失败如实标待同步；非后台监控",
   "code_baseline_commit": "71e200ada71e5ab77aa72ca61c18a40e35c7de03",
-  "implementation_status": "nav_canvas_selector_fixed_ci_success_device_retest_pending",
+  "implementation_status": "hybrid_nav_full_quality_page_controls_lightweight_local_passed_ci_pending",
   "main_baseline_commit": "b2459db55ea8a5d18fb99cf15a853b387a1086f9",
-  "next_action": "用户扫码预览23复测画布初始化；若仍失败，按G01/G02/G03提示定位，不把CI成功记为真机成功。NAV与版本快照不动。",
-  "phase": "v0.0.04_nav_material_full_application",
+  "next_action": "等待混合玻璃方案微信CI；成功后交付新二维码，真机重点复测底栏惯性/按压动态及整页流畅度。NAV与版本快照不动。",
+  "phase": "v0.0.04_hybrid_liquid_glass",
   "platform_validation": "wechat_devtools_and_real_devices_not_verified",
   "product_version": "V0.0.04-dev",
   "project": "ENE智选微信小程序",
   "repository": "X-system/ENE-Zhixuan-WeChat-MiniProgram",
-  "requirements_source": "2026-09-21 用户明确要求：将上一版 NAV 风格统一到整个小程序，最高效果规格，不考虑低端机降级；RDEV 已否决并由用户自行删除。",
+  "requirements_source": "2026-09-21 用户修正：底部导航保留满规格液态玻璃，其余控件使用同视觉语言的高效材质；并加强底栏运动与点击动态。",
   "schema_version": 1,
   "storage_policy": {
     "existing_runtime_prefix": "assets",
@@ -426,5 +426,25 @@
     "artifact_id": 10631488961,
     "preview_number": 23,
     "library_version": 8
+  },
+  "hybrid_liquid_glass": {
+    "date": "2026-09-21",
+    "base_commit": "5a3f27b5f7db366d873975194c2de960eeb23aa2",
+    "scope": "KF only; protected branches unchanged",
+    "architecture": "one nav WebGL canvas with two FBO refraction passes; all other controls use painted gradients, optical edges and transform-only press feedback",
+    "removed": "application-wide engine and one Canvas2D surface per control; page pixel readback and repeated putImageData",
+    "nav_quality": "device DPR up to 3; continuous center-axis normal; spring inertia and overshoot; press compression, refraction pulse and motion-only spectrum separation",
+    "frame_policy": "render on nav state change only, hard stop at 76 frames, cancel on page hide and component detach",
+    "business_scope": "restored pre-global-canvas page logic and templates; routes, labels, hit targets and data flows preserved",
+    "validation": "11 UI suites passed plus JS syntax; WeChat CI pending; real-device appearance and frame pacing pending",
+    "runtime_commit": null,
+    "ci": "pending",
+    "preview": null,
+    "protected_heads": {
+      "NAV": "45e49364c68210004a84eb8cf2a326802c5bf817",
+      "0.0.04": "e1cbee79bf56c11d235383924225aeed6a81f233",
+      "0.0.03": "4f6ad942894f76de4d08a06cb73d5f53aa9d2185",
+      "main": "b2459db55ea8a5d18fb99cf15a853b387a1086f9"
+    }
   }
 }

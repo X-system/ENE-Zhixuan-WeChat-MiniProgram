@@ -1,4 +1,3 @@
-const { withLiquidPage } = require('../../utils/liquid-page')
 const {machines,industries,names,imgs}=require('../../utils/data');
 const {tap,success}=require('../../utils/haptic');
 const {getLayout}=require('../../utils/layout');
@@ -6,11 +5,7 @@ const {detailFor}=require('../../utils/spec-details');
 const {getGlassTier}=require('../../utils/glass');
 const {compactGuideStyle}=require('../../utils/configure-guide');
 const colorMap=['#7fcceb','#b8def0','#8db6cf','#d7e2e8','#a8c9dc'];
-Page(withLiquidPage({
- showLiquidNotice(options) { this.setData({ liquidNotice: { title: options.title, content: options.content } }) },
- closeLiquidNotice() { this.setData({ liquidNotice: null }) },
- keepLiquidNotice() {},
- onShellScroll() {},
+Page({
  data:{glassTier:'lite',specDetail:null,demoPaused:true,guideStyle:'',step:0,direction:'forward',stepMotion:false,stepLeaving:false,leaving:false,machine:null,screws:[],shots:[],screwIndex:0,industryIndex:0,previousIndustryIndex:0,industryMotion:true,industries,materials:[],selected:{},selectedLabels:'',selectedCount:0,other:'',gallery:[imgs.front,imgs.angle,imgs.side],screwPulse:false,editingKey:'',successOpen:false,layout:getApp().globalData.layout,bottomDense:false,fromCatalog:false},
  onLoad(query={}){
   this._timers={}
@@ -70,4 +65,5 @@ Page(withLiquidPage({
  addCart(){if(this._cartAdded||this.data.successOpen||!this.data.machine)return;const m=this.data.machine,app=industries[this.data.industryIndex][0],codes=Object.keys(this.data.selected),key=[m.id,this.data.screws[this.data.screwIndex],app,codes.sort().join(','),this.data.other].join('|');let cart=wx.getStorageSync('ene-cart')||[],editingAt=this.data.editingKey?cart.findIndex(x=>x.key===this.data.editingKey):-1,at=cart.findIndex(x=>x.key===key);const item={key,machine:m,screw:this.data.screws[this.data.screwIndex],shot:this.data.shots[this.data.screwIndex],application:app,materials:codes,other:this.data.other,quantity:editingAt>=0?cart[editingAt].quantity:1};if(editingAt>=0){cart.splice(editingAt,1);at=cart.findIndex(x=>x.key===key)}if(at>=0)cart[at].quantity+=item.quantity;else cart.push(item);wx.setStorageSync('ene-cart',cart);this._cartAdded=true;const draft=wx.getStorageSync('ene-config-draft');if(!this.data.editingKey&&draft&&draft.machineId===m.id)wx.removeStorageSync('ene-config-draft');success();this.setData({successOpen:true})},
  finishSuccess(){if(this.data.leaving)return;getApp().globalData.shellTab=2;this.setData({successOpen:false,leaving:true});this.later('finish',()=>wx.navigateBack({delta:1,fail:()=>wx.reLaunch({url:'/pages/home/index?tab=2'})}),160)},
  stop(){}
-}))
+})
+

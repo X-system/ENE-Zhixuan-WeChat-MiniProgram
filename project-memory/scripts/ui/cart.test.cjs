@@ -10,7 +10,7 @@ function setup() {
   const app = {globalData:{layout:{},selectedMachine:null}};
   const routes = [];
   const wx = {getStorageSync:k=>storage[k],setStorageSync:(k,v)=>storage[k]=v,navigateTo:x=>routes.push(x),reLaunch:x=>routes.push(x),showToast:()=>{}};
-  vm.runInNewContext(source,{Page:d=>definition=d,wx,getApp:()=>app,require:n=>n.endsWith('liquid-page')?require(path.join(root,'utils/liquid-page.js')):n.endsWith('layout')?{getLayout:()=>({})}:{tap:()=>{}}});
+  vm.runInNewContext(source,{Page:d=>definition=d,wx,getApp:()=>app,require:n=>n.endsWith('layout')?{getLayout:()=>({})}:{tap:()=>{}}});
   const page = {...definition,data:structuredClone(definition.data),setData:d=>Object.assign(page.data,d)};
   page.onShow();return {page,storage,app,routes};
 }
@@ -34,3 +34,4 @@ const event = key=>({currentTarget:{dataset:{key}}});
   page.home();assert.equal(routes.length,2);routes[1].fail();assert.equal(page.data.navIndex,2);
 }
 console.log('3 cart replay scenarios passed: stale taps, route locking, hide/return/failure.');
+

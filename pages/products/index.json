@@ -1,7 +1,2 @@
-{
-  "usingComponents": {
-    "liquid-nav-glass": "/components/liquid-nav-glass/index",
-    "liquid-surface": "/components/liquid-surface/index",
-    "liquid-engine": "/components/liquid-engine/index"
-  }
-}
+{"usingComponents":{"liquid-nav-glass":"/components/liquid-nav-glass/index"}}
+

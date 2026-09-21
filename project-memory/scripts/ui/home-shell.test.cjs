@@ -25,7 +25,7 @@ function setup(seed = {}) {
     createSelectorQuery: () => ({ select() { return this }, boundingClientRect() { return this }, exec() {} })
   }
   vm.runInNewContext(source, {
-    require: name => name.endsWith('/liquid-page') ? require(path.join(root, 'utils/liquid-page.js')) : name.endsWith('/data') ? { machines } :
+    require: name => name.endsWith('/data') ? { machines } :
       name.endsWith('/haptic') ? { tap() {} } :
       name.endsWith('/glass') ? { getGlassTier: () => 'lite' } : { getLayout: () => layout },
     getApp: () => app,
@@ -36,7 +36,6 @@ function setup(seed = {}) {
     Math
   }, { filename: 'pages/home/index.js' })
   const page = { ...definition, data: structuredClone(definition.data), setData(patch, callback) {
-    if (patch.liquidNotice) modals.push(patch.liquidNotice)
     Object.entries(patch).forEach(([key, value]) => {
       const parts = key.split('.')
       let target = this.data
@@ -138,7 +137,8 @@ test('mine actions and checkout keep the established no-backend dialogs', () => 
   assert.match(t.modals[0].content, /订单后台正在接入/)
   assert.match(t.modals[1].content, /售后服务系统正在接入/)
   assert.match(t.modals[2].content, /当前选配方案已保存在本机/)
-  t.page.closeLiquidNotice(); assert.equal(t.page.data.liquidNotice, null)
+  assert.ok(t.modals.every(modal => modal.showCancel === false))
 })
 
 process.stdout.write(`${passed} home shell function scenarios passed.\n`)
+

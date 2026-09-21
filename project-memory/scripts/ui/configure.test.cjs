@@ -24,7 +24,7 @@ function setup({ draft, cart = [], machine = machines[1], query = {} } = {}) {
   };
   vm.runInNewContext(source, {
     Page: value => { definition = value; }, wx, getApp: () => app,
-    require: name => /\/(data|spec-details|screw-guide|configure-guide|glass|liquid-page)$/.test(name) ? require(path.join(root, 'utils', name.split('/').pop()+'.js')) : name.endsWith('/layout') ? { getLayout: () => layout } : { tap() {}, success() {} },
+    require: name => /\/(data|spec-details|screw-guide|configure-guide|glass)$/.test(name) ? require(path.join(root, 'utils', name.split('/').pop()+'.js')) : name.endsWith('/layout') ? { getLayout: () => layout } : { tap() {}, success() {} },
     setTimeout: (fn, delay) => { jobs.set(++id, { time: time + delay, fn }); return id; },
     clearTimeout: key => jobs.delete(key)
   });
@@ -164,3 +164,4 @@ check('saving cart edits preserves unfinished draft and original quantity', () =
   assert.equal(storage['ene-cart'][0].quantity, 2);
 });
 console.log(`${passed} configure checks passed`);
+

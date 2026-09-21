@@ -1,6 +1,2 @@
-{
-  "usingComponents": {
-    "liquid-surface": "/components/liquid-surface/index",
-    "liquid-engine": "/components/liquid-engine/index"
-  }
-}
+{}
+

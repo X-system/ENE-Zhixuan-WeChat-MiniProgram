@@ -5,7 +5,8 @@
  * 78cb6ccb0b9987bb60a88b14ccbd13a9e6e8ab2a (MIT).  This is an independent,
  * small WebGL implementation: a supplied page bitmap is sampled into a base
  * target, the dock samples that target, then the selected lens samples the
- * dock.  Unlike the source project, it never snapshots a page or runs RAF.
+ * dock. The navigation component drives a bounded spring and stops rendering
+ * as soon as the lens settles.
  */
 
 const VERTEX_SHADER = `
@@ -32,6 +33,8 @@ uniform float u_blur;
 uniform float u_tint;
 uniform float u_plain;
 uniform float u_mode;
+uniform float u_motion;
+uniform float u_press;
 
 vec2 safeNormalize(vec2 value) {
   float lengthSquared = dot(value, value);
@@ -99,10 +102,17 @@ void main() {
   float interiorDepth = max(-distance, 0.0);
   float edge = 1.0 - smoothstep(1.5, 14.0, interiorDepth);
   float nearEdge = 1.0 - smoothstep(0.0, 3.0, abs(distance));
-  float refractPx = (1.5 + edge * 5.0) * max(u_refraction, 0.0) * u_dpr;
+  float pressWave = sin(interiorDepth * 0.19 - u_press * 6.28318) * edge * u_press;
+  float refractPx = (1.5 + edge * 5.0 + pressWave * 2.4) * max(u_refraction, 0.0) * u_dpr;
   // Shape coordinates use a top-down screen Y axis; texture UV uses bottom-up Y.
   vec2 refractedUv = clamp(v_uv + vec2(normal.x, -normal.y) * u_texel * refractPx, vec2(0.001), vec2(0.999));
   vec4 sampled = blur9(refractedUv, (0.75 + max(u_blur, 0.0) * (0.75 + edge * 1.50)) * u_dpr);
+  vec2 spectrumOffset = vec2(normal.x, -normal.y) * u_texel * u_motion * 4.2 * u_dpr;
+  if (u_motion > 0.002) {
+    float red = texture2D(u_input, clamp(refractedUv + spectrumOffset, vec2(0.001), vec2(0.999))).r;
+    float blue = texture2D(u_input, clamp(refractedUv - spectrumOffset, vec2(0.001), vec2(0.999))).b;
+    sampled.rgb = vec3(red, sampled.g, blue);
+  }
 
   // Dark smoke comes from a small tint mixed with real sampled content, not an overlay.
   float shade = (0.060 + 0.055 * (1.0 - edge)) * (1.0 - u_plain);
@@ -110,7 +120,7 @@ void main() {
   vec3 crystal = mix(sampled.rgb, smoke, shade + max(u_tint, 0.0) * 0.16);
   float topLight = 1.0 - smoothstep(center.y - halfSize.y, center.y + halfSize.y, pixel.y);
   crystal += vec3(0.035, 0.050, 0.055) * topLight * (1.0 - edge) * (1.0 - u_plain);
-  crystal += vec3(0.13, 0.16, 0.17) * nearEdge * 0.38 * (1.0 - u_plain);
+  crystal += vec3(0.13, 0.16, 0.17) * nearEdge * (0.38 + u_press * 0.17) * (1.0 - u_plain);
   vec3 result = mix(original.rgb, crystal, mask);
   gl_FragColor = vec4(result, 1.0);
 }`
@@ -256,7 +266,9 @@ function createRenderer(canvas, options) {
       blur: gl.getUniformLocation(program, 'u_blur'),
       tint: gl.getUniformLocation(program, 'u_tint'),
       plain: gl.getUniformLocation(program, 'u_plain'),
-      mode: gl.getUniformLocation(program, 'u_mode')
+      mode: gl.getUniformLocation(program, 'u_mode'),
+      motion: gl.getUniformLocation(program, 'u_motion'),
+      press: gl.getUniformLocation(program, 'u_press')
     }
     baseTarget = createTarget()
     dockTarget = createTarget()
@@ -324,6 +336,8 @@ function createRenderer(canvas, options) {
     gl.uniform1f(locations.tint, state.tint)
     gl.uniform1f(locations.plain, state.plain ? 1 : 0)
     gl.uniform1f(locations.mode, mode)
+    gl.uniform1f(locations.motion, clamp(state.motion || 0, 0, 1))
+    gl.uniform1f(locations.press, clamp(state.press || 0, 0, 1))
     gl.drawArrays(gl.TRIANGLES, 0, 6)
   }
 
@@ -385,9 +399,9 @@ function createRenderer(canvas, options) {
     const p = finite(state.padding, 20)
     const rect = [p * dpr, p * dpr, (width - p * 2) * dpr, (height - p * 2) * dpr]
     const radius = Math.min(finite(state.radius, 24), rect[2] / dpr / 2, rect[3] / dpr / 2)
-    draw(baseTarget.texture, dockTarget, 1, [0, 0, 1, 1], 0, { refraction: 0, blur: 0, tint: 0, plain: true })
-    drawScissored(baseTarget.texture, dockTarget, 2, rect, radius * dpr, { refraction, blur, tint, plain })
-    draw(dockTarget.texture, null, 1, [0, 0, 1, 1], 0, { refraction: 0, blur: 0, tint: 0, plain: true })
+    draw(baseTarget.texture, dockTarget, 1, [0, 0, 1, 1], 0, { refraction: 0, blur: 0, tint: 0, plain: true, motion: 0, press: 0 })
+    drawScissored(baseTarget.texture, dockTarget, 2, rect, radius * dpr, { refraction, blur, tint, plain, motion: 0, press: 0 })
+    draw(dockTarget.texture, null, 1, [0, 0, 1, 1], 0, { refraction: 0, blur: 0, tint: 0, plain: true, motion: 0, press: 0 })
     if (state.count > 1) {
       const count = clamp(state.count, 2, 8), inset = 5 * dpr
       const slot = (rect[2] - inset * 2) / count
@@ -398,7 +412,7 @@ function createRenderer(canvas, options) {
       const lensX = rect[0] + inset + slot * (position + .5) - lensWidth / 2
       const lensY = rect[1] + (rect[3] - lensHeight) / 2 + press * dpr
       drawScissored(dockTarget.texture, null, 2, [lensX, lensY, lensWidth, lensHeight], Math.min(radius, lensHeight / dpr / 2) * dpr,
-        { refraction: refraction * 1.08, blur: blur * .75, tint: tint * .72, plain })
+        { refraction: refraction * 1.08, blur: blur * .75, tint: tint * .72, plain, motion: clamp(state.motion || 0, 0, 1), press })
     }
     return true
   }

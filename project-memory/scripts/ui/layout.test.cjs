@@ -32,3 +32,4 @@ const missing = layout({ getWindowInfo: () => null, getMenuButtonBoundingClientR
 assert.ok(Object.values(missing).every(value => typeof value === 'boolean' || Number.isFinite(value)))
 passed++
 console.log(`${passed} header layout boundary scenarios passed; no real-device rendering is claimed.`)
+

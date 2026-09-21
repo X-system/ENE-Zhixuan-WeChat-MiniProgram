@@ -1,52 +1,50 @@
 <view class="settings-page ambient safe ice-theme perf-{{glassTier}}" style="padding-top:{{layout.contentTop}}px">
-  <liquid-engine scope="{{liquidPageId}}"/>
   <view class="header-backdrop" style="height:{{layout.contentTop}}px"></view>
   <view class="glass topbar {{layout.headerCompact?'compact':''}}" style="top:{{layout.headerTop}}px;height:{{layout.headerHeight}}px;left:{{layout.headerLeft}}px;right:{{layout.headerRight}}px">
-    <view class="top-slot"><view class="iconbtn glass-press liquid-host liquid-button" hover-class="glass-pressed" hover-stay-time="80" bindtap="back"><liquid-surface class="liquid-material" scope="{{liquidPageId}}" kind="button" radius="{{999}}"/><image class="header-icon" src="/assets/icons/back.png"/></view></view>
+    <view class="top-slot"><view class="iconbtn glass-press" hover-class="glass-pressed" hover-stay-time="80" bindtap="back"><image class="header-icon" src="/assets/icons/back.png"/></view></view>
     <view class="header-copy"><view class="header-title">设置</view><view class="header-subtitle">ENE智选 · 本地偏好</view></view>
-    <view class="iconbtn settings-mark liquid-host liquid-button"><liquid-surface class="liquid-material" scope="{{liquidPageId}}" kind="button" radius="{{999}}"/><image class="header-icon" src="/assets/icons/settings.png"/></view>
+    <view class="iconbtn settings-mark"><image class="header-icon" src="/assets/icons/settings.png"/></view>
   </view>
 
   <view class="settings-content route-page {{leaving?'route-leaving':''}}">
     <view class="settings-intro">
-      <view class="eyebrow optical-source" data-optical-text="PREFERENCES">PREFERENCES</view>
-      <view class="settings-title optical-source" data-optical-text="偏好与应用信息">偏好与应用信息</view>
-      <view class="settings-desc optical-source" data-optical-text="调整操作反馈，查看当前版本与应用说明。">调整操作反馈，查看当前版本与应用说明。</view>
+      <view class="eyebrow">PREFERENCES</view>
+      <view class="settings-title">偏好与应用信息</view>
+      <view class="settings-desc">调整操作反馈，查看当前版本与应用说明。</view>
     </view>
 
-    <view class="group-heading"><text class="optical-source" data-optical-text="操作偏好">操作偏好</text><text class="group-note optical-source" data-optical-text="保存在本机">保存在本机</text></view>
-    <view class="glass settings-group preference-group liquid-host liquid-card"><liquid-surface class="liquid-material" scope="{{liquidPageId}}" kind="card" radius="{{22}}"/>
-      <view class="setting-row preference-row liquid-host liquid-card"><liquid-surface class="liquid-material" scope="{{liquidPageId}}" kind="card" radius="{{18}}"/>
+    <view class="group-heading"><text>操作偏好</text><text class="group-note">保存在本机</text></view>
+    <view class="glass settings-group preference-group">
+      <view class="setting-row preference-row">
         <view class="row-icon haptic-icon"><view class="icon-stem"></view></view>
-        <view class="row-copy"><text class="optical-source" data-optical-text="震动反馈">震动反馈</text><text class="row-note optical-source" data-optical-text="按钮与关键操作的触感提示">按钮与关键操作的触感提示</text></view>
-        <view class="preference-switch liquid-switch liquid-host liquid-button {{vibrate?'on':''}}" role="switch" aria-label="操作振动" aria-checked="{{vibrate}}" bindtap="toggle"><liquid-surface class="liquid-material" scope="{{liquidPageId}}" kind="{{vibrate?'selected':'button'}}" radius="{{999}}"/><view class="liquid-switch-thumb"></view></view>
+        <view class="row-copy"><text>震动反馈</text><text class="row-note">按钮与关键操作的触感提示</text></view>
+        <switch class="preference-switch" checked="{{vibrate}}" color="#278ac5" bindchange="toggle"/>
       </view>
     </view>
 
-    <view class="group-heading"><text class="optical-source" data-optical-text="应用信息">应用信息</text><text class="group-note optical-source" data-optical-text="ENE 智选">ENE 智选</text></view>
-    <view class="glass settings-group info-group liquid-host liquid-card"><liquid-surface class="liquid-material" scope="{{liquidPageId}}" kind="card" radius="{{22}}"/>
-      <view class="setting-row glass-press liquid-host liquid-card" hover-class="glass-pressed" hover-stay-time="80" data-type="version" bindtap="notice"><liquid-surface class="liquid-material" scope="{{liquidPageId}}" kind="card" radius="{{18}}"/>
-        <view class="row-icon letter-icon optical-source" data-optical-text="V">V</view><view class="row-copy"><text class="optical-source" data-optical-text="当前版本">当前版本</text><text class="row-note optical-source" data-optical-text="微信小程序开发版">微信小程序开发版</text></view>
-        <view class="row-value"><text class="optical-source" data-optical-text="V0.0.04-dev">V0.0.04-dev</text><image src="/assets/icons/chevron.png" class="optical-source" data-optical-src="/assets/icons/chevron.png" data-optical-mode="aspectFill"/></view>
+    <view class="group-heading"><text>应用信息</text><text class="group-note">ENE 智选</text></view>
+    <view class="glass settings-group info-group">
+      <view class="setting-row glass-press" hover-class="glass-pressed" hover-stay-time="80" data-type="version" bindtap="notice">
+        <view class="row-icon letter-icon">V</view><view class="row-copy"><text>当前版本</text><text class="row-note">微信小程序开发版</text></view>
+        <view class="row-value"><text>V0.0.04-dev</text><image src="/assets/icons/chevron.png"/></view>
       </view>
-      <view class="setting-row glass-press liquid-host liquid-card" hover-class="glass-pressed" hover-stay-time="80" data-type="about" bindtap="notice"><liquid-surface class="liquid-material" scope="{{liquidPageId}}" kind="card" radius="{{18}}"/>
-        <view class="row-icon letter-icon optical-source" data-optical-text="i">i</view><view class="row-copy"><text class="optical-source" data-optical-text="关于 ENE 智选">关于 ENE 智选</text><text class="row-note optical-source" data-optical-text="了解品牌与产品定位">了解品牌与产品定位</text></view><image class="optical-source row-chevron" src="/assets/icons/chevron.png" data-optical-src="/assets/icons/chevron.png" data-optical-mode="aspectFill"/>
+      <view class="setting-row glass-press" hover-class="glass-pressed" hover-stay-time="80" data-type="about" bindtap="notice">
+        <view class="row-icon letter-icon">i</view><view class="row-copy"><text>关于 ENE 智选</text><text class="row-note">了解品牌与产品定位</text></view><image class="row-chevron" src="/assets/icons/chevron.png"/>
       </view>
-      <view class="setting-row glass-press liquid-host liquid-card" hover-class="glass-pressed" hover-stay-time="80" data-type="record" bindtap="notice"><liquid-surface class="liquid-material" scope="{{liquidPageId}}" kind="card" radius="{{18}}"/>
-        <view class="row-icon letter-icon record-icon optical-source" data-optical-text="↻">↻</view><view class="row-copy"><text class="optical-source" data-optical-text="更新记录">更新记录</text><text class="row-note optical-source" data-optical-text="查看当前开发版本说明">查看当前开发版本说明</text></view><image class="optical-source row-chevron" src="/assets/icons/chevron.png" data-optical-src="/assets/icons/chevron.png" data-optical-mode="aspectFill"/>
+      <view class="setting-row glass-press" hover-class="glass-pressed" hover-stay-time="80" data-type="record" bindtap="notice">
+        <view class="row-icon letter-icon record-icon">↻</view><view class="row-copy"><text>更新记录</text><text class="row-note">查看当前开发版本说明</text></view><image class="row-chevron" src="/assets/icons/chevron.png"/>
       </view>
-      <view class="setting-row glass-press liquid-host liquid-card" hover-class="glass-pressed" hover-stay-time="80" data-type="update" bindtap="notice"><liquid-surface class="liquid-material" scope="{{liquidPageId}}" kind="card" radius="{{18}}"/>
-        <view class="row-icon update-icon"><view class="update-ring"></view></view><view class="row-copy"><text class="optical-source" data-optical-text="检查更新">检查更新</text><text class="row-note optical-source" data-optical-text="正式发布后使用微信更新机制">正式发布后使用微信更新机制</text></view><image class="optical-source row-chevron" src="/assets/icons/chevron.png" data-optical-src="/assets/icons/chevron.png" data-optical-mode="aspectFill"/>
+      <view class="setting-row glass-press" hover-class="glass-pressed" hover-stay-time="80" data-type="update" bindtap="notice">
+        <view class="row-icon update-icon"><view class="update-ring"></view></view><view class="row-copy"><text>检查更新</text><text class="row-note">正式发布后使用微信更新机制</text></view><image class="row-chevron" src="/assets/icons/chevron.png"/>
       </view>
     </view>
 
-    <view class="glass app-card liquid-host liquid-card"><liquid-surface class="liquid-material" scope="{{liquidPageId}}" kind="card" radius="{{22}}"/>
-      <view class="app-logo"><image src="/assets/images/ene-logo-light.png" mode="aspectFit" class="optical-source" data-optical-src="/assets/images/ene-logo-light.png" data-optical-mode="aspectFit"/></view>
-      <view class="app-copy"><text class="optical-source" data-optical-text="ENE 智选">ENE 智选</text><text class="app-note optical-source" data-optical-text="免烘干 · 高效注塑新选择">免烘干 · 高效注塑新选择</text></view>
-      <view class="app-version optical-source" data-optical-text="V0.0.04-dev">V0.0.04-dev</view>
+    <view class="glass app-card">
+      <view class="app-logo"><image src="/assets/images/ene-logo-light.png" mode="aspectFit"/></view>
+      <view class="app-copy"><text>ENE 智选</text><text class="app-note">免烘干 · 高效注塑新选择</text></view>
+      <view class="app-version">V0.0.04-dev</view>
     </view>
-    <view class="brand optical-source" data-optical-text="广东一恩一智能科技 · ENE 智能制造">广东一恩一智能科技 · ENE 智能制造</view>
+    <view class="brand">广东一恩一智能科技 · ENE 智能制造</view>
   </view>
-
-  <view wx:if="{{liquidNotice}}" class="liquid-notice-mask" bindtap="closeLiquidNotice"><view class="liquid-notice liquid-host liquid-sheet" catchtap="keepLiquidNotice"><liquid-surface class="liquid-material" scope="{{liquidPageId}}" kind="sheet" radius="{{30}}"/><view class="liquid-notice-title">{{liquidNotice.title}}</view><view class="liquid-notice-copy">{{liquidNotice.content}}</view><view class="primary liquid-host liquid-button glass-press" hover-class="glass-pressed" hover-stay-time="80" bindtap="closeLiquidNotice"><liquid-surface class="liquid-material" scope="{{liquidPageId}}" kind="primary" radius="{{999}}"/>知道了</view></view></view>
 </view>
+
