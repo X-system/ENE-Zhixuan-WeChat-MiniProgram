@@ -2,6 +2,13 @@
 
 ## 2026-09-21：预览 22 真机初始化失败修复
 
+### 修复构建回执：预览 23
+
+- 运行提交 `71e200ada71e5ab77aa72ca61c18a40e35c7de03`，微信 CI `35584571899` 全步骤成功；12 组回归通过，包含修复前失败/修复后通过的原生选择器初始化测试。
+- 产物 `ENE微信预览二维码-23`（Artifact `10631488961`），上传包 `1819033` 字节；最新二维码 `libfile_73a7607277108191b8aea013d23248ee` 已更新到版本 8。
+- 原着色器及所有无关文件哈希保持不变，NAV、0.0.04、0.0.03、main 回读均未变化。预览22已获用户真机失败反馈；本次23只记录编译成功，真机复测仍待确认。
+
+
 - 用户截图 FB-014 显示“玻璃材质加载失败”；本次版本不能记为真机通过。
 - 已确认的代码错误：组件 ready 使用 `selectAll('canvas')`。微信 SelectorQuery 只支持 ID/class 等规定语法，不支持标签选择器；节点结果为空时直接进入统一错误弹窗，尚未创建渲染器。官方契约：[wechat-miniprogram/api-typings](https://github.com/wechat-miniprogram/api-typings/blob/master/types/wx/lib.wx.api.d.ts) 的 SelectorQuery.select/selectAll（本轮已读取原始类型声明）。
 - 改为对 `#background`、`#processor`、`#paint` 分别查询，验证每个 node。初始化/节点/绘制错误区分 G01/G02/G03，不再把所有失败描述为手机无法创建画布。修复同截图里提示框下方圆角被 sheet 样式覆盖的问题。
