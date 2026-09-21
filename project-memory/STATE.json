@@ -41,14 +41,15 @@
     "handoff": "experiments/LIQUID_GLASS_LAB.md",
     "status": "ci_success_waiting_device_review",
     "local_validation": "JS生命周期/页面手势/三背景通过；Mesa llvmpipe真实GLSL与像素通过；主程序运行文件未改；未测微信真机",
-    "compiled_commit": "b13e42d200d596c72385040a829e9ff8df6053c7",
-    "ci_run_id": 35561530368,
-    "artifact_id": 10622357187,
-    "artifact_name": "ENE玻璃实验二维码-1",
+    "compiled_commit": "c3b764a9005842119b8ba1c79f4c3fff5183b283",
+    "ci_run_id": 35569777237,
+    "artifact_id": 10624859870,
+    "artifact_name": "ENE玻璃实验二维码-2",
     "preview_robot": 30,
-    "upload_zip_bytes": 172141,
+    "source_package_bytes": 186828,
     "qr_library_file_id": "libfile_8d6066d160a08191ad816070009a0f23",
-    "qr_library_version": 0
+    "qr_library_version": 2,
+    "latest_fix": "中心单位法线翻转导致采样跳变，改成中心为零的连续折射向量；JS与Mesa检查通过，等待真机审核"
   },
   "current_feedback_batch": {
     "date": "2026-09-14",
