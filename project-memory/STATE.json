@@ -455,5 +455,24 @@
       "0.0.03": "4f6ad942894f76de4d08a06cb73d5f53aa9d2185",
       "main": "b2459db55ea8a5d18fb99cf15a853b387a1086f9"
     }
+  },
+  "snapshot_preview_0_0_04_20260921": {
+    "request": "用户要求调出0.0.04编译并发送预览二维码",
+    "source_branch": "0.0.04",
+    "source_commit": "e1cbee79bf56c11d235383924225aeed6a81f233",
+    "source_branch_unchanged": true,
+    "build_branch": "ci/preview-0.0.04-20260921",
+    "build_commit": "a8f95b94d59996a99eb1f7e0d97bb14f4e162886",
+    "runtime_parity": "build branch differs from snapshot only in .github/workflows/wechat-ci.yml trigger configuration",
+    "ci_run_id": 35588412040,
+    "ci_conclusion": "success",
+    "artifact_id": 10633800846,
+    "artifact_name": "ENE微信预览二维码-26",
+    "upload_zip_bytes": 1782437,
+    "artifact_zip_sha256": "3dd0aed205eaa126b70bf1463ccea1aa0135e2097c19dfb86682edaed9eb6766",
+    "qr_sha256": "8c560d812645c8507495c235fe961de8373eb5601bee28bc3f2af38df4764ba7",
+    "library_file_id": "libfile_e45bb936e52481918499b84d25415edd",
+    "library_file_name": "ENE-0.0.04-preview.png",
+    "user_acceptance": "pending"
   }
 }
