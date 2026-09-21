@@ -8,10 +8,10 @@
   ],
   "bootstrap_branch": "dev/V0.0.03",
   "checkpoint_policy": "本技能执行期间新增普通项目素材与确认决策及时归档，结束时核验远端；失败如实标待同步；非后台监控",
-  "code_baseline_commit": "b403867b6ddb1474456bc76687277b86952ef69b",
-  "implementation_status": "nav_material_application_wide_local_validated_ci_pending",
+  "code_baseline_commit": "ec988c902bb1e6a2d5dfa4261554e0474e032fc5",
+  "implementation_status": "nav_material_application_wide_ci_success_waiting_device_review",
   "main_baseline_commit": "b2459db55ea8a5d18fb99cf15a853b387a1086f9",
-  "next_action": "等待本次 KF 微信 CI，交付对应二维码；请用户真机检查全页面 NAV 玻璃风格与操作。不得取旧二维码替代。",
+  "next_action": "聪哥扫码预览 22，检查全界面 NAV 玻璃、滚动折射、按压、选配与购物车；真机视觉和帧率待反馈。只继续 KF，不改 NAV/版本快照。",
   "phase": "v0.0.04_nav_material_full_application",
   "platform_validation": "wechat_devtools_and_real_devices_not_verified",
   "product_version": "V0.0.04-dev",
@@ -185,11 +185,11 @@
     "security": "private_key_temp_file_only_cleanup_verified",
     "node_version": "22",
     "miniprogram_ci_version": "2.1.31",
-    "verified_run_id": 35558814852,
-    "verified_commit": "b403867b6ddb1474456bc76687277b86952ef69b",
-    "verified_artifact_id": 10621705547,
-    "verified_artifact_name": "ENE微信预览二维码-20",
-    "verified_at": "2026-09-21T03:50:41Z",
+    "verified_run_id": 35583436807,
+    "verified_commit": "ec988c902bb1e6a2d5dfa4261554e0474e032fc5",
+    "verified_artifact_id": 10631661443,
+    "verified_artifact_name": "ENE微信预览二维码-22",
+    "verified_at": "2026-09-21T09:29:22Z",
     "artifact_policy": "keep_latest_preview_only_max_7_days",
     "chat_delivery": "automatic_after_runtime_change_same_work_turn; also_on_request",
     "runner_temp_cleanup": "verified",
@@ -198,10 +198,10 @@
     "audit_and_release": "manual_explicit_user_authorization_required",
     "compile_settings_source": "project.config.json",
     "minify": false,
-    "upload_zip_bytes": 1793007,
-    "preflight": "all_11_UI_tests_passed_plus_JS_JSON_handoff_checks",
+    "upload_zip_bytes": 1818447,
+    "preflight": "11_UI_suites_passed_39_Mesa_captures_JS_JSON_WXML_assets_checked_device_not_tested",
     "latest_qr_library_file_id": "libfile_73a7607277108191b8aea013d23248ee",
-    "latest_qr_library_version": 6,
+    "latest_qr_library_version": 7,
     "latest_qr_file_name": "ENE-latest-preview.png"
   },
   "branch_model": "permanent_KF_with_version_snapshots",
@@ -388,7 +388,7 @@
       "optical_captures": 39,
       "mesa_gpu_error": "none",
       "center_axis_mean_delta": 0.218519,
-      "wechat_compile": "pending",
+      "wechat_compile": "success_run_35583436807",
       "wechat_device": "not_tested",
       "full_page_browser": "unavailable_download_timeout"
     },
@@ -399,6 +399,16 @@
       "main": "b2459db55ea8a5d18fb99cf15a853b387a1086f9"
     },
     "routing_note": "dev/V0.0.03 absent in current remote branch list; current conversation explicitly authorizes KF. Do not recreate deleted branches without a request.",
-    "user_acceptance": "pending"
+    "user_acceptance": "pending",
+    "runtime_commit": "ec988c902bb1e6a2d5dfa4261554e0474e032fc5",
+    "runtime_source_bytes": 2005556,
+    "preview": {
+      "run_id": 35583436807,
+      "artifact_id": 10631661443,
+      "name": "ENE微信预览二维码-22",
+      "library_file_id": "libfile_73a7607277108191b8aea013d23248ee",
+      "library_version": 7,
+      "upload_zip_bytes": 1818447
+    }
   }
 }
