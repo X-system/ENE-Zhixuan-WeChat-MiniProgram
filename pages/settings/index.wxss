@@ -30,3 +30,17 @@
 .app-version{color:#334f65;font-size:18rpx}
 .brand{margin-top:37rpx;text-align:center;color:#334f65;font-size:19rpx;letter-spacing:.5rpx}
 @media (prefers-reduced-motion:reduce){.settings-content{animation:none;transition:none}}
+
+/* V0.5: quiet settings, clearly grouped and comfortably sized. */
+.settings-page{color:#1b302f}.settings-page:after{display:none}
+.settings-title{font-size:48rpx;color:#1b302f;font-weight:650;line-height:1.3}
+.settings-desc{color:#526663;font-size:26rpx}.group-heading text{color:#526663;font-size:25rpx;font-weight:550}.group-heading .group-note{font-size:22rpx}
+.settings-page .settings-group{border-radius:28rpx;background:#fff;box-shadow:none;border-color:#e0e8e3;padding:0 24rpx}
+.setting-row{min-height:132rpx;border-color:#e6ece8}.row-icon{background:#eaf3ed;border:0;box-shadow:none;color:#087f77;border-radius:20rpx;width:62rpx;height:62rpx;flex-basis:62rpx}
+.row-copy text{font-size:28rpx;color:#1b302f;font-weight:550}.row-copy .row-note{font-size:23rpx;line-height:1.5;color:#526663}
+.row-value{font-size:22rpx;color:#526663;max-width:190rpx}
+.haptic-icon:before,.haptic-icon:after,.haptic-icon .icon-stem{background:#087f77;box-shadow:none}.update-ring,.update-icon .update-ring,.update-icon .update-ring:after{border-color:#087f77}
+.settings-page .app-card{background:transparent;border:0;box-shadow:none;border-radius:0;padding:30rpx 4rpx;flex-wrap:wrap}
+.app-card:before,.settings-group:before{display:none}.app-logo{background:#fff;box-shadow:none;border-color:#e0e8e3;border-radius:18rpx}
+.app-copy text{font-size:27rpx;color:#1b302f}.app-copy .app-note,.app-version,.brand{font-size:23rpx;color:#526663}
+@media(max-width:360px){.settings-page .setting-row{gap:12rpx}.settings-page .row-icon{width:50rpx;height:50rpx;flex-basis:50rpx}.settings-page .row-value{max-width:160rpx;font-size:21rpx}}

@@ -1533,6 +1533,20 @@
       "inspection_status": "visually_inspected",
       "storage_status": "library_archived",
       "approval_status": "problem_evidence_not_approved_design"
+    },
+    {
+      "id": "REQ-005",
+      "kind": "original",
+      "original_name": "要求.txt",
+      "purpose": "V0.5工业展厅视觉方案；按用户补充保留原有首页/购物和四步选配结构",
+      "approval_status": "direction_authorized_not_literal_feature_spec",
+      "inspection_status": "read_utf16_full",
+      "storage_status": "library_archived",
+      "source": {
+        "library_file_id": "libfile_90ee5546354c8191b5be358192b3db90"
+      },
+      "bytes": 10938,
+      "sha256": "3a3c3f58b73d5d096aadd67f8c686eeb7f2a5cb20cecfa719f05fb733977b37b"
     }
   ],
   "historical_candidates": [

@@ -52,3 +52,21 @@
 .submit-button{width:250rpx;height:82rpx;border-radius:28rpx;font-size:24rpx}
 .cart-page .nav{z-index:18}
 @media (prefers-reduced-motion:reduce){.cart-content{animation:none}}
+
+/* V0.5: saved configurations, with a calm document-like hierarchy. */
+.cart-page{color:#1b302f}.cart-page:after{display:none}
+.cart-title{font-size:52rpx;color:#1b302f;font-weight:650}
+.cart-count{background:#e7f3ec;border-color:#d6e7dd;color:#087f77;box-shadow:none;font-size:24rpx}
+.cart-page .cart-card{border-radius:30rpx;padding:28rpx;background:#fff;box-shadow:0 6rpx 22rpx rgba(26,52,46,.035)}
+.card-shine,.empty-panel:after,.empty-bubble{display:none}
+.product-image-wrap{background:#f6f8f6;border:0;border-radius:20rpx;box-shadow:none;flex-basis:40%;width:40%}
+.series-chip{font-size:22rpx;color:#087f77;background:#fff;box-shadow:none}
+.product-kicker{font-size:22rpx;color:#087f77}.product-name{font-weight:650;color:#1b302f}
+.product-spec,.material-text,.edit-link{font-size:24rpx;line-height:1.6;color:#526663}.edit-link{color:#087f77}
+.quantity-control{background:#edf2ef;box-shadow:none;border:0}.quantity-button{box-shadow:none;border-color:#dce7df;border-radius:18rpx}
+.quantity-value{color:#1b302f}.quantity-unit,.delete-button{font-size:24rpx}
+.cart-action{background:#fff;border-color:#dce7df;border-radius:28rpx;box-shadow:0 8rpx 24rpx rgba(29,62,43,.06)}
+.action-copy .action-note{font-size:22rpx;color:#526663}.action-copy text{color:#1b302f;font-size:24rpx}
+.empty-panel{border-radius:32rpx;min-height:580rpx;padding:64rpx 38rpx}
+.empty-icon{background:#edf5ef;border:1rpx solid #d4e5da;box-shadow:none}.empty-orbit:before{border-color:#d2e4d9}
+.empty-title{font-size:38rpx;color:#1b302f;font-weight:650}.empty-copy{font-size:26rpx;color:#526663}

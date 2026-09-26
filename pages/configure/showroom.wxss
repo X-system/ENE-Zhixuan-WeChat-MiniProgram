@@ -1,0 +1,139 @@
+/* V0.5 configure showroom layer. Static painted surfaces keep the page crisp;
+   the shared fixed action dock remains the only blurred control. */
+.ambient.config-page{color:#172423;background:linear-gradient(180deg,#f8faf9 0,#eef2f1 420rpx,#f5f7f6 100%)}
+.ambient.config-page:before{content:"";position:fixed;z-index:-1;left:-160rpx;right:-160rpx;top:130rpx;height:390rpx;border-radius:50%;background:radial-gradient(ellipse at center,rgba(8,127,119,.08),rgba(8,127,119,0) 68%);pointer-events:none}
+.ambient.config-page .header-backdrop{background:rgba(248,250,249,.96);border-bottom:1rpx solid #e1e7e5}
+.ambient.config-page .topbar{color:#172423}
+.ambient.config-page .header-title{font-weight:700;letter-spacing:.4px}
+.ambient.config-page .header-subtitle{color:#60706e;font-size:22rpx}
+.ambient.config-page .stepcount{color:#087f77;font-size:24rpx;font-variant-numeric:tabular-nums}
+.ambient.config-page .header-icon,.ambient.config-page .back-action image{filter:grayscale(1) brightness(.35) sepia(1) saturate(2) hue-rotate(120deg)}
+.ambient.config-page .config-body{padding:24rpx 26rpx calc(env(safe-area-inset-bottom) + 202rpx)}
+
+.ambient.config-page .identity-card{min-height:108rpx;padding:16rpx 18rpx;border-radius:20rpx;background:#fff;border:1rpx solid #dfe6e4;box-shadow:0 8rpx 26rpx rgba(31,52,49,.06);gap:16rpx}
+.ambient.config-page .identity-card:before{display:none}
+.ambient.config-page .identity-mark{width:70rpx;height:70rpx;border-radius:14rpx;background:#173331;color:#fff;border:0;box-shadow:none;font-size:22rpx;letter-spacing:.8rpx}
+.ambient.config-page .identity-copy .small{color:#087f77;font-size:22rpx;letter-spacing:1.6rpx;font-weight:700}
+.ambient.config-page .identity-copy .strong{color:#172423;font-size:30rpx;line-height:1.2;margin-top:2rpx}
+.ambient.config-page .identity-copy text{color:#60706e;font-size:22rpx;margin-top:2rpx}
+.ambient.config-page .identity-state{align-self:center;padding:7rpx 12rpx;color:#087f77;font-size:22rpx;font-weight:600;background:#e8f3f1;border:0;border-radius:8rpx}
+
+.ambient.config-page .stepper{height:94rpx;margin:25rpx 4rpx 14rpx}
+.ambient.config-page .stepper-line{top:19rpx;left:12%;right:12%;height:2rpx;background:#ced9d6}
+.ambient.config-page .step-item{color:#6c7b78;font-size:23rpx}
+.ambient.config-page .step-dot{width:40rpx;height:40rpx;color:#687774;background:#f7f9f8;border:2rpx solid #ced9d6;box-shadow:none;font-size:22rpx}
+.ambient.config-page .step-item text{margin-top:9rpx}
+.ambient.config-page .step-item.active{color:#087f77;font-weight:700}
+.ambient.config-page .step-item.active .step-dot,.ambient.config-page .step-item.done .step-dot{color:#fff;background:#087f77;border-color:#087f77;box-shadow:0 5rpx 12rpx rgba(8,127,119,.18)}
+
+.ambient.config-page .section-heading{align-items:flex-end;margin:30rpx 4rpx 18rpx;padding-top:4rpx}
+.ambient.config-page .section-heading .small{color:#087f77;font-size:22rpx;letter-spacing:2rpx}
+.ambient.config-page .section-heading .strong{color:#172423;font-size:44rpx;line-height:1.16;margin-top:7rpx;font-weight:700;letter-spacing:-1.5rpx}
+.ambient.config-page .section-heading>text{color:#60706e;font-size:22rpx;margin-bottom:4rpx}
+
+.ambient.config-page .compact-stage{border-radius:22rpx;border:1rpx solid #d7e0de;box-shadow:0 14rpx 34rpx rgba(25,47,44,.10)}
+.ambient.config-page .screw-stage{height:564rpx;margin:0 3rpx;background:#172221;border-color:#263b39}
+.ambient.config-page .screw-wash{background:linear-gradient(90deg,rgba(8,127,119,.10),transparent 45%),linear-gradient(0deg,rgba(9,23,22,.30),transparent 55%)}
+.ambient.config-page .screw-stage .diameter{left:33rpx;top:116rpx;width:196rpx;min-width:0;height:78rpx;padding:9rpx 16rpx;border-radius:10rpx;background:rgba(248,251,250,.96);border:1rpx solid rgba(255,255,255,.72);box-shadow:0 8rpx 22rpx rgba(7,20,19,.22)}
+.ambient.config-page .diameter .small{color:#60706e;font-size:22rpx;line-height:1.1;letter-spacing:.6rpx}
+.ambient.config-page .diameter .strong{color:#087f77;font-size:32rpx;line-height:1.05}
+.ambient.config-page .diameter .strong text{color:#60706e;font-size:22rpx}
+.ambient.config-page .screw-stage .screw-cutout{clip-path:polygon(13% 46%,81% 46%,81% 59%,13% 59%)}
+.ambient.config-page .screw-stage .screw-highlight{left:15%;top:48%;width:65%;height:13%;background:linear-gradient(90deg,transparent,rgba(20,169,157,.18) 22%,rgba(20,169,157,.38) 58%,transparent);border-color:rgba(87,208,199,.62);box-shadow:0 0 20rpx rgba(8,127,119,.28)}
+.ambient.config-page .measure-path{border-color:#13a092;filter:drop-shadow(0 1rpx 3rpx rgba(8,127,119,.28))}
+.ambient.config-page .measure-node{background:#087f77;border-color:#effaf8;box-shadow:0 0 10rpx rgba(8,127,119,.42)}
+.ambient.config-page .stage-note{left:22rpx;bottom:18rpx;padding:11rpx 14rpx;border-radius:9rpx;background:rgba(248,251,250,.95);border:0;box-shadow:0 6rpx 18rpx rgba(9,27,25,.16)}
+.ambient.config-page .stage-note text{color:#087f77;font-size:22rpx;letter-spacing:1.3rpx}
+.ambient.config-page .stage-note .strong{color:#172423;font-size:24rpx;margin-top:2rpx}
+.ambient.config-page .stage-note .small{color:#60706e;font-size:22rpx}
+
+.ambient.config-page .option-grid,.ambient.config-page .industry-grid,.ambient.config-page .material-grid{gap:14rpx}
+.ambient.config-page .screw-options{margin-top:16rpx}
+.ambient.config-page .screw-option{min-height:150rpx;padding:20rpx;border-radius:18rpx;background:#fff;border:1rpx solid #dce4e2;box-shadow:0 6rpx 18rpx rgba(31,52,49,.055)}
+.ambient.config-page .screw-option .small{color:#6b7a78;font-size:22rpx;letter-spacing:.9rpx}
+.ambient.config-page .screw-option .strong{color:#172423;font-size:32rpx;margin-top:9rpx}
+.ambient.config-page .screw-option .strong text{color:#60706e;font-size:22rpx}
+.ambient.config-page .screw-option>view{color:#60706e;font-size:23rpx;margin-top:6rpx}
+.ambient.config-page .screw-option.active{background:#edf7f5;border:2rpx solid #087f77;box-shadow:0 8rpx 20rpx rgba(8,127,119,.11)}
+.ambient.config-page .choice-check image{filter:grayscale(1) brightness(.42) sepia(1) saturate(4) hue-rotate(120deg)}
+
+.ambient.config-page .industry-stage{height:auto;margin-bottom:16rpx;background:#172221;border-radius:22rpx}
+.ambient.config-page .industry-media{position:relative;width:100%;height:0;padding-top:56.25%;overflow:hidden;background:#172221}
+.ambient.config-page .industry-media .industry-image{position:absolute;inset:0;width:100%;height:100%;transform:none;transition:opacity .38s ease-out}
+.ambient.config-page .industry-stage .stage-note{position:relative;left:auto;right:auto;bottom:auto;margin:0;padding:20rpx 22rpx;min-width:0;max-width:none;border:0;border-top:1rpx solid #dce4e2;border-radius:0;background:#fff;box-shadow:none}
+.ambient.config-page .industry-stage .stage-note .strong{font-size:30rpx;white-space:normal;overflow:visible;text-overflow:clip}
+.ambient.config-page .industry-stage .stage-note .small{font-size:23rpx}
+.ambient.config-page .industry-card{height:204rpx;border-radius:18rpx;border:1rpx solid #d5dfdd;box-shadow:0 7rpx 20rpx rgba(25,47,44,.08)}
+.ambient.config-page .industry-shade{background:linear-gradient(0deg,rgba(12,29,27,.85),rgba(12,29,27,.02) 75%)}
+.ambient.config-page .industry-card .strong{left:17rpx;bottom:43rpx;font-size:27rpx}
+.ambient.config-page .industry-card .small{left:17rpx;bottom:16rpx;font-size:22rpx;color:#e6f3f1}
+.ambient.config-page .industry-card.active{border:3rpx solid #0a8c82;box-shadow:0 8rpx 22rpx rgba(8,127,119,.18)}
+
+.ambient.config-page .material-context{min-height:104rpx;padding:18rpx 20rpx;margin-bottom:15rpx;border-radius:18rpx;background:#173331;border:0;box-shadow:none;color:#fff}
+.ambient.config-page .material-context-dot{width:27rpx;height:27rpx;background:#75d0c8;box-shadow:0 0 0 7rpx rgba(117,208,200,.14)}
+.ambient.config-page .material-context .strong{font-size:27rpx}
+.ambient.config-page .material-context>view:nth-child(2) text{color:#d7e8e5;font-size:23rpx}
+.ambient.config-page .material-total{color:#bce1dc!important;font-size:22rpx!important}
+.ambient.config-page .material{display:grid;grid-template-columns:62rpx minmax(0,1fr);column-gap:14rpx;row-gap:10rpx;align-items:center;min-height:154rpx;padding:19rpx;border-radius:18rpx;background:#fff;border:1rpx solid #dce4e2;box-shadow:0 6rpx 18rpx rgba(31,52,49,.055)}
+.ambient.config-page .material.selected{background:#edf7f5;border:2rpx solid #087f77;box-shadow:0 8rpx 20rpx rgba(8,127,119,.11)}
+.ambient.config-page .material .pellet,.ambient.config-page .material .other-icon{width:62rpx;height:62rpx;align-self:start;border-radius:14rpx}
+.ambient.config-page .material .matcode{font-size:32rpx;line-height:1.2;font-weight:700;color:#172423;overflow-wrap:anywhere}
+.ambient.config-page .material .material-copy .tiny{font-size:28rpx;line-height:1.42;font-weight:500;color:#536461;margin-top:5rpx;white-space:normal;word-break:break-word}
+.ambient.config-page .material>.dry{grid-column:2;justify-self:start;margin:0;padding:6rpx 10rpx;border-radius:7rpx;font-size:22rpx;line-height:1.3;background:#d7eeeb;color:#086e67;white-space:nowrap}
+.ambient.config-page .material.other{grid-column:span 2;min-height:128rpx}
+.ambient.config-page .material.other input{height:50rpx;line-height:50rpx;margin-top:5rpx;font-size:24rpx;color:#172423}
+.ambient.config-page .material.other .muted{color:#75817f}
+.ambient.config-page .other-icon{background:#e8f3f1;border:0}
+.ambient.config-page .other-icon image{filter:grayscale(1) brightness(.42) sepia(1) saturate(4) hue-rotate(120deg)}
+
+.ambient.config-page .gallery-card{padding:0;border-radius:22rpx;background:#fff;border:1rpx solid #dce4e2;box-shadow:0 12rpx 30rpx rgba(31,52,49,.08);overflow:hidden}
+.ambient.config-page .gallery{height:356rpx;border-radius:0;background:#f1f4f3}
+.ambient.config-page .summary{padding:25rpx;margin-top:16rpx;border-radius:22rpx;background:#fff;border:1rpx solid #dce4e2;box-shadow:0 8rpx 24rpx rgba(31,52,49,.06)}
+.ambient.config-page .summary-head{gap:16rpx;padding-bottom:19rpx;border-color:#e0e7e5}
+.ambient.config-page .summary-icon{width:64rpx;height:64rpx;border-radius:12rpx;background:#173331;color:#fff;border:0;font-size:22rpx}
+.ambient.config-page .summary-head .strong{font-size:31rpx}
+.ambient.config-page .summary-head .small{color:#60706e;font-size:22rpx}
+.ambient.config-page .summary-row{padding:18rpx 0;border-color:#e5ebe9}
+.ambient.config-page .summary-row>text{color:#60706e;font-size:23rpx}
+.ambient.config-page .summary-row>.strong{color:#172423;font-size:24rpx}
+.ambient.config-page .price{margin-top:15rpx;padding:21rpx 22rpx;border-radius:16rpx;background:#edf7f5;border:0;box-shadow:none}
+.ambient.config-page .price .small{color:#60706e;font-size:22rpx}
+.ambient.config-page .price .strong{color:#087f77;font-size:36rpx}
+.ambient.config-page .price>text{color:#536461;font-size:22rpx;line-height:1.45}
+
+.ambient.config-page .technical-panel{margin-top:25rpx;padding:24rpx;border-radius:22rpx;background:#fff;border:1rpx solid #dce4e2;box-shadow:0 8rpx 24rpx rgba(31,52,49,.06)}
+.ambient.config-page .technical-head{padding-bottom:18rpx;border-color:#e0e7e5}
+.ambient.config-page .technical-head .small{color:#087f77;font-size:22rpx;letter-spacing:1.7rpx}
+.ambient.config-page .technical-head .strong{font-size:34rpx;margin-top:5rpx}
+.ambient.config-page .technical-head>text{color:#60706e;font-size:22rpx}
+.ambient.config-page .technical-grid{gap:12rpx;margin-top:17rpx}
+.ambient.config-page .technical-item{min-height:126rpx;padding:15rpx 12rpx;grid-template-columns:52rpx minmax(0,1fr) 14rpx;column-gap:10rpx;border-radius:16rpx;background:#f5f7f6;border:1rpx solid #e0e7e5;box-shadow:none}
+.ambient.config-page .technical-icon{width:52rpx;height:52rpx;padding:8rpx;border-radius:12rpx;background:#e4f1ef;border:0}
+.ambient.config-page .technical-icon image{filter:grayscale(1) brightness(.42) sepia(1) saturate(3) hue-rotate(120deg)}
+.ambient.config-page .technical-copy text{color:#60706e;font-size:22rpx;line-height:1.35}
+.ambient.config-page .technical-copy .strong{color:#172423;font-size:24rpx;line-height:1.35;margin-top:4rpx}
+.ambient.config-page .technical-arrow{color:#087f77;font-size:30rpx}
+.ambient.config-page .technical-note{color:#60706e;font-size:22rpx;line-height:1.5}
+
+.ambient.config-page .bottomaction{left:24rpx;right:24rpx;bottom:calc(env(safe-area-inset-bottom) + 12rpx);padding:9rpx;gap:10rpx;border-radius:64rpx;background:rgba(248,250,249,.88);border:1rpx solid rgba(255,255,255,.94);box-shadow:0 14rpx 38rpx rgba(22,43,40,.17)}
+.ambient.config-page .bottomaction:before,.ambient.config-page .bottomaction:after{display:none}
+.ambient.config-page .back-action{background:#fff;border:1rpx solid #dbe4e2;box-shadow:none}
+.ambient.config-page .bottomaction .primary{background:#087f77;color:#fff;border:0;box-shadow:0 8rpx 18rpx rgba(8,127,119,.23);font-size:27rpx;font-weight:700}
+.ambient.config-page .bottomaction .primary:before,.ambient.config-page .bottomaction .primary:after{display:none}
+.ambient.config-page .bottomaction .next-icon{filter:brightness(0) invert(1)}
+
+.ambient.config-page .success-mask{background:rgba(17,34,32,.42)}
+.ambient.config-page .success-card{border-radius:26rpx;background:#fff;border:1rpx solid #e0e7e5;box-shadow:0 30rpx 80rpx rgba(16,36,33,.25)}
+.ambient.config-page .success-check{background:#e4f3f0;border:0;box-shadow:none}
+.ambient.config-page .success-check view{background:#087f77}
+.ambient.config-page .success-card>.strong{color:#172423;font-size:34rpx}
+.ambient.config-page .success-card>.small{color:#60706e;font-size:23rpx}
+.ambient.config-page .success-button{background:#087f77;color:#fff;border:0;box-shadow:0 8rpx 20rpx rgba(8,127,119,.20);font-size:25rpx}
+
+@media (max-width:360px){
+  .ambient.config-page .section-heading .strong{font-size:40rpx}
+  .ambient.config-page .material-grid,.ambient.config-page .technical-grid{grid-template-columns:minmax(0,1fr)}
+  .ambient.config-page .material,.ambient.config-page .material.other,.ambient.config-page .technical-item,.ambient.config-page .technical-item.wide{grid-column:1}
+  .ambient.config-page .material{min-height:132rpx}
+  .ambient.config-page .identity-state{display:none}
+}

@@ -9,15 +9,15 @@
   "bootstrap_branch": "dev/V0.0.03",
   "checkpoint_policy": "本技能执行期间新增普通项目素材与确认决策及时归档，结束时核验远端；失败如实标待同步；非后台监控",
   "code_baseline_commit": "a87b27d578f45c6d7c51c9b6ea5e411f30bdf17a",
-  "implementation_status": "configure_visual_fixes_ci27_success_device_review_pending",
+  "implementation_status": "ten_ui_suites_passed_ci_pending",
   "main_baseline_commit": "b2459db55ea8a5d18fb99cf15a853b387a1086f9",
-  "next_action": "在永久KF继续V0.0.05开发，等待用户具体修改要求；0.0.04快照保留。",
-  "phase": "v0.0.05_development_started",
+  "next_action": "完成KF微信预览；收集真机视觉反馈，不移动版本快照",
+  "phase": "v0.5_visual_rebuild",
   "platform_validation": "wechat_devtools_and_real_devices_not_verified",
-  "product_version": "V0.0.05-dev",
+  "product_version": "V0.5-dev",
   "project": "ENE智选微信小程序",
   "repository": "X-system/ENE-Zhixuan-WeChat-MiniProgram",
-  "requirements_source": "2026-09-26 用户三点反馈：螺杆图恢复旧比例；行业主图完整显示；材料字体放大、背景与文字分离。保留 04 其余布局与主题；以 04 替换 KF。",
+  "requirements_source": "2026-09-26 要求.txt + 用户保留企业文化首页/购物及原结构的补充；已授权仅KF实施并生成二维码",
   "schema_version": 1,
   "storage_policy": {
     "existing_runtime_prefix": "assets",
@@ -30,7 +30,7 @@
     "sensitive_data": "do_not_auto_upload"
   },
   "updated_at": "2026-09-26",
-  "user_acceptance_status": "snapshot_save_authorized_not_itemized_visual_acceptance",
+  "user_acceptance_status": "implementation_authorized_visual_acceptance_pending",
   "working_branch": "KF",
   "current_feedback_batch": {
     "date": "2026-09-14",
@@ -263,7 +263,7 @@
     "result": "ci_success_waiting_user_visual_recheck"
   },
   "development_target": {
-    "version": "V0.0.05-dev",
+    "version": "V0.5-dev",
     "branch": "KF",
     "started_from_snapshot": "0.0.04",
     "started_from_sha": "af05bf7f9a6c0be59fb022827525b1440e761270",
@@ -362,5 +362,16 @@
     "qr_sha256": "8af94a051308c4819657bcba39792ba3115badaf918779951f6fa16b67708d3c",
     "qr_library_file_id": "libfile_73a7607277108191b8aea013d23248ee",
     "qr_library_version": 10
+  },
+  "visual_rebuild_v05": {
+    "base_commit": "3cf2330d88b8edd1a7b6b4f4cf20c9f1dea0c111",
+    "scope": "all_existing_pages_visual_only",
+    "palette": "white_gray_muted_teal",
+    "preserved": "home_default_four_tabs_four_configure_steps_cart_draft_specs_settings",
+    "runtime_commit": "pending",
+    "validation": "10_UI_suites_and_full_local_handoff_passed_no_device_render",
+    "preview": "pending",
+    "reference": "REQ-005",
+    "performance": "one_fixed_control_blur_standard_only_no_canvas"
   }
 }

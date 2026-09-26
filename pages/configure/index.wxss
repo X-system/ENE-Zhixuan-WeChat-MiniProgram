@@ -1,6 +1,7 @@
 @import "../../styles/ice-glass.wxss";
 @import "./details.wxss";
 @import "./fixes.wxss";
+@import "./showroom.wxss";
 
 .config-page{min-height:100vh;overflow-x:hidden;color:#142c40}
 .config-body{padding:18rpx 26rpx calc(env(safe-area-inset-bottom) + 202rpx)}

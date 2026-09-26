@@ -1,4 +1,4 @@
-// Source/behavior regression for the V0.0.04 application-wide ice-glass theme.
+// Source/behavior regression for the V0.5 showroom and fixed glass theme.
 // This is not a WeChat renderer, GPU benchmark or real-device frame-rate test.
 const assert = require('node:assert/strict')
 const fs = require('node:fs')
@@ -148,8 +148,9 @@ for (const selector of ['.ice-theme .glass-press', '.ice-theme .glass-press.glas
 const blurUses = [...glassWxss.matchAll(/(?:-webkit-)?backdrop-filter\s*:\s*blur\(([^)]+)\)/g)]
 assert.equal(blurUses.length, 2, 'only the prefixed/unprefixed standard navigation blur is allowed')
 assert.ok(blurUses.every(match => match[1] === '12px'))
-const localControlBlur = Object.entries(pageWxss).filter(([, css]) =>
-  /perf-standard[^{}]*(?:nav|bottomaction)[^{]*\{[^{}]*(?:-webkit-)?backdrop-filter\s*:\s*blur\(/.test(css))
+const importedCss = Object.fromEntries(pageNames.map(name => [name, fs.readdirSync(path.join(root, 'pages', name)).filter(file => file.endsWith('.wxss')).map(file => read(`pages/${name}/${file}`)).join('\n')]))
+const localControlBlur = Object.entries(importedCss).filter(([, css]) =>
+  /(?:-webkit-)?backdrop-filter\s*:\s*blur\(/.test(css))
 assert.deepEqual(localControlBlur.map(([name]) => name), [],
   'page styles must not duplicate the shared fixed-control blur')
 const standardNav = ruleBody(glassWxss, '.ice-theme.perf-standard .nav.glass')
@@ -197,8 +198,8 @@ function contrast(foreground, background) {
   const [high, low] = [luminance(foreground), luminance(background)].sort((a, b) => b - a)
   return (high + .05) / (low + .05)
 }
-assert.ok(contrast('#142c40', '#e6f1fa') >= 4.5)
-assert.ok(contrast('#334f65', '#f8fbfe') >= 4.5)
-assert.ok(contrast('#12384f', '#a0dbfc') >= 4.5)
+assert.ok(contrast('#1b302f', '#f4f6f5') >= 4.5)
+assert.ok(contrast('#526663', '#ffffff') >= 4.5)
+assert.ok(contrast('#ffffff', '#087f77') >= 4.5)
 
 console.log('PASS ice-glass tiering, native press feedback, blur budget and navigation contracts; no renderer or frame-rate claim')
