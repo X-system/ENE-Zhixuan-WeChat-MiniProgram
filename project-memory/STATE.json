@@ -11,10 +11,10 @@
   "code_baseline_commit": "a87b27d578f45c6d7c51c9b6ea5e411f30bdf17a",
   "implementation_status": "configure_visual_fixes_ci27_success_device_review_pending",
   "main_baseline_commit": "b2459db55ea8a5d18fb99cf15a853b387a1086f9",
-  "next_action": "用户扫码KF预览27检查螺杆图比例、六行业主图完整显示、材料名称和选中徽标可读性。继续仅修改KF；快照和NAV不动。",
-  "phase": "v0.0.04_configure_visual_fixes",
+  "next_action": "在永久KF继续V0.0.05开发，等待用户具体修改要求；0.0.04快照保留。",
+  "phase": "v0.0.05_development_started",
   "platform_validation": "wechat_devtools_and_real_devices_not_verified",
-  "product_version": "V0.0.04-dev",
+  "product_version": "V0.0.05-dev",
   "project": "ENE智选微信小程序",
   "repository": "X-system/ENE-Zhixuan-WeChat-MiniProgram",
   "requirements_source": "2026-09-26 用户三点反馈：螺杆图恢复旧比例；行业主图完整显示；材料字体放大、背景与文字分离。保留 04 其余布局与主题；以 04 替换 KF。",
@@ -30,7 +30,7 @@
     "sensitive_data": "do_not_auto_upload"
   },
   "updated_at": "2026-09-26",
-  "user_acceptance_status": "current_visual_fix_not_yet_reviewed",
+  "user_acceptance_status": "snapshot_save_authorized_not_itemized_visual_acceptance",
   "working_branch": "KF",
   "current_feedback_batch": {
     "date": "2026-09-14",
@@ -113,9 +113,9 @@
     "layout_cases_passed": 7,
     "visual_validation": "not_run_no_browser_or_wechat_runtime"
   },
-  "stable_branch": "0.0.03",
-  "stable_baseline_commit": "4f6ad942894f76de4d08a06cb73d5f53aa9d2185",
-  "stable_acceptance_status": "user_explicitly_saved_current_KF_as_0.0.03_snapshot_then_started_v0.0.04",
+  "stable_branch": "0.0.04",
+  "stable_baseline_commit": "af05bf7f9a6c0be59fb022827525b1440e761270",
+  "stable_acceptance_status": "user_explicitly_saved_current_KF_as_0.0.04_snapshot",
   "branch_policy": "project-memory/BRANCHES.md",
   "previous_feedback_batch": {
     "date": "2026-09-13",
@@ -228,9 +228,10 @@
   "latest_version_snapshot": {
     "version": "V0.0.04",
     "branch": "0.0.04",
-    "saved_kf_sha": "e1cbee79bf56c11d235383924225aeed6a81f233",
-    "saved_at": "2026-09-21",
-    "save_scope": "用户明确保存的 0.0.04 快照，本轮不修改该分支；本轮开发在 KF。"
+    "previous_sha": "e1cbee79bf56c11d235383924225aeed6a81f233",
+    "saved_kf_sha": "af05bf7f9a6c0be59fb022827525b1440e761270",
+    "saved_at": "2026-09-26",
+    "save_scope": "用户明确要求：保存到04，新开05。保存当前KF，包括选配三处修复；不扩大为逐项真机验收。"
   },
   "compile_parity_fix": {
     "date": "2026-09-19",
@@ -262,11 +263,11 @@
     "result": "ci_success_waiting_user_visual_recheck"
   },
   "development_target": {
-    "version": "V0.0.04-dev",
+    "version": "V0.0.05-dev",
     "branch": "KF",
-    "started_from_v0_0_03_sha": "4f6ad942894f76de4d08a06cb73d5f53aa9d2185",
-    "snapshot_branch_created": false,
-    "rule": "继续在永久KF开发；用户明确保存V0.0.04时才建立或推进0.0.04版本快照"
+    "started_from_snapshot": "0.0.04",
+    "started_from_sha": "af05bf7f9a6c0be59fb022827525b1440e761270",
+    "snapshot_branch_created": false
   },
   "visual_sample": {
     "reference_ids": [
