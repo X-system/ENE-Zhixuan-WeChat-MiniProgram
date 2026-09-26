@@ -17,3 +17,20 @@
 .config-page .demo-description{font-size:24rpx;color:#536461}.config-page .demo-controls text{color:#60706e;font-size:22rpx}.config-page .demo-controls button{background:#e2f1ee;border:0;box-shadow:none;color:#087f77;font-size:22rpx}
 .config-page .spec-section>view{font-size:26rpx}.config-page .spec-section>text{color:#536461;font-size:24rpx}.config-page .spec-caution{border-radius:16rpx;background:#e7f2f0;border:0;color:#435552;font-size:23rpx}
 .config-page .force-mark,.config-page .space-x,.config-page .space-y,.config-page .stroke-ruler,.config-page .dimensions text,.config-page .weight-load text{color:#087f77}.config-page .space-y,.config-page .stroke-ruler{font-size:22rpx}.config-page .space-x,.config-page .space-y,.config-page .stroke-ruler,.config-page .dimensions{border-color:#087f77}.config-page .flow-dot,.config-page .energy-dot{background:#087f77}.config-page .mold-block,.config-page .eject-pin{border-color:#087f77}.config-page .eject-part{background:#169f94}.config-page .motor{border-color:#3eaaa1;color:#087f77}
+
+/* Bold archive sheet: the header reads like a technical record, while the demo stays intact. */
+.ambient.config-page .spec-mask{background:rgba(10,25,23,.56)}
+.ambient.config-page .spec-sheet{max-height:88vh;padding:0 24rpx calc(22rpx + env(safe-area-inset-bottom));border-radius:34rpx 34rpx 0 0;background:#f5f7f6;border:0;box-shadow:0 -28rpx 76rpx rgba(9,28,25,.28)}
+.ambient.config-page .spec-sheet:before{z-index:2;top:12rpx;background:rgba(255,255,255,.34)}
+.ambient.config-page .spec-head{margin:0 -24rpx 20rpx;padding:42rpx 30rpx 28rpx;background:#173331;color:#fff;border-radius:34rpx 34rpx 0 0}
+.ambient.config-page .spec-eyebrow{font-size:22rpx;color:#7ed3ca;letter-spacing:2rpx}
+.ambient.config-page .spec-title{font-size:40rpx;line-height:1.15;margin:9rpx 0 7rpx}
+.ambient.config-page .spec-value{font-size:28rpx;color:#d7e6e3}
+.ambient.config-page .spec-close{width:68rpx;height:68rpx;background:rgba(255,255,255,.1);border:1rpx solid rgba(255,255,255,.28);box-shadow:none;color:#fff;line-height:64rpx}
+.ambient.config-page .spec-scroll{height:62vh;padding:0 3rpx}
+.ambient.config-page .spec-demo{height:270rpx;border-radius:22rpx;background:linear-gradient(150deg,#fff,#e1e9e7);border:1rpx solid #d3ddda;box-shadow:0 8rpx 24rpx rgba(25,49,45,.08)}
+.ambient.config-page .demo-description{font-size:25rpx;color:#384a47;margin:18rpx 2rpx 10rpx}
+.ambient.config-page .demo-controls{padding-bottom:20rpx;border-bottom:1rpx solid #dce4e2}.ambient.config-page .demo-controls text{font-size:22rpx;color:#657572}.ambient.config-page .demo-controls button{min-width:108rpx;background:#dcefeb;color:#087f77;font-size:22rpx;font-weight:700}
+.ambient.config-page .spec-section{margin:0;padding:23rpx 2rpx;border-bottom:1rpx solid #dce4e2}.ambient.config-page .spec-section>view{font-size:27rpx;margin-bottom:9rpx}.ambient.config-page .spec-section>text{font-size:24rpx;line-height:1.68;color:#465754}
+.ambient.config-page .spec-caution{margin:20rpx 0;padding:20rpx 21rpx;border-left:7rpx solid #087f77;border-radius:5rpx 14rpx 14rpx 5rpx;background:#e2efec;color:#354845;font-size:23rpx;line-height:1.65}
+.ambient.config-page .plate{background:linear-gradient(90deg,#7fbeb7,#edf7f5)}.ambient.config-page .mold-block{background:linear-gradient(145deg,#35a99f,#c9ebe6)}.ambient.config-page .tie-rod{border-color:#e8f6f4;background:#168f85}.ambient.config-page .barrel{border-color:#718d89;background:rgba(255,255,255,.52)}.ambient.config-page .demo-screw{background:#356c67;color:#e7f5f3}.ambient.config-page .eject-mold{background:linear-gradient(145deg,#9dcfc9,#eef8f6)}.ambient.config-page .mini-machine{border-bottom-color:#779995}.ambient.config-page .mini-cabin{border-color:#d8eeeb;background:#299b91}.ambient.config-page .mini-drive{background:#c8dedb}.ambient.config-page .foundation{background:#708d89}.ambient.config-page .length-label,.ambient.config-page .height-label{background:#e7efed}

@@ -8,12 +8,12 @@
 
   <view class="cart-content route-page">
     <view class="cart-intro">
-      <view><view class="eyebrow">MY CONFIGURATIONS</view><view class="cart-title">选配方案</view></view>
+      <view><view class="eyebrow">SAVED CONFIGURATIONS</view><view class="cart-title">我的设备档案</view><view class="cart-description">每一份方案，都从您的生产需求出发。</view></view>
       <view wx:if="{{cart.length}}" class="cart-count">{{cart.length}} 项</view>
     </view>
 
     <view wx:if="{{!cart.length}}" class="glass empty-panel">
-      <view class="empty-orbit"><view class="empty-bubble bubble-one"></view><view class="empty-bubble bubble-two"></view><view class="empty-icon"><image src="/assets/icons/cart.png"/></view></view>
+      <view class="empty-drawing"><text>ENE</text><image src="/assets/images/company-ea-overview.jpg" mode="aspectFit"/></view>
       <view class="empty-title">还没有选配方案</view>
       <view class="empty-copy">从合适的机型开始，完成的设备配置会自动保存在本机。</view>
       <view class="primary empty-button glass-press" hover-class="glass-pressed" hover-stay-time="80" bindtap="products">去选品</view>
@@ -21,15 +21,15 @@
 
     <view wx:else class="cart-list">
       <view wx:for="{{cart}}" wx:key="key" class="glass cart-card" data-key="{{item.key}}" bindtap="openItem">
-        <view class="card-shine"></view>
+        <view class="document-head"><text>ENE / 设备配置单</text><text class="document-number">{{index+1}}</text></view>
         <view class="product-summary">
           <view class="product-image-wrap"><view class="series-chip">{{item.machine.series || 'ENE'}}</view><image src="{{item.machine.image}}" mode="aspectFit"/></view>
           <view class="product-copy">
-            <view class="product-kicker">已保存方案</view>
+            <view class="product-kicker">{{item.machine.series}} SERIES · 已保存</view>
             <view class="product-name">{{item.machine.name}}</view>
-            <view class="product-spec">螺杆直径 Ø {{item.screw}} mm</view>
-            <view class="product-spec">{{item.application}}</view>
-            <view wx:if="{{item.materialsText}}" class="material-text">{{item.materialsText}}</view>
+            <view class="archive-spec"><text>螺杆直径</text><view>Ø {{item.screw}} <text>mm</text></view></view>
+            <view class="archive-spec"><text>应用行业</text><view>{{item.application}}</view></view>
+            <view wx:if="{{item.materialsText}}" class="material-text"><text>已选材料</text><view>{{item.materialsText}}</view></view>
             <view class="edit-link">查看并编辑 <image src="/assets/icons/chevron.png"/></view>
           </view>
         </view>

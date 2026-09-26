@@ -1,21 +1,121 @@
 <view class="ambient ice-theme perf-{{glassTier}} config-page {{fromCatalog?'catalog-enter':''}} {{leaving?'route-leaving':''}}" style="padding-top:{{layout.contentTop}}px">
   <view class="header-backdrop" style="height:{{layout.contentTop}}px"></view>
-  <view class="glass topbar {{layout.headerCompact?'compact':''}}" style="top:{{layout.headerTop}}px;height:{{layout.headerHeight}}px;left:{{layout.headerLeft}}px;right:{{layout.headerRight}}px"><view class="top-slot"><view class="iconbtn glass-press" hover-class="glass-pressed" hover-stay-time="80" bindtap="back"><image class="header-icon" src="/assets/icons/back.png"/></view></view><view class="header-copy"><view class="header-title">智能选配</view><view class="header-subtitle">{{machine.name}}</view></view><view class="stepcount">{{step+1}} / 4</view></view>
-  <view class="config-body {{stepMotion?'':'initial-content'}} {{stepLeaving?'step-leaving':''}}">
-    <view class="glass identity-card"><view class="identity-mark">ENE</view><view class="identity-copy"><text class="small">{{machine.series}} SERIES · CONFIGURATION STUDIO</text><view class="strong">{{machine.name}}</view><text>{{machine.subtitle}}</text></view><view class="identity-state">当前机型</view></view>
-    <view class="stepper" aria-label="选配步骤"><view class="stepper-line"></view><view class="step-item {{step===0?'active':''}} {{step>0?'done':''}}"><view class="step-dot">1</view><text>螺杆</text></view><view class="step-item {{step===1?'active':''}} {{step>1?'done':''}}"><view class="step-dot">2</view><text>行业</text></view><view class="step-item {{step===2?'active':''}} {{step>2?'done':''}}"><view class="step-dot">3</view><text>材料</text></view><view class="step-item {{step===3?'active':''}}"><view class="step-dot">4</view><text>确认</text></view></view>
-
-    <view class="stage-wrap {{stepMotion?'step-motion-'+direction:''}}" wx:if="{{step===0}}"><view class="section-heading"><view><text class="small">01 · INJECTION UNIT</text><view class="strong">选择螺杆直径</view></view><text>PS 注射重量</text></view><view class="glass compact-stage screw-stage"><image class="screw-image" src="/assets/images/config-screw.jpg" mode="aspectFill"/><image class="screw-cutout {{screwPulse?'pulse':''}}" src="/assets/images/config-screw.jpg" mode="aspectFill"/><view class="screw-wash"></view><view class="screw-highlight {{screwPulse?'flash':''}}"></view><view class="diameter {{screwPulse?'pulse':''}}"><text class="small">当前规格</text><view class="strong">Ø {{screws[screwIndex]}}<text>mm</text></view></view><view class="measure-connector {{screwPulse?'pulse':''}}" style="{{guideStyle}}"><view class="measure-path"></view><view class="measure-node"></view></view><view class="stage-note"><text>INJECTION SCREW</text><view class="strong">高亮区域同步规格</view></view></view><view class="option-grid screw-options"><view wx:for="{{screws}}" wx:key="*this" class="glass-press screw-option {{screwIndex===index?'active':''}}" hover-class="glass-pressed" hover-stay-time="80" data-index="{{index}}" bindtap="chooseScrew"><text class="small">SCREW DIAMETER</text><view class="strong">Ø {{item}} <text>mm</text></view><view>注射重量 {{shots[index]}} g</view><view class="choice-check" wx:if="{{screwIndex===index}}"><image src="/assets/icons/check.png"/></view></view></view></view>
-
-    <view class="stage-wrap {{stepMotion?'step-motion-'+direction:''}}" wx:if="{{step===1}}"><view class="section-heading"><view><text class="small">02 · APPLICATION</text><view class="strong">选择应用方向</view></view><text>6 个行业</text></view><view class="glass compact-stage industry-stage"><view class="industry-media"><image class="industry-image previous {{industryMotion?'out':''}}" src="/assets/images/industry-{{industries[previousIndustryIndex][1]}}.jpg" mode="aspectFit"/><image class="industry-image current {{industryMotion?'in':''}}" src="/assets/images/industry-{{industries[industryIndex][1]}}.jpg" mode="aspectFit"/></view><view class="stage-note"><text>APPLICATION DIRECTION</text><view class="strong">{{industries[industryIndex][0]}}</view><text class="small">匹配行业工艺与材料需求</text></view></view><view class="industry-grid"><view wx:for="{{industries}}" wx:key="0" class="glass-press industry-card {{industryIndex===index?'active':''}}" hover-class="glass-pressed" hover-stay-time="80" data-index="{{index}}" bindtap="chooseIndustry"><image src="/assets/images/industry-{{item[1]}}.jpg" mode="aspectFill"/><view class="industry-shade"></view><view class="strong">{{item[0]}}</view><text class="small">{{industryIndex===index?'当前选择':'查看方案'}}</text><view class="choice-check" wx:if="{{industryIndex===index}}"><image src="/assets/icons/check.png"/></view></view></view></view>
-
-    <view class="stage-wrap {{stepMotion?'step-motion-'+direction:''}}" wx:if="{{step===2}}"><view class="section-heading"><view><text class="small">03 · MATERIAL SYSTEM</text><view class="strong">常用生产原材料</view></view><text>已选 {{selectedCount}} 种</text></view><view class="glass material-context"><view class="material-context-dot"></view><view><view class="strong">{{industries[industryIndex][0]}}</view><text>选择常用原料，可多选</text></view><text class="material-total">20 种推荐</text></view><view class="material-grid"><view wx:for="{{materials}}" wx:key="code" class="glass-press material {{selected[item.code]?'selected':''}}" hover-class="glass-pressed" hover-stay-time="80" data-code="{{item.code}}" bindtap="toggle"><view class="pellet" style="background:{{item.color}}"><view class="pellet-dot"></view><view class="pellet-dot"></view><view class="pellet-dot"></view><view class="pellet-dot"></view></view><view class="material-copy"><view class="matcode">{{item.code}}</view><view class="muted tiny">{{item.name}}</view></view><view wx:if="{{selected[item.code]}}" class="dry">免烘干！</view></view><view class="material other"><view class="other-icon"><image src="/assets/icons/plus.png"/></view><view class="material-copy"><view class="matcode">其他材料</view><input value="{{other}}" placeholder="填写未列出的材料" bindinput="other" placeholder-class="muted"/></view></view></view></view>
-
-    <view class="stage-wrap {{stepMotion?'step-motion-'+direction:''}}" wx:if="{{step===3}}"><view class="section-heading"><view><text class="small">04 · CONFIGURATION REVIEW</text><view class="strong">确认选配方案</view></view><text>核对后加入购物车</text></view><view class="glass gallery-card"><swiper class="gallery" autoplay="true" interval="3200" duration="720" circular="true" indicator-dots="true" indicator-color="rgba(23,36,35,.18)" indicator-active-color="#087f77"><swiper-item wx:for="{{gallery}}" wx:key="*this"><image src="{{item}}" mode="aspectFit"/></swiper-item></swiper></view><view class="glass summary"><view class="summary-head"><view class="summary-icon">ENE</view><view><view class="strong">{{machine.name}}</view><text class="small">{{machine.subtitle}}</text></view></view><view class="summary-row"><text>螺杆规格</text><view class="strong">Ø {{screws[screwIndex]}} mm</view></view><view class="summary-row"><text>注射重量（PS）</text><view class="strong">{{shots[screwIndex]}} g</view></view><view class="summary-row"><text>应用方向</text><view class="strong">{{industries[industryIndex][0]}}</view></view><view class="summary-row materials"><text>常用材料</text><view class="strong">{{selectedLabels}}{{other?((selectedLabels?'、':'')+other):''}}</view></view></view><view class="price"><view><text class="small">设备价格</text><view class="strong">询价</view></view><text>方案仅保存在本机，暂未接入订单后台</text></view></view>
-
-    <view class="glass technical-panel"><view class="technical-head"><view><text class="small">TECHNICAL DATA</text><view class="strong">详细配置单</view></view><text>{{machine.name}}</text></view><view class="technical-grid"><view wx:for="{{machine.specs}}" wx:key="0" bindtap="openSpec" data-spec="{{item[2]}}" hover-class="glass-pressed" hover-stay-time="80" class="glass-press technical-item {{machine.specs.length%2===1&&index===machine.specs.length-1?'wide':''}}"><view class="technical-icon"><image src="/assets/icons/spec-{{item[2]}}.png" mode="aspectFit"/></view><view class="technical-copy"><text>{{item[0]}}</text><view class="strong">{{item[1]}}</view></view><view class="technical-arrow">›</view></view></view><view class="technical-note">点击参数查看介绍与原理示意；参数仅供选型参考</view></view>
+  <view class="glass topbar {{layout.headerCompact?'compact':''}}" style="top:{{layout.headerTop}}px;height:{{layout.headerHeight}}px;left:{{layout.headerLeft}}px;right:{{layout.headerRight}}px">
+    <view class="top-slot"><view class="iconbtn glass-press" hover-class="glass-pressed" hover-stay-time="80" bindtap="back"><image class="header-icon" src="/assets/icons/back.png"/></view></view>
+    <view class="header-copy"><view class="header-title">智能选配工作台</view><view class="header-subtitle">{{machine.name}}</view></view>
+    <view class="stepcount">0{{step+1}} / 04</view>
   </view>
+
+  <view class="config-body {{stepMotion?'':'initial-content'}} {{stepLeaving?'step-leaving':''}}">
+    <view class="machine-plaque">
+      <view class="plaque-brand">ENE</view>
+      <view class="plaque-main"><text>{{machine.series}} SERIES</text><view>{{machine.name}}</view></view>
+      <view class="plaque-divider"></view>
+      <view class="plaque-meta"><text>设备铭牌</text><view>{{machine.subtitle}}</view></view>
+    </view>
+
+    <view class="journey-head">
+      <view class="journey-number">0{{step+1}}</view>
+      <view class="journey-copy" wx:if="{{step===0}}"><text>INJECTION UNIT</text><view>选择螺杆直径</view><text class="journey-hint">规格变化将同步注射重量</text></view>
+      <view class="journey-copy" wx:elif="{{step===1}}"><text>APPLICATION FIELD</text><view>选择应用行业</view><text class="journey-hint">以制品场景匹配工艺方向</text></view>
+      <view class="journey-copy" wx:elif="{{step===2}}"><text>MATERIAL SYSTEM</text><view>选择生产材料</view><text class="journey-hint">支持多选，也可填写其他材料</text></view>
+      <view class="journey-copy" wx:else><text>CONFIGURATION REVIEW</text><view>确认选配成果</view><text class="journey-hint">核对设备、应用与工艺组合</text></view>
+    </view>
+
+    <view class="stepper" aria-label="选配步骤">
+      <view class="stepper-line"><view class="stepper-progress progress-{{step}}"></view></view>
+      <view class="step-item {{step===0?'active':''}} {{step>0?'done':''}}"><view class="step-dot">01</view><text>螺杆</text></view>
+      <view class="step-item {{step===1?'active':''}} {{step>1?'done':''}}"><view class="step-dot">02</view><text>行业</text></view>
+      <view class="step-item {{step===2?'active':''}} {{step>2?'done':''}}"><view class="step-dot">03</view><text>材料</text></view>
+      <view class="step-item {{step===3?'active':''}}"><view class="step-dot">04</view><text>确认</text></view>
+    </view>
+
+    <view class="stage-wrap {{stepMotion?'step-motion-'+direction:''}}" wx:if="{{step===0}}">
+      <view class="stage-label"><text>SCREW SHOWCASE</text><view>注射单元实景</view><text>PS 计重</text></view>
+      <view class="compact-stage screw-stage">
+        <image class="screw-image" src="/assets/images/config-screw.jpg" mode="aspectFill"/>
+        <image class="screw-cutout {{screwPulse?'pulse':''}}" src="/assets/images/config-screw.jpg" mode="aspectFill"/>
+        <view class="screw-wash"></view><view class="screw-highlight {{screwPulse?'flash':''}}"></view>
+        <view class="diameter {{screwPulse?'pulse':''}}"><text>当前规格</text><view>Ø {{screws[screwIndex]}}<text>mm</text></view></view>
+        <view class="measure-connector {{screwPulse?'pulse':''}}" style="{{guideStyle}}"><view class="measure-path"></view><view class="measure-node"></view></view>
+        <view class="stage-note"><text>INJECTION SCREW</text><view>高亮区域同步规格</view></view>
+      </view>
+      <view class="operation-panel">
+        <view class="panel-head"><view><text>AVAILABLE SIZES</text><view>选择适合的螺杆规格</view></view><text>点击切换</text></view>
+        <view class="screw-options">
+          <view wx:for="{{screws}}" wx:key="*this" class="glass-press screw-option {{screwIndex===index?'active':''}}" hover-class="glass-pressed" hover-stay-time="80" data-index="{{index}}" bindtap="chooseScrew">
+            <text>0{{index+1}}</text><view class="screw-value">Ø {{item}} <text>mm</text></view><view class="screw-shot">注射重量 {{shots[index]}} g</view>
+            <view class="choice-check" wx:if="{{screwIndex===index}}"><image src="/assets/icons/check.png"/></view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="stage-wrap {{stepMotion?'step-motion-'+direction:''}}" wx:if="{{step===1}}">
+      <view class="stage-label"><text>APPLICATION SHOWCASE</text><view>行业制品展台</view><text>6 个方向</text></view>
+      <view class="compact-stage industry-stage">
+        <view class="industry-media"><image class="industry-image previous {{industryMotion?'out':''}}" src="/assets/images/industry-{{industries[previousIndustryIndex][1]}}.jpg" mode="aspectFit"/><image class="industry-image current {{industryMotion?'in':''}}" src="/assets/images/industry-{{industries[industryIndex][1]}}.jpg" mode="aspectFit"/></view>
+        <view class="industry-caption"><text>CURRENT APPLICATION</text><view>{{industries[industryIndex][0]}}</view><text>匹配行业工艺与材料需求</text></view>
+      </view>
+      <view class="operation-panel industry-panel">
+        <view class="panel-head"><view><text>APPLICATION INDEX</text><view>选择制品与应用方向</view></view><text>横向浏览</text></view>
+        <scroll-view scroll-x="true" enhanced="true" show-scrollbar="false" class="industry-rail">
+          <view class="industry-rail-inner">
+            <view wx:for="{{industries}}" wx:key="0" class="glass-press industry-card {{industryIndex===index?'active':''}}" hover-class="glass-pressed" hover-stay-time="80" data-index="{{index}}" bindtap="chooseIndustry">
+              <image src="/assets/images/industry-{{item[1]}}.jpg" mode="aspectFill"/><view class="industry-shade"></view><text>0{{index+1}}</text><view>{{item[0]}}</view><view class="industry-state">{{industryIndex===index?'已选择':'查看'}}</view>
+            </view>
+          </view>
+        </scroll-view>
+      </view>
+    </view>
+
+    <view class="stage-wrap {{stepMotion?'step-motion-'+direction:''}}" wx:if="{{step===2}}">
+      <view class="material-machine-band">
+        <view class="band-brand">ENE</view><view class="band-copy"><text>{{machine.name}}</text><view>{{industries[industryIndex][0]}} · 原材料配置</view></view><view class="band-count"><text>已选</text><view>{{selectedCount}}</view></view>
+      </view>
+      <view class="operation-panel material-panel">
+        <view class="panel-head"><view><text>MATERIAL DIRECTORY</text><view>常用生产原材料</view></view><text>可多选</text></view>
+        <view class="material-grid">
+          <view wx:for="{{materials}}" wx:key="code" class="glass-press material {{selected[item.code]?'selected':''}}" hover-class="glass-pressed" hover-stay-time="80" data-code="{{item.code}}" bindtap="toggle">
+            <view class="material-index">0{{index+1}}</view><view class="material-copy"><view class="matcode">{{item.code}}</view><view class="material-name">{{item.name}}</view></view>
+            <view class="material-swatch" style="background:{{item.color}}"></view><view wx:if="{{selected[item.code]}}" class="dry">已选择</view>
+          </view>
+          <view class="material other"><view class="material-index">＋</view><view class="material-copy"><view class="matcode">其他材料</view><input value="{{other}}" placeholder="填写未列出的材料" bindinput="other" placeholder-class="muted"/></view></view>
+        </view>
+      </view>
+    </view>
+
+    <view class="stage-wrap {{stepMotion?'step-motion-'+direction:''}}" wx:if="{{step===3}}">
+      <view class="stage-label"><text>FINAL CONFIGURATION</text><view>设备成果展台</view><text>请核对方案</text></view>
+      <view class="result-showcase">
+        <swiper class="gallery" autoplay="true" interval="3200" duration="720" circular="true" indicator-dots="true" indicator-color="rgba(23,36,35,.18)" indicator-active-color="#087f77"><swiper-item wx:for="{{gallery}}" wx:key="*this"><image src="{{item}}" mode="aspectFit"/></swiper-item></swiper>
+        <view class="result-badge"><text>SELECTED MACHINE</text><view>{{machine.name}}</view></view>
+      </view>
+      <view class="operation-panel result-panel">
+        <view class="panel-head"><view><text>CONFIGURATION SUMMARY</text><view>选配组合</view></view><text>本机保存</text></view>
+        <view class="summary-grid">
+          <view class="summary-cell"><text>螺杆规格</text><view>Ø {{screws[screwIndex]}} mm</view></view>
+          <view class="summary-cell"><text>注射重量（PS）</text><view>{{shots[screwIndex]}} g</view></view>
+          <view class="summary-cell"><text>应用方向</text><view>{{industries[industryIndex][0]}}</view></view>
+          <view class="summary-cell materials"><text>常用材料</text><view>{{selectedLabels}}{{other?((selectedLabels?'、':'')+other):''}}</view></view>
+        </view>
+        <view class="price"><view><text>设备价格</text><view>询价</view></view><text>方案仅保存在本机，暂未接入订单后台</text></view>
+      </view>
+    </view>
+
+    <view class="technical-panel">
+      <view class="technical-head"><view><text>TECHNICAL ARCHIVE · 11</text><view>{{step===3?'成果技术档案':'设备技术规格'}}</view></view><text>{{machine.name}}</text></view>
+      <view class="technical-grid">
+        <view wx:for="{{machine.specs}}" wx:key="0" bindtap="openSpec" data-spec="{{item[2]}}" hover-class="glass-pressed" hover-stay-time="80" class="glass-press technical-item {{machine.specs.length%2===1&&index===machine.specs.length-1?'wide':''}}">
+          <view class="technical-index">{{index+1}}</view><view class="technical-icon"><image src="/assets/icons/spec-{{item[2]}}.png" mode="aspectFit"/></view><view class="technical-copy"><text>{{item[0]}}</text><view>{{item[1]}}</view></view><view class="technical-arrow">›</view>
+        </view>
+      </view>
+      <view class="technical-note">点击任一参数，查看专业释义与工作原理示意</view>
+    </view>
+  </view>
+
   <view class="glass bottomaction {{bottomDense?'action-contrast':''}}"><view class="back-action glass-press" hover-class="glass-pressed" hover-stay-time="80" bindtap="back"><image src="/assets/icons/back.png"/></view><view class="primary glass-press" hover-class="glass-pressed" hover-stay-time="80" bindtap="next">{{step===3?'加入购物车':'下一步'}}<image class="next-icon" src="/assets/icons/arrow-right.png"/></view></view>
-  <view wx:if="{{specDetail}}" class="spec-overlay"><view class="spec-mask" bindtap="closeSpec" catchtouchmove="stop"></view><view class="spec-sheet"><view class="spec-head"><view><text class="spec-eyebrow">PARAMETER GUIDE</text><view class="spec-title">{{specDetail.title}}</view><view class="spec-value">{{specDetail.value}}</view></view><button class="spec-close glass-press" hover-class="glass-pressed" hover-stay-time="80" bindtap="closeSpec" aria-label="关闭参数介绍">×</button></view><scroll-view scroll-y="true" class="spec-scroll"><view class="spec-demo demo-{{specDetail.id}} {{demoPaused?'paused':''}}"><view wx:if="{{specDetail.id==='clamp'||specDetail.id==='clamp-stroke'||specDetail.id==='mold'}}" class="mold-scene"><view class="mold-rail"></view><view class="plate fixed-plate"></view><view class="plate moving-plate"></view><view class="mold-block"></view><view class="force-mark left-force">→</view><view class="force-mark right-force">←</view></view><view wx:elif="{{specDetail.id==='spacing'}}" class="spacing-scene"><view class="tie-rod rod-1"></view><view class="tie-rod rod-2"></view><view class="tie-rod rod-3"></view><view class="tie-rod rod-4"></view><view class="space-x">水平间距</view><view class="space-y">垂直间距</view></view><view wx:elif="{{specDetail.id==='speed'||specDetail.id==='stroke'||specDetail.id==='heat'}}" class="barrel-scene"><view class="barrel"><view class="demo-screw">///////</view><view class="heat-band band-1"></view><view class="heat-band band-2"></view><view class="heat-band band-3"></view></view><view class="stroke-ruler">轴向移动距离</view><view class="flow-dot"></view></view><view wx:elif="{{specDetail.id==='ejector'}}" class="eject-scene"><view class="eject-mold"></view><view class="eject-pin"></view><view class="eject-part"></view></view><view wx:elif="{{specDetail.id==='power'}}" class="power-scene"><view class="energy-dot"></view><view class="motor">✦</view><view class="power-shaft"></view></view><view wx:else class="size-scene"><view class="mini-machine"><view class="mini-cabin"></view><view class="mini-drive"></view></view><view wx:if="{{specDetail.id==='dimension'}}" class="dimensions"><text class="length-label">长</text><text class="height-label">高</text><text class="width-label">宽</text></view><view wx:else class="weight-load"><text>↓</text><text>↓</text><view class="foundation"></view></view></view></view><view class="demo-description">{{specDetail.demoLabel}}</view><view class="demo-controls"><text>原理示意 · 非实机录像 · 不按比例</text><button class="glass-press" hover-class="glass-pressed" hover-stay-time="80" bindtap="toggleDemo">{{demoPaused?'播放':'暂停'}}</button></view><view class="spec-section"><view>这个参数是什么</view><text>{{specDetail.meaning}}</text></view><view class="spec-section"><view>选型时怎么看</view><text>{{specDetail.selection}}</text></view><view class="spec-caution">{{specDetail.caution}}</view></scroll-view></view></view>
+
+  <view wx:if="{{specDetail}}" class="spec-overlay"><view class="spec-mask" bindtap="closeSpec" catchtouchmove="stop"></view><view class="spec-sheet"><view class="spec-head"><view><text class="spec-eyebrow">TECHNICAL PARAMETER ARCHIVE</text><view class="spec-title">{{specDetail.title}}</view><view class="spec-value">{{specDetail.value}}</view></view><button class="spec-close glass-press" hover-class="glass-pressed" hover-stay-time="80" bindtap="closeSpec" aria-label="关闭参数介绍">×</button></view><scroll-view scroll-y="true" class="spec-scroll"><view class="spec-demo demo-{{specDetail.id}} {{demoPaused?'paused':''}}"><view wx:if="{{specDetail.id==='clamp'||specDetail.id==='clamp-stroke'||specDetail.id==='mold'}}" class="mold-scene"><view class="mold-rail"></view><view class="plate fixed-plate"></view><view class="plate moving-plate"></view><view class="mold-block"></view><view class="force-mark left-force">→</view><view class="force-mark right-force">←</view></view><view wx:elif="{{specDetail.id==='spacing'}}" class="spacing-scene"><view class="tie-rod rod-1"></view><view class="tie-rod rod-2"></view><view class="tie-rod rod-3"></view><view class="tie-rod rod-4"></view><view class="space-x">水平间距</view><view class="space-y">垂直间距</view></view><view wx:elif="{{specDetail.id==='speed'||specDetail.id==='stroke'||specDetail.id==='heat'}}" class="barrel-scene"><view class="barrel"><view class="demo-screw">///////</view><view class="heat-band band-1"></view><view class="heat-band band-2"></view><view class="heat-band band-3"></view></view><view class="stroke-ruler">轴向移动距离</view><view class="flow-dot"></view></view><view wx:elif="{{specDetail.id==='ejector'}}" class="eject-scene"><view class="eject-mold"></view><view class="eject-pin"></view><view class="eject-part"></view></view><view wx:elif="{{specDetail.id==='power'}}" class="power-scene"><view class="energy-dot"></view><view class="motor">✦</view><view class="power-shaft"></view></view><view wx:else class="size-scene"><view class="mini-machine"><view class="mini-cabin"></view><view class="mini-drive"></view></view><view wx:if="{{specDetail.id==='dimension'}}" class="dimensions"><text class="length-label">长</text><text class="height-label">高</text><text class="width-label">宽</text></view><view wx:else class="weight-load"><text>↓</text><text>↓</text><view class="foundation"></view></view></view></view><view class="demo-description">{{specDetail.demoLabel}}</view><view class="demo-controls"><text>原理示意 · 非实机录像 · 不按比例</text><button class="glass-press" hover-class="glass-pressed" hover-stay-time="80" bindtap="toggleDemo">{{demoPaused?'播放':'暂停'}}</button></view><view class="spec-section"><view>参数定义</view><text>{{specDetail.meaning}}</text></view><view class="spec-section"><view>选型判断</view><text>{{specDetail.selection}}</text></view><view class="spec-caution">{{specDetail.caution}}</view></scroll-view></view></view>
   <view wx:if="{{successOpen}}" class="success-mask"><view class="success-card" catchtap="stop"><view class="success-check"><view>✓</view></view><view class="strong">感谢您选择ENE免烤料注塑机</view><text class="small">选配方案已保存至购物车</text><view class="success-button glass-press" hover-class="glass-pressed" hover-stay-time="80" bindtap="finishSuccess">查看购物车</view></view></view>
 </view>

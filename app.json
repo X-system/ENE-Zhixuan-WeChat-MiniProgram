@@ -1,5 +1,5 @@
 {
   "pages": ["pages/home/index", "pages/products/index", "pages/configure/index", "pages/cart/index", "pages/settings/index"],
-  "window": { "navigationStyle": "custom", "navigationBarTextStyle": "black", "backgroundColor": "#f4f6f5", "backgroundTextStyle": "dark" },
+  "window": { "navigationStyle": "custom", "navigationBarTextStyle": "black", "backgroundColor": "#f1f3ef", "backgroundTextStyle": "dark" },
   "sitemapLocation": "sitemap.json"
 }

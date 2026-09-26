@@ -9,15 +9,15 @@
   "bootstrap_branch": "dev/V0.0.03",
   "checkpoint_policy": "本技能执行期间新增普通项目素材与确认决策及时归档，结束时核验远端；失败如实标待同步；非后台监控",
   "code_baseline_commit": "5e8b2d066292802f52dab4cdad63c4cc342c3f68",
-  "implementation_status": "v0.5_preview28_ci_success_device_review_pending",
+  "implementation_status": "v0.5_second_rebuild_in_progress",
   "main_baseline_commit": "b2459db55ea8a5d18fb99cf15a853b387a1086f9",
-  "next_action": "用户扫码验收V0.5首次视觉改版；继续仅KF修订，不移动任何快照。",
+  "next_action": "完成第二轮结构重构与微信预览，再由用户验收",
   "phase": "v0.5_visual_rebuild",
   "platform_validation": "wechat_devtools_and_real_devices_not_verified",
   "product_version": "V0.5-dev",
   "project": "ENE智选微信小程序",
   "repository": "X-system/ENE-Zhixuan-WeChat-MiniProgram",
-  "requirements_source": "2026-09-26 要求.txt + 用户保留企业文化首页/购物及原结构的补充；已授权仅KF实施并生成二维码",
+  "requirements_source": "用户2026-09-26否决预览28微调感，授权大胆重构；要求.txt视觉目标+原功能及首页保留",
   "schema_version": 1,
   "storage_policy": {
     "existing_runtime_prefix": "assets",
@@ -30,7 +30,7 @@
     "sensitive_data": "do_not_auto_upload"
   },
   "updated_at": "2026-09-26",
-  "user_acceptance_status": "implementation_authorized_visual_acceptance_pending",
+  "user_acceptance_status": "preview28_rejected_as_minor_changes",
   "working_branch": "KF",
   "current_feedback_batch": {
     "date": "2026-09-14",
@@ -376,6 +376,15 @@
     "preview_run_id": 36230823356,
     "artifact_id": 10902069533,
     "qr_sha256": "38582ee39dddef2f6e796290c9e2855f5b2d07f480c588a7ca87d47bbdb62064",
-    "qr_library_version": 11
+    "qr_library_version": 11,
+    "status": "preview28_rejected"
+  },
+  "visual_rebuild_v05_round2": {
+    "base_commit": "0928f04dd83784720f997047c52aba7eae42ad1d",
+    "layout_change": "full_page_interior_recomposition_authorized",
+    "preserve": "existing_navigation_and_business_workflows",
+    "validation": "pending",
+    "runtime_commit": "pending",
+    "preview": "pending"
   }
 }
