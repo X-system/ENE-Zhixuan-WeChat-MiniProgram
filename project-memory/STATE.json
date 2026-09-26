@@ -198,10 +198,10 @@
     "audit_and_release": "manual_explicit_user_authorization_required",
     "compile_settings_source": "project.config.json",
     "minify": false,
-    "upload_zip_bytes": 1782430,
+    "upload_zip_bytes": 1782939,
     "preflight": "all_10_UI_tests_passed",
     "latest_qr_library_file_id": "libfile_73a7607277108191b8aea013d23248ee",
-    "latest_qr_library_version": 3,
+    "latest_qr_library_version": 10,
     "latest_qr_file_name": "ENE-latest-preview.png"
   },
   "branch_model": "permanent_KF_with_version_snapshots",
@@ -226,13 +226,11 @@
     "legacy_branches": "retained_as_migration_history_not_active"
   },
   "latest_version_snapshot": {
-    "version": "V0.0.03",
-    "branch": "0.0.03",
-    "previous_sha": "4dc47aae7c38abc38896a609882cc27c44be1721",
-    "saved_kf_sha": "4f6ad942894f76de4d08a06cb73d5f53aa9d2185",
-    "user_instruction": "推送到0.0.03，新开0.0.04，我们准备开发下一个版本",
-    "save_scope": "当前KF完整状态（含二维码10对应的云编译一致性与运行文件恢复）保存为V0.0.03；不扩大为所有历史细节逐项验收",
-    "saved_at": "2026-09-19"
+    "version": "V0.0.04",
+    "branch": "0.0.04",
+    "saved_kf_sha": "e1cbee79bf56c11d235383924225aeed6a81f233",
+    "saved_at": "2026-09-21",
+    "save_scope": "用户明确保存的 0.0.04 快照，本轮不修改该分支；本轮开发在 KF。"
   },
   "compile_parity_fix": {
     "date": "2026-09-19",
