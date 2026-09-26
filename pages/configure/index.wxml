@@ -88,7 +88,7 @@
     <view class="stage-wrap {{stepMotion?'step-motion-'+direction:''}}" wx:if="{{step===3}}">
       <view class="stage-label"><text>FINAL CONFIGURATION</text><view>设备成果展台</view><text>请核对方案</text></view>
       <view class="result-showcase">
-        <swiper class="gallery" autoplay="true" interval="3200" duration="720" circular="true" indicator-dots="true" indicator-color="rgba(23,36,35,.18)" indicator-active-color="#087f77"><swiper-item wx:for="{{gallery}}" wx:key="*this"><image src="{{item}}" mode="aspectFit"/></swiper-item></swiper>
+        <swiper class="gallery" autoplay="true" interval="3200" duration="720" circular="true" indicator-dots="true" indicator-color="rgba(23,36,35,.18)" indicator-active-color="#087f77"><swiper-item class="gallery-slide" wx:for="{{gallery}}" wx:key="*this"><image class="{{index===0?'gallery-hero':''}}" src="{{item}}" mode="aspectFit"/></swiper-item></swiper>
         <view class="result-badge"><text>SELECTED MACHINE</text><view>{{machine.name}}</view></view>
       </view>
       <view class="operation-panel result-panel">

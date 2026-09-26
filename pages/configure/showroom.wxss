@@ -1,4 +1,5 @@
 /* Bold V0.5 configuration studio: one showroom and one continuous operation surface per step. */
+.ambient.config-page .screw-option,.ambient.config-page .material,.ambient.config-page .technical-item{border:0;border-radius:0;box-shadow:none}
 .ambient.config-page{color:#172423;background:linear-gradient(180deg,#fafbfb 0,#eef2f1 520rpx,#f5f7f6 100%)}
 .ambient.config-page:before{content:"";position:fixed;z-index:-1;left:-220rpx;right:-220rpx;top:80rpx;height:520rpx;border-radius:50%;background:radial-gradient(ellipse at center,rgba(8,127,119,.12),rgba(8,127,119,0) 68%);pointer-events:none}
 .ambient.config-page .header-backdrop{background:rgba(249,251,250,.96);border-bottom:1rpx solid #dfe6e4}
@@ -61,3 +62,7 @@
   .ambient.config-page .material-grid{grid-template-columns:1fr}
   .ambient.config-page .material,.ambient.config-page .material:nth-child(odd){grid-column:1;border-right:0}
 }
+
+/* Enlarge only the overview, whose square source includes generous white margins. */
+.ambient.config-page .gallery-slide{position:relative;height:100%;overflow:hidden}
+.ambient.config-page .gallery .gallery-hero{position:absolute;left:0;top:50%;width:100%;height:740rpx;transform:translateY(-50%);mix-blend-mode:multiply}
