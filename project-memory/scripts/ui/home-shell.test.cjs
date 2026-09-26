@@ -141,4 +141,3 @@ test('mine actions and checkout keep the established no-backend dialogs', () => 
 })
 
 process.stdout.write(`${passed} home shell function scenarios passed.\n`)
-

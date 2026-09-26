@@ -19,4 +19,3 @@
 .route-exit .shell-content{opacity:.88;pointer-events:none}
 .route-exit .nav{pointer-events:none}
 .route-exit .navitem,.route-exit .nav-indicator{opacity:.8}
-

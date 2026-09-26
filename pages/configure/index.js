@@ -3,7 +3,7 @@ const {tap,success}=require('../../utils/haptic');
 const {getLayout}=require('../../utils/layout');
 const {detailFor}=require('../../utils/spec-details');
 const {getGlassTier}=require('../../utils/glass');
-const {compactGuideStyle}=require('../../utils/configure-guide');
+const {guideStyle}=require('../../utils/screw-guide');
 const colorMap=['#7fcceb','#b8def0','#8db6cf','#d7e2e8','#a8c9dc'];
 Page({
  data:{glassTier:'lite',specDetail:null,demoPaused:true,guideStyle:'',step:0,direction:'forward',stepMotion:false,stepLeaving:false,leaving:false,machine:null,screws:[],shots:[],screwIndex:0,industryIndex:0,previousIndustryIndex:0,industryMotion:true,industries,materials:[],selected:{},selectedLabels:'',selectedCount:0,other:'',gallery:[imgs.front,imgs.angle,imgs.side],screwPulse:false,editingKey:'',successOpen:false,layout:getApp().globalData.layout,bottomDense:false,fromCatalog:false},
@@ -35,7 +35,7 @@ Page({
   })
  },
  onReady(){this.measureScrew()},
- measureScrew(){if(!wx.createSelectorQuery||this.data.step!==0)return;wx.createSelectorQuery().in(this).select('.screw-stage').boundingClientRect(rect=>{if(this._unloaded||!rect)return;const info=wx.getWindowInfo?wx.getWindowInfo():wx.getSystemInfoSync();const unit=info.windowWidth/750;this.setData({guideStyle:compactGuideStyle(rect.width-2*unit,rect.height-2*unit,unit)})}).exec()},
+ measureScrew(){if(!wx.createSelectorQuery||this.data.step!==0)return;wx.createSelectorQuery().in(this).select('.screw-stage').boundingClientRect(rect=>{if(this._unloaded||!rect)return;const info=wx.getWindowInfo?wx.getWindowInfo():wx.getSystemInfoSync();const unit=info.windowWidth/750;this.setData({guideStyle:guideStyle(rect.width-2*unit,rect.height-2*unit,unit)})}).exec()},
  openSpec(e){if(this._stepChanging||this.data.leaving)return;const spec=this.data.machine.specs.find(item=>item[2]===e.currentTarget.dataset.spec);const detail=detailFor(spec);if(detail){tap();this.setData({specDetail:detail,demoPaused:false})}},
  closeSpec(){this.setData({specDetail:null,demoPaused:true})},
  toggleDemo(){this.setData({demoPaused:!this.data.demoPaused})},
@@ -66,4 +66,3 @@ Page({
  finishSuccess(){if(this.data.leaving)return;getApp().globalData.shellTab=2;this.setData({successOpen:false,leaving:true});this.later('finish',()=>wx.navigateBack({delta:1,fail:()=>wx.reLaunch({url:'/pages/home/index?tab=2'})}),160)},
  stop(){}
 })
-

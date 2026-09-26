@@ -18,8 +18,8 @@
   border:2rpx solid rgba(255,255,255,.98);
   box-shadow:inset 0 4rpx 3rpx #fff,inset 3rpx 0 4rpx rgba(255,255,255,.92),inset 0 -6rpx 7rpx rgba(92,151,194,.36),inset -3rpx 0 4rpx rgba(255,255,255,.9),0 1rpx 0 rgba(255,255,255,.85),0 15rpx 36rpx rgba(34,76,112,.19)
 }
-.ice-theme .nav:before,.ice-theme .bottomaction:before{content:"";position:absolute;z-index:0;inset:5rpx;border-radius:inherit;border:1rpx solid rgba(104,164,206,.29);box-shadow:inset 0 -1rpx 1rpx rgba(255,255,255,.95);pointer-events:none}
-.ice-theme .nav:after,.ice-theme .bottomaction:after{content:"";position:absolute;z-index:2;top:3rpx;left:9%;right:9%;height:14rpx;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.8),rgba(255,255,255,0));pointer-events:none}
+.ice-theme .nav:before,.ice-theme .bottomaction:before{content:"";position:absolute;inset:5rpx;border-radius:inherit;border:1rpx solid rgba(104,164,206,.29);box-shadow:inset 0 -1rpx 1rpx rgba(255,255,255,.95);pointer-events:none}
+.ice-theme .nav:after,.ice-theme .bottomaction:after{content:"";position:absolute;top:3rpx;left:9%;right:9%;height:14rpx;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.8),rgba(255,255,255,0));pointer-events:none}
 .ice-theme .nav .nav-indicator{background:none;border:0;box-shadow:none;pointer-events:none}
 .ice-theme.shell .nav .nav-indicator{width:calc((100% - 20rpx)/4)}
 .ice-theme .liquid-lens{position:absolute;inset:0;border-radius:68rpx;overflow:hidden;transform-origin:center;background:radial-gradient(ellipse at 28% 0,rgba(255,255,255,.95),transparent 56%),linear-gradient(135deg,rgba(115,193,240,.5),rgba(227,247,255,.24) 50%,rgba(98,169,220,.25));border:2rpx solid rgba(255,255,255,.95);box-shadow:inset 0 4rpx 4rpx #fff,inset 2rpx 0 3rpx rgba(255,255,255,.95),inset 0 -6rpx 9rpx rgba(35,118,172,.34),0 4rpx 11rpx rgba(33,108,156,.16)}
@@ -29,32 +29,17 @@
 .ice-theme.perf-standard .liquid-lens:after{animation:liquidGlint .58s ease-out both}
 .ice-theme .nav .navitem{color:#334f65;font-weight:550}
 .ice-theme .nav .navitem.active{color:#0e4d76;font-weight:700}
-.ice-theme .nav .navitem.active:after{display:none}
 .ice-theme .navicon{transition:transform .36s cubic-bezier(.2,1.5,.35,1)}
 .ice-theme .navitem.active .navicon{transform:translateY(-2rpx) scale(1.1)}
-.ice-theme.perf-standard .bottomaction.glass{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.ice-theme.perf-standard .nav.glass,.ice-theme.perf-standard .bottomaction.glass{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .ice-theme.perf-standard .nav.glass.nav-contrast,.ice-theme.perf-standard .bottomaction.glass.action-contrast{background:linear-gradient(130deg,rgba(251,254,255,.84),rgba(218,239,251,.7))}
 .ice-theme.perf-lite .nav.glass,.ice-theme.perf-lite .bottomaction.glass{background:linear-gradient(135deg,rgba(247,253,255,.96),rgba(214,237,251,.94));backdrop-filter:none;-webkit-backdrop-filter:none}
 .ice-theme.perf-lite .glass{backdrop-filter:none;-webkit-backdrop-filter:none}
 .ice-theme.perf-lite .nav-indicator{transition:transform .25s ease-out}
 
-/* Bottom dock only: smoked transparent shell from the approved liquid-glass motion references. */
-.ice-theme.perf-standard .nav.glass{
-  background:radial-gradient(ellipse at 28% -28%,rgba(255,255,255,.68),transparent 54%),linear-gradient(112deg,rgba(88,124,149,.25),rgba(255,255,255,.12) 42%,rgba(61,106,139,.23));
-  border:2rpx solid rgba(255,255,255,.78);
-  box-shadow:inset 0 4rpx 5rpx rgba(255,255,255,.72),inset 3rpx 0 5rpx rgba(255,255,255,.42),inset 0 -7rpx 10rpx rgba(24,71,104,.31),inset -3rpx 0 5rpx rgba(126,189,224,.26),0 17rpx 38rpx rgba(22,58,84,.24);
-  backdrop-filter:blur(22px) saturate(1.38);
-  -webkit-backdrop-filter:blur(22px) saturate(1.38)
-}
-.ice-theme .nav:before{inset:5rpx;border-color:rgba(20,68,99,.22);box-shadow:inset 0 2rpx 2rpx rgba(255,255,255,.58),0 0 0 1rpx rgba(255,255,255,.34)}
-.ice-theme .nav:after{top:4rpx;left:12%;right:12%;height:11rpx;background:linear-gradient(180deg,rgba(255,255,255,.68),rgba(255,255,255,0))}
-.ice-theme .nav .navitem{color:rgba(20,48,68,.74);text-shadow:0 1rpx 1rpx rgba(255,255,255,.48)}
-.ice-theme .nav .navitem.active{color:#073f63;text-shadow:0 1rpx 2rpx rgba(255,255,255,.76)}
-.ice-theme.perf-lite .nav.glass{background:linear-gradient(135deg,rgba(219,235,245,.94),rgba(178,209,227,.91));backdrop-filter:none;-webkit-backdrop-filter:none}
-
 /* Native hover restores automatically on cancelled taps; no touch timers. */
-.ice-theme .glass-press{transition:transform .28s cubic-bezier(.2,.92,.3,1.08);transform-origin:center}
-.ice-theme .glass-press.glass-pressed{transform:scale(.985,.97);transition:transform .08s ease-out}
+.ice-theme .glass-press{transition:transform .48s cubic-bezier(.16,1.65,.3,1);transform-origin:center}
+.ice-theme .glass-press.glass-pressed{transform:scale(.96,.91);transition:transform .095s ease-out}
 .ice-theme.perf-lite .glass-press{transition:transform .22s cubic-bezier(.2,1.15,.35,1)}
 .ice-theme.perf-lite .glass-press.glass-pressed{transform:scale(.98)}
 .ice-theme .glass-tile,.ice-theme .iconbtn,.ice-theme .back-action{

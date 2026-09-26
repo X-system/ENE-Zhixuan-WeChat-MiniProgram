@@ -1,7 +1,0 @@
-<view class="liquid-nav-root {{ready?'webgl-ready':''}}">
-  <view class="liquid-nav-fallback">
-    <view class="fallback-lens" style="width:calc((100% - 20rpx)/{{count}});transform:translateX({{activeIndex*100}}%) scale({{pressedIndex===activeIndex?'.96, .90':'1, 1'}})"></view>
-  </view>
-  <canvas id="liquidNavScene" class="liquid-nav-scene" type="2d"></canvas>
-  <canvas id="liquidNavCanvas" class="liquid-nav-canvas" type="webgl"></canvas>
-</view>

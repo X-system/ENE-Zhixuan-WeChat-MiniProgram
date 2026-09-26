@@ -1472,89 +1472,67 @@
       ]
     },
     {
-      "id": "REF-006",
-      "original_name": "cf783ab272fdc01657fdd60a1583dba6.jpg",
-      "bytes": null,
-      "sha256": null,
+      "id": "FB-015",
+      "kind": "feedback_screenshot",
+      "original_name": "b15dbf257754d1e195cf7764a064ca77.png",
       "source": {
-        "library_file_id": "libfile_bcc52dc769cc81918b4ff2f4e4c9ff3d"
+        "library_file_id": "libfile_acc198aeb37881918c13a7edd6128ee9"
       },
-      "purpose": "用户否决的WebGL导航预览证据：仅用于定位白色发光胶囊、缺少液态折射和运动融合的问题，不作为正向视觉参考",
-      "kind": "feedback_reference",
-      "storage_status": "library_existing",
-      "inspection_status": "visually_inspected_conversation_render_metadata_pending",
-      "approval_status": "rejected_current_implementation_evidence",
+      "bytes": 2465574,
+      "sha256": "2d52aacb3001251d8c75e6032becb2bc276ec8ed16f931d9de2909f50542d679",
+      "purpose": "螺杆主图被压缩，要求恢复 03 高宽比例",
       "requirements": [
-        "V04-WEBGL-NAV-R2"
-      ]
+        "CFG-20260926"
+      ],
+      "consumers": [
+        "pages/configure/index.wxml",
+        "pages/configure/index.wxss"
+      ],
+      "inspection_status": "visually_inspected",
+      "storage_status": "library_archived",
+      "approval_status": "problem_evidence_not_approved_design"
     },
     {
-      "id": "REF-007",
-      "original_name": "fc1f77ad31efd0d98086168e8f2dd8bc.jpg",
-      "bytes": null,
-      "sha256": null,
+      "id": "FB-016",
+      "kind": "feedback_screenshot",
+      "original_name": "b01fbb96155c0a59f5ae35818110b8b8.png",
       "source": {
-        "library_file_id": "libfile_66fbc2a0f2ac81918300ff749a3e8c42"
+        "library_file_id": "libfile_af35f5c4e6808191b69de08ca7b59929"
       },
-      "purpose": "底部导航静态液态玻璃参照：烟灰透明底座、清晰厚边、内高光、背景可见与凸透镜选中态；不复制图库功能和栏目布局",
-      "kind": "reference",
-      "storage_status": "library_existing",
-      "inspection_status": "visually_inspected_conversation_render_metadata_pending",
-      "approval_status": "reference_role_confirmed_not_implementation_approved",
+      "bytes": 2755731,
+      "sha256": "4c50803fd890c44454b6ee925064e745af939e458a010e9f15a9002ed08fab5f",
+      "purpose": "行业主图裁切且白色渐变遮挡，要求整图可见",
       "requirements": [
-        "V04-WEBGL-NAV-R2"
-      ]
+        "CFG-20260926"
+      ],
+      "consumers": [
+        "pages/configure/index.wxml",
+        "pages/configure/index.wxss"
+      ],
+      "inspection_status": "visually_inspected",
+      "storage_status": "library_archived",
+      "approval_status": "problem_evidence_not_approved_design"
     },
     {
-      "id": "REF-008",
-      "original_name": "47b43b720a29097f024c51f9afdb153a.jpg",
-      "bytes": null,
-      "sha256": null,
+      "id": "FB-017",
+      "kind": "feedback_screenshot",
+      "original_name": "e31d0c92b7a746e6ac3e50387f214f9f(1).png",
       "source": {
-        "library_file_id": "libfile_1e08e3f94a9481919620fe212b7f1b7f"
+        "library_file_id": "libfile_5a98b1a050208191ba272c7d84a65c3d"
       },
-      "purpose": "底部导航移动中液态玻璃参照：镜片横向延展、拖尾融合、局部彩边、反光带和被放大的凸透镜轮廓",
-      "kind": "reference",
-      "storage_status": "library_existing",
-      "inspection_status": "visually_inspected_conversation_render_metadata_pending",
-      "approval_status": "reference_role_confirmed_not_implementation_approved",
+      "bytes": 2370877,
+      "sha256": "d31b8ad6dc20f61c0e054a1060f03019e449217c7da4ad5b0ac62542c0d65cc5",
+      "purpose": "材料文字偏小且与透出的背景冲突，要求提高可读性",
       "requirements": [
-        "V04-WEBGL-NAV-R2"
-      ]
-    },
-    {
-      "id": "REF-009",
-      "original_name": "16438c3c43417ff19d8fa224212811bb.jpg",
-      "bytes": null,
-      "sha256": null,
-      "source": {
-        "library_file_id": "libfile_7a04d719b818819186478b47fa76ada5"
-      },
-      "purpose": "底部导航移动末段液态玻璃参照：宽镜片过渡、圆润收束、紫蓝与虹彩边缘以及稳定透明层次",
-      "kind": "reference",
-      "storage_status": "library_existing",
-      "inspection_status": "visually_inspected_conversation_render_metadata_pending",
-      "approval_status": "reference_role_confirmed_not_implementation_approved",
-      "requirements": [
-        "V04-WEBGL-NAV-R2"
-      ]
-    },
-    {
-      "id": "FB-014",
-      "original_name": "a80e763fa547b1454e54f541a3429dca.jpg",
-      "bytes": 127187,
-      "sha256": "580e35f3cd5bf8f6406acdfe247325c167232a20b34b321e2fd96804efec6e69",
-      "source": {
-        "library_file_id": "libfile_8d4da86eb6448191a8f400bff5a318ed"
-      },
-      "purpose": "KF预览22真机玻璃材质加载失败，记录画布初始化错误和提示框下角方形；问题证据，不作正向设计参照",
-      "kind": "feedback_reference",
-      "storage_status": "library_existing",
-      "inspection_status": "visually_inspected_local_original_hash_verified",
-      "approval_status": "runtime_failure_report_not_accepted",
-      "requirements": [
-        "V04-NAV-CANVAS-INIT"
-      ]
+        "CFG-20260926"
+      ],
+      "consumers": [
+        "pages/configure/index.wxml",
+        "pages/configure/index.wxss"
+      ],
+      "inspection_status": "visually_inspected",
+      "storage_status": "library_archived",
+      "approval_status": "problem_evidence_not_approved_design"
     }
   ],
   "historical_candidates": [
@@ -1629,8 +1607,8 @@
       "storage_status": "library_catalog_located"
     }
   ],
-  "inventory_scope": "现有46项运行资源 + 已登记原素材/设计参考 + 问题反馈原截图（各条目单独标明保存状态）；新增REF-006至009用于液态导航R2，不声称穷尽历史所有会话上传",
+  "inventory_scope": "现有46项运行资源 + 5张原素材/设计参考 + 本轮5张问题反馈原截图（各条目单独标明保存状态）；不声称穷尽历史所有会话上传",
   "repository": "X-system/ENE-Zhixuan-WeChat-MiniProgram",
   "schema_version": 1,
-  "updated_at": "2026-09-21"
+  "updated_at": "2026-09-12"
 }

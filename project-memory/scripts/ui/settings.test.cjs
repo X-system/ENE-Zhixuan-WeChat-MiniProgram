@@ -58,4 +58,3 @@ function setup(vibrate) {
 }
 
 console.log('PASS settings preference storage, information dialogs and guarded back navigation')
-

@@ -57,4 +57,3 @@ test('tab failure restores selected nav and late failure after hide is ignored',
   t.page.settings(); t.page.onHide(); const count = t.messages.length; t.routes[1].fail(); assert.equal(t.messages.length, count)
 })
 process.stdout.write(`${passed} standalone product route scenarios passed.\n`)
-

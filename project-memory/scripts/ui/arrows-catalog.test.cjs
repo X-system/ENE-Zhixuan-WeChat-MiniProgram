@@ -33,4 +33,3 @@ const motion=read('styles/catalog.wxss');assert.ok(motion.includes('translateX(-
 assert.ok(!motion.includes('translateY')&&!motion.includes('scale('));
 assert.equal(220+2*28,276);assert.equal(220+15*28,640);
 console.log('PASS arrow registration, 4 usages, isolation, 12 size/viewport geometries, two catalog mounting contracts and one shared left-to-right motion');
-

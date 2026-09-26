@@ -2,7 +2,6 @@
 @import "../../styles/catalog.wxss";
 @import "../../styles/ice-glass.wxss";
 @import "../../styles/catalog-layout.wxss";
-@import "../../styles/hybrid-glass.wxss";
 .shell{height:100vh;overflow:hidden}.shell-content{position:fixed;left:0;right:0;bottom:0;overflow:hidden}.shell-pane{position:absolute;inset:0;opacity:0;pointer-events:none;transform:translateX(5%);transition:transform .36s cubic-bezier(.16,1,.3,1),opacity .24s ease-out}.shell-pane.active{opacity:1;pointer-events:auto;transform:none}.shell-pane.left{transform:translateX(-5%)}.shell-pane.right{transform:translateX(5%)}
 .pane-inner{position:relative;padding:24rpx 32rpx calc(env(safe-area-inset-bottom) + 218rpx)}
 .home-intro{padding:15rpx 4rpx 0}.home-headline{font-size:58rpx;font-weight:650;letter-spacing:-2rpx;line-height:1.18;margin-top:13rpx}.home-subline{font-size:25rpx;color:#334f65;margin-top:14rpx}

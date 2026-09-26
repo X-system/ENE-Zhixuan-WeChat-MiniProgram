@@ -34,4 +34,3 @@ const event = key=>({currentTarget:{dataset:{key}}});
   page.home();assert.equal(routes.length,2);routes[1].fail();assert.equal(page.data.navIndex,2);
 }
 console.log('3 cart replay scenarios passed: stale taps, route locking, hide/return/failure.');
-

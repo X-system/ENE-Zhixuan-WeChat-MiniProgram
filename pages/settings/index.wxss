@@ -1,5 +1,4 @@
 @import "../../styles/ice-glass.wxss";
-@import "../../styles/hybrid-glass.wxss";
 
 .settings-page{position:relative;min-height:100vh;overflow-x:hidden;padding-left:29rpx;padding-right:29rpx;padding-bottom:calc(env(safe-area-inset-bottom) + 70rpx);color:#142c40}
 .settings-page:after{content:"";position:fixed;z-index:0;right:-170rpx;top:205rpx;width:480rpx;height:480rpx;border-radius:50%;background:radial-gradient(circle,rgba(82,188,231,.19),rgba(82,188,231,0) 68%);pointer-events:none}

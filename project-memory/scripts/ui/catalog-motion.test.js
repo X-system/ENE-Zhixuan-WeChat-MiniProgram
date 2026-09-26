@@ -162,4 +162,3 @@ test('image and query watchdogs settle rather than trapping user', () => {
 })
 
 process.stdout.write(`${passes} catalog motion scenarios passed.\n`)
-

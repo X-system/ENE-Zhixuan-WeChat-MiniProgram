@@ -8,16 +8,16 @@
   ],
   "bootstrap_branch": "dev/V0.0.03",
   "checkpoint_policy": "本技能执行期间新增普通项目素材与确认决策及时归档，结束时核验远端；失败如实标待同步；非后台监控",
-  "code_baseline_commit": "509dc6b311114a56ac000ae2158e9fcfec22c5da",
-  "implementation_status": "hybrid_nav_full_quality_page_controls_lightweight_ci_success_device_review_pending",
+  "code_baseline_commit": "e1cbee79bf56c11d235383924225aeed6a81f233",
+  "implementation_status": "implemented_local_checks_passed_wechat_ci_pending",
   "main_baseline_commit": "b2459db55ea8a5d18fb99cf15a853b387a1086f9",
-  "next_action": "用户扫码预览25，真机重点复测底栏惯性/按压动态、玻璃折射和整页流畅度；根据反馈只继续修改KF。",
-  "phase": "v0.0.04_hybrid_liquid_glass",
+  "next_action": "等待本次 KF 微信 CI 成功并交付对应二维码，真机验收三处显示问题。",
+  "phase": "v0.0.04_configure_visual_fixes",
   "platform_validation": "wechat_devtools_and_real_devices_not_verified",
   "product_version": "V0.0.04-dev",
   "project": "ENE智选微信小程序",
   "repository": "X-system/ENE-Zhixuan-WeChat-MiniProgram",
-  "requirements_source": "2026-09-21 用户修正：底部导航保留满规格液态玻璃，其余控件使用同视觉语言的高效材质；并加强底栏运动与点击动态。",
+  "requirements_source": "2026-09-26 用户三点反馈：螺杆图恢复旧比例；行业主图完整显示；材料字体放大、背景与文字分离。保留 04 其余布局与主题；以 04 替换 KF。",
   "schema_version": 1,
   "storage_policy": {
     "existing_runtime_prefix": "assets",
@@ -29,8 +29,8 @@
     "readonly_requests": "no_external_writes",
     "sensitive_data": "do_not_auto_upload"
   },
-  "updated_at": "2026-09-21",
-  "user_acceptance_status": "v0.0.03_snapshot_saved_scope_limited",
+  "updated_at": "2026-09-26",
+  "user_acceptance_status": "current_visual_fix_not_yet_reviewed",
   "working_branch": "KF",
   "current_feedback_batch": {
     "date": "2026-09-14",
@@ -181,15 +181,15 @@
     "push_mode": "preview",
     "manual_mode": "preview_or_upload",
     "preview_artifact_retention_days": 7,
-    "status": "verified",
+    "status": "pending_current_revision",
     "security": "private_key_temp_file_only_cleanup_verified",
     "node_version": "22",
     "miniprogram_ci_version": "2.1.31",
-    "verified_run_id": 35587137357,
-    "verified_commit": "509dc6b311114a56ac000ae2158e9fcfec22c5da",
-    "verified_artifact_id": 10633187155,
-    "verified_artifact_name": "ENE微信预览二维码-25",
-    "verified_at": "2026-09-21T10:09:43Z",
+    "verified_run_id": 35434419366,
+    "verified_commit": "9f1168a44fa0f1c6b7317a8ccfd36ebc3bfe35e5",
+    "verified_artifact_id": 10584476720,
+    "verified_artifact_name": "ENE微信预览二维码-15",
+    "verified_at": "2026-09-19T12:43:33Z",
     "artifact_policy": "keep_latest_preview_only_max_7_days",
     "chat_delivery": "automatic_after_runtime_change_same_work_turn; also_on_request",
     "runner_temp_cleanup": "verified",
@@ -198,10 +198,10 @@
     "audit_and_release": "manual_explicit_user_authorization_required",
     "compile_settings_source": "project.config.json",
     "minify": false,
-    "upload_zip_bytes": 1805352,
-    "preflight": "11_UI_suites_passed_including_nav_only_double_FBO_spring_press_and_global_canvas_removal; device_review_pending",
+    "upload_zip_bytes": 1782430,
+    "preflight": "all_10_UI_tests_passed",
     "latest_qr_library_file_id": "libfile_73a7607277108191b8aea013d23248ee",
-    "latest_qr_library_version": 9,
+    "latest_qr_library_version": 3,
     "latest_qr_file_name": "ENE-latest-preview.png"
   },
   "branch_model": "permanent_KF_with_version_snapshots",
@@ -226,14 +226,13 @@
     "legacy_branches": "retained_as_migration_history_not_active"
   },
   "latest_version_snapshot": {
-    "version": "V0.0.04",
-    "branch": "0.0.04",
-    "previous_sha": null,
-    "saved_kf_sha": "e1cbee79bf56c11d235383924225aeed6a81f233",
-    "user_instruction": "把这一版先保存到0.0.04，保存完就可以，不要编译",
-    "save_scope": "保存时KF完整状态；作为Canvas/WebGL实验前恢复基线，不扩大为用户认可已达到iOS26原生液态效果",
-    "saved_at": "2026-09-21",
-    "snapshot_ci_runs": 0
+    "version": "V0.0.03",
+    "branch": "0.0.03",
+    "previous_sha": "4dc47aae7c38abc38896a609882cc27c44be1721",
+    "saved_kf_sha": "4f6ad942894f76de4d08a06cb73d5f53aa9d2185",
+    "user_instruction": "推送到0.0.03，新开0.0.04，我们准备开发下一个版本",
+    "save_scope": "当前KF完整状态（含二维码10对应的云编译一致性与运行文件恢复）保存为V0.0.03；不扩大为所有历史细节逐项验收",
+    "saved_at": "2026-09-19"
   },
   "compile_parity_fix": {
     "date": "2026-09-19",
@@ -268,32 +267,8 @@
     "version": "V0.0.04-dev",
     "branch": "KF",
     "started_from_v0_0_03_sha": "4f6ad942894f76de4d08a06cb73d5f53aa9d2185",
-    "snapshot_branch_created": true,
-    "snapshot_sha": "e1cbee79bf56c11d235383924225aeed6a81f233",
-    "next_experiment": "NAV material integration into latest KF; preserve NAV and 0.0.04 snapshot",
-    "rule": "0.0.04仅作快照；后续仍在永久KF开发，快照不承接日常修改"
-  },
-  "webgl_navigation_prototype": {
-    "date": "2026-09-21",
-    "scope": [
-      "home_four_item_bottom_navigation",
-      "products_three_item_bottom_navigation",
-      "cart_three_item_bottom_navigation"
-    ],
-    "runtime_commit": "b403867b6ddb1474456bc76687277b86952ef69b",
-    "snapshot_0_0_04_unchanged": "e1cbee79bf56c11d235383924225aeed6a81f233",
-    "renderer": "transparent_WebGL_fragment_shader_with_CSS_fallback",
-    "effects": "smoked_glass_base_convex_lens_reduced_spring_motion_chroma_only_while_moving_edge_fade_and_single_active_renderer",
-    "performance": "render_on_change_only_max_90_frames_standard_dpr_2_lite_dpr_1_35_no_infinite_loop",
-    "business_scope": "navigation_visual_only_existing_labels_layout_hit_targets_and_routes_preserved",
-    "ui_test_files_passed": 11,
-    "runtime_source_bytes": 1937963,
-    "wechat_ci": "success_run_35558814852_artifact_10621705547",
-    "compiled_commit": "b403867b6ddb1474456bc76687277b86952ef69b",
-    "preview_artifact_name": "ENE微信预览二维码-20",
-    "latest_qr_library_version": 6,
-    "device_validation": "pending",
-    "optical_limit": "does_not_sample_live_page_pixels_and_is_not_native_iOS_compositor_refraction"
+    "snapshot_branch_created": false,
+    "rule": "继续在永久KF开发；用户明确保存V0.0.04时才建立或推进0.0.04版本快照"
   },
   "visual_sample": {
     "reference_ids": [
@@ -366,113 +341,19 @@
     "latest_qr_library_version": 2,
     "status": "ci_success_waiting_user_visual_review"
   },
-  "current_nav_material_batch": {
-    "date": "2026-09-21",
-    "base_commit": "29c3f7622532faebe910dd65aa9bd8bc89d99ff4",
-    "source_branch": "lab/liquid-glass-nav",
-    "source_commit": "45e49364c68210004a84eb8cf2a326802c5bf817",
-    "scope": [
-      "home_and_four_tabs",
-      "products",
-      "cart",
-      "configure_four_steps_and_11_details",
-      "settings",
-      "login_notice_success_empty_states"
+  "configure_visual_fix_20260926": {
+    "replaced_kf_head": "f91e251fb847cbd8967da93b3a784aff90817e04",
+    "source_snapshot": "e1cbee79bf56c11d235383924225aeed6a81f233",
+    "screw_geometry_reference": "4f6ad942894f76de4d08a06cb73d5f53aa9d2185",
+    "feedback_assets": [
+      "FB-015",
+      "FB-016",
+      "FB-017"
     ],
-    "quality": "native_DPR_up_to_3_no_benchmark_downgrade",
-    "renderer": "shared_page_WebGL_processor_blits_to_native_2D_control_canvases",
-    "optical_sampling": "authored_page_background_and_measured_image_text_mirror_for_floating_controls_not_arbitrary_native_page_capture",
-    "center_seam": "continuous_normal_preserved_from_NAV",
-    "validation": {
-      "ui_test_files": 11,
-      "optical_captures": 39,
-      "mesa_gpu_error": "none",
-      "center_axis_mean_delta": 0.218519,
-      "wechat_compile": "success_run_35583436807",
-      "wechat_device": "preview_22_failed_initialization_screenshot_FB014",
-      "full_page_browser": "unavailable_download_timeout"
-    },
-    "protected_heads": {
-      "NAV": "45e49364c68210004a84eb8cf2a326802c5bf817",
-      "0.0.04": "e1cbee79bf56c11d235383924225aeed6a81f233",
-      "0.0.03": "4f6ad942894f76de4d08a06cb73d5f53aa9d2185",
-      "main": "b2459db55ea8a5d18fb99cf15a853b387a1086f9"
-    },
-    "routing_note": "dev/V0.0.03 absent in current remote branch list; current conversation explicitly authorizes KF. Do not recreate deleted branches without a request.",
-    "user_acceptance": "preview_22_device_initialization_failed_reported",
-    "runtime_commit": "ec988c902bb1e6a2d5dfa4261554e0474e032fc5",
-    "runtime_source_bytes": 2005556,
-    "preview": {
-      "run_id": 35583436807,
-      "artifact_id": 10631661443,
-      "name": "ENE微信预览二维码-22",
-      "library_file_id": "libfile_73a7607277108191b8aea013d23248ee",
-      "library_version": 7,
-      "upload_zip_bytes": 1818447
-    }
-  },
-  "canvas_init_fix": {
-    "date": "2026-09-21",
-    "base_commit": "dd462c5ce5c6a305517ad62b42534bc2b1002700",
-    "evidence": "FB-014",
-    "root_cause": "unsupported_tag_selector_selectAll_canvas_returns_no_canvas_nodes",
-    "fix": "three_explicit_ID_queries_and_node_validation",
-    "regression": "production_ready_lifecycle_fails_before_fix_passes_after_12_UI_suites",
-    "graphics_quality": "unchanged_no_shader_or_quality_downgrade",
-    "device_retest": "pending",
-    "ci": "success",
-    "runtime_commit": "71e200ada71e5ab77aa72ca61c18a40e35c7de03",
-    "run_id": 35584571899,
-    "artifact_id": 10631488961,
-    "preview_number": 23,
-    "library_version": 8
-  },
-  "hybrid_liquid_glass": {
-    "date": "2026-09-21",
-    "base_commit": "5a3f27b5f7db366d873975194c2de960eeb23aa2",
-    "scope": "KF only; protected branches unchanged",
-    "architecture": "one nav WebGL canvas with two FBO refraction passes; all other controls use painted gradients, optical edges and transform-only press feedback",
-    "removed": "application-wide engine and one Canvas2D surface per control; page pixel readback and repeated putImageData",
-    "nav_quality": "device DPR up to 3; continuous center-axis normal; spring inertia and overshoot; press compression, refraction pulse and motion-only spectrum separation",
-    "frame_policy": "render on nav state change only, hard stop at 76 frames, cancel on page hide and component detach",
-    "business_scope": "restored pre-global-canvas page logic and templates; routes, labels, hit targets and data flows preserved",
-    "validation": "11 UI suites passed plus JS syntax; WeChat CI success; real-device appearance and frame pacing pending",
-    "runtime_commit": "509dc6b311114a56ac000ae2158e9fcfec22c5da",
-    "implementation_commit": "6664ff623a32f7d1bb855814917630036997bc1e",
-    "ci": "success",
-    "preview": {
-      "run_id": 35587137357,
-      "artifact_id": 10633187155,
-      "name": "ENE微信预览二维码-25",
-      "upload_zip_bytes": 1805352,
-      "artifact_zip_sha256": "095295b7fb6344050f89ef0ef45817d14356c9460d8b09cc1a96d078c2b0cd38",
-      "qr_sha256": "ce3737e07d1fedb0b6eb49d3dd7e1af4a5841c352c18efd001c951703c84a838",
-      "library_version": 9
-    },
-    "protected_heads": {
-      "NAV": "45e49364c68210004a84eb8cf2a326802c5bf817",
-      "0.0.04": "e1cbee79bf56c11d235383924225aeed6a81f233",
-      "0.0.03": "4f6ad942894f76de4d08a06cb73d5f53aa9d2185",
-      "main": "b2459db55ea8a5d18fb99cf15a853b387a1086f9"
-    }
-  },
-  "snapshot_preview_0_0_04_20260921": {
-    "request": "用户要求调出0.0.04编译并发送预览二维码",
-    "source_branch": "0.0.04",
-    "source_commit": "e1cbee79bf56c11d235383924225aeed6a81f233",
-    "source_branch_unchanged": true,
-    "build_branch": "ci/preview-0.0.04-20260921",
-    "build_commit": "a8f95b94d59996a99eb1f7e0d97bb14f4e162886",
-    "runtime_parity": "build branch differs from snapshot only in .github/workflows/wechat-ci.yml trigger configuration",
-    "ci_run_id": 35588412040,
-    "ci_conclusion": "success",
-    "artifact_id": 10633800846,
-    "artifact_name": "ENE微信预览二维码-26",
-    "upload_zip_bytes": 1782437,
-    "artifact_zip_sha256": "3dd0aed205eaa126b70bf1463ccea1aa0135e2097c19dfb86682edaed9eb6766",
-    "qr_sha256": "8c560d812645c8507495c235fe961de8373eb5601bee28bc3f2af38df4764ba7",
-    "library_file_id": "libfile_e45bb936e52481918499b84d25415edd",
-    "library_file_name": "ENE-0.0.04-preview.png",
-    "user_acceptance": "pending"
+    "local_ui_suites_passed": 10,
+    "handoff_full_local": "passed",
+    "wechat_ci": "pending",
+    "device_validation": "not_run",
+    "scope": "three_configure_display_fixes_only_on_04_baseline"
   }
 }

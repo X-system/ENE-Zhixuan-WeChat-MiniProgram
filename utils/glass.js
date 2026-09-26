@@ -14,4 +14,3 @@ function getGlassTier(api) {
 }
 
 module.exports = { getGlassTier }
-

@@ -15,7 +15,7 @@ const glassWxss = read('styles/ice-glass.wxss')
 const windowConfig = JSON.parse(read('app.json')).window
 assert.equal(windowConfig.navigationBarTextStyle, 'black', 'the light header needs dark system status text')
 assert.equal(windowConfig.backgroundTextStyle, 'dark', 'the light page needs dark pull-down indicators')
-const supportedTags = new Set(['view', 'text', 'image', 'input', 'button', 'switch', 'scroll-view', 'swiper', 'swiper-item', 'block', 'direction-arrow', 'liquid-nav-glass'])
+const supportedTags = new Set(['view', 'text', 'image', 'input', 'button', 'switch', 'scroll-view', 'swiper', 'swiper-item', 'block', 'direction-arrow'])
 for (const [name, markup] of Object.entries(pageWxml)) {
   for (const match of markup.matchAll(/<([a-z][a-z0-9-]*)\b/g)) {
     assert.ok(supportedTags.has(match[1]), `${name} contains an unregistered WXML element: ${match[1]}`)
@@ -110,9 +110,7 @@ for (const name of pageNames) {
     `${name} root must scope both theme and tier`)
   assert.equal((wxss.match(/@import\s+["']\.\.\/\.\.\/styles\/ice-glass\.wxss["'];/g) || []).length, 1,
     `${name} must import the glass theme exactly once`)
-  const touchNodes = (wxml.match(/<view\b[^>]*bindtouch(?:start|move|end|cancel)=[^>]*>/g) || [])
-  assert.ok(touchNodes.every(node => /class=["'][^"']*\bnavitem\b/.test(node)),
-    `${name} may bind touch state only on the fixed navigation items`)
+  assert.ok(!/bindtouch(?:start|move|end|cancel)=/.test(wxml), `${name} must not add JS touch-state handlers`)
 
   const pressedNodes = viewNodesWithClass(wxml, 'glass-press')
   assert.ok(pressedNodes.length > 0, `${name} must expose native pressed feedback`)
@@ -148,14 +146,14 @@ for (const selector of ['.ice-theme .glass-press', '.ice-theme .glass-press.glas
 }
 
 const blurUses = [...glassWxss.matchAll(/(?:-webkit-)?backdrop-filter\s*:\s*blur\(([^)]+)\)/g)]
-assert.equal(blurUses.length, 4, 'only the shared dock and bottom-action blur pairs are allowed')
-assert.deepEqual(blurUses.map(match => match[1]).sort(), ['12px', '12px', '22px', '22px'])
+assert.equal(blurUses.length, 2, 'only the prefixed/unprefixed standard navigation blur is allowed')
+assert.ok(blurUses.every(match => match[1] === '12px'))
 const localControlBlur = Object.entries(pageWxss).filter(([, css]) =>
   /perf-standard[^{}]*(?:nav|bottomaction)[^{]*\{[^{}]*(?:-webkit-)?backdrop-filter\s*:\s*blur\(/.test(css))
 assert.deepEqual(localControlBlur.map(([name]) => name), [],
   'page styles must not duplicate the shared fixed-control blur')
 const standardNav = ruleBody(glassWxss, '.ice-theme.perf-standard .nav.glass')
-assert.match(standardNav, /backdrop-filter:blur\(22px\)/)
+assert.match(standardNav, /backdrop-filter:blur\(12px\)/)
 assert.match(ruleBody(glassWxss, '.ice-theme.perf-standard .bottomaction.glass'), /backdrop-filter:blur\(12px\)/)
 for (const selector of ['.ice-theme.perf-lite .nav.glass', '.ice-theme.perf-lite .glass']) {
   const body = ruleBody(glassWxss, selector)
@@ -167,20 +165,21 @@ assert.match(ruleBody(appWxss, '.glass'), /background:/,
 assert.match(ruleBody(appWxss, '.glass'), /border:/,
   'the shared non-blur glass fallback still needs an edge treatment')
 
-// The larger dock must reserve enough space on every page. The selected lens is
-// now rendered by the bounded WebGL component, with its own CSS fallback.
+// The larger dock must reserve enough space on every page and the active lens
+// must be remounted on actual tab changes so its one-shot settle animation runs.
 assert.match(ruleBody(appWxss, '.nav'), /height:150rpx/)
 assert.match(ruleBody(appWxss, '.safe'), /218rpx/)
 assert.match(ruleBody(pageWxss.home, '.pane-inner'), /218rpx/)
 assert.match(ruleBodies(pageWxss.cart, '.cart-action'), /192rpx/)
 assert.match(ruleBodies(pageWxss.configure, '.config-body'), /202rpx/)
 for (const name of ['home', 'products', 'cart']) {
-  assert.ok(pageWxml[name].includes('<liquid-nav-glass'), `${name} navigation needs the WebGL liquid lens component`)
-  assert.ok(pageWxml[name].includes('pressed-index="{{navPressed}}"'), `${name} must forward bounded press feedback`)
+  assert.ok(pageWxml[name].includes('class="liquid-lens"'), `${name} navigation needs a separate liquid lens`)
 }
-assert.ok(pageWxml.home.includes('count="{{4}}"'))
-assert.ok(pageWxml.products.includes('count="{{3}}"'))
-assert.ok(pageWxml.cart.includes('count="{{3}}"'))
+assert.ok(pageWxml.home.includes('wx:for="{{[activeTab]}}"'))
+assert.ok(pageWxml.products.includes('wx:for="{{[navIndex]}}"'))
+assert.ok(pageWxml.cart.includes('wx:for="{{[navIndex]}}"'))
+assert.match(glassWxss, /@keyframes liquidSettle/)
+assert.match(ruleBody(glassWxss, '.ice-theme.perf-standard .liquid-lens'), /animation:liquidSettle \.58s/)
 assert.ok(!/animation[^;}]*infinite/.test(glassWxss), 'glass motion must remain bounded, never perpetual')
 
 // Representative foreground/background pairs remain readable on the brighter
@@ -203,4 +202,3 @@ assert.ok(contrast('#334f65', '#f8fbfe') >= 4.5)
 assert.ok(contrast('#12384f', '#a0dbfc') >= 4.5)
 
 console.log('PASS ice-glass tiering, native press feedback, blur budget and navigation contracts; no renderer or frame-rate claim')
-

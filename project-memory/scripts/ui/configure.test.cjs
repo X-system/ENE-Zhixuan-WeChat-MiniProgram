@@ -39,7 +39,7 @@ function setup({ draft, cart = [], machine = machines[1], query = {} } = {}) {
     }
     time = until;
   }
-  return { page, storage, advance, events, jobs, app };
+  return { page, storage, advance, events, jobs, app, wx };
 }
 
 let passed = 0;
@@ -56,18 +56,24 @@ check('screw endpoint uses image aspectFill coordinates at phone and tablet size
  for(const viewport of [320,375,393,430,768,1024]){const unit=viewport/750,w=690*unit,h=562*unit;const values=Object.fromEntries(guideStyle(w,h,unit).split(';').map(pair=>{const [k,v]=pair.split(':');return [k,parseFloat(v)]}));const scale=Math.max(w/1280,h/720);assert.ok(Math.abs(values.left+values.width-((w-1280*scale)/2+800*scale))<.001);assert.ok(Math.abs(values.top+values.height-390*scale)<.001);assert.ok(values.height>0);assert.equal(values.left,229*unit)}
  assert.equal(guideStyle(0,0,0),'');
 });
-check('compact screw guide stays inside the redesigned stage at target widths',()=>{
- const {compactGuideStyle}=require(path.join(root,'utils/configure-guide.js'));
- for(const viewport of [320,375,430,768,1024]){
-  const unit=viewport/750,w=698*unit,h=288*unit;
-  const values=Object.fromEntries(compactGuideStyle(w,h,unit).split(';').map(pair=>{const [k,v]=pair.split(':');return [k,parseFloat(v)]}));
-  const scale=Math.max(w/1280,h/720);
-  const endX=(w-1280*scale)/2+800*scale,endY=(h-720*scale)/2+390*scale;
-  assert.equal(values.left,174*unit);assert.equal(values.top,64*unit);
-  assert.ok(Math.abs(values.left+values.width-endX)<.001);assert.ok(Math.abs(values.top+values.height-endY)<.001);
-  assert.ok(values.width>0&&values.height>0);assert.ok(endX<w&&endY<h&&endX>0&&endY>0);
+check('page measurement connects the label to the screw after restoring 03 proportions',()=>{
+ const {page,wx}=setup();
+ for(const viewport of [320,375,393,430,768,1024]){
+  const unit=viewport/750, width=692*unit, height=564*unit;
+  wx.getWindowInfo=()=>({windowWidth:viewport});
+  wx.createSelectorQuery=()=>({in(){return this},select(selector){assert.equal(selector,'.screw-stage');return this},boundingClientRect(callback){callback({width,height});return this},exec(){}});
+  page.onReady();
+  const line=Object.fromEntries(page.data.guideStyle.split(';').map(pair=>{const [key,value]=pair.split(':');return [key,parseFloat(value)]}));
+  const innerWidth=width-2*unit,innerHeight=height-2*unit;
+  const scale=Math.max(innerWidth/1280,innerHeight/720);
+  assert.equal(line.left,(33+196)*unit,'line must begin at the label right edge');
+  assert.equal(line.top,(116+78/2)*unit,'line must begin at label mid-height');
+  assert.ok(Math.abs(line.left+line.width-((innerWidth-1280*scale)/2+800*scale))<.001);
+  assert.ok(Math.abs(line.top+line.height-((innerHeight-720*scale)/2+390*scale))<.001);
+  assert.ok(line.width>0&&line.height>0);
  }
- assert.equal(compactGuideStyle(0,0,0),'');
+ const oldStyle=page.data.guideStyle;
+ page.setData({step:1});page.measureScrew();assert.equal(page.data.guideStyle,oldStyle);
 });
 
 check('all sixteen machines expose eleven specification cards', () => {
