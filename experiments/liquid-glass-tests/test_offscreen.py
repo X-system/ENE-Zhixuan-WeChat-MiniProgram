@@ -139,8 +139,14 @@ class MesaRenderer:
         framebuffer.use()
         self.ctx.viewport = (0, 0, self.width, self.height)
         source.use(location=0)
+        if hasattr(self, "nav_texture"):
+            self.nav_texture.use(location=1)
         uniforms = {
             "u_input": 0,
+            "u_navContent": 1,
+            "u_navRect": state.get("nav_rect", (0, 0, 1, 1)),
+            "u_active": state.get("active", 0),
+            "u_lift": state.get("lift", 1),
             "u_resolution": (self.width, self.height),
             "u_texel": (1 / self.width, 1 / self.height),
             "u_dpr": self.dpr,
@@ -170,7 +176,7 @@ class MesaRenderer:
 
     def render(self, page: np.ndarray, *, logical_width=None, logical_height=None,
                scroll_y=0, active=0.0, press=0.0, nav_y=None,
-               refraction=1.0, blur=1.0, tint=0.14, plain=False) -> np.ndarray:
+               refraction=1.0, blur=1.0, tint=0.14, plain=False, lift=1.0, lens_x=None, lens_dy=0, ink=None) -> np.ndarray:
         logical_width = float(logical_width or page.shape[1])
         logical_height = float(logical_height or page.shape[0])
         if scroll_y + self.height > logical_height:
@@ -179,7 +185,7 @@ class MesaRenderer:
         base_tex, base_fbo = self.targets[0]
         dock_tex, dock_fbo = self.targets[1]
         out_tex, out_fbo = self.targets[2]
-        state = {"refraction": refraction, "blur": blur, "tint": tint, "plain": plain}
+        state = {"refraction": refraction, "blur": blur, "tint": tint, "plain": plain, "lift": lift}
         background = dict(state)
         scale_x = page.shape[1] / logical_width
         scale_y = page.shape[0] / logical_height
@@ -195,22 +201,28 @@ class MesaRenderer:
         )
         self.draw(source, base_fbo, 0.0, (0, 0, 1, 1), 0, background)
         nav_y = self.height - 92 if nav_y is None else nav_y
-        nav = (16.0, float(nav_y), float(self.width - 32), 76.0)
+        grow = lift * 3
+        nav = (16.0 - grow, float(nav_y) - grow * .5, float(self.width - 32) + grow * 2, 64.0 + grow)
         self.draw(base_tex, dock_fbo, 1.0, (0, 0, 1, 1), 0, state)
-        self.draw_scissored(base_tex, dock_fbo, 2.0, nav, 38.0, state)
-        item_width = nav[2] / 4
-        active = min(3.0, max(0.0, active))
-        press = min(1.0, max(0.0, press))
-        moving = min(1.0, abs(active - round(active)) * 4)
-        lens_width = (item_width - 10) * (1 + moving * 0.10 + press * 0.035)
-        lens_height = (nav[3] - 10) * (1 - moving * 0.035 - press * 0.045)
-        lens_x = nav[0] + item_width * active + (item_width - lens_width) * 0.5
-        lens_y = nav[1] + (nav[3] - lens_height) * 0.5 + press
-        lens = (lens_x, lens_y, lens_width, lens_height)
-        lens_state = dict(state)
-        lens_state.update(refraction=refraction * 1.08, blur=blur * 0.75, tint=tint * 0.72)
-        self.draw(dock_tex, out_fbo, 1.0, (0, 0, 1, 1), 0, state)
-        self.draw_scissored(dock_tex, out_fbo, 3.0, lens, 33.0, lens_state)
+        dock_state = dict(state, refraction=.2, blur=3)
+        self.draw_scissored(base_tex, dock_fbo, 2.0, nav, 32.0, dock_state)
+        if ink is not None:
+            self.nav_texture = self.texture(ink)
+        self.draw(dock_tex, base_fbo, 4.0 if ink is not None else 1.0, (0, 0, 1, 1), 0, dict(state, nav_rect=nav, active=active))
+        self.draw(base_tex, out_fbo, 1.0, (0, 0, 1, 1), 0, state)
+        if lift > .001 and not plain:
+            item_width = nav[2] / 4
+            moving = min(1.0, max(press, abs(active - round(active)) * 4))
+            lens_width = (item_width - 10 + 16 * lift) * (1 + moving * .06)
+            lens_height = (54 + 23 * lift) * (1 - moving * .035)
+            center_x = 16 + (self.width - 32) / 4 * (active + .5) if lens_x is None else lens_x
+            center_x = max(lens_width / 2 + 2, min(self.width - lens_width / 2 - 2, center_x))
+            lens = (center_x - lens_width / 2, nav_y + 32 + lens_dy - lens_height / 2, lens_width, lens_height)
+            # Full-frame test draw retains the soft shadow beyond the shape.
+            self.draw(base_tex, out_fbo, 3.0, lens, lens_height / 2, dict(state, refraction=1.7 * lift, blur=0))
+        if ink is not None:
+            self.nav_texture.release()
+            del self.nav_texture
         raw = np.frombuffer(out_fbo.read(components=4, alignment=1), dtype=np.uint8)
         source.release()
         return np.flipud(raw.reshape(self.height, self.width, 4)).copy()
@@ -301,14 +313,14 @@ def main() -> int:
         # Shader must leave the page outside the dock exactly untouched, allowing one
         # byte for driver interpolation/rounding. Compare full vs effect-off there.
         outside = np.ones((HEIGHT, WIDTH), dtype=bool)
-        outside[max(0, NAV_Y - 2):min(HEIGHT, NAV_Y + 79), 13:WIDTH - 13] = False
+        outside[max(0, NAV_Y - 34):min(HEIGHT, NAV_Y + 100), :] = False
         outside_delta = np.abs(frames[1].pixels.astype(np.int16) - plain.pixels.astype(np.int16))
         assert int(outside_delta[outside].max()) <= 1, "glass changed pixels outside its bounding region"
 
         # End states must keep their lenses wholly on-screen and must not create a
         # suspicious opaque black block at either edge of the dock.
         for frame in (frames[0], frames[3]):
-            nav_crop = frame.pixels[NAV_Y:NAV_Y + 76, 16:WIDTH - 16, :3]
+            nav_crop = frame.pixels[NAV_Y:NAV_Y + 64, 16:WIDTH - 16, :3]
             assert nav_crop.size and float(nav_crop.std()) > 4.0, f"{frame.name}: dock collapsed to a flat color block"
             assert not np.any(np.all(nav_crop == 0, axis=2)), f"{frame.name}: black clipped pixels in dock"
 
@@ -330,6 +342,7 @@ def main() -> int:
         subprocess.run(["node", str(HERE / "scene.test.cjs")], check=True, env=scene_env)
         scene_renderer = MesaRenderer(375, 650)
         try:
+            ink = np.array(Image.open(ARTIFACTS / "nav-content.png").convert("RGBA"))
             for mode in ("photo", "grid", "ice"):
                 scene_path = ARTIFACTS / "scenes" / f"{mode}.png"
                 meta = json.loads((ARTIFACTS / "scenes" / f"{mode}.json").read_text())
@@ -371,6 +384,23 @@ def main() -> int:
                 effect_delta = np.abs(rendered[1].pixels.astype(np.int16) - scene_plain.astype(np.int16))
                 assert int(np.count_nonzero(np.any(effect_delta > 4, axis=2))) > 1000, \
                     f"{mode}: liquid effect is too weak to alter the navigation materially"
+            scene_path = ARTIFACTS / "scenes" / "photo.png"
+            meta = json.loads((ARTIFACTS / "scenes" / "photo.json").read_text())
+            photo_pixels = np.array(Image.open(scene_path).convert("RGBA"))
+            args = dict(logical_width=meta['logicalWidth'], logical_height=meta['logicalHeight'], nav_y=528, active=1, ink=ink)
+            idle = scene_renderer.render(photo_pixels, **args, lift=0)
+            held = scene_renderer.render(photo_pixels, **args, lift=1)
+            dragged = scene_renderer.render(photo_pixels, **args, lift=1, lens_x=185, lens_dy=-6)
+            for name, pixels in [('nav-rest',idle), ('nav-held',held), ('nav-drag',dragged)]:
+                save(Frame(name,pixels))
+            assert changed_pixels(idle,held) > 1000, 'press must visibly lift the lens'
+            assert changed_pixels(held,dragged) > 1000, 'lens must follow intermediate touch position'
+            # Compare the ink contribution with and without a lens: sampling must warp it.
+            no_ink_idle = scene_renderer.render(photo_pixels, **dict(args, ink=None), lift=0)
+            no_ink_drag = scene_renderer.render(photo_pixels, **dict(args, ink=None), lift=1, lens_x=185, lens_dy=-6)
+            idle_ink = idle.astype(float) - no_ink_idle.astype(float)
+            drag_ink = dragged.astype(float) - no_ink_drag.astype(float)
+            assert np.abs(idle_ink[528:592] - drag_ink[528:592]).sum() > 10000, 'icons must participate in the refracted surface'
         finally:
             scene_renderer.close()
         print("PASS Mesa EGL shader compile/draw/pixel checks; PNGs:", ARTIFACTS)

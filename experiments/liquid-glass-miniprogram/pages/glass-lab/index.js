@@ -1,5 +1,6 @@
 const {createRenderer} = require('../../lib/renderer')
 const {buildScene, SCENE_HEIGHT} = require('../../lib/scene')
+const {buildNavContent} = require('../../lib/nav-content')
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value))
 
 Page({
@@ -16,6 +17,8 @@ Page({
     this._scrollY = 0
     this._active = 0
     this._press = 0
+    this._lift = 0
+    this._lensDY = 0
     this._hidden = false
     this._destroyed = false
     this.updateLayout()
@@ -38,7 +41,8 @@ Page({
     this._width = width
     this._height = stageHeight
     this._dpr = clamp(info.pixelRatio || 1, 1, 1.5)
-    this._navY = stageHeight - safeBottom - 88
+    this._navY = stageHeight - safeBottom - 76
+    this._lensX = 16 + (width - 32) / 4 * (this.data.selected + .5)
     this._scrollY = clamp(this._scrollY || 0, 0, Math.max(0, SCENE_HEIGHT - stageHeight))
     this.setData({headerTop, headerHeight, headerRight, controlTop, stageTop, stageHeight,
       navY: this._navY, captionBottom: safeBottom + 2}, done)
@@ -50,23 +54,30 @@ Page({
     clearTimeout(this._imageTimeout)
     if (this._image) { this._image.onload = null; this._image.onerror = null }
     this._motion = null
+    this._navGesture = null
+    this._lift = 0
+    this._lensDY = 0
+    this.clearNavImages()
     if (this._renderer) { this._renderer.dispose(); this._renderer = null }
     this.setData({ready: false, error: ''})
     this.createSelectorQuery().select('#glassCanvas').fields({node: true, size: true})
-      .select('#sceneCanvas').fields({node: true, size: true}).exec(results => {
+      .select('#sceneCanvas').fields({node: true, size: true})
+      .select('#navCanvas').fields({node: true, size: true}).exec(results => {
         if (this._destroyed || generation !== this._generation) return
         try {
           const canvas = results && results[0] && results[0].node
           const scene = results && results[1] && results[1].node
-          if (!canvas || !scene) throw new Error('此微信环境未提供 Canvas 节点，请更新微信后重试')
+          const navCanvas = results && results[2] && results[2].node
+          if (!canvas || !scene || !navCanvas) throw new Error('此微信环境未提供 Canvas 节点，请更新微信后重试')
           this._canvas = canvas
           this._scene = scene
+          this._navCanvas = navCanvas
           this._renderer = createRenderer(canvas, {width: this._width, height: this._height, dpr: this._dpr})
           this._image = scene.createImage()
           this._image.onload = () => {
             if (this._destroyed || generation !== this._generation) return
             clearTimeout(this._imageTimeout)
-            this.uploadScene()
+            this.loadNavImages(generation)
           }
           this._image.onerror = () => {
             if (this._destroyed || generation !== this._generation) return
@@ -79,6 +90,36 @@ Page({
           this._image.src = '/assets/factory.jpg'
         } catch (error) { this.fail(error.message) }
       })
+  },
+  clearNavImages() {
+    Object.values(this._navImages || {}).forEach(image => { image.onload = null; image.onerror = null })
+    this._navImages = {}
+  },
+  loadNavImages(generation) {
+    let remaining = this.data.tabs.length * 2
+    this._imageTimeout = setTimeout(() => {
+      if (!this._destroyed && generation === this._generation) this.fail('导航图标加载超时，请重试')
+    }, 10000)
+    this.data.tabs.forEach(tab => ['idle', 'active'].forEach(state => {
+      const name = tab.icon + '-' + state
+      const image = this._navCanvas.createImage()
+      this._navImages[name] = image
+      image.onload = () => {
+        if (this._destroyed || generation !== this._generation) return
+        if (--remaining === 0) {
+          clearTimeout(this._imageTimeout)
+          try { this.updateNavContent(); this.uploadScene() } catch (error) { this.fail(error.message) }
+        }
+      }
+      image.onerror = () => {
+        if (!this._destroyed && generation === this._generation) this.fail('导航图标读取失败，请重试')
+      }
+      image.src = '/assets/' + name + '.png'
+    }))
+  },
+  updateNavContent() {
+    if (!this._navCanvas || !this._renderer) return
+    this._renderer.setNavContent(buildNavContent(this._navCanvas, this._width - 32, this.data.tabs, this.data.selected, this._navImages))
   },
   uploadScene() {
     try {
@@ -96,22 +137,33 @@ Page({
       this._frame = null
       if (this._destroyed || this._hidden || !this._renderer) return
       const now = Date.now()
+      let animate = false
       if (this._motion) {
-        const t = clamp((now - this._motion.start) / 440, 0, 1)
-        const q = t - 1
-        const ease = 1 + 1.65 * q * q * q + .65 * q * q
-        this._active = this._motion.from + (this._motion.to - this._motion.from) * ease
-        // One bounded spring arrival; GPU rendering stops after 440ms.
-        this._press = Math.sin(t * Math.PI) * .85
-        if (t === 1) { this._active = this._motion.to; this._press = 0; this._motion = null }
+        const motion = this._motion
+        const t = clamp((now - motion.start) / 460, 0, 1)
+        const q = t - 1, ease = 1 + 1.6 * q * q * q + .6 * q * q
+        this._active = motion.from + (motion.to - motion.from) * ease
+        this._lensX = motion.x + (motion.targetX - motion.x) * ease
+        this._lensDY = motion.y * (1 - ease)
+        const rise = Math.min(1, t / .18)
+        const fall = clamp((1 - t) / .32, 0, 1)
+        this._lift = (motion.lift + (1 - motion.lift) * rise) * (fall * fall * (3 - 2 * fall))
+        this._stretch = Math.sin(t * Math.PI)
+        animate = t < 1
+        if (t === 1) { this._active = motion.to; this._lensX = motion.targetX; this._lensDY = 0; this._lift = 0; this._motion = null }
+      } else if (this._navGesture) {
+        const t = clamp((now - this._navGesture.start) / 150, 0, 1)
+        this._lift = this._navGesture.lift + (1 - this._navGesture.lift) * (1 - Math.pow(1 - t, 3))
+        this._stretch = Math.min(1, Math.abs(this._navGesture.dx || 0) / 28)
+        animate = t < 1
       }
       try {
         if (this._renderer.render({scrollY: this._scrollY, active: this._active, press: this._press,
-          navY: this._navY, refraction: 1, blur: 1, tint: .14, plain: this.data.plain}) === false) {
+          navY: this._navY, lensX: this._lensX, lensDY: this._lensDY, lift: this._lift, stretch: this._stretch, refraction: 1, blur: 1, tint: .14, plain: this.data.plain}) === false) {
           throw new Error('图形上下文不可用，请点重新尝试')
         }
       } catch (error) { this.fail(error.message); return }
-      if (this._motion) this.requestFrame()
+      if (animate) this.requestFrame()
     }
     this._frameIsTimeout = !this._canvas || typeof this._canvas.requestAnimationFrame !== 'function'
     this._frame = this._frameIsTimeout ? setTimeout(callback, 16) : this._canvas.requestAnimationFrame(callback)
@@ -135,15 +187,59 @@ Page({
   },
   onSceneEnd() { this._drag = null },
   ignoreMove() {},
-  selectTab(event) {
-    const selected = Number(event.currentTarget.dataset.index)
-    if (!this.data.ready || !Number.isInteger(selected) || selected < 0 || selected > 3) return
-    this._motion = {from: this._active, to: selected, start: Date.now()}
-    this.setData({selected})
+  settleTab(selected) {
+    const targetX = 16 + (this._width - 32) / 4 * (selected + .5)
+    this._motion = {from: this._active, to: selected, x: this._lensX, y: this._lensDY || 0,
+      targetX, lift: this._lift || 0, start: Date.now()}
+    this.setData({selected}, () => {
+      try { this.updateNavContent() } catch (error) { this.fail(error.message) }
+    })
     this.requestFrame()
   },
-  onNavPress() { if (!this._motion) { this._press = .25; this.requestFrame() } },
-  onNavRelease() { if (!this._motion) { this._press = 0; this.requestFrame() } },
+  selectTab(event) {
+    // touchend handles normal taps; this remains available to accessibility activation.
+    if (Date.now() - (this._lastNavTouch || 0) < 450) return
+    const selected = Number(event.currentTarget.dataset.index)
+    if (!this.data.ready || !Number.isInteger(selected) || selected < 0 || selected > 3) return
+    this.settleTab(selected)
+  },
+  onNavStart(event) {
+    if (!this.data.ready) return
+    const touch = event.touches && event.touches[0]
+    if (!touch) return
+    const index = clamp(Math.floor((touch.clientX - 16) / ((this._width - 32) / 4)), 0, 3)
+    this._motion = null
+    this._navGesture = {start: Date.now(), lift: this._lift || 0, x: touch.clientX, y: touch.clientY,
+      previousX: touch.clientX, index, original: this.data.selected, moved: false,
+      offset: index === this.data.selected ? this._lensX - touch.clientX : 0}
+    this.requestFrame()
+  },
+  onNavMove(event) {
+    const touch = event.touches && event.touches[0], g = this._navGesture
+    if (!g || !touch) return
+    if (Math.hypot(touch.clientX - g.x, touch.clientY - g.y) > 3) g.moved = true
+    if (g.moved) {
+      g.dx = touch.clientX - g.previousX
+      g.previousX = touch.clientX
+      this._lensX = clamp(touch.clientX + g.offset, 16, this._width - 16)
+      this._lensDY = clamp((touch.clientY - g.y) * .40, -24, 24)
+    }
+    this.requestFrame()
+  },
+  onNavEnd() {
+    const g = this._navGesture
+    if (!g) return
+    const selected = g.moved ? clamp(Math.round((this._lensX - 16) / ((this._width - 32) / 4) - .5), 0, 3) : g.index
+    this._navGesture = null
+    this._lastNavTouch = Date.now()
+    this.settleTab(selected)
+  },
+  onNavCancel() {
+    const g = this._navGesture
+    this._navGesture = null
+    this._lastNavTouch = Date.now()
+    if (g) this.settleTab(g.original)
+  },
   changeMode(event) {
     const mode = event.currentTarget.dataset.mode
     if (!this.data.ready || !['photo', 'grid', 'ice'].includes(mode) || mode === this.data.mode) return
@@ -159,16 +255,21 @@ Page({
     this.stopFrame()
     this._motion = null
     this._drag = null
+    this._navGesture = null
+    this.clearNavImages()
     clearTimeout(this._imageTimeout)
     if (this._renderer) { this._renderer.dispose(); this._renderer = null }
     this.setData({ready: false, error: String(message || '未知渲染错误').slice(0, 180)})
   },
   retry() { this.startRenderer() },
-  onHide() { this._hidden = true; this._motion = null; this._press = 0; this._active = this.data.selected; this._drag = null; this.stopFrame() },
+  onHide() { this._navGesture = null; this._lift = 0; this._lensDY = 0; this._lensX = 16 + (this._width - 32) / 4 * (this.data.selected + .5); this._hidden = true; this._motion = null; this._press = 0; this._active = this.data.selected; this._drag = null; this.stopFrame() },
   onShow() { this._hidden = false; if (this.data.ready) this.requestFrame() },
   onResize() { this.updateLayout(() => this.startRenderer()) },
   onUnload() {
     this._destroyed = true
+    this._navGesture = null
+    this.clearNavImages()
+    this._navCanvas = null
     this._generation++
     this.stopFrame()
     clearTimeout(this._imageTimeout)

@@ -9,19 +9,19 @@
       </view>
       <button class="compare {{plain ? 'is-plain' : ''}}" bindtap="togglePlain" disabled="{{!ready}}" hover-class="control-pressed">{{plain ? '原图' : '玻璃'}}</button>
     </view>
-    <view class="hint"><text>上下拖动背景 · 点击底部四个按钮</text><text class="independent">独立小样</text></view>
+    <view class="hint"><text>拖动背景 · 按住底部滑块左右拖动</text><text class="independent">独立小样</text></view>
   </view>
   <view class="stage" style="top:{{stageTop}}px;height:{{stageHeight}}px;">
     <canvas id="glassCanvas" type="webgl" class="glass-canvas" disable-scroll="true" bindtouchstart="onSceneStart" catchtouchmove="onSceneMove" bindtouchend="onSceneEnd" bindtouchcancel="onSceneEnd" binderror="onCanvasError"></canvas>
-    <view wx:if="{{ready}}" class="nav-content {{mode === 'photo' ? 'on-photo' : ''}}" style="top:{{navY}}px;" catchtouchmove="ignoreMove">
-      <button wx:for="{{tabs}}" wx:key="id" class="nav-item {{selected === index ? 'selected' : ''}}" data-index="{{index}}" bindtap="selectTab" bindtouchstart="onNavPress" bindtouchend="onNavRelease" bindtouchcancel="onNavRelease" hover-class="nav-pressed" hover-stay-time="90" aria-label="{{item.label}}，实验导航">
-        <image src="/assets/{{item.icon}}-{{selected === index ? 'active' : 'idle'}}.png" mode="aspectFit" class="nav-icon" />
-        <text class="nav-label">{{item.label}}</text>
+    <view wx:if="{{ready}}" class="nav-content {{mode === 'photo' ? 'on-photo' : ''}}" style="top:{{navY}}px;" catchtouchstart="onNavStart" catchtouchmove="onNavMove" catchtouchend="onNavEnd" catchtouchcancel="onNavCancel">
+      <button wx:for="{{tabs}}" wx:key="id" class="nav-item {{selected === index ? 'selected' : ''}}" data-index="{{index}}" bindtap="selectTab" hover-class="none" aria-label="{{item.label}}，实验导航">
+        <text class="accessibility-label">{{item.label}}</text>
       </button>
     </view>
     <view wx:if="{{!ready && !error}}" class="status-card"><text>准备玻璃纹理…</text><text class="status-detail">首次加载后，静止时停止渲染</text></view>
     <view wx:if="{{error}}" class="status-card error-card"><text>实验未能启动</text><text class="status-detail">{{error}}</text><button class="retry" bindtap="retry">重新尝试</button></view>
     <view class="stage-caption" style="bottom:{{captionBottom}}px;">{{plain ? '原始背景 · 效果已关闭' : '背景取样 / 模糊 / 双层折射'}}</view>
   </view>
+  <canvas id="navCanvas" type="2d" class="texture-canvas"></canvas>
   <canvas id="sceneCanvas" type="2d" class="texture-canvas"></canvas>
 </view>

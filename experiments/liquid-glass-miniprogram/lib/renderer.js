@@ -20,6 +20,10 @@ const FRAGMENT_SHADER = `
 precision highp float;
 varying vec2 v_uv;
 uniform sampler2D u_input;
+uniform sampler2D u_navContent;
+uniform vec4 u_navRect;
+uniform float u_active;
+uniform float u_lift;
 uniform vec2 u_resolution;
 uniform vec2 u_texel;
 uniform float u_dpr;
@@ -80,6 +84,20 @@ void main() {
   }
 
   vec2 pixel = vec2(v_uv.x * u_resolution.x, (1.0 - v_uv.y) * u_resolution.y);
+  // Composite the small transparent icon/text texture into the dock BEFORE refraction.
+  if (u_mode > 3.5) {
+    vec4 original = texture2D(u_input, v_uv);
+    vec2 uv = (pixel - u_navRect.xy) / u_navRect.zw;
+    if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) { gl_FragColor = original; return; }
+    float item = u_navRect.z * 0.25;
+    vec2 pillCenter = u_navRect.xy + vec2(item * (u_active + 0.5), u_navRect.w * 0.5);
+    float sd = roundedBoxSdf(pixel - pillCenter, vec2(item * 0.5 - 5.0 * u_dpr, u_navRect.w * 0.5 - 5.0 * u_dpr), 27.0 * u_dpr);
+    float pill = (1.0 - smoothstep(0.0, 1.2, sd)) * (1.0 - u_lift) * (1.0 - u_plain);
+    vec3 base = mix(original.rgb, vec3(0.80, 0.82, 0.84), pill * 0.55);
+    vec4 ink = texture2D(u_navContent, uv);
+    gl_FragColor = vec4(mix(base, ink.rgb, ink.a), 1.0);
+    return;
+  }
   vec2 center = u_rect.xy + u_rect.zw * 0.5;
   vec2 halfSize = u_rect.zw * 0.5;
   float radius = min(u_radius, min(halfSize.x, halfSize.y));
@@ -87,7 +105,8 @@ void main() {
   vec4 original = texture2D(u_input, v_uv);
   float mask = 1.0 - smoothstep(0.0, 1.35, distance);
   if (mask <= 0.0) {
-    gl_FragColor = vec4(original.rgb, 1.0);
+    float shadow = u_mode > 2.5 ? exp(-max(distance, 0.0) / (4.0 * u_dpr)) * 0.10 * u_lift * (1.0 - u_plain) : 0.0;
+    gl_FragColor = vec4(original.rgb * (1.0 - shadow), 1.0);
     return;
   }
   if (u_plain > 0.5) {
@@ -104,15 +123,21 @@ void main() {
   vec2 refractedUv = clamp(v_uv + vec2(normal.x, -normal.y) * u_texel * refractPx, vec2(0.001), vec2(0.999));
   vec4 sampled = blur9(refractedUv, (0.75 + max(u_blur, 0.0) * (0.75 + edge * 1.50)) * u_dpr);
 
-  // Dark smoke comes from a small tint mixed with real sampled content, not an overlay.
-  float shade = (0.060 + 0.055 * (1.0 - edge)) * (1.0 - u_plain);
-  vec3 smoke = vec3(0.055, 0.105, 0.135);
-  vec3 crystal = mix(sampled.rgb, smoke, shade + max(u_tint, 0.0) * 0.16);
-  // A translucent neutral lift supports dark icons on busy photographs.
-  crystal = mix(crystal, vec3(0.91, 0.96, 1.0), u_mode > 2.5 ? 0.40 : 0.20);
-  float topLight = 1.0 - smoothstep(center.y - halfSize.y, center.y + halfSize.y, pixel.y);
-  crystal += vec3(0.035, 0.050, 0.055) * topLight * (1.0 - edge) * (1.0 - u_plain);
-  crystal += vec3(0.13, 0.16, 0.17) * nearEdge * 0.38 * (1.0 - u_plain);
+  vec3 crystal;
+  if (u_mode < 2.5) {
+    // Matte milk-glass foundation: high diffusion, restrained refraction.
+    crystal = mix(sampled.rgb, vec3(0.975, 0.983, 0.99), 0.76 + 0.06 * u_lift);
+    crystal += vec3(0.06) * nearEdge;
+  } else {
+    // Clear lifted lens. Text stays sharp in the center and refracts at the rim.
+    vec3 clearSample = texture2D(u_input, refractedUv).rgb;
+    vec2 dispersion = vec2(normal.x, -normal.y) * u_texel * 0.85 * u_dpr * edge * u_lift;
+    clearSample.r = texture2D(u_input, clamp(refractedUv + dispersion, vec2(.001), vec2(.999))).r;
+    clearSample.b = texture2D(u_input, clamp(refractedUv - dispersion, vec2(.001), vec2(.999))).b;
+    crystal = mix(clearSample, vec3(0.98, 0.99, 1.0), 0.035);
+    float light = 0.5 + 0.5 * dot(normal, vec2(-0.45, -0.89));
+    crystal += vec3(0.18, 0.20, 0.22) * nearEdge * light * u_lift;
+  }
   vec3 result = mix(original.rgb, crystal, mask);
   gl_FragColor = vec4(result, 1.0);
 }`
@@ -148,6 +173,8 @@ function createRenderer(canvas, options) {
   let dockTarget = null
   let locations = null
   let lastBackdrop = null
+  let navContent = null
+  let lastNavContent = null
 
   const onContextLost = event => {
     if (event && typeof event.preventDefault === 'function') event.preventDefault()
@@ -157,6 +184,7 @@ function createRenderer(canvas, options) {
     contextLost = false
     initialize()
     if (lastBackdrop) setBackdrop(lastBackdrop)
+    if (lastNavContent) setNavContent(lastNavContent)
   }
 
   function backingWidth() { return Math.max(1, Math.round(width * dpr)) }
@@ -221,6 +249,8 @@ function createRenderer(canvas, options) {
     dockTarget = null
     if (backdrop) gl.deleteTexture(backdrop.texture)
     backdrop = null
+    if (navContent) gl.deleteTexture(navContent)
+    navContent = null
     if (quad) gl.deleteBuffer(quad)
     quad = null
     if (program) gl.deleteProgram(program)
@@ -247,6 +277,10 @@ function createRenderer(canvas, options) {
     locations = {
       position: gl.getAttribLocation(program, 'a_position'),
       input: gl.getUniformLocation(program, 'u_input'),
+      navContent: gl.getUniformLocation(program, 'u_navContent'),
+      navRect: gl.getUniformLocation(program, 'u_navRect'),
+      active: gl.getUniformLocation(program, 'u_active'),
+      lift: gl.getUniformLocation(program, 'u_lift'),
       resolution: gl.getUniformLocation(program, 'u_resolution'),
       texel: gl.getUniformLocation(program, 'u_texel'),
       dpr: gl.getUniformLocation(program, 'u_dpr'),
@@ -314,6 +348,14 @@ function createRenderer(canvas, options) {
     gl.activeTexture(gl.TEXTURE0)
     gl.bindTexture(gl.TEXTURE_2D, input)
     gl.uniform1i(locations.input, 0)
+    gl.activeTexture(gl.TEXTURE1)
+    gl.bindTexture(gl.TEXTURE_2D, navContent || input)
+    gl.uniform1i(locations.navContent, 1)
+    const nr = state.navRect || [0, 0, 1, 1]
+    gl.uniform4f(locations.navRect, nr[0], nr[1], nr[2], nr[3])
+    gl.uniform1f(locations.active, state.active || 0)
+    gl.uniform1f(locations.lift, state.lift || 0)
+    gl.activeTexture(gl.TEXTURE0)
     gl.uniform2f(locations.resolution, backingWidth(), backingHeight())
     gl.uniform2f(locations.texel, 1 / backingWidth(), 1 / backingHeight())
     gl.uniform1f(locations.dpr, dpr)
@@ -344,12 +386,28 @@ function createRenderer(canvas, options) {
     return true
   }
 
+  function setNavContent(source) {
+    if (disposed || contextLost || !gl || !program) throw new Error('Navigation texture unavailable')
+    if (!source || !(source.data instanceof Uint8Array) || source.data.length !== source.width * source.height * 4) throw new Error('Invalid navigation pixels')
+    if (!navContent) navContent = gl.createTexture()
+    gl.activeTexture(gl.TEXTURE1)
+    gl.bindTexture(gl.TEXTURE_2D, navContent)
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR)
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR)
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE)
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE)
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, source.width, source.height, 0, gl.RGBA, gl.UNSIGNED_BYTE, source.data)
+    gl.activeTexture(gl.TEXTURE0)
+    lastNavContent = source
+    return true
+  }
+
   function resize(nextWidth, nextHeight, nextDpr) {
     width = Math.max(1, finite(nextWidth, width))
     height = Math.max(1, finite(nextHeight, height))
     dpr = clamp(nextDpr === undefined ? dpr : nextDpr, 1, 3)
     if (disposed || contextLost) return false
-    return initialize() && (!lastBackdrop || ensureTexture(lastBackdrop))
+    return initialize() && (!lastBackdrop || ensureTexture(lastBackdrop)) && (!lastNavContent || setNavContent(lastNavContent))
   }
 
   function render(state) {
@@ -380,19 +438,30 @@ function createRenderer(canvas, options) {
       backgroundOffsetY: originTopY / backdrop.height
     })
 
-    const navRect = [16 * dpr, navY * dpr, Math.max(1, width - 32) * dpr, 76 * dpr]
-    // Copy first, then shade only the dock bounds: base FBO -> dock FBO.
+    const lift = clamp(state.lift || 0, 0, 1)
+    const grow = lift * 3 * dpr
+    const navRect = [16 * dpr - grow, navY * dpr - grow * .5, Math.max(1, width - 32) * dpr + grow * 2, 64 * dpr + grow]
     draw(baseTarget.texture, dockTarget, 1, [0, 0, 1, 1], 0, { refraction: 0, blur: 0, tint: 0, plain: true })
-    drawScissored(baseTarget.texture, dockTarget, 2, navRect, 38 * dpr, { refraction, blur, tint, plain })
-    // Composite the dock, then the nested selected lens. Both passes write alpha 1.
-    draw(dockTarget.texture, null, 1, [0, 0, 1, 1], 0, { refraction: 0, blur: 0, tint: 0, plain: true })
-    const itemWidth = navRect[2] / 4
-    const moving = clamp(Math.abs(active - Math.round(active)) * 4, 0, 1)
-    const lensWidth = (itemWidth - 10 * dpr) * (1 + moving * 0.10 + press * 0.035)
-    const lensHeight = (navRect[3] - 10 * dpr) * (1 - moving * 0.035 - press * 0.045)
-    const lensX = navRect[0] + itemWidth * active + (itemWidth - lensWidth) * 0.5
-    const lensY = navRect[1] + (navRect[3] - lensHeight) * 0.5 + press * dpr
-    drawScissored(dockTarget.texture, null, 3, [lensX, lensY, lensWidth, lensHeight], 33 * dpr, { refraction: refraction * 1.08, blur: blur * 0.75, tint: tint * 0.72, plain })
+    drawScissored(baseTarget.texture, dockTarget, 2, navRect, 32 * dpr, { refraction: .20, blur: 3, tint, plain, lift })
+    // Reuse the first target: complete dock + crisp text becomes the lens input.
+    draw(dockTarget.texture, baseTarget, navContent ? 4 : 1, [0, 0, 1, 1], 0, { refraction: 0, blur: 0, tint: 0, plain, lift, active, navRect })
+    draw(baseTarget.texture, null, 1, [0, 0, 1, 1], 0, { refraction: 0, blur: 0, tint: 0, plain: true })
+    if (lift > .001 && !plain) {
+      const itemWidth = navRect[2] / 4
+      const moving = clamp(state.stretch || 0, 0, 1)
+      const lensWidth = (itemWidth - 10 * dpr + 16 * dpr * lift) * (1 + moving * .06)
+      const lensHeight = (54 + 23 * lift) * dpr * (1 - moving * .035)
+      const centerX = clamp(finite(state.lensX, 16 + (width - 32) / 4 * (active + .5)), lensWidth / dpr / 2 + 2, width - lensWidth / dpr / 2 - 2) * dpr
+      const centerY = (navY + 32 + finite(state.lensDY, 0)) * dpr
+      const rect = [centerX - lensWidth * .5, centerY - lensHeight * .5, lensWidth, lensHeight]
+      // Leave space for the shadow outside the protruding ellipse.
+      gl.enable(gl.SCISSOR_TEST)
+      const x = Math.max(0, Math.floor(rect[0] - 12 * dpr))
+      const y = Math.max(0, Math.floor(backingHeight() - rect[1] - rect[3] - 12 * dpr))
+      gl.scissor(x, y, Math.min(backingWidth() - x, Math.ceil(rect[2] + 24 * dpr)), Math.min(backingHeight() - y, Math.ceil(rect[3] + 24 * dpr)))
+      draw(baseTarget.texture, null, 3, rect, lensHeight * .5, {refraction: 1.7 * lift, blur: 0, tint: 0, plain, lift})
+      gl.disable(gl.SCISSOR_TEST)
+    }
     return true
   }
 
@@ -407,6 +476,7 @@ function createRenderer(canvas, options) {
       destroyGpu()
     }
     lastBackdrop = null
+    lastNavContent = null
     gl = null
   }
 
@@ -423,7 +493,7 @@ function createRenderer(canvas, options) {
     gl = null
     throw new Error('WebGL liquid glass renderer could not initialize')
   }
-  return { setBackdrop, render, resize, dispose }
+  return { setBackdrop, setNavContent, render, resize, dispose }
 }
 
 module.exports = { createRenderer, VERTEX_SHADER, FRAGMENT_SHADER }

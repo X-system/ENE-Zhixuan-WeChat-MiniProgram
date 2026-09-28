@@ -35,7 +35,7 @@ function run() {
   subject.onLoad()
   assert.equal(subject._width, 375)
   assert.equal(subject._dpr, 1.5, 'page must cap DPR to protect the WebGL memory budget')
-  assert.equal(subject._navY, subject.data.stageHeight - 34 - 88)
+  assert.equal(subject._navY, subject.data.stageHeight - 34 - 76)
   assert.equal(subject._scrollY, 0)
 
   let requested = 0
@@ -80,7 +80,7 @@ function run() {
     requestAnimationFrame(fn) { callback = fn; return 77 },
     cancelAnimationFrame(id) { cancelled = id }
   }
-  animation._motion = { from: 0, to: 2, start: Date.now() - 500 }
+  animation._motion = { from: 0, to: 2, x: 60, targetX: 230, y: 12, lift: .5, start: Date.now() - 500 }
   animation.requestFrame()
   assert.equal(animation._frame, 77)
   callback()
@@ -135,6 +135,32 @@ function run() {
   assert.equal(unloaded._canvas, null)
   assert.equal(unloaded._scene, null)
   assert.equal(unloaded._image, null)
+
+  // A held lens follows touch continuously; release commits once, cancel restores.
+  const drag = page()
+  drag.onLoad()
+  drag.data.ready = true
+  drag.requestFrame = () => {}
+  drag.onNavStart({touches: [{clientX: drag._lensX, clientY: 700}]})
+  drag.onNavMove({touches: [{clientX: 270, clientY: 680}]})
+  assert.equal(drag._lensX, 270)
+  assert.equal(drag._lensDY, -8)
+  assert.equal(drag.data.selected, 0, 'dragging must not repeatedly commit tabs')
+  drag.onNavEnd()
+  assert.equal(drag.data.selected, 2)
+  assert.equal(drag._navGesture, null)
+  const releaseMotion = drag._motion
+  drag.selectTab({currentTarget: {dataset: {index: 0}}})
+  assert.equal(drag._motion, releaseMotion, 'synthetic tap following touchend must not double switch')
+  drag.onNavStart({touches: [{clientX: 230, clientY: 700}]})
+  drag.onNavMove({touches: [{clientX: 35, clientY: 800}]})
+  assert.equal(drag._lensDY, 24, 'vertical displacement must remain bounded')
+  drag.onNavCancel()
+  assert.equal(drag.data.selected, 2)
+  drag.onNavStart({touches: [{clientX: 230, clientY: 700}]})
+  drag.onHide()
+  assert.equal(drag._navGesture, null)
+  assert.equal(drag._lift, 0)
 
   console.log('PASS page layout/gesture/motion/error/unload lifecycle checks')
 }
