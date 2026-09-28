@@ -29,7 +29,7 @@ except ImportError as exc:  # pragma: no cover - operator guidance
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 RENDERER = ROOT / "experiments/liquid-glass-miniprogram/lib/renderer.js"
-PHOTO = ROOT / "assets/images/ene-ea168-factory-hero-v2.jpg"
+PHOTO = ROOT / "experiments/liquid-glass-miniprogram/assets/factory.jpg"
 ARTIFACTS = HERE / "artifacts"
 WIDTH = 240
 HEIGHT = 416
@@ -202,15 +202,15 @@ class MesaRenderer:
         active = min(3.0, max(0.0, active))
         press = min(1.0, max(0.0, press))
         moving = min(1.0, abs(active - round(active)) * 4)
-        lens_width = (item_width - 10) * (1 + moving * 0.035 + press * 0.012)
-        lens_height = (nav[3] - 10) * (1 - moving * 0.018 - press * 0.020)
+        lens_width = (item_width - 10) * (1 + moving * 0.10 + press * 0.035)
+        lens_height = (nav[3] - 10) * (1 - moving * 0.035 - press * 0.045)
         lens_x = nav[0] + item_width * active + (item_width - lens_width) * 0.5
         lens_y = nav[1] + (nav[3] - lens_height) * 0.5 + press
         lens = (lens_x, lens_y, lens_width, lens_height)
         lens_state = dict(state)
         lens_state.update(refraction=refraction * 1.08, blur=blur * 0.75, tint=tint * 0.72)
         self.draw(dock_tex, out_fbo, 1.0, (0, 0, 1, 1), 0, state)
-        self.draw_scissored(dock_tex, out_fbo, 2.0, lens, 33.0, lens_state)
+        self.draw_scissored(dock_tex, out_fbo, 3.0, lens, 33.0, lens_state)
         raw = np.frombuffer(out_fbo.read(components=4, alignment=1), dtype=np.uint8)
         source.release()
         return np.flipud(raw.reshape(self.height, self.width, 4)).copy()

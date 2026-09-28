@@ -108,6 +108,8 @@ void main() {
   float shade = (0.060 + 0.055 * (1.0 - edge)) * (1.0 - u_plain);
   vec3 smoke = vec3(0.055, 0.105, 0.135);
   vec3 crystal = mix(sampled.rgb, smoke, shade + max(u_tint, 0.0) * 0.16);
+  // A translucent neutral lift supports dark icons on busy photographs.
+  crystal = mix(crystal, vec3(0.91, 0.96, 1.0), u_mode > 2.5 ? 0.40 : 0.20);
   float topLight = 1.0 - smoothstep(center.y - halfSize.y, center.y + halfSize.y, pixel.y);
   crystal += vec3(0.035, 0.050, 0.055) * topLight * (1.0 - edge) * (1.0 - u_plain);
   crystal += vec3(0.13, 0.16, 0.17) * nearEdge * 0.38 * (1.0 - u_plain);
@@ -386,11 +388,11 @@ function createRenderer(canvas, options) {
     draw(dockTarget.texture, null, 1, [0, 0, 1, 1], 0, { refraction: 0, blur: 0, tint: 0, plain: true })
     const itemWidth = navRect[2] / 4
     const moving = clamp(Math.abs(active - Math.round(active)) * 4, 0, 1)
-    const lensWidth = (itemWidth - 10 * dpr) * (1 + moving * 0.035 + press * 0.012)
-    const lensHeight = (navRect[3] - 10 * dpr) * (1 - moving * 0.018 - press * 0.020)
+    const lensWidth = (itemWidth - 10 * dpr) * (1 + moving * 0.10 + press * 0.035)
+    const lensHeight = (navRect[3] - 10 * dpr) * (1 - moving * 0.035 - press * 0.045)
     const lensX = navRect[0] + itemWidth * active + (itemWidth - lensWidth) * 0.5
     const lensY = navRect[1] + (navRect[3] - lensHeight) * 0.5 + press * dpr
-    drawScissored(dockTarget.texture, null, 2, [lensX, lensY, lensWidth, lensHeight], 33 * dpr, { refraction: refraction * 1.08, blur: blur * 0.75, tint: tint * 0.72, plain })
+    drawScissored(dockTarget.texture, null, 3, [lensX, lensY, lensWidth, lensHeight], 33 * dpr, { refraction: refraction * 1.08, blur: blur * 0.75, tint: tint * 0.72, plain })
     return true
   }
 

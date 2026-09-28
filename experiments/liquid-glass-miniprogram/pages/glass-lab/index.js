@@ -97,11 +97,12 @@ Page({
       if (this._destroyed || this._hidden || !this._renderer) return
       const now = Date.now()
       if (this._motion) {
-        const t = clamp((now - this._motion.start) / 260, 0, 1)
-        const ease = 1 - Math.pow(1 - t, 3)
+        const t = clamp((now - this._motion.start) / 440, 0, 1)
+        const q = t - 1
+        const ease = 1 + 1.65 * q * q * q + .65 * q * q
         this._active = this._motion.from + (this._motion.to - this._motion.from) * ease
-        // One small swell; no repeated oscillation, overshoot, or rainbow dispersion.
-        this._press = Math.sin(t * Math.PI) * .55
+        // One bounded spring arrival; GPU rendering stops after 440ms.
+        this._press = Math.sin(t * Math.PI) * .85
         if (t === 1) { this._active = this._motion.to; this._press = 0; this._motion = null }
       }
       try {

@@ -1,8 +1,8 @@
-name: ENE 独立玻璃小样
+name: ENE NAV-test01 导航设计
 
 on:
   push:
-    branches: ["lab/liquid-glass-nav"]
+    branches: ["NAV-test01"]
     paths:
       - "experiments/liquid-glass-miniprogram/**"
       - "experiments/liquid-glass-tests/**"
@@ -20,7 +20,7 @@ concurrency:
 
 jobs:
   standalone-preview:
-    if: github.ref == 'refs/heads/lab/liquid-glass-nav'
+    if: github.ref == 'refs/heads/NAV-test01'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -57,7 +57,7 @@ jobs:
         id: lab-qr
         uses: actions/upload-artifact@v4
         with:
-          name: ENE玻璃实验二维码-${{ github.run_number }}
+          name: ENE-NAV-test01-二维码-${{ github.run_number }}
           path: ${{ runner.temp }}/ene-glass-lab-output/
           retention-days: 7
           if-no-files-found: error
@@ -70,7 +70,7 @@ jobs:
           test -n "$CURRENT_ARTIFACT_ID"
           gh api --paginate "repos/${{ github.repository }}/actions/artifacts?per_page=100" \
             | jq -r --argjson current "$CURRENT_ARTIFACT_ID" \
-              '.artifacts[] | select(.name | startswith("ENE玻璃实验二维码-")) | select(.workflow_run.head_branch == "lab/liquid-glass-nav") | select(.id != $current) | .id' \
+              '.artifacts[] | select(.name | startswith("ENE-NAV-test01-二维码-")) | select(.workflow_run.head_branch == "NAV-test01") | select(.id != $current) | .id' \
             | while read -r artifact_id; do
                 test -n "$artifact_id" || continue
                 gh api --method DELETE "repos/${{ github.repository }}/actions/artifacts/$artifact_id"

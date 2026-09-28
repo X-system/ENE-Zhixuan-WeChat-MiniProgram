@@ -80,7 +80,7 @@ function run() {
     requestAnimationFrame(fn) { callback = fn; return 77 },
     cancelAnimationFrame(id) { cancelled = id }
   }
-  animation._motion = { from: 0, to: 2, start: Date.now() - 300 }
+  animation._motion = { from: 0, to: 2, start: Date.now() - 500 }
   animation.requestFrame()
   assert.equal(animation._frame, 77)
   callback()

@@ -1,6 +1,6 @@
 <view class="lab-root">
   <view class="lab-header" style="top:{{headerTop}}px;height:{{headerHeight}}px;right:{{headerRight}}px;">
-    <text class="brand">ENE</text><text class="header-title">液态玻璃</text><text class="lab-badge">LAB 01</text>
+    <text class="brand">ENE</text><text class="header-title">液态玻璃</text><text class="lab-badge">NAV TEST 01</text>
   </view>
   <view class="controls" style="top:{{controlTop}}px;">
     <view class="control-row">
@@ -14,8 +14,8 @@
   <view class="stage" style="top:{{stageTop}}px;height:{{stageHeight}}px;">
     <canvas id="glassCanvas" type="webgl" class="glass-canvas" disable-scroll="true" bindtouchstart="onSceneStart" catchtouchmove="onSceneMove" bindtouchend="onSceneEnd" bindtouchcancel="onSceneEnd" binderror="onCanvasError"></canvas>
     <view wx:if="{{ready}}" class="nav-content {{mode === 'photo' ? 'on-photo' : ''}}" style="top:{{navY}}px;" catchtouchmove="ignoreMove">
-      <button wx:for="{{tabs}}" wx:key="id" class="nav-item {{selected === index ? 'selected' : ''}}" data-index="{{index}}" bindtap="selectTab" bindtouchstart="onNavPress" bindtouchend="onNavRelease" bindtouchcancel="onNavRelease" hover-class="none" aria-label="{{item.label}}，实验导航">
-        <image src="/assets/{{item.icon}}.png" mode="aspectFit" class="nav-icon" />
+      <button wx:for="{{tabs}}" wx:key="id" class="nav-item {{selected === index ? 'selected' : ''}}" data-index="{{index}}" bindtap="selectTab" bindtouchstart="onNavPress" bindtouchend="onNavRelease" bindtouchcancel="onNavRelease" hover-class="nav-pressed" hover-stay-time="90" aria-label="{{item.label}}，实验导航">
+        <image src="/assets/{{item.icon}}-{{selected === index ? 'active' : 'idle'}}.png" mode="aspectFit" class="nav-icon" />
         <text class="nav-label">{{item.label}}</text>
       </button>
     </view>
