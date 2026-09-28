@@ -1,3 +1,4 @@
+const {lensGeometry} = require('./lens-spring')
 /*
  * Liquid-glass navigation renderer for the isolated lab sample.
  *
@@ -447,13 +448,9 @@ function createRenderer(canvas, options) {
     draw(dockTarget.texture, baseTarget, navContent ? 4 : 1, [0, 0, 1, 1], 0, { refraction: 0, blur: 0, tint: 0, plain, lift, active, navRect })
     draw(baseTarget.texture, null, 1, [0, 0, 1, 1], 0, { refraction: 0, blur: 0, tint: 0, plain: true })
     if (lift > .001 && !plain) {
-      const itemWidth = navRect[2] / 4
-      const moving = clamp(state.stretch || 0, 0, 1)
-      const lensWidth = (itemWidth - 10 * dpr + 16 * dpr * lift) * (1 + moving * .06)
-      const lensHeight = (54 + 23 * lift) * dpr * (1 - moving * .035)
-      const centerX = clamp(finite(state.lensX, 16 + (width - 32) / 4 * (active + .5)), lensWidth / dpr / 2 + 2, width - lensWidth / dpr / 2 - 2) * dpr
-      const centerY = (navY + 32 + finite(state.lensDY, 0)) * dpr
-      const rect = [centerX - lensWidth * .5, centerY - lensHeight * .5, lensWidth, lensHeight]
+      const shape = lensGeometry(width, navY, active, lift, finite(state.lensX, NaN), finite(state.tailLag, 0))
+      const lensHeight = shape.height * dpr
+      const rect = [shape.x * dpr, shape.y * dpr, shape.width * dpr, lensHeight]
       // Leave space for the shadow outside the protruding ellipse.
       gl.enable(gl.SCISSOR_TEST)
       const x = Math.max(0, Math.floor(rect[0] - 12 * dpr))

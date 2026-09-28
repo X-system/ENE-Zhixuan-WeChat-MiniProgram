@@ -211,13 +211,13 @@ class MesaRenderer:
         self.draw(dock_tex, base_fbo, 4.0 if ink is not None else 1.0, (0, 0, 1, 1), 0, dict(state, nav_rect=nav, active=active))
         self.draw(base_tex, out_fbo, 1.0, (0, 0, 1, 1), 0, state)
         if lift > .001 and not plain:
-            item_width = nav[2] / 4
-            moving = min(1.0, max(press, abs(active - round(active)) * 4))
-            lens_width = (item_width - 10 + 16 * lift) * (1 + moving * .06)
-            lens_height = (54 + 23 * lift) * (1 - moving * .035)
-            center_x = 16 + (self.width - 32) / 4 * (active + .5) if lens_x is None else lens_x
-            center_x = max(lens_width / 2 + 2, min(self.width - lens_width / 2 - 2, center_x))
-            lens = (center_x - lens_width / 2, nav_y + 32 + lens_dy - lens_height / 2, lens_width, lens_height)
+            head = 16 + (self.width - 32) / 4 * (active + .5) if lens_x is None else lens_x
+            lag = press * 65
+            geometry_script = "const f=require(process.argv[1]).lensGeometry;process.stdout.write(JSON.stringify(f(...JSON.parse(process.argv[2]))))"
+            shape = json.loads(subprocess.check_output(['node', '-e', geometry_script,
+                str(RENDERER.parent / 'lens-spring.js'), json.dumps([self.width,nav_y,active,lift,head,lag])], text=True))
+            lens_width, lens_height = shape['width'], shape['height']
+            lens = (shape['x'], shape['y'], lens_width, lens_height)
             # Full-frame test draw retains the soft shadow beyond the shape.
             self.draw(base_tex, out_fbo, 3.0, lens, lens_height / 2, dict(state, refraction=1.7 * lift, blur=0))
         if ink is not None:
@@ -391,7 +391,9 @@ def main() -> int:
             idle = scene_renderer.render(photo_pixels, **args, lift=0)
             held = scene_renderer.render(photo_pixels, **args, lift=1)
             dragged = scene_renderer.render(photo_pixels, **args, lift=1, lens_x=185, lens_dy=-6)
-            for name, pixels in [('nav-rest',idle), ('nav-held',held), ('nav-drag',dragged)]:
+            stretched = scene_renderer.render(photo_pixels, **args, lift=1, lens_x=270, press=1)
+            surge = scene_renderer.render(photo_pixels, **args, lift=1, lens_x=270, press=-.35)
+            for name, pixels in [('nav-stretch',stretched), ('nav-surge',surge), ('nav-rest',idle), ('nav-held',held), ('nav-drag',dragged)]:
                 save(Frame(name,pixels))
             assert changed_pixels(idle,held) > 1000, 'press must visibly lift the lens'
             assert changed_pixels(held,dragged) > 1000, 'lens must follow intermediate touch position'
