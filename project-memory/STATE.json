@@ -472,7 +472,7 @@
   "nav_test01_revision_20260929_faster": {
     "branch": "NAV-test01",
     "base_commit": "bc8d03f87da3962450f4a53f6b40cbab306fc4e9",
-    "status": "local_validated_pending_ci",
+    "status": "ci_success_waiting_device_review",
     "rise_ms": 110,
     "tap_travel_ms": 170,
     "drag_settle_ms": 140,
@@ -480,6 +480,13 @@
     "fall_ms": 180,
     "rebound_ms": 260,
     "device_validation": "not_verified",
-    "material_fix": "Single final lens surface; remove gray underlay from refraction input; optical edges decay with lift squared"
+    "material_fix": "Single final lens surface; remove gray underlay from refraction input; optical edges decay with lift squared",
+    "compiled_commit": "3f2eaa1a14e4eb154cc6cce381fc5a416b3d4a49",
+    "ci_run_id": 36558536110,
+    "artifact_id": 11028931242,
+    "artifact_name": "ENE-NAV-test01-二维码-11",
+    "qr_library_file_id": "libfile_7382ecda3ef081918738b5f1b5efb4bd",
+    "qr_library_version": 9,
+    "source_package_bytes": 225968
   }
 }
