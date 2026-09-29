@@ -455,11 +455,18 @@
   "nav_test01_revision_20260929_continuous": {
     "base_commit": "ab3c96a9e557803569e46e0862df05f2cbb2bb54",
     "branch": "NAV-test01",
-    "status": "local_validated_pending_ci",
+    "status": "ci_success_waiting_device_review",
     "rise_ms": 180,
     "fall_ms": 300,
     "hold_ms": 30,
     "material": "shared silhouette, continuous gray/refraction/highlight and adaptive contrast",
-    "device_validation": "not_verified"
+    "device_validation": "not_verified",
+    "compiled_commit": "ccdc0e175760e5b2210f4f0268c19bc3679163e4",
+    "ci_run_id": 36557808549,
+    "artifact_id": 11029520151,
+    "artifact_name": "ENE-NAV-test01-二维码-10",
+    "qr_library_file_id": "libfile_7382ecda3ef081918738b5f1b5efb4bd",
+    "qr_library_version": 8,
+    "source_package_bytes": 225839
   }
 }
