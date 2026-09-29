@@ -22,3 +22,7 @@ headless WebGL context cannot be created.
 with `@napi-rs/canvas` and the bundled factory photograph. It emits `photo`,
 `grid`, and `ice` backdrops. `test_offscreen.py` then renders those fixtures at
 375×650 with `navY=528`, in addition to its synthetic pixel assertions.
+
+## Native pipeline and adaptive selection
+
+Run `NODE_PATH="$CODEX_PRIMARY_RUNTIME_NODE_MODULES" python3 test_native_pipeline.py` after the Node fixtures. This replays production renderer.js GL commands through Mesa, validates the native-resolution navigation band, and checks similar-gray, white, and colored dock backgrounds against the conditional pill palette. The page and lens tests verify the 340ms non-overshooting recovery separately. These remain desktop checks, not device acceptance.
