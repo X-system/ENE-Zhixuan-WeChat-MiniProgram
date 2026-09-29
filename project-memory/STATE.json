@@ -388,7 +388,7 @@
   "nav_test01_revision_20260929_hd": {
     "branch": "NAV-test01",
     "base_commit": "4718c26c6b54edd2d8fa258912787b53683e44e4",
-    "status": "implemented_local_checks_passed_pending_ci_and_device_review",
+    "status": "ci_success_waiting_device_review",
     "requirements": [
       "native_dpr_text_icons_edges",
       "touch_down_response",
@@ -404,6 +404,11 @@
     },
     "rendering": "native_DPR_up_to_4; optical_FBO_height_128_css_px; cached_dual_state_ink_atlas",
     "platform_validation": "Mesa_actual_GL_command_replay_passed; WeChat_device_not_tested",
-    "qr_library_file_id": "libfile_7382ecda3ef081918738b5f1b5efb4bd"
+    "qr_library_file_id": "libfile_7382ecda3ef081918738b5f1b5efb4bd",
+    "runtime_commit": "5b988ca16965f6b0ec6a9ce8c81b5df96de2f939",
+    "ci_run_id": 36551032321,
+    "artifact_id": 11024391695,
+    "qr_library_version": 5,
+    "preview_created_at": "2026-09-29T09:44:45.860Z"
   }
 }
