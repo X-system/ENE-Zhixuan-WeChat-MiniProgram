@@ -204,7 +204,7 @@ class MesaRenderer:
         grow = lift * 3
         nav = (16.0 - grow, float(nav_y) - grow * .5, float(self.width - 32) + grow * 2, 64.0 + grow)
         self.draw(base_tex, dock_fbo, 1.0, (0, 0, 1, 1), 0, state)
-        dock_state = dict(state, refraction=.2, blur=3)
+        dock_state = dict(state, refraction=.2, blur=1.8)
         self.draw_scissored(base_tex, dock_fbo, 2.0, nav, 32.0, dock_state)
         if ink is not None:
             self.nav_texture = self.texture(ink)

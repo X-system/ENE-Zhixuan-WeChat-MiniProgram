@@ -94,7 +94,7 @@ void main() {
     vec2 pillCenter = u_navRect.xy + vec2(item * (u_active + 0.5), u_navRect.w * 0.5);
     float sd = roundedBoxSdf(pixel - pillCenter, vec2(item * 0.5 - 5.0 * u_dpr, u_navRect.w * 0.5 - 5.0 * u_dpr), 27.0 * u_dpr);
     float pill = (1.0 - smoothstep(0.0, 1.2, sd)) * (1.0 - u_lift) * (1.0 - u_plain);
-    vec3 base = mix(original.rgb, vec3(0.80, 0.82, 0.84), pill * 0.55);
+    vec3 base = mix(original.rgb, vec3(0.40, 0.68, 0.92), pill * 0.72);
     vec4 ink = texture2D(u_navContent, uv);
     gl_FragColor = vec4(mix(base, ink.rgb, ink.a), 1.0);
     return;
@@ -126,8 +126,8 @@ void main() {
 
   vec3 crystal;
   if (u_mode < 2.5) {
-    // Matte milk-glass foundation: high diffusion, restrained refraction.
-    crystal = mix(sampled.rgb, vec3(0.975, 0.983, 0.99), 0.76 + 0.06 * u_lift);
+    // Lightly frosted foundation: retain separation while revealing more backdrop.
+    crystal = mix(sampled.rgb, vec3(0.975, 0.983, 0.99), 0.60 + 0.06 * u_lift);
     crystal += vec3(0.06) * nearEdge;
   } else {
     // Clear lifted lens. Text stays sharp in the center and refracts at the rim.
@@ -443,7 +443,7 @@ function createRenderer(canvas, options) {
     const grow = lift * 3 * dpr
     const navRect = [16 * dpr - grow, navY * dpr - grow * .5, Math.max(1, width - 32) * dpr + grow * 2, 64 * dpr + grow]
     draw(baseTarget.texture, dockTarget, 1, [0, 0, 1, 1], 0, { refraction: 0, blur: 0, tint: 0, plain: true })
-    drawScissored(baseTarget.texture, dockTarget, 2, navRect, 32 * dpr, { refraction: .20, blur: 3, tint, plain, lift })
+    drawScissored(baseTarget.texture, dockTarget, 2, navRect, 32 * dpr, { refraction: .20, blur: 1.8, tint, plain, lift })
     // Reuse the first target: complete dock + crisp text becomes the lens input.
     draw(dockTarget.texture, baseTarget, navContent ? 4 : 1, [0, 0, 1, 1], 0, { refraction: 0, blur: 0, tint: 0, plain, lift, active, navRect })
     draw(baseTarget.texture, null, 1, [0, 0, 1, 1], 0, { refraction: 0, blur: 0, tint: 0, plain: true })

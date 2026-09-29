@@ -90,6 +90,31 @@ function run() {
   assert.equal(animation._renderer.renderCalls.length, 1)
   assert.equal(animation._renderer.renderCalls[0].active, 2)
 
+  // A tap must blend back into the resting pill while travelling, not linger
+  // as a raised lens after reaching the destination. Exercise the real RAF.
+  const clock = Date.now
+  let time = 10000
+  Date.now = () => time
+  try {
+    animation._active = 0
+    animation._lensX = 60
+    animation._lift = 0
+    animation.settleTab(3)
+    const target = animation._motion.targetX
+    time += 140
+    callback()
+    assert.ok(animation._lift < .6 && animation._lift > .3, 'glass must already be recovering halfway through a tap')
+    time += 110
+    callback()
+    assert.ok(Math.abs(animation._lensX - target) < 9, 'tap must nearly arrive by 250ms')
+    assert.ok(animation._lift < .05, 'no glass hover when the tap arrives')
+    time += 30
+    callback()
+    assert.equal(animation._motion, null)
+    assert.equal(animation._lift, 0)
+    assert.equal(animation._frame, null, 'resting navigation must stop rendering')
+  } finally { Date.now = clock }
+
   animation.requestFrame()
   assert.equal(animation._frame, 77)
   animation.onHide()

@@ -144,14 +144,17 @@ Page({
       let animate = false
       if (this._motion) {
         const motion = this._motion
-        const t = clamp((now - motion.start) / 460, 0, 1)
-        const q = t - 1, ease = 1 + 1.6 * q * q * q + .6 * q * q
+        const t = clamp((now - motion.start) / (motion.fluid ? 360 : 280), 0, 1)
+        const q = t - 1
+        const ease = motion.fluid ? 1 + 1.6 * q * q * q + .6 * q * q : t * t * (3 - 2 * t)
         this._active = motion.from + (motion.to - motion.from) * ease
         this._lensX = motion.x + (motion.targetX - motion.x) * ease
         this._lensDY = 0
-        const rise = Math.min(1, t / .18)
-        const fall = clamp((1 - t) / .32, 0, 1)
-        this._lift = (motion.lift + (1 - motion.lift) * rise) * (fall * fall * (3 - 2 * fall))
+        // Recover the resting pill during travel, with no full-lift hold at arrival.
+        const riseT = Math.min(1, t / .16)
+        const rise = riseT * riseT * (3 - 2 * riseT)
+        const fall = 1 - t * t * (3 - 2 * t)
+        this._lift = (motion.fluid ? motion.lift : motion.lift + (1 - motion.lift) * rise) * fall
         this._stretch = 0
         animate = t < 1
         if (t === 1) { this._active = motion.to; this._lensX = motion.targetX; this._lensDY = 0; this._lift = 0; this._motion = null }
