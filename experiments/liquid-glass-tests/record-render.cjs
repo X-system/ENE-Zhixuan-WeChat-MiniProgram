@@ -32,6 +32,9 @@ async function main() {
   for(const [name,state] of Object.entries({rest:{lift:0,active:1},held:{lift:1,active:1},drag:{lift:1,active:1.5,lensX:187.5,tailLag:40},edge:{lift:1,active:3},leftRest:{lift:0,active:0},rightRest:{lift:0,active:3},squash:{lift:0,active:0,squash:1},plain:{plain:true,lift:0,active:1}})) {
     calls.length=0;renderer.render({navY:528,...state});frames.push({name,calls:structuredClone(calls)})
   }
+  for (const lift of [0.00001, .1, .25, .5, .75, .9, .99999]) {
+    calls.length=0;renderer.render({navY:528,active:1,lift});frames.push({name:'transition-'+lift,calls:structuredClone(calls)})
+  }
   fs.writeFileSync(path.join(__dirname,'artifacts/render-trace.json'),JSON.stringify({textures,attachments,frames}))
   renderer.dispose()
 }

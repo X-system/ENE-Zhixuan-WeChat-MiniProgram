@@ -48,7 +48,7 @@ for color,expected_gray in [((218,218,218),.69),((253,253,253),.855),((80,155,22
  pixels=np.empty((128,375,4),dtype=np.uint8);pixels[:,:,:3]=color;pixels[:,:,3]=255
  surface=ctx.texture((375,128),4,pixels.tobytes());surface.filter=(moderngl.LINEAR,moderngl.LINEAR)
  surface.use(0);empty_ink.use(1);color_output.use();ctx.viewport=(0,0,375,128);ctx.scissor=None
- for name,value in {'u_input':0,'u_navContent':1,'u_mode':4.,'u_resolution':(375.,128.),'u_navRect':(16.,32.,343.,64.),'u_dpr':1.,'u_lift':0.,'u_squash':0.,'u_active':1.,'u_plain':0.}.items():
+ for name,value in {'u_input':0,'u_navContent':1,'u_mode':4.,'u_rect':(102.25,36.,88.25,56.),'u_resolution':(375.,128.),'u_navRect':(16.,32.,343.,64.),'u_dpr':1.,'u_lift':0.,'u_squash':0.,'u_active':1.,'u_plain':0.}.items():
   if name in program:program[name].value=value
  vao.render(moderngl.TRIANGLES)
  rgb=np.frombuffer(color_output.read(components=4),dtype=np.uint8).reshape(128,375,4)[64,146,:3]
@@ -56,3 +56,15 @@ for color,expected_gray in [((218,218,218),.69),((253,253,253),.855),((80,155,22
  assert np.max(np.abs(rgb-expected))<2,(color,rgb,expected)
  surface.release()
 print('PASS adaptive gray: similar gray switches dark; white/colored surfaces retain default gray')
+
+# At both ends the optical pass converges to the endpoint image, without layer pop.
+for endpoint,near in [('rest','transition-0.00001'),('held','transition-0.99999')]:
+ delta=np.abs(images[endpoint].astype(int)-images[near].astype(int))
+ assert delta.max() <= 2,(endpoint,delta.max())
+for frame in trace['frames']:
+ passes={call['uniforms']['u_mode']:call for call in frame['calls']}
+ if 3 in passes:
+  assert passes[3]['uniforms']['u_rect']==passes[4]['uniforms']['u_rect'],frame['name']
+print('PASS material endpoint continuity and identical gray/glass silhouettes')
+strip=np.concatenate([images[n][1545:1854] for n in ['rest','transition-0.25','transition-0.5','transition-0.75','held']],axis=0)
+Image.fromarray(strip).save(HERE/'artifacts/material-transition.png')

@@ -451,5 +451,15 @@
     "ci_run_id": 36556378589,
     "artifact_id": 11028227676,
     "qr_library_version": 7
+  },
+  "nav_test01_revision_20260929_continuous": {
+    "base_commit": "ab3c96a9e557803569e46e0862df05f2cbb2bb54",
+    "branch": "NAV-test01",
+    "status": "local_validated_pending_ci",
+    "rise_ms": 180,
+    "fall_ms": 300,
+    "hold_ms": 30,
+    "material": "shared silhouette, continuous gray/refraction/highlight and adaptive contrast",
+    "device_validation": "not_verified"
   }
 }

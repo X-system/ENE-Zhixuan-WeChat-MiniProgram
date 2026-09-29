@@ -90,13 +90,13 @@ void main() {
   if (u_mode > 3.5) {
     vec4 original = texture2D(u_input, v_uv);
     vec2 uv = (pixel - u_navRect.xy) / u_navRect.zw;
-    if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) { gl_FragColor = original; return; }
+    bool insideInk = uv.x >= 0.0 && uv.x <= 1.0 && uv.y >= 0.0 && uv.y <= 1.0;
     float item = (u_navRect.z - 14.0 * u_dpr) * 0.25;
-    float pillHalf = item * 0.5 + 3.0 * u_dpr + 3.5 * u_dpr * u_squash;
     float pillX = 7.0 * u_dpr + item * (u_active + 0.5);
     vec2 pillCenter = u_navRect.xy + vec2(pillX, u_navRect.w * 0.5);
-    float pillHeight = (u_navRect.w * 0.5 - 4.0 * u_dpr) * (1.0 - 0.12 * u_squash);
-    float sd = roundedBoxSdf(pixel - pillCenter, vec2(pillHalf, pillHeight), pillHeight);
+    // Both material passes share exactly one animated silhouette.
+    vec2 shapeHalf = u_rect.zw * 0.5;
+    float sd = roundedBoxSdf(pixel - u_rect.xy - shapeHalf, shapeHalf, min(shapeHalf.x, shapeHalf.y));
     float pill = (1.0 - smoothstep(-0.65, 0.65, sd)) * (1.0 - u_lift) * (1.0 - u_plain);
     float pillGray = 0.855;
     if (pill > 0.001) {
@@ -109,13 +109,15 @@ void main() {
       surface += (texture2D(u_input, centerUv + dx).rgb + texture2D(u_input, centerUv - dx).rgb
         + texture2D(u_input, centerUv + dy).rgb + texture2D(u_input, centerUv - dy).rgb) * 0.15;
       // Only similar colors switch to a darker neutral; other colors keep gray.
-      if (length(surface - vec3(0.855)) < 0.13) pillGray = 0.69;
+      float similarity = 1.0 - smoothstep(0.09, 0.17, length(surface - vec3(0.855)));
+      pillGray = mix(0.855, 0.69, similarity);
     }
     vec3 base = mix(original.rgb, vec3(pillGray), pill * 0.96);
     vec4 idleInk = texture2D(u_navContent, vec2(uv.x, uv.y * 0.5));
     vec4 activeInk = texture2D(u_navContent, vec2(uv.x, 0.5 + uv.y * 0.5));
     float selectedInk = 1.0 - smoothstep(item * 0.40, item * 0.52, abs(pixel.x - pillCenter.x));
     vec4 ink = mix(idleInk, activeInk, selectedInk);
+    if (!insideInk) ink = vec4(0.0);
     gl_FragColor = vec4(mix(base, ink.rgb, ink.a), 1.0);
     return;
   }
@@ -155,7 +157,7 @@ void main() {
     vec2 dispersion = vec2(normal.x, -normal.y) * u_texel * 0.85 * u_dpr * edge * u_lift;
     clearSample.r = texture2D(u_input, clamp(refractedUv + dispersion, vec2(.001), vec2(.999))).r;
     clearSample.b = texture2D(u_input, clamp(refractedUv - dispersion, vec2(.001), vec2(.999))).b;
-    crystal = mix(clearSample, vec3(0.98, 0.99, 1.0), 0.035);
+    crystal = mix(clearSample, vec3(0.98, 0.99, 1.0), 0.035 * u_lift);
     float light = 0.5 + 0.5 * dot(normal, vec2(-0.45, -0.89));
     crystal += vec3(0.18, 0.20, 0.22) * nearEdge * light * u_lift;
   }
@@ -482,13 +484,19 @@ function createRenderer(canvas, options) {
     const navRect = [16 * dpr - grow, localNavY * dpr - grow * .5, Math.max(1, width - 32) * dpr + grow * 2, 64 * dpr + grow]
     draw(baseTarget.texture, dockTarget, 1, [0, 0, 1, 1], 0, { refraction: 0, blur: 0, tint: 0, plain: true })
     drawScissored(baseTarget.texture, dockTarget, 2, navRect, 32 * dpr, { refraction: .20, blur: 1.8, tint, plain, lift })
+    const shape = lensGeometry(width, localNavY, active, lift, finite(state.lensX, NaN), finite(state.tailLag, 0))
+    const squash = clamp(state.squash || 0, 0, 1) * (1 - lift)
+    shape.x -= 3.5 * squash
+    shape.width += 7 * squash
+    const compressedHeight = shape.height * (1 - .12 * squash)
+    shape.y += (shape.height - compressedHeight) * .5
+    shape.height = compressedHeight
+    const lensHeight = shape.height * dpr
+    const rect = [shape.x * dpr, shape.y * dpr, shape.width * dpr, lensHeight]
     // Reuse the first target: complete dock + crisp text becomes the lens input.
-    draw(dockTarget.texture, baseTarget, navContent ? 4 : 1, [0, 0, 1, 1], 0, { refraction: 0, blur: 0, tint: 0, plain, lift, active, squash: state.squash, navRect: [16 * dpr, localNavY * dpr, (width - 32) * dpr, 64 * dpr] })
+    draw(dockTarget.texture, baseTarget, navContent ? 4 : 1, rect, lensHeight * .5, { refraction: 0, blur: 0, tint: 0, plain, lift, active, squash: state.squash, navRect: [16 * dpr, localNavY * dpr, (width - 32) * dpr, 64 * dpr] })
     draw(baseTarget.texture, null, 1, [0, 0, 1, 1], 0, { refraction: 0, blur: 0, tint: 0, plain: true })
-    if (lift > .001 && !plain) {
-      const shape = lensGeometry(width, localNavY, active, lift, finite(state.lensX, NaN), finite(state.tailLag, 0))
-      const lensHeight = shape.height * dpr
-      const rect = [shape.x * dpr, shape.y * dpr, shape.width * dpr, lensHeight]
+    if (lift > 0 && !plain) {
       // Leave space for the shadow outside the protruding ellipse.
       gl.enable(gl.SCISSOR_TEST)
       const x = Math.max(0, Math.floor(rect[0] - 12 * dpr))
