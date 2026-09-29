@@ -40,3 +40,19 @@ for name in ['rest','held','drag','edge']:
  assert np.abs(a[1875:]-b[1875:]).max()<=1,(name,'lower crop seam')
 assert np.abs(images['rest'].astype(int)-images['held'].astype(int)).sum()>100000
 print('PASS actual JS pipeline at DPR3: cropped FBOs, viewport/scissor alignment, no crop seams, atlas, rest/press/drag/endpoints')
+
+# Directly exercise the actual adaptive-color shader on controlled dock colors.
+color_output=ctx.simple_framebuffer((375,128),components=4)
+empty_ink=ctx.texture((1,1),4,bytes([0,0,0,0]))
+for color,expected_gray in [((218,218,218),.69),((253,253,253),.855),((80,155,220),.855)]:
+ pixels=np.empty((128,375,4),dtype=np.uint8);pixels[:,:,:3]=color;pixels[:,:,3]=255
+ surface=ctx.texture((375,128),4,pixels.tobytes());surface.filter=(moderngl.LINEAR,moderngl.LINEAR)
+ surface.use(0);empty_ink.use(1);color_output.use();ctx.viewport=(0,0,375,128);ctx.scissor=None
+ for name,value in {'u_input':0,'u_navContent':1,'u_mode':4.,'u_resolution':(375.,128.),'u_navRect':(16.,32.,343.,64.),'u_dpr':1.,'u_lift':0.,'u_squash':0.,'u_active':1.,'u_plain':0.}.items():
+  if name in program:program[name].value=value
+ vao.render(moderngl.TRIANGLES)
+ rgb=np.frombuffer(color_output.read(components=4),dtype=np.uint8).reshape(128,375,4)[64,146,:3]
+ expected=np.array(color)*.04+expected_gray*255*.96
+ assert np.max(np.abs(rgb-expected))<2,(color,rgb,expected)
+ surface.release()
+print('PASS adaptive gray: similar gray switches dark; white/colored surfaces retain default gray')

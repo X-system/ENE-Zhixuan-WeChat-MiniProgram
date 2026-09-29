@@ -179,7 +179,7 @@ Page({
       if (this._rebound) {
         const elapsed = now - this._rebound.start
         this._squash = recoverySquash(elapsed)
-        if (elapsed >= 180) { this._rebound = null; this._squash = 0 }
+        if (elapsed >= 340) { this._rebound = null; this._squash = 0 }
         else animate = true
       }
 

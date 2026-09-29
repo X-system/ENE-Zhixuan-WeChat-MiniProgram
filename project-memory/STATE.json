@@ -436,5 +436,15 @@
     "artifact_id": 11025985298,
     "qr_library_version": 6,
     "preview_created_at": "2026-09-29T10:06:08.897Z"
+  },
+  "nav_test01_revision_20260929_soft_adaptive": {
+    "branch": "NAV-test01",
+    "base_commit": "cc3e6b17570e549af2e569a4d2abd7984ec80081",
+    "status": "local_checks_passed_pending_ci_device_review",
+    "recovery_ms": 340,
+    "recovery_peak": 0.55,
+    "overshoot": false,
+    "color_policy": "5-point frosted dock RGB mean; distance<0.13 selects gray0.69; otherwise default0.855",
+    "qr_library_file_id": "libfile_7382ecda3ef081918738b5f1b5efb4bd"
   }
 }

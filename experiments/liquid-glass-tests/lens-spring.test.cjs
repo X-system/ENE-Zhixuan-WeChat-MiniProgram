@@ -39,7 +39,8 @@ for(const width of [280,375,430,768]) {
  assert.equal(layout.center(0)+layout.center(3),width,'endpoint layout must be mirrored')
 }
 assert.equal(recoverySquash(0),0)
-assert.ok(recoverySquash(36)>.8)
-assert.ok(recoverySquash(117)<0)
-assert.equal(recoverySquash(180),0)
+assert.equal(recoverySquash(80),.55)
+assert.ok(recoverySquash(180) > recoverySquash(280))
+for(let t=0;t<=340;t+=5) assert.ok(recoverySquash(t)>=0 && recoverySquash(t)<=.55)
+assert.equal(recoverySquash(340),0)
 console.log('PASS symmetric endpoint centers and bounded squash/rebound')

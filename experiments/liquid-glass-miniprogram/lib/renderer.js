@@ -98,7 +98,20 @@ void main() {
     float pillHeight = (u_navRect.w * 0.5 - 4.0 * u_dpr) * (1.0 - 0.12 * u_squash);
     float sd = roundedBoxSdf(pixel - pillCenter, vec2(pillHalf, pillHeight), pillHeight);
     float pill = (1.0 - smoothstep(-0.65, 0.65, sd)) * (1.0 - u_lift) * (1.0 - u_plain);
-    vec3 base = mix(original.rgb, vec3(0.855), pill * 0.96);
+    float pillGray = 0.855;
+    if (pill > 0.001) {
+      // Sample the already-frosted dock BEFORE adding ink/pill. All fragments
+      // use the same five positions, so adaptation never creates a patchy fill.
+      vec2 centerUv = vec2(pillCenter.x / u_resolution.x, 1.0 - pillCenter.y / u_resolution.y);
+      vec2 dx = vec2(item * 0.22 / u_resolution.x, 0.0);
+      vec2 dy = vec2(0.0, 13.0 * u_dpr / u_resolution.y);
+      vec3 surface = texture2D(u_input, centerUv).rgb * 0.4;
+      surface += (texture2D(u_input, centerUv + dx).rgb + texture2D(u_input, centerUv - dx).rgb
+        + texture2D(u_input, centerUv + dy).rgb + texture2D(u_input, centerUv - dy).rgb) * 0.15;
+      // Only similar colors switch to a darker neutral; other colors keep gray.
+      if (length(surface - vec3(0.855)) < 0.13) pillGray = 0.69;
+    }
+    vec3 base = mix(original.rgb, vec3(pillGray), pill * 0.96);
     vec4 idleInk = texture2D(u_navContent, vec2(uv.x, uv.y * 0.5));
     vec4 activeInk = texture2D(u_navContent, vec2(uv.x, 0.5 + uv.y * 0.5));
     float selectedInk = 1.0 - smoothstep(item * 0.40, item * 0.52, abs(pixel.x - pillCenter.x));
@@ -519,4 +532,3 @@ function createRenderer(canvas, options) {
 }
 
 module.exports = { createRenderer, VERTEX_SHADER, FRAGMENT_SHADER }
-
