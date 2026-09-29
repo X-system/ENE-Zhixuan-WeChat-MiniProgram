@@ -29,7 +29,7 @@ async function main() {
   for(const icon of icons) for(const state of ['idle','active']) images[icon+'-'+state]=await loadImage(path.join(__dirname,'../liquid-glass-miniprogram/assets',icon+'-'+state+'.png'))
   renderer.setNavContent(buildNavContent(createCanvas(1,1),343,icons.map((icon,i)=>({icon,label:['Home','Products','Cart','Me'][i]})),1,images,3))
   const frames=[]
-  for(const [name,state] of Object.entries({rest:{lift:0,active:1},held:{lift:1,active:1},drag:{lift:1,active:1.5,lensX:187.5,tailLag:40},edge:{lift:1,active:3},plain:{plain:true,lift:0,active:1}})) {
+  for(const [name,state] of Object.entries({rest:{lift:0,active:1},held:{lift:1,active:1},drag:{lift:1,active:1.5,lensX:187.5,tailLag:40},edge:{lift:1,active:3},leftRest:{lift:0,active:0},rightRest:{lift:0,active:3},squash:{lift:0,active:0,squash:1},plain:{plain:true,lift:0,active:1}})) {
     calls.length=0;renderer.render({navY:528,...state});frames.push({name,calls:structuredClone(calls)})
   }
   fs.writeFileSync(path.join(__dirname,'artifacts/render-trace.json'),JSON.stringify({textures,attachments,frames}))

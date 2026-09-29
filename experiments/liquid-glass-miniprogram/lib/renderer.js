@@ -25,6 +25,7 @@ uniform sampler2D u_navContent;
 uniform vec4 u_navRect;
 uniform float u_active;
 uniform float u_lift;
+uniform float u_squash;
 uniform vec2 u_resolution;
 uniform vec2 u_texel;
 uniform float u_dpr;
@@ -90,13 +91,14 @@ void main() {
     vec4 original = texture2D(u_input, v_uv);
     vec2 uv = (pixel - u_navRect.xy) / u_navRect.zw;
     if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) { gl_FragColor = original; return; }
-    float item = u_navRect.z * 0.25;
-    float pillHalf = item * 0.5 + 3.0 * u_dpr;
-    float pillX = clamp(item * (u_active + 0.5), pillHalf + 4.0 * u_dpr, u_navRect.z - pillHalf - 4.0 * u_dpr);
+    float item = (u_navRect.z - 14.0 * u_dpr) * 0.25;
+    float pillHalf = item * 0.5 + 3.0 * u_dpr + 3.5 * u_dpr * u_squash;
+    float pillX = 7.0 * u_dpr + item * (u_active + 0.5);
     vec2 pillCenter = u_navRect.xy + vec2(pillX, u_navRect.w * 0.5);
-    float sd = roundedBoxSdf(pixel - pillCenter, vec2(pillHalf, u_navRect.w * 0.5 - 4.0 * u_dpr), 28.0 * u_dpr);
+    float pillHeight = (u_navRect.w * 0.5 - 4.0 * u_dpr) * (1.0 - 0.12 * u_squash);
+    float sd = roundedBoxSdf(pixel - pillCenter, vec2(pillHalf, pillHeight), pillHeight);
     float pill = (1.0 - smoothstep(-0.65, 0.65, sd)) * (1.0 - u_lift) * (1.0 - u_plain);
-    vec3 base = mix(original.rgb, vec3(0.87), pill * 0.80);
+    vec3 base = mix(original.rgb, vec3(0.855), pill * 0.96);
     vec4 idleInk = texture2D(u_navContent, vec2(uv.x, uv.y * 0.5));
     vec4 activeInk = texture2D(u_navContent, vec2(uv.x, 0.5 + uv.y * 0.5));
     float selectedInk = 1.0 - smoothstep(item * 0.40, item * 0.52, abs(pixel.x - pillCenter.x));
@@ -132,7 +134,7 @@ void main() {
   vec3 crystal;
   if (u_mode < 2.5) {
     // Lightly frosted foundation: retain separation while revealing more backdrop.
-    crystal = mix(sampled.rgb, vec3(0.995), 0.60 + 0.19 * u_lift);
+    crystal = mix(sampled.rgb, vec3(0.995), 0.76 + 0.10 * u_lift);
     crystal += vec3(0.06) * nearEdge;
   } else {
     // Clear lifted lens. Text stays sharp in the center and refracts at the rim.
@@ -291,6 +293,7 @@ function createRenderer(canvas, options) {
       navRect: gl.getUniformLocation(program, 'u_navRect'),
       active: gl.getUniformLocation(program, 'u_active'),
       lift: gl.getUniformLocation(program, 'u_lift'),
+      squash: gl.getUniformLocation(program, 'u_squash'),
       resolution: gl.getUniformLocation(program, 'u_resolution'),
       texel: gl.getUniformLocation(program, 'u_texel'),
       dpr: gl.getUniformLocation(program, 'u_dpr'),
@@ -367,6 +370,7 @@ function createRenderer(canvas, options) {
     gl.uniform4f(locations.navRect, nr[0], nr[1], nr[2], nr[3])
     gl.uniform1f(locations.active, state.active || 0)
     gl.uniform1f(locations.lift, state.lift || 0)
+    gl.uniform1f(locations.squash, clamp(state.squash || 0, -.25, 1))
     gl.activeTexture(gl.TEXTURE0)
     gl.uniform2f(locations.resolution, backingWidth(), viewportHeight)
     gl.uniform2f(locations.texel, 1 / backingWidth(), 1 / viewportHeight)
@@ -466,7 +470,7 @@ function createRenderer(canvas, options) {
     draw(baseTarget.texture, dockTarget, 1, [0, 0, 1, 1], 0, { refraction: 0, blur: 0, tint: 0, plain: true })
     drawScissored(baseTarget.texture, dockTarget, 2, navRect, 32 * dpr, { refraction: .20, blur: 1.8, tint, plain, lift })
     // Reuse the first target: complete dock + crisp text becomes the lens input.
-    draw(dockTarget.texture, baseTarget, navContent ? 4 : 1, [0, 0, 1, 1], 0, { refraction: 0, blur: 0, tint: 0, plain, lift, active, navRect: [16 * dpr, localNavY * dpr, (width - 32) * dpr, 64 * dpr] })
+    draw(dockTarget.texture, baseTarget, navContent ? 4 : 1, [0, 0, 1, 1], 0, { refraction: 0, blur: 0, tint: 0, plain, lift, active, squash: state.squash, navRect: [16 * dpr, localNavY * dpr, (width - 32) * dpr, 64 * dpr] })
     draw(baseTarget.texture, null, 1, [0, 0, 1, 1], 0, { refraction: 0, blur: 0, tint: 0, plain: true })
     if (lift > .001 && !plain) {
       const shape = lensGeometry(width, localNavY, active, lift, finite(state.lensX, NaN), finite(state.tailLag, 0))

@@ -26,3 +26,20 @@ const normal=lensGeometry(375,550,1,1,180,0),long=lensGeometry(375,550,1,1,180,6
 assert.ok(long.width>normal.width*1.4)
 assert.ok(long.height<normal.height)
 console.log('PASS velocity stretch, stop surge, 30/60/120Hz settling and horizontal bounds',fast,slow)
+
+
+const {navLayout,recoverySquash} = require('../liquid-glass-miniprogram/lib/nav-layout')
+for(const width of [280,375,430,768]) {
+ const layout=navLayout(width)
+ for(let i=0;i<4;i++) {
+  const shape=lensGeometry(width,550,i,0,layout.center(i),0)
+  assert.equal(shape.x+shape.width/2,layout.center(i),'resting endpoints must stay centered on their icon')
+  assert.ok(shape.x>=20-1e-8 && shape.x+shape.width<=width-20+1e-8)
+ }
+ assert.equal(layout.center(0)+layout.center(3),width,'endpoint layout must be mirrored')
+}
+assert.equal(recoverySquash(0),0)
+assert.ok(recoverySquash(36)>.8)
+assert.ok(recoverySquash(117)<0)
+assert.equal(recoverySquash(180),0)
+console.log('PASS symmetric endpoint centers and bounded squash/rebound')

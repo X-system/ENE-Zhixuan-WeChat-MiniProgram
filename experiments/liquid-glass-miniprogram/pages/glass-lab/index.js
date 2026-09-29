@@ -1,3 +1,4 @@
+const {navLayout, recoverySquash} = require('../../lib/nav-layout')
 const {createRenderer} = require('../../lib/renderer')
 const {buildScene, SCENE_HEIGHT} = require('../../lib/scene')
 const {buildNavContent} = require('../../lib/nav-content')
@@ -19,6 +20,8 @@ Page({
     this._active = 0
     this._press = 0
     this._lift = 0
+    this._rebound = null
+    this._squash = 0
     this._lensDY = 0
     this._hidden = false
     this._destroyed = false
@@ -43,7 +46,7 @@ Page({
     this._height = stageHeight
     this._dpr = clamp(info.pixelRatio || 1, 1, 4)
     this._navY = stageHeight - safeBottom - 76
-    this._lensX = 16 + (width - 32) / 4 * (this.data.selected + .5)
+    this._lensX = navLayout(width).center(this.data.selected)
     this._tailSpring = createSpring(this._lensX)
     this._springTime = 0
     this._tailLag = 0
@@ -60,6 +63,8 @@ Page({
     this._motion = null
     this._navGesture = null
     this._lift = 0
+    this._rebound = null
+    this._squash = 0
     this._lensDY = 0
     this.clearNavImages()
     if (this._renderer) { this._renderer.dispose(); this._renderer = null }
@@ -155,13 +160,14 @@ Page({
         this._lift = motion.lift + (1 - motion.lift) * rise
         // Arrival -> brief visible glass -> smooth recovery; never shrink in transit.
         const recovering = motion.releaseAt != null
-        const fallT = recovering ? clamp((now - motion.releaseAt) / 150, 0, 1) : 0
+        const fallT = recovering ? clamp((now - motion.releaseAt) / 130, 0, 1) : 0
         this._lift *= 1 - fallT * fallT * (3 - 2 * fallT)
         this._stretch = 0
         animate = t < 1 || rise < 1 || recovering
         if (fallT === 1) {
           this._active = motion.to; this._lensX = motion.targetX
           this._lift = 0; this._motion = null; animate = false
+          this._rebound = {start: motion.releaseAt + 130}
         }
       } else if (this._navGesture) {
         const t = clamp((now - this._navGesture.start) / 90, 0, 1)
@@ -170,11 +176,18 @@ Page({
         animate = t < 1
       }
 
+      if (this._rebound) {
+        const elapsed = now - this._rebound.start
+        this._squash = recoverySquash(elapsed)
+        if (elapsed >= 180) { this._rebound = null; this._squash = 0 }
+        else animate = true
+      }
+
       const fluid = (this._navGesture && this._navGesture.moved) || (this._motion && this._motion.fluid)
       if (fluid && this._lift > .001) {
         if (!this._tailSpring) this._tailSpring = createSpring(this._lensX)
         const elapsed = this._springTime ? (now - this._springTime) / 1000 : 1 / 60
-        const tail = stepSpring(this._tailSpring, this._lensX, elapsed, (this._width - 32) / 4 * .85)
+        const tail = stepSpring(this._tailSpring, this._lensX, elapsed, navLayout(this._width).item * .85)
         this._tailLag = tail.lag
         animate = animate || tail.moving
       } else {
@@ -183,8 +196,8 @@ Page({
       }
       this._springTime = now
       try {
-        if (this._renderer.render({scrollY: this._scrollY, active: (this._lensX - 16) / ((this._width - 32) / 4) - .5, press: this._press,
-          navY: this._navY, lensX: this._lensX, lensDY: 0, tailLag: this._tailLag, lift: this._lift, stretch: this._stretch, refraction: 1, blur: 1, tint: .14, plain: this.data.plain}) === false) {
+        if (this._renderer.render({scrollY: this._scrollY, active: (this._lensX - navLayout(this._width).left) / navLayout(this._width).item - .5, press: this._press,
+          navY: this._navY, lensX: this._lensX, lensDY: 0, tailLag: this._tailLag, lift: this._lift, squash: this._squash, stretch: this._stretch, refraction: 1, blur: 1, tint: .14, plain: this.data.plain}) === false) {
           throw new Error('图形上下文不可用，请点重新尝试')
         }
       } catch (error) { this.fail(error.message); return }
@@ -214,18 +227,20 @@ Page({
   ignoreMove() {},
   beginMotion(selected, fluid = false, held = false) {
     const now = Date.now()
-    const targetX = 16 + (this._width - 32) / 4 * (selected + .5)
-    const travel = fluid ? 180 : 220
+    const targetX = navLayout(this._width).center(selected)
+    const travel = fluid ? 160 : 200
+    this._rebound = null
+    this._squash = 0
     this._motion = {from: this._active, to: selected, x: this._lensX,
       targetX, fluid, lift: this._lift || 0, start: now, travel,
-      releaseAt: held ? null : now + travel + 70}
+      releaseAt: held ? null : now + travel + 30}
     this.requestFrame()
   },
   settleTab(selected, fluid = false) {
     const now = Date.now()
     if (!fluid && this._motion && this._motion.to === selected) {
       // Finish the travel already started on touch-down; do not restart it on lift.
-      this._motion.releaseAt = Math.max(now, this._motion.start + this._motion.travel + 70)
+      this._motion.releaseAt = Math.max(now, this._motion.start + this._motion.travel + 30)
     } else this.beginMotion(selected, fluid)
     this.setData({selected})
     this.requestFrame()
@@ -241,7 +256,7 @@ Page({
     if (!this.data.ready) return
     const touch = event.touches && event.touches[0]
     if (!touch) return
-    const index = clamp(Math.floor((touch.clientX - 16) / ((this._width - 32) / 4)), 0, 3)
+    const index = clamp(Math.floor((touch.clientX - navLayout(this._width).left) / navLayout(this._width).item), 0, 3)
     this._motion = null
     this._tailSpring = createSpring(this._lensX)
     this._springTime = Date.now()
@@ -259,8 +274,8 @@ Page({
       this._motion = null
       g.dx = touch.clientX - g.previousX
       g.previousX = touch.clientX
-      const halfItem = (this._width - 32) / 8
-      this._lensX = clamp(touch.clientX + g.offset, 16 + halfItem, this._width - 16 - halfItem)
+      const layout = navLayout(this._width)
+      this._lensX = clamp(touch.clientX + g.offset, layout.center(0), layout.center(3))
       this._lensDY = 0
     }
     this.requestFrame()
@@ -268,7 +283,7 @@ Page({
   onNavEnd() {
     const g = this._navGesture
     if (!g) return
-    const selected = g.moved ? clamp(Math.round((this._lensX - 16) / ((this._width - 32) / 4) - .5), 0, 3) : g.index
+    const selected = g.moved ? clamp(Math.round((this._lensX - navLayout(this._width).left) / navLayout(this._width).item - .5), 0, 3) : g.index
     this._navGesture = null
     this._lastNavTouch = Date.now()
     this.settleTab(selected, g.moved)
@@ -291,6 +306,7 @@ Page({
   fail(message) {
     if (this._destroyed) return
     this._generation++
+    this._rebound = null; this._squash = 0
     this.stopFrame()
     this._motion = null
     this._drag = null
@@ -301,10 +317,11 @@ Page({
     this.setData({ready: false, error: String(message || '未知渲染错误').slice(0, 180)})
   },
   retry() { this.startRenderer() },
-  onHide() { this._tailSpring = null; this._tailLag = 0; this._springTime = 0; this._navGesture = null; this._lift = 0; this._lensDY = 0; this._lensX = 16 + (this._width - 32) / 4 * (this.data.selected + .5); this._hidden = true; this._motion = null; this._press = 0; this._active = this.data.selected; this._drag = null; this.stopFrame() },
+  onHide() { this._rebound = null; this._squash = 0; this._tailSpring = null; this._tailLag = 0; this._springTime = 0; this._navGesture = null; this._lift = 0; this._lensDY = 0; this._lensX = navLayout(this._width).center(this.data.selected); this._hidden = true; this._motion = null; this._press = 0; this._active = this.data.selected; this._drag = null; this.stopFrame() },
   onShow() { this._hidden = false; if (this.data.ready) this.requestFrame() },
   onResize() { this.updateLayout(() => this.startRenderer()) },
   onUnload() {
+    this._rebound = null; this._squash = 0
     this._destroyed = true
     this._navGesture = null
     this.clearNavImages()
@@ -320,4 +337,3 @@ Page({
     this._image = null
   }
 })
-

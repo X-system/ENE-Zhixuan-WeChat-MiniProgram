@@ -410,5 +410,26 @@
     "artifact_id": 11024391695,
     "qr_library_version": 5,
     "preview_created_at": "2026-09-29T09:44:45.860Z"
+  },
+  "nav_test01_revision_20260929_rebound": {
+    "branch": "NAV-test01",
+    "base_commit": "a5b310cc86ecc2c686f2428b9cf228554fbf7119",
+    "status": "local_checks_passed_pending_ci_device_review",
+    "changes": [
+      "unified_icon_pill_touch_centers",
+      "shorter_glass_hold",
+      "resting_pill_squash_rebound",
+      "whiter_base_stable_gray_pill"
+    ],
+    "timing_ms": {
+      "tap_travel": 200,
+      "drag_snap": 160,
+      "hold": 30,
+      "recover": 130,
+      "rebound": 180
+    },
+    "rendering": "device_native_DPR_max4; unchanged_128px_optical_band",
+    "qr_library_file_id": "libfile_7382ecda3ef081918738b5f1b5efb4bd",
+    "platform_validation": "JS_and_Mesa_passed; device_not_tested"
   }
 }

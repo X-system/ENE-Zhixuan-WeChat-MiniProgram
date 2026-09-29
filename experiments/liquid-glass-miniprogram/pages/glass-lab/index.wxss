@@ -39,3 +39,7 @@
 /* Native transparent hit targets; visible ink is sampled by the glass renderer. */
 .nav-item, .nav-item.selected { background: transparent; box-shadow: none; animation: none; transform: none; }
 .accessibility-label { opacity: 0; }
+
+
+/* Match the shared 7px inner gutter used by ink, pill and gestures. */
+.nav-content { padding: 0 7px; box-sizing: border-box; }

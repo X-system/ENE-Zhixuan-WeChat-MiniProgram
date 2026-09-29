@@ -80,7 +80,7 @@ function run() {
     requestAnimationFrame(fn) { callback = fn; return 77 },
     cancelAnimationFrame(id) { cancelled = id }
   }
-  animation._motion = { from: 0, to: 2, x: 60, targetX: 230.375, y: 12, lift: .5, travel: 220, releaseAt: Date.now() - 200, start: Date.now() - 500 }
+  animation._motion = { from: 0, to: 2, x: 60, targetX: 228.625, y: 12, lift: .5, travel: 220, releaseAt: Date.now() - 400, start: Date.now() - 500 }
   animation.requestFrame()
   assert.equal(animation._frame, 77)
   callback()
@@ -97,7 +97,7 @@ function run() {
   Date.now = () => time
   try {
     animation._active = 0; animation.data.selected = 0
-    animation._lensX = 58.875; animation._lift = 0
+    animation._lensX = 64.125; animation._lift = 0
     const from = animation._lensX
     animation.onNavStart({touches:[{clientX:316,clientY:700}]})
     const started = animation._motion.start
@@ -107,19 +107,28 @@ function run() {
     time += 34; callback(); animation.onNavEnd()
     assert.equal(animation._motion.start, started, 'release must not restart travel')
     assert.equal(animation.data.selected, 3)
-    time = started + 220; callback()
+    time = started + 200; callback()
     assert.equal(animation._lensX, animation._motion.targetX)
     assert.equal(animation._lift, 1, 'glass must arrive before shrinking')
-    time += 60; callback(); assert.equal(animation._lift, 1)
-    time += 85; callback(); assert.ok(animation._lift > .4 && animation._lift < .6)
-    time += 75; callback()
+    time += 20; callback(); assert.equal(animation._lift, 1)
+    time += 75; callback(); assert.ok(animation._lift > .4 && animation._lift < .6)
+    time += 65; callback()
     assert.equal(animation._motion, null); assert.equal(animation._lift, 0)
+    assert.ok(animation._rebound, 'recovery must start a short resting-shape rebound')
+    time += 36; callback()
+    assert.equal(animation._lift, 0, 'squash must not re-lift the glass')
+    assert.ok(animation._squash > .8, 'recovered pill must visibly squash vertically and widen')
+    time += 81; callback()
+    assert.ok(animation._squash < 0, 'rebound must gently cross the resting size')
+    time += 63; callback()
+    assert.equal(animation._squash, 0)
+    assert.equal(animation._rebound, null)
     assert.equal(animation._frame, null, 'rest must stop RAF')
 
     animation.onNavStart({touches:[{clientX:58,clientY:700}]})
     time += 500; callback()
     assert.equal(animation._lift, 1, 'holding keeps glass lifted')
-    animation.onNavCancel(); time += 500; callback()
+    animation.onNavCancel(); time += 550; callback()
     assert.equal(animation.data.selected, 3, 'cancel restores original selection')
     assert.equal(animation._motion, null)
   } finally { Date.now = clock }
@@ -176,8 +185,8 @@ function run() {
   drag.data.ready = true
   drag.requestFrame = () => {}
   drag.onNavStart({touches: [{clientX: drag._lensX, clientY: 700}]})
-  drag.onNavMove({touches: [{clientX: 270, clientY: 680}]})
-  assert.equal(drag._lensX, 270)
+  drag.onNavMove({touches: [{clientX: 260, clientY: 680}]})
+  assert.equal(drag._lensX, 260)
   assert.equal(drag._lensDY, 0)
   assert.equal(drag.data.selected, 0, 'dragging must not repeatedly commit tabs')
   drag.onNavEnd()
