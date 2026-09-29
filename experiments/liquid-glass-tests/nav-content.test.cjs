@@ -13,9 +13,9 @@ async function main() {
   const canvas = createCanvas(1,1)
   // English fixture labels avoid dependence on the CI runner's Chinese fonts.
   const tabs = icons.map((icon,i)=>({icon,label:['Home','Products','Cart','Me'][i]}))
-  const pixels = buildNavContent(canvas, 343, tabs, 1, images)
-  assert.equal(pixels.width, 686)
-  assert.equal(pixels.height, 128)
+  const pixels = buildNavContent(canvas, 343, tabs, 1, images, 3)
+  assert.equal(pixels.width, 1029)
+  assert.equal(pixels.height, 384)
   assert.equal(pixels.data[3], 0, 'surface padding must remain transparent')
   assert.ok(pixels.data.some((v,i)=>i%4===3 && v>0), 'icons and labels must be present')
   const dir = path.join(__dirname,'artifacts');fs.mkdirSync(dir,{recursive:true})
@@ -23,3 +23,4 @@ async function main() {
   console.log('PASS navigation texture, official icon aspect ratios and alpha')
 }
 main().catch(e=>{console.error(e);process.exit(1)})
+

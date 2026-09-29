@@ -91,11 +91,16 @@ void main() {
     vec2 uv = (pixel - u_navRect.xy) / u_navRect.zw;
     if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) { gl_FragColor = original; return; }
     float item = u_navRect.z * 0.25;
-    vec2 pillCenter = u_navRect.xy + vec2(item * (u_active + 0.5), u_navRect.w * 0.5);
-    float sd = roundedBoxSdf(pixel - pillCenter, vec2(item * 0.5 - 5.0 * u_dpr, u_navRect.w * 0.5 - 5.0 * u_dpr), 27.0 * u_dpr);
-    float pill = (1.0 - smoothstep(0.0, 1.2, sd)) * (1.0 - u_lift) * (1.0 - u_plain);
-    vec3 base = mix(original.rgb, vec3(0.40, 0.68, 0.92), pill * 0.72);
-    vec4 ink = texture2D(u_navContent, uv);
+    float pillHalf = item * 0.5 + 3.0 * u_dpr;
+    float pillX = clamp(item * (u_active + 0.5), pillHalf + 4.0 * u_dpr, u_navRect.z - pillHalf - 4.0 * u_dpr);
+    vec2 pillCenter = u_navRect.xy + vec2(pillX, u_navRect.w * 0.5);
+    float sd = roundedBoxSdf(pixel - pillCenter, vec2(pillHalf, u_navRect.w * 0.5 - 4.0 * u_dpr), 28.0 * u_dpr);
+    float pill = (1.0 - smoothstep(-0.65, 0.65, sd)) * (1.0 - u_lift) * (1.0 - u_plain);
+    vec3 base = mix(original.rgb, vec3(0.87), pill * 0.80);
+    vec4 idleInk = texture2D(u_navContent, vec2(uv.x, uv.y * 0.5));
+    vec4 activeInk = texture2D(u_navContent, vec2(uv.x, 0.5 + uv.y * 0.5));
+    float selectedInk = 1.0 - smoothstep(item * 0.40, item * 0.52, abs(pixel.x - pillCenter.x));
+    vec4 ink = mix(idleInk, activeInk, selectedInk);
     gl_FragColor = vec4(mix(base, ink.rgb, ink.a), 1.0);
     return;
   }
@@ -104,7 +109,7 @@ void main() {
   float radius = min(u_radius, min(halfSize.x, halfSize.y));
   float distance = roundedBoxSdf(pixel - center, halfSize, radius);
   vec4 original = texture2D(u_input, v_uv);
-  float mask = 1.0 - smoothstep(0.0, 1.35, distance);
+  float mask = 1.0 - smoothstep(-0.65, 0.65, distance);
   if (mask <= 0.0) {
     float shadow = u_mode > 2.5 ? exp(-max(distance, 0.0) / (4.0 * u_dpr)) * 0.10 * u_lift * (1.0 - u_plain) : 0.0;
     gl_FragColor = vec4(original.rgb * (1.0 - shadow), 1.0);
@@ -117,8 +122,8 @@ void main() {
 
   vec2 normal = roundedBoxNormal(pixel - center, halfSize, radius);
   float interiorDepth = max(-distance, 0.0);
-  float edge = 1.0 - smoothstep(1.5, 14.0, interiorDepth);
-  float nearEdge = 1.0 - smoothstep(0.0, 3.0, abs(distance));
+  float edge = 1.0 - smoothstep(1.5 * u_dpr, 14.0 * u_dpr, interiorDepth);
+  float nearEdge = 1.0 - smoothstep(0.0, 1.2 * u_dpr, abs(distance));
   float refractPx = (1.5 + edge * 5.0) * max(u_refraction, 0.0) * u_dpr;
   // Shape coordinates use a top-down screen Y axis; texture UV uses bottom-up Y.
   vec2 refractedUv = clamp(v_uv + vec2(normal.x, -normal.y) * u_texel * refractPx, vec2(0.001), vec2(0.999));
@@ -127,7 +132,7 @@ void main() {
   vec3 crystal;
   if (u_mode < 2.5) {
     // Lightly frosted foundation: retain separation while revealing more backdrop.
-    crystal = mix(sampled.rgb, vec3(0.975, 0.983, 0.99), 0.60 + 0.06 * u_lift);
+    crystal = mix(sampled.rgb, vec3(0.995), 0.60 + 0.19 * u_lift);
     crystal += vec3(0.06) * nearEdge;
   } else {
     // Clear lifted lens. Text stays sharp in the center and refracts at the rim.
@@ -163,7 +168,7 @@ function createRenderer(canvas, options) {
   options = options || {}
   let width = Math.max(1, finite(options.width, 1))
   let height = Math.max(1, finite(options.height, 1))
-  let dpr = clamp(options.dpr === undefined ? 1.5 : options.dpr, 1, 3)
+  let dpr = clamp(options.dpr === undefined ? 1.5 : options.dpr, 1, 4)
   let gl = null
   let disposed = false
   let contextLost = false
@@ -176,6 +181,10 @@ function createRenderer(canvas, options) {
   let lastBackdrop = null
   let navContent = null
   let lastNavContent = null
+  // Full-size output, but both multi-pass targets are only a 128 CSS-pixel band.
+  let bandTop = 0
+  function bandHeight() { return Math.min(backingHeight(), Math.round(128 * dpr)) }
+  function bandBottom() { return backingHeight() - bandTop - bandHeight() }
 
   const onContextLost = event => {
     if (event && typeof event.preventDefault === 'function') event.preventDefault()
@@ -231,7 +240,7 @@ function createRenderer(canvas, options) {
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR)
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE)
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE)
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, backingWidth(), backingHeight(), 0, gl.RGBA, gl.UNSIGNED_BYTE, null)
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, backingWidth(), bandHeight(), 0, gl.RGBA, gl.UNSIGNED_BYTE, null)
     gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffer)
     gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, texture, 0)
     const complete = gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE
@@ -341,7 +350,9 @@ function createRenderer(canvas, options) {
 
   function draw(input, target, mode, rect, radius, state) {
     gl.bindFramebuffer(gl.FRAMEBUFFER, target ? target.framebuffer : null)
-    gl.viewport(0, 0, backingWidth(), backingHeight())
+    const full = !!state.fullViewport
+    const viewportHeight = full ? backingHeight() : bandHeight()
+    gl.viewport(0, target || full ? 0 : bandBottom(), backingWidth(), viewportHeight)
     gl.useProgram(program)
     gl.bindBuffer(gl.ARRAY_BUFFER, quad)
     gl.enableVertexAttribArray(locations.position)
@@ -357,8 +368,8 @@ function createRenderer(canvas, options) {
     gl.uniform1f(locations.active, state.active || 0)
     gl.uniform1f(locations.lift, state.lift || 0)
     gl.activeTexture(gl.TEXTURE0)
-    gl.uniform2f(locations.resolution, backingWidth(), backingHeight())
-    gl.uniform2f(locations.texel, 1 / backingWidth(), 1 / backingHeight())
+    gl.uniform2f(locations.resolution, backingWidth(), viewportHeight)
+    gl.uniform2f(locations.texel, 1 / backingWidth(), 1 / viewportHeight)
     gl.uniform1f(locations.dpr, dpr)
     gl.uniform2f(locations.backgroundScale, state.backgroundScale || 1, state.backgroundScaleY || 1)
     gl.uniform2f(locations.backgroundOffset, state.backgroundOffsetX || 0, state.backgroundOffsetY || 0)
@@ -373,9 +384,9 @@ function createRenderer(canvas, options) {
   }
 
   function drawScissored(input, target, mode, rect, radius, state) {
-    const scissorY = Math.max(0, Math.floor(backingHeight() - rect[1] - rect[3]))
+    const scissorY = Math.max(0, Math.floor(bandHeight() - rect[1] - rect[3] - 2))
     gl.enable(gl.SCISSOR_TEST)
-    gl.scissor(Math.max(0, Math.floor(rect[0])), scissorY, Math.ceil(rect[2]), Math.ceil(rect[3]))
+    gl.scissor(Math.max(0, Math.floor(rect[0] - 2)), scissorY, Math.ceil(rect[2] + 4), Math.ceil(rect[3] + 4))
     draw(input, target, mode, rect, radius, state)
     gl.disable(gl.SCISSOR_TEST)
   }
@@ -406,7 +417,7 @@ function createRenderer(canvas, options) {
   function resize(nextWidth, nextHeight, nextDpr) {
     width = Math.max(1, finite(nextWidth, width))
     height = Math.max(1, finite(nextHeight, height))
-    dpr = clamp(nextDpr === undefined ? dpr : nextDpr, 1, 3)
+    dpr = clamp(nextDpr === undefined ? dpr : nextDpr, 1, 4)
     if (disposed || contextLost) return false
     return initialize() && (!lastBackdrop || ensureTexture(lastBackdrop)) && (!lastNavContent || setNavContent(lastNavContent))
   }
@@ -431,31 +442,41 @@ function createRenderer(canvas, options) {
     const viewportY = height * scaleY
     const originX = Math.max(0, (backdrop.width - viewportX) * 0.5)
     const originTopY = Math.min(Math.max(0, backdrop.height - viewportY), scrollY * scaleY)
-    draw(backdrop.texture, baseTarget, 0, [0, 0, 1, 1], 0, {
+    const background = {
       refraction: 0, blur: 0, tint: 0, plain: true,
       backgroundScale: viewportX / backdrop.width,
       backgroundScaleY: viewportY / backdrop.height,
       backgroundOffsetX: originX / backdrop.width,
-      backgroundOffsetY: originTopY / backdrop.height
-    })
+      backgroundOffsetY: originTopY / backdrop.height,
+      fullViewport: true
+    }
+    // One cheap full-screen background pass; optical passes stay in the band.
+    draw(backdrop.texture, null, 0, [0, 0, 1, 1], 0, background)
+    bandTop = Math.round(clamp((navY - 32) * dpr, 0, backingHeight() - bandHeight()))
+    const localNavY = navY - bandTop / dpr
+    draw(backdrop.texture, baseTarget, 0, [0, 0, 1, 1], 0, Object.assign({}, background, {
+      fullViewport: false,
+      backgroundScaleY: bandHeight() / dpr / backdrop.logicalHeight,
+      backgroundOffsetY: background.backgroundOffsetY + bandTop / dpr / backdrop.logicalHeight
+    }))
 
     const lift = clamp(state.lift || 0, 0, 1)
     const grow = lift * 3 * dpr
-    const navRect = [16 * dpr - grow, navY * dpr - grow * .5, Math.max(1, width - 32) * dpr + grow * 2, 64 * dpr + grow]
+    const navRect = [16 * dpr - grow, localNavY * dpr - grow * .5, Math.max(1, width - 32) * dpr + grow * 2, 64 * dpr + grow]
     draw(baseTarget.texture, dockTarget, 1, [0, 0, 1, 1], 0, { refraction: 0, blur: 0, tint: 0, plain: true })
     drawScissored(baseTarget.texture, dockTarget, 2, navRect, 32 * dpr, { refraction: .20, blur: 1.8, tint, plain, lift })
     // Reuse the first target: complete dock + crisp text becomes the lens input.
-    draw(dockTarget.texture, baseTarget, navContent ? 4 : 1, [0, 0, 1, 1], 0, { refraction: 0, blur: 0, tint: 0, plain, lift, active, navRect })
+    draw(dockTarget.texture, baseTarget, navContent ? 4 : 1, [0, 0, 1, 1], 0, { refraction: 0, blur: 0, tint: 0, plain, lift, active, navRect: [16 * dpr, localNavY * dpr, (width - 32) * dpr, 64 * dpr] })
     draw(baseTarget.texture, null, 1, [0, 0, 1, 1], 0, { refraction: 0, blur: 0, tint: 0, plain: true })
     if (lift > .001 && !plain) {
-      const shape = lensGeometry(width, navY, active, lift, finite(state.lensX, NaN), finite(state.tailLag, 0))
+      const shape = lensGeometry(width, localNavY, active, lift, finite(state.lensX, NaN), finite(state.tailLag, 0))
       const lensHeight = shape.height * dpr
       const rect = [shape.x * dpr, shape.y * dpr, shape.width * dpr, lensHeight]
       // Leave space for the shadow outside the protruding ellipse.
       gl.enable(gl.SCISSOR_TEST)
       const x = Math.max(0, Math.floor(rect[0] - 12 * dpr))
-      const y = Math.max(0, Math.floor(backingHeight() - rect[1] - rect[3] - 12 * dpr))
-      gl.scissor(x, y, Math.min(backingWidth() - x, Math.ceil(rect[2] + 24 * dpr)), Math.min(backingHeight() - y, Math.ceil(rect[3] + 24 * dpr)))
+      const y = Math.max(0, Math.floor(bandHeight() - rect[1] - rect[3] - 12 * dpr))
+      gl.scissor(x, y + bandBottom(), Math.min(backingWidth() - x, Math.ceil(rect[2] + 24 * dpr)), Math.min(bandHeight() - y, Math.ceil(rect[3] + 24 * dpr)))
       draw(baseTarget.texture, null, 3, rect, lensHeight * .5, {refraction: 1.7 * lift, blur: 0, tint: 0, plain, lift})
       gl.disable(gl.SCISSOR_TEST)
     }
@@ -494,3 +515,4 @@ function createRenderer(canvas, options) {
 }
 
 module.exports = { createRenderer, VERTEX_SHADER, FRAGMENT_SHADER }
+

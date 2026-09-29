@@ -158,7 +158,7 @@ function run() {
   const first = makeBackdrop(7)
   assert.equal(renderer.setBackdrop(first), true)
   assert.equal(renderer.render({ scrollY: 6, active: 0, press: 0, navY: 2 }), true)
-  assert.equal(gl.drawEvents.length, 5, 'one render must issue background, dock copy/effect, screen copy and lens draws')
+  assert.equal(gl.drawEvents.length, 6, 'background plus five local navigation passes')
 
   const afterFirstRender = gl.texImageEvents.length
   assert.equal(renderer.render({ scrollY: 6, active: 3, press: 0.5, navY: 2 }), true)
@@ -175,6 +175,9 @@ function run() {
 
   assert.equal(renderer.resize(15, 24, 2), true)
   assert.deepEqual([canvas.width, canvas.height], [30, 48])
+  assert.equal(renderer.resize(375, 650, 3), true)
+  const allocations = gl.texImageEvents.filter(e => e.data === null).slice(-2)
+  assert.ok(allocations.every(e => e.width === 1125 && e.height === 384), 'optical buffers must stay in 128px band at native DPR')
   renderer.dispose()
   assert.deepEqual(liveCount(gl), { texture: 0, framebuffer: 0, buffer: 0, program: 0, shader: 0 })
   assert.equal(listeners.size, 0, 'dispose must remove context lifecycle listeners')
@@ -186,4 +189,6 @@ function run() {
   console.log('PASS renderer lifecycle/cache/resource checks')
 }
 
-run()
+if (require.main === module) run()
+module.exports = {makeFakeGl}
+

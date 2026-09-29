@@ -384,5 +384,26 @@
     "upload_zip_bytes": 1782430,
     "latest_qr_library_version": 2,
     "status": "ci_success_waiting_user_visual_review"
+  },
+  "nav_test01_revision_20260929_hd": {
+    "branch": "NAV-test01",
+    "base_commit": "4718c26c6b54edd2d8fa258912787b53683e44e4",
+    "status": "implemented_local_checks_passed_pending_ci_and_device_review",
+    "requirements": [
+      "native_dpr_text_icons_edges",
+      "touch_down_response",
+      "wide_gray_pill_blue_ink_black_idle",
+      "arrive_then_short_glass_hold_then_recover",
+      "brighter_translucent_base_on_press"
+    ],
+    "timing_ms": {
+      "tap_travel": 220,
+      "glass_hold_after_arrival": 70,
+      "recover": 150,
+      "drag_snap": 180
+    },
+    "rendering": "native_DPR_up_to_4; optical_FBO_height_128_css_px; cached_dual_state_ink_atlas",
+    "platform_validation": "Mesa_actual_GL_command_replay_passed; WeChat_device_not_tested",
+    "qr_library_file_id": "libfile_7382ecda3ef081918738b5f1b5efb4bd"
   }
 }

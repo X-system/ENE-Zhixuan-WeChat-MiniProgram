@@ -41,7 +41,7 @@ Page({
     const stageHeight = Math.max(200, height - stageTop)
     this._width = width
     this._height = stageHeight
-    this._dpr = clamp(info.pixelRatio || 1, 1, 1.5)
+    this._dpr = clamp(info.pixelRatio || 1, 1, 4)
     this._navY = stageHeight - safeBottom - 76
     this._lensX = 16 + (width - 32) / 4 * (this.data.selected + .5)
     this._tailSpring = createSpring(this._lensX)
@@ -123,7 +123,7 @@ Page({
   },
   updateNavContent() {
     if (!this._navCanvas || !this._renderer) return
-    this._renderer.setNavContent(buildNavContent(this._navCanvas, this._width - 32, this.data.tabs, this.data.selected, this._navImages))
+    this._renderer.setNavContent(buildNavContent(this._navCanvas, this._width - 32, this.data.tabs, this.data.selected, this._navImages, this._dpr))
   },
   uploadScene() {
     try {
@@ -144,26 +144,32 @@ Page({
       let animate = false
       if (this._motion) {
         const motion = this._motion
-        const t = clamp((now - motion.start) / (motion.fluid ? 360 : 280), 0, 1)
-        const q = t - 1
-        const ease = motion.fluid ? 1 + 1.6 * q * q * q + .6 * q * q : t * t * (3 - 2 * t)
+        const elapsed = now - motion.start
+        const t = clamp(elapsed / motion.travel, 0, 1)
+        // Immediate velocity: no ease-in dead period after touchstart.
+        const ease = 1 - Math.pow(1 - t, 3)
         this._active = motion.from + (motion.to - motion.from) * ease
         this._lensX = motion.x + (motion.targetX - motion.x) * ease
         this._lensDY = 0
-        // Recover the resting pill during travel, with no full-lift hold at arrival.
-        const riseT = Math.min(1, t / .16)
-        const rise = riseT * riseT * (3 - 2 * riseT)
-        const fall = 1 - t * t * (3 - 2 * t)
-        this._lift = (motion.fluid ? motion.lift : motion.lift + (1 - motion.lift) * rise) * fall
+        const rise = 1 - Math.pow(1 - clamp(elapsed / 90, 0, 1), 3)
+        this._lift = motion.lift + (1 - motion.lift) * rise
+        // Arrival -> brief visible glass -> smooth recovery; never shrink in transit.
+        const recovering = motion.releaseAt != null
+        const fallT = recovering ? clamp((now - motion.releaseAt) / 150, 0, 1) : 0
+        this._lift *= 1 - fallT * fallT * (3 - 2 * fallT)
         this._stretch = 0
-        animate = t < 1
-        if (t === 1) { this._active = motion.to; this._lensX = motion.targetX; this._lensDY = 0; this._lift = 0; this._motion = null }
+        animate = t < 1 || rise < 1 || recovering
+        if (fallT === 1) {
+          this._active = motion.to; this._lensX = motion.targetX
+          this._lift = 0; this._motion = null; animate = false
+        }
       } else if (this._navGesture) {
-        const t = clamp((now - this._navGesture.start) / 150, 0, 1)
+        const t = clamp((now - this._navGesture.start) / 90, 0, 1)
         this._lift = this._navGesture.lift + (1 - this._navGesture.lift) * (1 - Math.pow(1 - t, 3))
         this._stretch = 0
         animate = t < 1
       }
+
       const fluid = (this._navGesture && this._navGesture.moved) || (this._motion && this._motion.fluid)
       if (fluid && this._lift > .001) {
         if (!this._tailSpring) this._tailSpring = createSpring(this._lensX)
@@ -177,7 +183,7 @@ Page({
       }
       this._springTime = now
       try {
-        if (this._renderer.render({scrollY: this._scrollY, active: this._active, press: this._press,
+        if (this._renderer.render({scrollY: this._scrollY, active: (this._lensX - 16) / ((this._width - 32) / 4) - .5, press: this._press,
           navY: this._navY, lensX: this._lensX, lensDY: 0, tailLag: this._tailLag, lift: this._lift, stretch: this._stretch, refraction: 1, blur: 1, tint: .14, plain: this.data.plain}) === false) {
           throw new Error('图形上下文不可用，请点重新尝试')
         }
@@ -206,13 +212,22 @@ Page({
   },
   onSceneEnd() { this._drag = null },
   ignoreMove() {},
-  settleTab(selected, fluid = false) {
+  beginMotion(selected, fluid = false, held = false) {
+    const now = Date.now()
     const targetX = 16 + (this._width - 32) / 4 * (selected + .5)
-    this._motion = {from: this._active, to: selected, x: this._lensX, y: this._lensDY || 0,
-      targetX, fluid, lift: this._lift || 0, start: Date.now()}
-    this.setData({selected}, () => {
-      try { this.updateNavContent() } catch (error) { this.fail(error.message) }
-    })
+    const travel = fluid ? 180 : 220
+    this._motion = {from: this._active, to: selected, x: this._lensX,
+      targetX, fluid, lift: this._lift || 0, start: now, travel,
+      releaseAt: held ? null : now + travel + 70}
+    this.requestFrame()
+  },
+  settleTab(selected, fluid = false) {
+    const now = Date.now()
+    if (!fluid && this._motion && this._motion.to === selected) {
+      // Finish the travel already started on touch-down; do not restart it on lift.
+      this._motion.releaseAt = Math.max(now, this._motion.start + this._motion.travel + 70)
+    } else this.beginMotion(selected, fluid)
+    this.setData({selected})
     this.requestFrame()
   },
   selectTab(event) {
@@ -234,13 +249,14 @@ Page({
     this._navGesture = {start: Date.now(), lift: this._lift || 0, x: touch.clientX, y: touch.clientY,
       previousX: touch.clientX, index, original: this.data.selected, moved: false,
       offset: index === this.data.selected ? this._lensX - touch.clientX : 0}
-    this.requestFrame()
+    this.beginMotion(index, false, true)
   },
   onNavMove(event) {
     const touch = event.touches && event.touches[0], g = this._navGesture
     if (!g || !touch) return
     if (Math.abs(touch.clientX - g.x) > 3) g.moved = true
     if (g.moved) {
+      this._motion = null
       g.dx = touch.clientX - g.previousX
       g.previousX = touch.clientX
       const halfItem = (this._width - 32) / 8
@@ -261,7 +277,7 @@ Page({
     const g = this._navGesture
     this._navGesture = null
     this._lastNavTouch = Date.now()
-    if (g) this.settleTab(g.original, g.moved)
+    if (g) { this._motion = null; this.settleTab(g.original, g.moved) }
   },
   changeMode(event) {
     const mode = event.currentTarget.dataset.mode
@@ -304,3 +320,4 @@ Page({
     this._image = null
   }
 })
+

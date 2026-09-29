@@ -34,7 +34,7 @@ function run() {
   const subject = page()
   subject.onLoad()
   assert.equal(subject._width, 375)
-  assert.equal(subject._dpr, 1.5, 'page must cap DPR to protect the WebGL memory budget')
+  assert.equal(subject._dpr, 3, 'navigation must use native device DPR')
   assert.equal(subject._navY, subject.data.stageHeight - 34 - 76)
   assert.equal(subject._scrollY, 0)
 
@@ -80,7 +80,7 @@ function run() {
     requestAnimationFrame(fn) { callback = fn; return 77 },
     cancelAnimationFrame(id) { cancelled = id }
   }
-  animation._motion = { from: 0, to: 2, x: 60, targetX: 230, y: 12, lift: .5, start: Date.now() - 500 }
+  animation._motion = { from: 0, to: 2, x: 60, targetX: 230.375, y: 12, lift: .5, travel: 220, releaseAt: Date.now() - 200, start: Date.now() - 500 }
   animation.requestFrame()
   assert.equal(animation._frame, 77)
   callback()
@@ -90,29 +90,38 @@ function run() {
   assert.equal(animation._renderer.renderCalls.length, 1)
   assert.equal(animation._renderer.renderCalls[0].active, 2)
 
-  // A tap must blend back into the resting pill while travelling, not linger
-  // as a raised lens after reaching the destination. Exercise the real RAF.
+  // Real RAF: touch-down moves on first frame, touch-up does not restart,
+  // arrival retains glass briefly, then rests without a perpetual render loop.
   const clock = Date.now
   let time = 10000
   Date.now = () => time
   try {
-    animation._active = 0
-    animation._lensX = 60
-    animation._lift = 0
-    animation.settleTab(3)
-    const target = animation._motion.targetX
-    time += 140
-    callback()
-    assert.ok(animation._lift < .6 && animation._lift > .3, 'glass must already be recovering halfway through a tap')
-    time += 110
-    callback()
-    assert.ok(Math.abs(animation._lensX - target) < 9, 'tap must nearly arrive by 250ms')
-    assert.ok(animation._lift < .05, 'no glass hover when the tap arrives')
-    time += 30
-    callback()
+    animation._active = 0; animation.data.selected = 0
+    animation._lensX = 58.875; animation._lift = 0
+    const from = animation._lensX
+    animation.onNavStart({touches:[{clientX:316,clientY:700}]})
+    const started = animation._motion.start
+    time += 16; callback()
+    assert.ok(animation._lensX > from + 30, 'first frame must move before finger release')
+    assert.equal(animation.data.selected, 0, 'touch-down previews, release commits')
+    time += 34; callback(); animation.onNavEnd()
+    assert.equal(animation._motion.start, started, 'release must not restart travel')
+    assert.equal(animation.data.selected, 3)
+    time = started + 220; callback()
+    assert.equal(animation._lensX, animation._motion.targetX)
+    assert.equal(animation._lift, 1, 'glass must arrive before shrinking')
+    time += 60; callback(); assert.equal(animation._lift, 1)
+    time += 85; callback(); assert.ok(animation._lift > .4 && animation._lift < .6)
+    time += 75; callback()
+    assert.equal(animation._motion, null); assert.equal(animation._lift, 0)
+    assert.equal(animation._frame, null, 'rest must stop RAF')
+
+    animation.onNavStart({touches:[{clientX:58,clientY:700}]})
+    time += 500; callback()
+    assert.equal(animation._lift, 1, 'holding keeps glass lifted')
+    animation.onNavCancel(); time += 500; callback()
+    assert.equal(animation.data.selected, 3, 'cancel restores original selection')
     assert.equal(animation._motion, null)
-    assert.equal(animation._lift, 0)
-    assert.equal(animation._frame, null, 'resting navigation must stop rendering')
   } finally { Date.now = clock }
 
   animation.requestFrame()
@@ -191,3 +200,4 @@ function run() {
 }
 
 run()
+

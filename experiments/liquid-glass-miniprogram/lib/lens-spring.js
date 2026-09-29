@@ -22,13 +22,14 @@ function stepSpring(s, target, elapsed, limit) {
 }
 function lensGeometry(width, navY, active, lift, x, lag) {
   const item = (width - 32 + lift * 6) / 4
-  const base = item - 10 + 16 * lift
+  const base = item + 6 + 6 * lift
   const tail = clamp(Number(lag) || 0, -base * .85, base * .85) * lift
   const stretch = Math.abs(tail)
   const w = Math.min(width - 20, base + stretch * .82)
-  const h = (54 + 23 * lift) * (1 - Math.min(.13, stretch / base * .16))
+  const h = (56 + 21 * lift) * (1 - Math.min(.13, stretch / base * .16))
   const head = Number.isFinite(x) ? x : 16 + (width - 32) / 4 * (active + .5)
-  const cx = clamp(head - tail * .36, w / 2 + 10, width - w / 2 - 10)
+  const cx = clamp(head - tail * .36, w / 2 + 20 - 10 * lift, width - w / 2 - 20 + 10 * lift)
   return {x: cx - w / 2, y: navY + 32 - h / 2, width: w, height: h}
 }
 module.exports = {createSpring, stepSpring, lensGeometry}
+
