@@ -472,7 +472,7 @@
   "nav_test01_revision_20260929_faster": {
     "branch": "NAV-test01",
     "base_commit": "bc8d03f87da3962450f4a53f6b40cbab306fc4e9",
-    "status": "ci_success_waiting_device_review",
+    "status": "user_accepted_preview11",
     "rise_ms": 110,
     "tap_travel_ms": 170,
     "drag_settle_ms": 140,
@@ -487,6 +487,16 @@
     "artifact_name": "ENE-NAV-test01-二维码-11",
     "qr_library_file_id": "libfile_7382ecda3ef081918738b5f1b5efb4bd",
     "qr_library_version": 9,
-    "source_package_bytes": 225968
+    "source_package_bytes": 225968,
+    "acceptance": "2026-09-29 user 可以了; limited to NAV-test01"
+  },
+  "v04_repreview_20260929": {
+    "snapshot": "af05bf7f9a6c0be59fb022827525b1440e761270",
+    "equivalent_runtime_commit": "a87b27d578f45c6d7c51c9b6ea5e411f30bdf17a",
+    "ci_run_id": 36214863825,
+    "attempt": 2,
+    "artifact_id": 11028372577,
+    "qr_library_file_id": "libfile_73a7607277108191b8aea013d23248ee",
+    "qr_library_version": 13
   }
 }
