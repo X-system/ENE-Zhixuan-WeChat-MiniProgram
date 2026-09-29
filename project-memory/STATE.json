@@ -440,11 +440,16 @@
   "nav_test01_revision_20260929_soft_adaptive": {
     "branch": "NAV-test01",
     "base_commit": "cc3e6b17570e549af2e569a4d2abd7984ec80081",
-    "status": "local_checks_passed_pending_ci_device_review",
+    "status": "ci_success_waiting_device_review",
     "recovery_ms": 340,
     "recovery_peak": 0.55,
     "overshoot": false,
     "color_policy": "5-point frosted dock RGB mean; distance<0.13 selects gray0.69; otherwise default0.855",
-    "qr_library_file_id": "libfile_7382ecda3ef081918738b5f1b5efb4bd"
+    "qr_library_file_id": "libfile_7382ecda3ef081918738b5f1b5efb4bd",
+    "runtime_commit": "28e807395ccfebec3bc4c6366d05092dd7eeed40",
+    "compiled_commit": "06458eb7e670b664e6f4810525263c8fd21bdc9c",
+    "ci_run_id": 36556378589,
+    "artifact_id": 11028227676,
+    "qr_library_version": 7
   }
 }
