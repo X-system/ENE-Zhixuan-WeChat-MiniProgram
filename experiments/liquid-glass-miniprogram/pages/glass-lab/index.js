@@ -156,21 +156,21 @@ Page({
         this._active = motion.from + (motion.to - motion.from) * ease
         this._lensX = motion.x + (motion.targetX - motion.x) * ease
         this._lensDY = 0
-        const rise = 1 - Math.pow(1 - clamp(elapsed / 180, 0, 1), 3)
+        const rise = 1 - Math.pow(1 - clamp(elapsed / 110, 0, 1), 3)
         this._lift = motion.lift + (1 - motion.lift) * rise
         // Arrival -> brief visible glass -> smooth recovery; never shrink in transit.
         const recovering = motion.releaseAt != null
-        const fallT = recovering ? clamp((now - motion.releaseAt) / 300, 0, 1) : 0
+        const fallT = recovering ? clamp((now - motion.releaseAt) / 180, 0, 1) : 0
         this._lift *= 1 - fallT * fallT * (3 - 2 * fallT)
         this._stretch = 0
         animate = t < 1 || rise < 1 || recovering
         if (fallT === 1) {
           this._active = motion.to; this._lensX = motion.targetX
           this._lift = 0; this._motion = null; animate = false
-          this._rebound = {start: motion.releaseAt + 300}
+          this._rebound = {start: motion.releaseAt + 180}
         }
       } else if (this._navGesture) {
-        const t = clamp((now - this._navGesture.start) / 180, 0, 1)
+        const t = clamp((now - this._navGesture.start) / 110, 0, 1)
         this._lift = this._navGesture.lift + (1 - this._navGesture.lift) * (1 - Math.pow(1 - t, 3))
         this._stretch = 0
         animate = t < 1
@@ -179,7 +179,7 @@ Page({
       if (this._rebound) {
         const elapsed = now - this._rebound.start
         this._squash = recoverySquash(elapsed)
-        if (elapsed >= 340) { this._rebound = null; this._squash = 0 }
+        if (elapsed >= 260) { this._rebound = null; this._squash = 0 }
         else animate = true
       }
 
@@ -228,19 +228,19 @@ Page({
   beginMotion(selected, fluid = false, held = false) {
     const now = Date.now()
     const targetX = navLayout(this._width).center(selected)
-    const travel = fluid ? 160 : 200
+    const travel = fluid ? 140 : 170
     this._rebound = null
     this._squash = 0
     this._motion = {from: this._active, to: selected, x: this._lensX,
       targetX, fluid, lift: this._lift || 0, start: now, travel,
-      releaseAt: held ? null : now + travel + 30}
+      releaseAt: held ? null : now + travel + 15}
     this.requestFrame()
   },
   settleTab(selected, fluid = false) {
     const now = Date.now()
     if (!fluid && this._motion && this._motion.to === selected) {
       // Finish the travel already started on touch-down; do not restart it on lift.
-      this._motion.releaseAt = Math.max(now, this._motion.start + this._motion.travel + 30)
+      this._motion.releaseAt = Math.max(now, this._motion.start + this._motion.travel + 15)
     } else this.beginMotion(selected, fluid)
     this.setData({selected})
     this.requestFrame()

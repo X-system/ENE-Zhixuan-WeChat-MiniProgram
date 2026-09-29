@@ -6,8 +6,8 @@ function navLayout(width) {
 }
 function recoverySquash(elapsed) {
   // Gentle compression, then a longer monotonic recovery without an overshoot.
-  if (elapsed <= 0 || elapsed >= 340) return 0
-  if (elapsed < 80) return .55 * (.5 - .5 * Math.cos(Math.PI * elapsed / 80))
-  return .55 * (.5 + .5 * Math.cos(Math.PI * (elapsed - 80) / 260))
+  if (elapsed <= 0 || elapsed >= 260) return 0
+  if (elapsed < 60) return .55 * (.5 - .5 * Math.cos(Math.PI * elapsed / 60))
+  return .55 * (.5 + .5 * Math.cos(Math.PI * (elapsed - 60) / 200))
 }
 module.exports = {navLayout, recoverySquash}

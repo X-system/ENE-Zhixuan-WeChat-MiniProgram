@@ -22,6 +22,7 @@ precision highp float;
 varying vec2 v_uv;
 uniform sampler2D u_input;
 uniform sampler2D u_navContent;
+uniform sampler2D u_dock;
 uniform vec4 u_navRect;
 uniform float u_active;
 uniform float u_lift;
@@ -72,6 +73,30 @@ vec4 blur9(vec2 uv, float radius) {
   return result;
 }
 
+// Ink stays legible while the single lens surface changes material.
+vec4 navInk(vec2 pixel) {
+  vec2 uv = (pixel - u_navRect.xy) / u_navRect.zw;
+  if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) return vec4(0.0);
+  float item = (u_navRect.z - 14.0 * u_dpr) * 0.25;
+  float centerX = u_navRect.x + 7.0 * u_dpr + item * (u_active + 0.5);
+  vec4 idleInk = texture2D(u_navContent, vec2(uv.x, uv.y * 0.5));
+  vec4 activeInk = texture2D(u_navContent, vec2(uv.x, 0.5 + uv.y * 0.5));
+  float selectedInk = 1.0 - smoothstep(item * 0.40, item * 0.52, abs(pixel.x - centerX));
+  return mix(idleInk, activeInk, selectedInk);
+}
+
+float adaptiveGray() {
+  float item = (u_navRect.z - 14.0 * u_dpr) * 0.25;
+  vec2 center = u_navRect.xy + vec2(7.0 * u_dpr + item * (u_active + 0.5), u_navRect.w * 0.5);
+  vec2 uv = vec2(center.x / u_resolution.x, 1.0 - center.y / u_resolution.y);
+  vec2 dx = vec2(item * 0.22 / u_resolution.x, 0.0);
+  vec2 dy = vec2(0.0, 13.0 * u_dpr / u_resolution.y);
+  vec3 surface = texture2D(u_dock, uv).rgb * 0.4;
+  surface += (texture2D(u_dock, uv + dx).rgb + texture2D(u_dock, uv - dx).rgb
+    + texture2D(u_dock, uv + dy).rgb + texture2D(u_dock, uv - dy).rgb) * 0.15;
+  return mix(0.855, 0.69, 1.0 - smoothstep(0.09, 0.17, length(surface - vec3(0.855))));
+}
+
 void main() {
   // The background pass maps viewport pixels to the supplied, scrollable page texture.
   if (u_mode < 0.5) {
@@ -86,38 +111,10 @@ void main() {
   }
 
   vec2 pixel = vec2(v_uv.x * u_resolution.x, (1.0 - v_uv.y) * u_resolution.y);
-  // Composite the small transparent icon/text texture into the dock BEFORE refraction.
+  // Dock input contains ink only: never place a gray pill beneath clear glass.
   if (u_mode > 3.5) {
-    vec4 original = texture2D(u_input, v_uv);
-    vec2 uv = (pixel - u_navRect.xy) / u_navRect.zw;
-    bool insideInk = uv.x >= 0.0 && uv.x <= 1.0 && uv.y >= 0.0 && uv.y <= 1.0;
-    float item = (u_navRect.z - 14.0 * u_dpr) * 0.25;
-    float pillX = 7.0 * u_dpr + item * (u_active + 0.5);
-    vec2 pillCenter = u_navRect.xy + vec2(pillX, u_navRect.w * 0.5);
-    // Both material passes share exactly one animated silhouette.
-    vec2 shapeHalf = u_rect.zw * 0.5;
-    float sd = roundedBoxSdf(pixel - u_rect.xy - shapeHalf, shapeHalf, min(shapeHalf.x, shapeHalf.y));
-    float pill = (1.0 - smoothstep(-0.65, 0.65, sd)) * (1.0 - u_lift) * (1.0 - u_plain);
-    float pillGray = 0.855;
-    if (pill > 0.001) {
-      // Sample the already-frosted dock BEFORE adding ink/pill. All fragments
-      // use the same five positions, so adaptation never creates a patchy fill.
-      vec2 centerUv = vec2(pillCenter.x / u_resolution.x, 1.0 - pillCenter.y / u_resolution.y);
-      vec2 dx = vec2(item * 0.22 / u_resolution.x, 0.0);
-      vec2 dy = vec2(0.0, 13.0 * u_dpr / u_resolution.y);
-      vec3 surface = texture2D(u_input, centerUv).rgb * 0.4;
-      surface += (texture2D(u_input, centerUv + dx).rgb + texture2D(u_input, centerUv - dx).rgb
-        + texture2D(u_input, centerUv + dy).rgb + texture2D(u_input, centerUv - dy).rgb) * 0.15;
-      // Only similar colors switch to a darker neutral; other colors keep gray.
-      float similarity = 1.0 - smoothstep(0.09, 0.17, length(surface - vec3(0.855)));
-      pillGray = mix(0.855, 0.69, similarity);
-    }
-    vec3 base = mix(original.rgb, vec3(pillGray), pill * 0.96);
-    vec4 idleInk = texture2D(u_navContent, vec2(uv.x, uv.y * 0.5));
-    vec4 activeInk = texture2D(u_navContent, vec2(uv.x, 0.5 + uv.y * 0.5));
-    float selectedInk = 1.0 - smoothstep(item * 0.40, item * 0.52, abs(pixel.x - pillCenter.x));
-    vec4 ink = mix(idleInk, activeInk, selectedInk);
-    if (!insideInk) ink = vec4(0.0);
+    vec3 base = texture2D(u_input, v_uv).rgb;
+    vec4 ink = navInk(pixel);
     gl_FragColor = vec4(mix(base, ink.rgb, ink.a), 1.0);
     return;
   }
@@ -157,9 +154,15 @@ void main() {
     vec2 dispersion = vec2(normal.x, -normal.y) * u_texel * 0.85 * u_dpr * edge * u_lift;
     clearSample.r = texture2D(u_input, clamp(refractedUv + dispersion, vec2(.001), vec2(.999))).r;
     clearSample.b = texture2D(u_input, clamp(refractedUv - dispersion, vec2(.001), vec2(.999))).b;
-    crystal = mix(clearSample, vec3(0.98, 0.99, 1.0), 0.035 * u_lift);
+    vec3 glass = mix(clearSample, vec3(0.98, 0.99, 1.0), 0.035);
+    vec3 gray = mix(texture2D(u_dock, v_uv).rgb, vec3(adaptiveGray()), 0.96);
+    vec4 ink = navInk(pixel);
+    gray = mix(gray, ink.rgb, ink.a);
+    // One surface, one material blend. Optical edges fade faster than the
+    // body changes gray, so no bright glass shell encloses an emerging pill.
+    crystal = mix(gray, glass, u_lift);
     float light = 0.5 + 0.5 * dot(normal, vec2(-0.45, -0.89));
-    crystal += vec3(0.18, 0.20, 0.22) * nearEdge * light * u_lift;
+    crystal += vec3(0.18, 0.20, 0.22) * nearEdge * light * u_lift * u_lift;
   }
   vec3 result = mix(original.rgb, crystal, mask);
   gl_FragColor = vec4(result, 1.0);
@@ -304,6 +307,7 @@ function createRenderer(canvas, options) {
     locations = {
       position: gl.getAttribLocation(program, 'a_position'),
       input: gl.getUniformLocation(program, 'u_input'),
+      dock: gl.getUniformLocation(program, 'u_dock'),
       navContent: gl.getUniformLocation(program, 'u_navContent'),
       navRect: gl.getUniformLocation(program, 'u_navRect'),
       active: gl.getUniformLocation(program, 'u_active'),
@@ -381,6 +385,9 @@ function createRenderer(canvas, options) {
     gl.activeTexture(gl.TEXTURE1)
     gl.bindTexture(gl.TEXTURE_2D, navContent || input)
     gl.uniform1i(locations.navContent, 1)
+    gl.activeTexture(gl.TEXTURE0 + 2)
+    gl.bindTexture(gl.TEXTURE_2D, state.dockTexture || input)
+    gl.uniform1i(locations.dock, 2)
     const nr = state.navRect || [0, 0, 1, 1]
     gl.uniform4f(locations.navRect, nr[0], nr[1], nr[2], nr[3])
     gl.uniform1f(locations.active, state.active || 0)
@@ -496,13 +503,13 @@ function createRenderer(canvas, options) {
     // Reuse the first target: complete dock + crisp text becomes the lens input.
     draw(dockTarget.texture, baseTarget, navContent ? 4 : 1, rect, lensHeight * .5, { refraction: 0, blur: 0, tint: 0, plain, lift, active, squash: state.squash, navRect: [16 * dpr, localNavY * dpr, (width - 32) * dpr, 64 * dpr] })
     draw(baseTarget.texture, null, 1, [0, 0, 1, 1], 0, { refraction: 0, blur: 0, tint: 0, plain: true })
-    if (lift > 0 && !plain) {
+    if ((lift > 0 || navContent) && !plain) {
       // Leave space for the shadow outside the protruding ellipse.
       gl.enable(gl.SCISSOR_TEST)
       const x = Math.max(0, Math.floor(rect[0] - 12 * dpr))
       const y = Math.max(0, Math.floor(bandHeight() - rect[1] - rect[3] - 12 * dpr))
       gl.scissor(x, y + bandBottom(), Math.min(backingWidth() - x, Math.ceil(rect[2] + 24 * dpr)), Math.min(bandHeight() - y, Math.ceil(rect[3] + 24 * dpr)))
-      draw(baseTarget.texture, null, 3, rect, lensHeight * .5, {refraction: 1.7 * lift, blur: 0, tint: 0, plain, lift})
+      draw(baseTarget.texture, null, 3, rect, lensHeight * .5, {refraction: 1.7 * lift * lift, blur: 0, tint: 0, plain, lift, active, dockTexture: dockTarget.texture, navRect: [16 * dpr, localNavY * dpr, (width - 32) * dpr, 64 * dpr]})
       gl.disable(gl.SCISSOR_TEST)
     }
     return true

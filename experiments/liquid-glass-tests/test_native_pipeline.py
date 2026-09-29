@@ -48,7 +48,7 @@ for color,expected_gray in [((218,218,218),.69),((253,253,253),.855),((80,155,22
  pixels=np.empty((128,375,4),dtype=np.uint8);pixels[:,:,:3]=color;pixels[:,:,3]=255
  surface=ctx.texture((375,128),4,pixels.tobytes());surface.filter=(moderngl.LINEAR,moderngl.LINEAR)
  surface.use(0);empty_ink.use(1);color_output.use();ctx.viewport=(0,0,375,128);ctx.scissor=None
- for name,value in {'u_input':0,'u_navContent':1,'u_mode':4.,'u_rect':(102.25,36.,88.25,56.),'u_resolution':(375.,128.),'u_navRect':(16.,32.,343.,64.),'u_dpr':1.,'u_lift':0.,'u_squash':0.,'u_active':1.,'u_plain':0.}.items():
+ for name,value in {'u_input':0,'u_navContent':1,'u_mode':3.,'u_dock':0,'u_radius':28.,'u_rect':(102.25,36.,88.25,56.),'u_resolution':(375.,128.),'u_navRect':(16.,32.,343.,64.),'u_dpr':1.,'u_lift':0.,'u_squash':0.,'u_active':1.,'u_plain':0.}.items():
   if name in program:program[name].value=value
  vao.render(moderngl.TRIANGLES)
  rgb=np.frombuffer(color_output.read(components=4),dtype=np.uint8).reshape(128,375,4)[64,146,:3]
