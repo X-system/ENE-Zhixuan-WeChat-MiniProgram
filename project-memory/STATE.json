@@ -8,12 +8,12 @@
   ],
   "bootstrap_branch": "KF",
   "checkpoint_policy": "本技能执行期间新增普通项目素材与确认决策及时归档，结束时核验远端；失败如实标待同步；非后台监控",
-  "code_baseline_commit": "b69ab7f2d50bc76cb5db0a85aae1fc4fa4cc01a5",
-  "implementation_status": "preview38_rejected_home_hierarchy_and_nav_restore_in_progress",
+  "code_baseline_commit": "d0ab55e6c1433ffbda2c1e649f439ad89550b77c",
+  "implementation_status": "preview39_ready_restored_dock_and_clear_home_sections",
   "main_baseline_commit": "b2459db55ea8a5d18fb99cf15a853b387a1086f9",
-  "next_action": "恢复37/38之前的导航；首页清晰分区减量；CI截图检查后同轮交付新二维码。",
+  "next_action": "聪哥扫码预览39验收恢复旧导航与首屏减量/三区排版；按新反馈仅继续KF，选配等保护内容不改。",
   "phase": "v0.5_visual_rebuild",
-  "platform_validation": "14_UI_suites_passed_CI38; 41_browser_layouts_generated_3_final_EA_sizes_reviewed; live_backdrop_blur_visible_browser; production_Mesa_GL_passed; WeChat_device_pending",
+  "platform_validation": "14_UI_suites_passed_CI39;41_browser_layouts_generated;root_viewed3_EA_sizes_and_models_structure;7_nav_files_exact_restore;WeChat_device_pending",
   "product_version": "V0.5-dev",
   "project": "ENE智选微信小程序",
   "repository": "X-system/ENE-Zhixuan-WeChat-MiniProgram",
@@ -30,7 +30,7 @@
     "sensitive_data": "do_not_auto_upload"
   },
   "updated_at": "2026-10-10",
-  "user_acceptance_status": "preview38_rejected; EA MA EV header only accepted",
+  "user_acceptance_status": "preview38_rejected; preview39_pending_user_review; EA MA EV header only accepted",
   "working_branch": "KF",
   "current_feedback_batch": {
     "date": "2026-09-14",
@@ -185,11 +185,11 @@
     "security": "private_key_temp_file_only_cleanup_verified",
     "node_version": "22",
     "miniprogram_ci_version": "2.1.31",
-    "verified_run_id": 38040825252,
-    "verified_commit": "b69ab7f2d50bc76cb5db0a85aae1fc4fa4cc01a5",
-    "verified_artifact_id": 11666230552,
-    "verified_artifact_name": "ENE微信预览二维码-38",
-    "verified_at": "2026-10-10T09:20:27.790065+00:00",
+    "verified_run_id": 38041871528,
+    "verified_commit": "d0ab55e6c1433ffbda2c1e649f439ad89550b77c",
+    "verified_artifact_id": 11665668508,
+    "verified_artifact_name": "ENE微信预览二维码-39",
+    "verified_at": "2026-10-10T09:37:52.392678+00:00",
     "artifact_policy": "keep_latest_preview_only_max_7_days",
     "chat_delivery": "automatic_after_runtime_change_same_work_turn; also_on_request",
     "runner_temp_cleanup": "verified",
@@ -198,13 +198,13 @@
     "audit_and_release": "manual_explicit_user_authorization_required",
     "compile_settings_source": "project.config.json",
     "minify": false,
-    "upload_zip_bytes": 1846271,
+    "upload_zip_bytes": 1845824,
     "preflight": "all_14_UI_suites_passed",
     "latest_qr_library_file_id": "libfile_73a7607277108191b8aea013d23248ee",
-    "latest_qr_library_version": 19,
+    "latest_qr_library_version": 20,
     "latest_qr_file_name": "ENE-latest-preview.png",
-    "latest_qr_library_runtime_commit": "b69ab7f2d50bc76cb5db0a85aae1fc4fa4cc01a5",
-    "latest_qr_library_update_status": "preview38_saved_inline_prepared"
+    "latest_qr_library_runtime_commit": "d0ab55e6c1433ffbda2c1e649f439ad89550b77c",
+    "latest_qr_library_update_status": "preview39_saved_inline_prepared"
   },
   "branch_model": "permanent_KF_with_version_snapshots",
   "version_snapshot_policy": "日常仅写KF；用户明确确认并要求保存时建立或推进0.0.03、0.0.04等纯版本号快照；main仅在正式发布授权后推进",
@@ -646,6 +646,36 @@
     "navigation_restore_source": "3dfef04e97a0538409bfe67582b8322c8c386ced",
     "navigation_scope": "7 navigation files byte-identical rollback of37/38 changes, not repository rollback; preserve NAV-test01 branch",
     "home_plan": "One headline, one product visual, one main CTA above fold. Three lower sections: models, structure, applications. Remove duplicated copy and shortcut/stat/brand clutter; preserve function access.",
-    "acceptance": "pending; preview38 rejected"
+    "acceptance": "pending; preview38 rejected",
+    "runtime_commit": "d0ab55e6c1433ffbda2c1e649f439ad89550b77c",
+    "validation": {
+      "ui_suites": "14 passed locally and in CI39",
+      "runtime_source_files": 110,
+      "runtime_source_bytes": 2017186,
+      "protected_files_unchanged": 21,
+      "navigation": "All7 restored files Git blob SHA equals3dfef04e; component/renderer tests pass. No new material tuning.",
+      "home": "Single heading, separate photo, one44px CTA; three lower sections with12px separators. Protected header unchanged.",
+      "geometry": "Tested phone widths including320/393 and640-height: photograph only vertically crops blank ceiling/floor, full machine bbox retained; CTA above dock >=24px",
+      "handoff_check": "Only16 historical originals missing from partial local checkout; preserved in verified full remote tree. No other errors.",
+      "device_validation": "not performed; user review pending",
+      "layout_artifact_id": 11666387140,
+      "layout_png_count": 41,
+      "layout_viewed": "Root actually viewed393x852,320x740,320x640 EA home and393 model/structure sections. One title group, independent photo and one CTA; no clipping or overlap;12px separators visibly distinguish lower sections. Browser uses static dock fallback, not WebGL/device proof.",
+      "ci": "preview39 success; upload ZIP1845824 bytes; key cleanup successful"
+    },
+    "status": "preview39_ready_user_review_pending",
+    "qr": {
+      "format": "JPEG",
+      "dimensions": [
+        470,
+        470
+      ],
+      "mime": "image/jpeg",
+      "bytes": 46525,
+      "sha256": "16cba300e7580b1e9f766472813b6fa4fda48b99ebbcf552db403deaf260f84d",
+      "artifact_id": 11665668508,
+      "library_file_id": "libfile_73a7607277108191b8aea013d23248ee",
+      "library_version": 20
+    }
   }
 }
