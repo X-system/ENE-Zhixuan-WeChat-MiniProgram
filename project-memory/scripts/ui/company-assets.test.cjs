@@ -25,13 +25,30 @@ for (const machine of machines) {
   assert.deepStrictEqual(machine.gallery, Object.values(productAssets[machine.series]), `${machine.id} gallery mismatch`)
 }
 
-const homeJs = fs.readFileSync(path.join(root, 'pages/home/index.js'), 'utf8')
-const homeWxml = fs.readFileSync(path.join(root, 'pages/home/index.wxml'), 'utf8')
+// The rebuilt showroom resolves imagery through its data module; no hardcoded
+// white-background photo or retired homepage markup is required.
+const { series, parts, modelsFor, applications } = require(path.join(root, 'utils/showroom'))
+assert.deepStrictEqual(series.map(item => item.id), ['EA', 'MA', 'EL'])
+for (const id of ['EA', 'MA']) {
+  const models = modelsFor(id)
+  assert.strictEqual(models.length, machines.filter(machine => machine.series === id).length)
+  for (const model of models) {
+    const original = machines.find(machine => machine.id === model.id)
+    assert.strictEqual(model.image, original.image)
+    assert.strictEqual(model.screwRange, original.screws[0][0] + '–' + original.screws.at(-1)[0])
+    assert.ok(!/undefined|NaN/.test(model.screwRange + model.forceValue))
+    assert.deepStrictEqual(model.specs, original.specs)
+  }
+}
+assert.strictEqual(modelsFor('EL').length, 0, 'do not invent an electric catalog')
+assert.strictEqual(modelsFor('invalid').length, 0)
+for (const item of [...series, ...parts, ...applications]) {
+  for (const key of ['hero', 'image', 'feature']) {
+    if (!item[key]) continue
+    assert.ok(item[key].startsWith('/assets/'), 'runtime assets should remain local until the HTTPS pipeline is ready')
+    assert.ok(fs.existsSync(path.join(root, item[key].slice(1))), 'missing showroom image: ' + item[key])
+  }
+}
 const configureJs = fs.readFileSync(path.join(root, 'pages/configure/index.js'), 'utf8')
-assert.match(homeJs, /company-ea-overview\.jpg/)
-assert.match(homeJs, /company-ma-overview\.jpg/)
-assert.match(homeWxml, /company-ea-overview\.jpg/)
-assert.match(homeWxml, /company-ma-overview\.jpg/)
 assert.match(configureJs, /gallery:m\.gallery\|\|/)
-
-console.log('company assets: 16 machines, 2 series and 8 runtime images verified')
+console.log('company/showroom assets: all 16 original machine identities/specs, mapped series/parts and honest empty electric catalog verified')

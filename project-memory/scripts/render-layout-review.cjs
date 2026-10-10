@@ -1,16 +1,110 @@
-// Browser layout approximation only: not a WeChat runtime or performance test.
+// Real WXML + WXSS converted to a browser layout approximation.
+// NOT a WeChat runtime, WebGL dock proof, image-load performance test or device test.
+// The liquid-dock component intentionally renders its production fallback here.
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),cp=require('node:child_process');
-const root=path.resolve(__dirname,'../..'),out=process.argv[2];if(!out)throw Error('Output directory required');fs.mkdirSync(out,{recursive:true});
-const width=393,height=852,scale=width/750,layout={headerTop:50,headerHeight:32,headerLeft:13,headerRight:106,contentTop:96,windowWidth:width,headerCompact:true};
+const root=path.resolve(__dirname,'../..'),out=process.argv[2];
+if(!out)throw Error('Output directory required');
+fs.mkdirSync(out,{recursive:true});
+const width=Number(process.env.REVIEW_WIDTH||393),height=Number(process.env.REVIEW_HEIGHT||852),scale=width/750;
+const layout={headerTop:50,headerHeight:32,headerLeft:13,headerRight:106,contentTop:96,windowWidth:width,windowHeight:height,headerCompact:true};
 const {machines}=require(path.join(root,'utils/data.js'));
 const example={key:'review-example',machine:machines[0],screw:machines[0].screws[0][0],shot:machines[0].screws[0][1],application:'眼镜',materials:['PC','PMMA'],materialsText:'PC · 聚碳酸酯 / PMMA · 亚克力',other:'',quantity:1};
-function state(page){let def;const app={globalData:{layout,selectedMachine:machines[0]}};const wx={getStorageSync:()=>null};vm.runInNewContext(fs.readFileSync(path.join(root,`pages/${page}/index.js`),'utf8'),{Page:d=>def=d,getApp:()=>app,wx,require:p=>p.endsWith('/layout')?{getLayout:()=>layout}:p.endsWith('/glass')?{getGlassTier:()=>'standard'}:p.endsWith('/haptic')?{tap(){},success(){}}:require(path.resolve(root,'pages',page,p)),setTimeout:()=>0,clearTimeout(){}});const instance={...def,data:structuredClone(def.data),setData(d){Object.assign(this.data,d)}};if(page==='configure'||page==='home')instance.onLoad({});return {...instance.data,featured:machines.slice(0,3),cart:[example],glassTier:'standard'};}
-function parse(source){const doc={children:[]},stack=[doc],pattern=/<(\/?)([\w:-]+)((?:"[^"]*"|'[^']*'|[^'">])*)>|([^<]+)/g;for(const m of source.replace(/<!--[\s\S]*?-->/g,'').matchAll(pattern)){if(m[4]){stack.at(-1).children.push({text:m[4]});continue}if(m[1]){if(stack.at(-1).tag!==m[2])throw Error('Tag mismatch '+m[2]);stack.pop();continue}const node={tag:m[2],attrs:{},children:[]};for(const a of m[3].matchAll(/([\w:-]+)(?:=(?:"([^"]*)"|'([^']*)'))?/g))node.attrs[a[1]]=a[2]??a[3]??'';stack.at(-1).children.push(node);if(!m[3].trim().endsWith('/'))stack.push(node)}if(stack.length!==1)throw Error('Unclosed tags');return doc.children;}
+function state(page,overrides={},invoke){
+ let def;const app={globalData:{layout,selectedMachine:machines[0],shellTab:null}};
+ const storage={'ene-cart':[example]};
+ const wx={getStorageSync:key=>storage[key],setStorageSync:(key,value)=>{storage[key]=value},
+  getWindowInfo:()=>({windowWidth:width,windowHeight:height,statusBarHeight:44,safeArea:{bottom:height-22}}),
+  getMenuButtonBoundingClientRect:()=>({left:width-103,top:50,width:90,height:32}),
+  createSelectorQuery:()=>({in(){return this},select(){return this},selectAll(){return this},boundingClientRect(){return this},fields(){return this},exec(){}}),
+  createIntersectionObserver:()=>({relativeTo(){return this},relativeToViewport(){return this},observe(){return this},disconnect(){}}),nextTick:fn=>fn()};
+ vm.runInNewContext(fs.readFileSync(path.join(root,`pages/${page}/index.js`),'utf8'),{
+  Page:d=>{def=d},getApp:()=>app,wx,require:p=>p.endsWith('/layout')?{getLayout:()=>layout}:p.endsWith('/glass')?{getGlassTier:()=>'standard'}:p.endsWith('/haptic')?{tap(){},success(){}}:require(path.resolve(root,'pages',page,p)),
+  setTimeout:()=>0,clearTimeout(){},console});
+ const instance={...def,data:structuredClone(def.data),setData(patch,cb){for(const[key,v]of Object.entries(patch)){const parts=key.replace(/\[(\d+)\]/g,'.$1').split('.');let target=this.data;while(parts.length>1){const part=parts.shift();target=target[part]||(target[part]={})}target[parts[0]]=v}if(cb)cb()}};
+ if(instance.onLoad)instance.onLoad({});if(instance.onShow)instance.onShow();
+ if(invoke)invoke(instance);
+ return {...instance.data,glassTier:'standard',...overrides};
+}
+function parse(source){
+ const doc={children:[]},stack=[doc],pattern=/<(\/?)([\w:-]+)((?:"[^"]*"|'[^']*'|[^'">])*)>|([^<]+)/g;
+ for(const m of source.replace(/<!--[\s\S]*?-->/g,'').matchAll(pattern)){
+  if(m[4]){stack.at(-1).children.push({text:m[4]});continue}
+  if(m[1]){if(stack.at(-1).tag!==m[2])throw Error('Tag mismatch '+m[2]);stack.pop();continue}
+  const node={tag:m[2],attrs:{},children:[]};for(const a of m[3].matchAll(/([\w:-]+)(?:=(?:"([^"]*)"|'([^']*)'))?/g))node.attrs[a[1]]=(a[2]??a[3]??'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'");
+  stack.at(-1).children.push(node);if(!m[3].trim().endsWith('/'))stack.push(node);
+ }
+ if(stack.length!==1)throw Error('Unclosed tags');return doc.children;
+}
 const evalExpr=(s,d)=>Function('d','with(d){return ('+s+')}')(d);
-function value(s,d){const whole=s.match(/^{{([\s\S]*)}}$/);return whole&&!whole[1].includes("}}")?evalExpr(whole[1],d):s.replace(/{{([\s\S]*?)}}/g,(_,e)=>String(evalExpr(e,d)??''));}
+function value(s,d){const whole=s.match(/^{{([\s\S]*)}}$/);return whole&&!whole[1].includes('}}')?evalExpr(whole[1],d):s.replace(/{{([\s\S]*?)}}/g,(_,e)=>String(evalExpr(e,d)??''));}
 const escape=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
-function children(nodes,d){let condition=false,chain=false;return nodes.map(n=>{if(n.text!==undefined)return value(n.text,d);if('wx:if'in n.attrs){condition=!!value(n.attrs['wx:if'],d);chain=true;if(!condition)return ''}else if('wx:elif'in n.attrs){const show=!condition&&!!value(n.attrs['wx:elif'],d);condition=condition||show;if(!show)return ''}else if('wx:else'in n.attrs){if(chain&&condition)return '';condition=true}else {chain=false;condition=false}return render(n,d)}).join('')}
-function render(n,d,loop=false){if(!loop&&'wx:for'in n.attrs){const list=value(n.attrs['wx:for'],d)||[];return list.map((item,index)=>render(n,{...d,[n.attrs['wx:for-item']||'item']:item,[n.attrs['wx:for-index']||'index']:index},true)).join('')}const tags={'view':'div','text':'span','image':'img','scroll-view':'div','swiper':'div','swiper-item':'div','block':'div','switch':'input','direction-arrow':'span'},tag=tags[n.tag]||n.tag,attrs={};for(const[k,v]of Object.entries(n.attrs)){if(/^(wx:|bind|catch|hover|scroll|enhanced|indicator)/.test(k))continue;attrs[k]=value(v,d)}if(n.tag==='image'&&attrs.src?.startsWith('/assets/'))attrs.src='file://'+root+attrs.src;if(n.tag==='image')attrs.style=(attrs.style||'')+';object-fit:'+(attrs.mode==='aspectFill'?'cover':'contain');if(n.tag==='scroll-view')attrs.style=(attrs.style||'')+('scroll-y'in n.attrs?';overflow-y:auto':';overflow-x:auto');if(n.tag==='swiper')attrs.class=(attrs.class||'')+' review-swiper';if(n.tag==='switch'){attrs.type='checkbox';if(n.attrs.checked)attrs.checked='checked'}const str=Object.entries(attrs).map(([k,v])=>` ${k}="${escape(String(v).replace(/(-?[\d.]+)rpx/g,(_,n)=>Number(n)*scale+'px'))}"`).join('');return `<${tag}${str}>`+(n.tag==='direction-arrow'?'↗':children(n.children,d))+(tag==='img'||tag==='input'?'':`</${tag}>`)}
+function children(nodes,d){
+ let condition=false,chain=false;return nodes.map(n=>{
+  if(n.text!==undefined)return escape(value(n.text,d));
+  if('wx:for'in n.attrs){const list=value(n.attrs['wx:for'],d)||[];return list.map((item,index)=>{const attrs={...n.attrs};delete attrs['wx:for'];return children([{...n,attrs}],{...d,[n.attrs['wx:for-item']||'item']:item,[n.attrs['wx:for-index']||'index']:index})}).join('')}
+  if('wx:if'in n.attrs){condition=!!value(n.attrs['wx:if'],d);chain=true;if(!condition)return ''}
+  else if('wx:elif'in n.attrs){const show=!condition&&!!value(n.attrs['wx:elif'],d);condition=condition||show;if(!show)return ''}
+  else if('wx:else'in n.attrs){if(chain&&condition)return '';condition=true}
+  else {chain=false;condition=false}
+  return render(n,d);
+ }).join('');
+}
+const componentCache=new Map();
+function component(name,props){
+ const base=path.join(root,'components',name,'index');
+ if(!fs.existsSync(base+'.js'))throw Error('Unregistered component '+name);
+ if(!componentCache.has(name)){let def;vm.runInNewContext(fs.readFileSync(base+'.js','utf8'),{Component:d=>{def=d},require:p=>require(path.resolve(path.dirname(base),p)),Number,String,Boolean,Object,Array,console});componentCache.set(name,{def,nodes:parse(fs.readFileSync(base+'.wxml','utf8'))});}
+ const{def,nodes}=componentCache.get(name),data={...structuredClone(def.data)};
+ for(const[k,v]of Object.entries(def.properties||{}))data[k]=props[k]??v.value;
+ Object.assign(data,props);
+ if(name==='liquid-dock'){data.ready=false;data.selected=props.active||0;data.canvasBottom=2;}
+ return children(nodes,data);
+}
+function render(n,d){
+ const tags={view:'div',text:'span',image:'img','scroll-view':'div',swiper:'div','swiper-item':'div',block:'div',switch:'input','direction-arrow':'span',canvas:'div'};
+ const tag=tags[n.tag]||n.tag,attrs={};let isHidden=false;
+ for(const[k,v]of Object.entries(n.attrs)){if(/^(wx:|bind|catch|hover|scroll|enhanced|indicator)/.test(k))continue;const actual=value(v,d);if(k==='hidden'){isHidden=!!actual;continue}attrs[k]=actual}
+ if(isHidden)attrs.style=(attrs.style||'')+';display:none';
+ if(n.tag==='liquid-dock')return component('liquid-dock',attrs);
+ if(n.tag==='image'&&attrs.src?.startsWith('/assets/')){const asset=root+attrs.src;if(!fs.existsSync(asset))throw Error('Missing layout asset '+attrs.src);attrs.src='file://'+asset}
+ if(n.tag==='image')attrs.style=(attrs.style||'')+';object-fit:'+(attrs.mode==='aspectFill'?'cover':'contain');
+ if(n.tag==='scroll-view'){attrs.style=(attrs.style||'')+('scroll-y'in n.attrs?';overflow-y:auto':';overflow-x:auto');attrs['data-review-scroll']='true';}
+ if(n.tag==='swiper')attrs.class=(attrs.class||'')+' review-swiper';
+ if(n.tag==='switch'){attrs.type='checkbox';if(value(n.attrs.checked||'',d))attrs.checked='checked';else delete attrs.checked;}
+ if(n.tag==='block')attrs.style=(attrs.style||'')+';display:contents';
+ const str=Object.entries(attrs).map(([k,v])=>` ${k}="${escape(String(v).replace(/(-?[\d.]+)rpx/g,(_,num)=>Number(num)*scale+'px'))}"`).join('');
+ return `<${tag}${str}>`+(n.tag==='direction-arrow'?'↗':children(n.children,d))+(tag==='img'||tag==='input'?'':`</${tag}>`);
+}
 function css(file){return fs.readFileSync(file,'utf8').replace(/@import\s+"([^"]+)";/g,(_,p)=>css(path.resolve(path.dirname(file),p))).replace(/(-?[\d.]+)rpx/g,(_,n)=>Number(n)*scale+'px').replace(/\bpage\s*\{/g,'body{').replace(/env\(safe-area-inset-bottom\)/g,'22px').replace(/(?<![\w.#-])view(?=[\s>{.,:#])/g,'div').replace(/(?<![\w.#-])text(?=[\s>{.,:#])/g,'span').replace(/(?<![\w.#-])image(?=[\s>{.,:#])/g,'img');}
-const scenes=[['01-home','home',{activeTab:0}],['02-products','home',{activeTab:1}],['03-cart','home',{activeTab:2}],['04-mine','home',{activeTab:3}],['05-screw','configure',{step:0}],['06-industry','configure',{step:1}],['07-material','configure',{step:2,selected:{PC:true},selectedCount:1,selectedLabels:'PC'}],['08-result','configure',{step:3,selected:{PC:true},selectedCount:1,selectedLabels:'PC'}],['09-settings','settings',{}],['10-cart-route','cart',{}],['11-products-route','products',{}]];
-for(const[name,page,overrides]of scenes){const data={...state(page),...overrides},html=children(parse(fs.readFileSync(path.join(root,`pages/${page}/index.wxml`),'utf8')),data),style=css(path.join(root,'app.wxss'))+css(path.join(root,`pages/${page}/index.wxss`)),target=path.join(out,name+'.html');fs.writeFileSync(target,`<!doctype html><html lang="zh-CN"><meta charset="utf-8"><style>html,body{margin:0;padding:0;width:${width}px;min-height:${height}px}body{font-family:'Noto Sans CJK SC',sans-serif}div,span,img,input,button{box-sizing:border-box}img{display:inline-block}.review-swiper>div{width:100%;height:100%}.review-swiper>div:not(:first-child){display:none}input[type=checkbox]{accent-color:#087f77}*{animation-duration:0s!important;transition-duration:0s!important}</style><style>${style}</style>${html}</html>`);if(process.env.CHROME_BIN){cp.execFileSync(process.env.CHROME_BIN,['--headless=new','--no-sandbox','--disable-gpu','--hide-scrollbars',`--window-size=${width},${height}`,'--force-device-scale-factor=1','--virtual-time-budget=1200',`--screenshot=${path.join(out,name+'.png')}`,'file://'+target],{stdio:'pipe'});}console.log('Layout approximation:',name)}
+// Scene overrides and scroll targets are updated with the current showroom contract below.
+const scenes=[
+ {name:'01-home',page:'home',data:{activeTab:0}},
+ {name:'02-accessories',page:'home',data:{activeTab:1}},
+ {name:'03-wishlist',page:'home',data:{activeTab:2}},
+ {name:'04-mine',page:'home',data:{activeTab:3}},
+ {name:'05-screw',page:'configure',data:{step:0}},
+ {name:'06-industry',page:'configure',data:{step:1}},
+ {name:'07-material',page:'configure',data:{step:2,selected:{PC:true},selectedCount:1,selectedLabels:'PC'}},
+ {name:'08-result',page:'configure',data:{step:3,selected:{PC:true},selectedCount:1,selectedLabels:'PC'}},
+ {name:'09-settings',page:'settings'},
+ {name:'10-cart-route',page:'cart'},
+ {name:'11-products-route',page:'products'},
+ {name:'12-home-ma',page:'home',invoke:page=>page.selectSeries({currentTarget:{dataset:{value:'MA'}}})},
+ {name:'13-home-electric',page:'home',invoke:page=>page.selectSeries({currentTarget:{dataset:{value:'EL'}}})},
+ {name:'14-home-models',page:'home',data:{headerDense:true,dockImage:''},scroll:{selector:'.showroom-scroll[data-tab="0"]',anchor:'#models'}},
+ {name:'15-home-engineering',page:'home',data:{headerDense:true,dockImage:''},scroll:{selector:'.showroom-scroll[data-tab="0"]',anchor:'#engineering'}},
+ {name:'16-home-login',page:'home',data:{activeTab:3,loginOpen:true}},
+ {name:'17-part-detail',page:'home',data:{activeTab:1},invoke:page=>page.openPart({currentTarget:{dataset:{id:'injection'}}})},
+ {name:'18-model-detail',page:'home',invoke:page=>page.openModelDetail({currentTarget:{dataset:{id:machines[0].id}}})},
+ {name:'19-wishlist-empty',page:'home',data:{activeTab:2,cart:[]}}
+];
+for(const scene of scenes){
+ const {name,page}=scene,data=state(page,scene.data,scene.invoke),html=children(parse(fs.readFileSync(path.join(root,`pages/${page}/index.wxml`),'utf8')),data);
+ const dockCss=page==='home'&&fs.existsSync(path.join(root,'components/liquid-dock/index.wxss'))?css(path.join(root,'components/liquid-dock/index.wxss')):'';
+ const style=css(path.join(root,'app.wxss'))+css(path.join(root,`pages/${page}/index.wxss`))+dockCss,target=path.join(out,name+'.html');
+ const scrollScript=scene.scroll?`<script>const scroller=document.querySelector(${JSON.stringify(scene.scroll.selector)});const anchor=document.querySelector(${JSON.stringify(scene.scroll.anchor)});if(scroller&&anchor)scroller.scrollTop=anchor.getBoundingClientRect().top-scroller.getBoundingClientRect().top+scroller.scrollTop;</script>`:'';
+ fs.writeFileSync(target,`<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>Browser approximation · ${name}</title><style>html,body{margin:0;padding:0;width:${width}px;min-height:${height}px}body{font-family:'Noto Sans CJK SC',sans-serif}div,span,img,input,button{box-sizing:border-box}img{display:inline-block}.review-swiper>div{width:100%;height:100%}.review-swiper>div:not(:first-child){display:none}input[type=checkbox]{accent-color:#087f77}*{animation-duration:0s!important;transition-duration:0s!important}</style><style>${style}</style>${html}${scrollScript}</html>`);
+ if(process.env.CHROME_BIN)cp.execFileSync(process.env.CHROME_BIN,['--headless=new','--no-sandbox','--disable-gpu','--hide-scrollbars',`--window-size=${width},${height}`,'--force-device-scale-factor=1','--virtual-time-budget=1200',`--screenshot=${path.join(out,name+'.png')}`,'file://'+target],{stdio:'pipe'});
+ console.log('Layout approximation:',name);
+}
+fs.writeFileSync(path.join(out,'REVIEW-NOTES.txt'),`Real WXML/WXSS converted for browser layout review at ${width} × ${height}. Not WeChat renderer. NAV-test01 uses its static fallback in these images; see independent GLSL tests for glass material. Chinese font: Noto Sans CJK SC. No real-device motion/performance claim.\n`);

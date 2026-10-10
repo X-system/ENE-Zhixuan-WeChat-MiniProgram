@@ -1,4 +1,4 @@
-> 最新入口核验：dev/V0.0.03 不存在，用户明确指定 KF；当前为 V0.5 视觉重构，范围见 DESIGN/HANDOFF 顶部。历史入口链接仅作追溯。
+> 当前入口（2026-10-10）：永久分支 KF；全新首页与四栏目重构，选配保持原样。NAV-test01 预览11仅为导航来源，本轮集成待验收。dev/V0.0.03 已不存在。
 
 # ENE智选 · Work项目入口
 
@@ -12,25 +12,25 @@
 | 所有已建立素材可找到并调用 | ASSETS.json + 原文件 + 用途/引用/版本 | 打开本次所需文件；原图缺失不拿缩略图冒充 |
 | 对齐全部设计指标和思路 | DESIGN、原始参考、功能图、验收记录 | 说清“参考什么、不参考什么、用户是否认可”；有冲突先处理 |
 
-仓库：X-system/ENE-Zhixuan-WeChat-MiniProgram；固定接管入口分支：`dev/V0.0.03`。实际开发分支从该入口的 `STATE.json.working_branch` 读取；当前永久开发分支为 `KF`。`0.0.03`、`0.0.04` 等纯版本号分支只保存用户确认的版本快照；完整规则见 BRANCHES.md。
+仓库：X-system/ENE-Zhixuan-WeChat-MiniProgram；当前接管入口与永久开发分支：`KF`。读取 KF 最新 HEAD 的 `STATE.json.working_branch` 并核对；旧 `dev/V0.0.03` 已不存在，不作为先决入口。`0.0.03`、`0.0.04` 等纯版本号分支只保存用户确认的版本快照；完整规则见 BRANCHES.md。
 当前功能代码基线记录于 STATE.json；文档最新提交以远程分支 HEAD 为准，不将提交自身的 SHA 写进它自己。
 
 ## 新会话入口
 
 在同一账号的 Work 中选用“ENE项目接管”技能，发送“接管ENE智选小程序”。
 技能未加载时，直接附本文件链接并要求读取；不能假定仅输入“继续”就一定识别项目。
-此文件永久入口：https://github.com/X-system/ENE-Zhixuan-WeChat-MiniProgram/blob/dev/V0.0.03/project-memory/START.md
+此文件永久入口：https://github.com/X-system/ENE-Zhixuan-WeChat-MiniProgram/blob/KF/project-memory/START.md
 私有仓库需已授权连接；没有权限就说明缺少哪一步授权，不能复制新空项目。
 
 ## 读取顺序（控制上下文体积）
 
-1. 查询固定入口分支最新HEAD，读取 STATE.json.working_branch；再查询实际工作分支HEAD，以同一提交读 AGENTS.md、STATE.json、HANDOFF.md。入口及目标状态互相矛盾就停止，并报告给用户。
+1. 查询远程分支列表与 KF 最新 HEAD，以同一提交读取 AGENTS.md、START.md、STATE.json、HANDOFF.md。若用户明确指定独立实验分支，则读取该分支自己的入口；普通业务开发仍在 KF。不要查询已删除的 dev/V0.0.03 作为必需前置。实际代码与档案指针矛盾时先核实并报告。
 2. DESIGN.md、FUNCTION_MAP.md、STORAGE.md、BRANCHES.md（规范、语义及永久开发分支/版本快照纪律）。
 3. ASSET_INDEX.md 查用途/编号，ASSETS.json 查准确路径和内容哈希。
 4. 只加载本次涉及页面的源码、原图/录屏和数据；改到哪里看哪里的参照。
 5. 根据证据报告接管结果，再执行用户授权的任务。
 
-进入下一产品版本时继续使用 `KF`，只更新产品目标版本和项目状态，不另建开发分支，也无需修改固定入口指针。只有永久开发分支本身发生迁移时，才更新固定入口 `STATE.json`。
+进入下一产品版本时继续使用 `KF`，只更新产品目标版本和项目状态，不另建开发分支。只有用户明确要求迁移永久开发分支时，才更新现有入口与工作分支指针。
 
 ## 文件职责
 
@@ -40,7 +40,8 @@
 - FUNCTION_MAP.md：代码中现存页面/数据流与产品目标的区别。
 - ASSETS.json：机器可读素材台账；运行素材、参考素材、候选历史素材分开。
 - ASSET_INDEX.md：人类可读导航，由台账同步更新。
-- STORAGE.md：自动接收、去重、保存、核验、敏感资料和故障规则。\n- QINIU.md：七牛私有空间、GitHub Actions、对象命名和跨会话接管规则。
+- STORAGE.md：自动接收、去重、保存、核验、敏感资料和故障规则。
+- QINIU.md：七牛私有空间、GitHub Actions、对象命名和跨会话接管规则。
 - WECHAT_CI.md：自动预览、二维码回传、Artifact清理与密钥安全。
 - RELEASE.md：预览、上传、审核、发布、删除和回退的人工闸门。
 - scripts/check_handoff.py：静态检查资料引用、资产台账、远程覆盖和打包排除。

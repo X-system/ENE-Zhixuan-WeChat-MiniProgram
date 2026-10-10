@@ -6,18 +6,18 @@
     "所有旧会话素材尚不能证明穷尽",
     "V0.0.03已按用户指令保存为版本快照；该动作不扩大为所有历史细节逐项验收"
   ],
-  "bootstrap_branch": "dev/V0.0.03",
+  "bootstrap_branch": "KF",
   "checkpoint_policy": "本技能执行期间新增普通项目素材与确认决策及时归档，结束时核验远端；失败如实标待同步；非后台监控",
-  "code_baseline_commit": "12c18a3549d5eeb959bf0749c5278fd859eb68ed",
-  "implementation_status": "v0.5_bold_rebuild_preview30_success",
+  "code_baseline_commit": "8d335e36dc03ad50790a45d233c2ca1cbc4291e1",
+  "implementation_status": "new_home_showroom_nav_test01_local_verified_ci_pending",
   "main_baseline_commit": "b2459db55ea8a5d18fb99cf15a853b387a1086f9",
-  "next_action": "用户扫码验收结构重构版V0.5；后续修订仍只写KF，禁止推进版本快照",
+  "next_action": "提交本轮运行代码到KF，等待微信CI并交付对应二维码；随后真机验收新首页与玻璃导航。",
   "phase": "v0.5_visual_rebuild",
   "platform_validation": "wechat_devtools_and_real_devices_not_verified",
   "product_version": "V0.5-dev",
   "project": "ENE智选微信小程序",
   "repository": "X-system/ENE-Zhixuan-WeChat-MiniProgram",
-  "requirements_source": "用户2026-09-26否决预览28微调感，授权大胆重构；要求.txt视觉目标+原功能及首页保留",
+  "requirements_source": "当前用户明确授权：全新重构，非原样微调；小米主视觉+iOS排版+NAV-test01液态玻璃；选配暂不改。",
   "schema_version": 1,
   "storage_policy": {
     "existing_runtime_prefix": "assets",
@@ -29,8 +29,8 @@
     "readonly_requests": "no_external_writes",
     "sensitive_data": "do_not_auto_upload"
   },
-  "updated_at": "2026-09-26",
-  "user_acceptance_status": "round2_implementation_complete_user_visual_acceptance_pending",
+  "updated_at": "2026-10-10",
+  "user_acceptance_status": "new_home_rebuild_pending_user_review",
   "working_branch": "KF",
   "current_feedback_batch": {
     "date": "2026-09-14",
@@ -392,5 +392,40 @@
     "preview_number": 30,
     "qr_sha256": "e22fd3a4909edcff08e01e8af0489a563f0fdd25ae43d03dc56a0ff9c9ff507d",
     "qr_library_version": 12
+  },
+  "new_home_rebuild_20261010": {
+    "base_commit": "8d335e36dc03ad50790a45d233c2ca1cbc4291e1",
+    "scope": [
+      "pages/home fully replaced",
+      "new four tabs",
+      "components/liquid-dock",
+      "new showroom assets"
+    ],
+    "preserved": [
+      "configure",
+      "products route",
+      "cart route",
+      "settings",
+      "app.wxss",
+      "utils/data.js"
+    ],
+    "tabs": [
+      "购机",
+      "配件",
+      "心愿单",
+      "我的"
+    ],
+    "series": [
+      "单缸",
+      "双缸",
+      "电动机"
+    ],
+    "electric_status": "coming_soon_no_fabricated_models",
+    "navigation_source": "NAV-test01@81a93cfb940677532c4e9bf95aa54e83e58e1171",
+    "navigation_accepted_runtime": "3f2eaa1a14e4eb154cc6cce381fc5a416b3d4a49",
+    "glass": "actual shader, transparent 128px band, controlled hero texture or solid color; does not capture arbitrary WXML",
+    "preview": "pending",
+    "device_validation": "not_run",
+    "visual_status": "implementation_candidate"
   }
 }

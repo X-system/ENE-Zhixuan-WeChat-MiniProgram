@@ -499,9 +499,10 @@
       "inspection_status": "tree_inventory_only",
       "kind": "runtime_image",
       "original_name": "ene-ea168-factory-hero-v2.jpg",
-      "purpose": "首页工业场景主视觉（现有实现，未定版）",
+      "purpose": "历史未验收首页主视觉，2026-10-10全新重构后退出运行包；原字节保留在历史提交",
       "repo_path": "assets/images/ene-ea168-factory-hero-v2.jpg",
-      "storage_status": "repo_archived"
+      "storage_status": "retired_runtime_recoverable",
+      "source_commit": "8d335e36dc03ad50790a45d233c2ca1cbc4291e1"
     },
     {
       "approval_status": "existing_implementation_not_user_approved",
@@ -1547,6 +1548,275 @@
       },
       "bytes": 10938,
       "sha256": "3a3c3f58b73d5d096aadd67f8c686eeb7f2a5cb20cecfa719f05fb733977b37b"
+    },
+    {
+      "id": "ENE-HOME-EA-INJECTION-20261010",
+      "kind": "runtime_derivative",
+      "original_name": "ea-injection.jpg",
+      "repo_path": "assets/showroom/ea-injection.jpg",
+      "bytes": 34816,
+      "sha256": "8700c0f843809fa8c0a3f37f374c4638ccf96fdbf09dd18eb4799606d831a150",
+      "git_blob_sha": "30796b69efad56aa8169edad581ad60e9d734476",
+      "storage_status": "repo_archived",
+      "purpose": "EA机械细节模块",
+      "approval_status": "implementation_candidate_pending_user_review",
+      "inspection_status": "original_and_runtime_visually_inspected",
+      "source": {
+        "library_file_id": "libfile_6134a4f1024881918d34fa09174bacb3",
+        "original_name": "EA射台 拷贝.jpg",
+        "sha256": "3ba7d8dda50bbb2cbf2270c111517cfb748c2048c49749ff7f23a5acc0d3056f"
+      },
+      "transformation": "LANCZOS aspect-preserving resize to 650px; JPEG quality45, progressive optimize 4:2:0"
+    },
+    {
+      "id": "ENE-HOME-MA-TWIN-20261010",
+      "kind": "runtime_derivative",
+      "original_name": "ma-injection.jpg",
+      "repo_path": "assets/showroom/ma-injection.jpg",
+      "bytes": 34770,
+      "sha256": "51970b719231aa8337d30cc7d88db9f725fa4fda5b134ee09a9138dd625d05e8",
+      "git_blob_sha": "983d53f80350ec37c6ec25ce0bc164120565e549",
+      "storage_status": "repo_archived",
+      "purpose": "MA机械细节模块",
+      "approval_status": "implementation_candidate_pending_user_review",
+      "inspection_status": "original_and_runtime_visually_inspected",
+      "source": {
+        "library_file_id": "libfile_41c712978cb48191b5212b978e754e15",
+        "original_name": "MA双缸 拷贝.jpg",
+        "sha256": "0807df66f769508e9c354f5fec91664b67e739367e87cdeca8bed0a586e3fe8e"
+      },
+      "transformation": "LANCZOS aspect-preserving resize to 650px; JPEG quality40, progressive optimize 4:2:0"
+    },
+    {
+      "id": "ENE-HOME-BARREL-20261010",
+      "kind": "runtime_derivative",
+      "original_name": "screw-barrel.jpg",
+      "repo_path": "assets/showroom/screw-barrel.jpg",
+      "bytes": 34767,
+      "sha256": "83dd1e94744373cdf0869402062c48f31dd994b3a2423fab069039cf5e4cde75",
+      "git_blob_sha": "9ba19f8c852792afae47686f5b20266ef084c612",
+      "storage_status": "repo_archived",
+      "purpose": "注射单元细节模块",
+      "approval_status": "implementation_candidate_pending_user_review",
+      "inspection_status": "original_and_runtime_visually_inspected",
+      "source": {
+        "library_file_id": "libfile_27bfb2f7fbf88191bbcb795cc9df9eca",
+        "original_name": "螺杆 拷贝.jpg",
+        "sha256": "35fc3ed2e0c34ad4d3c4fdb6b78eaded8b6c3539aea553c9902b5d4d2d5a0c45"
+      },
+      "transformation": "LANCZOS aspect-preserving resize to 600px; JPEG quality44, progressive optimize 4:2:0"
+    },
+    {
+      "id": "ENE-HOME-TOGGLE-20261010",
+      "kind": "runtime_derivative",
+      "original_name": "toggle.jpg",
+      "repo_path": "assets/showroom/toggle.jpg",
+      "bytes": 34812,
+      "sha256": "87a34d24b5d3a91ba9a7720a9039ddaed6949c60ad81dfa2c0c18a417313ef53",
+      "git_blob_sha": "d2edb7396b39469314372bb9dd9906b84eb25106",
+      "storage_status": "repo_archived",
+      "purpose": "锁模机构细节模块",
+      "approval_status": "implementation_candidate_pending_user_review",
+      "inspection_status": "original_and_runtime_visually_inspected",
+      "source": {
+        "library_file_id": "libfile_59894b9d2f288191a6f67c7fbc341812",
+        "original_name": "机铰 拷贝.jpg",
+        "sha256": "670a06a2de3f6ce40bf777999825a5e8931498e599d61111ca136f13b5632700"
+      },
+      "transformation": "LANCZOS aspect-preserving resize to 580px; JPEG quality41, progressive optimize 4:2:0"
+    },
+    {
+      "id": "ENE-HOME-LOGO-20261010",
+      "kind": "runtime_derivative",
+      "original_name": "logo.png",
+      "repo_path": "assets/showroom/logo.png",
+      "bytes": 9078,
+      "sha256": "9b4a69d654c35226171df8e2f41ec5abaa3e5c2499b9d734741a5b44e085cb47",
+      "git_blob_sha": "9ed771e14f1b811cdab6a14d8810106742c47a38",
+      "storage_status": "repo_archived",
+      "purpose": "首页及服务页品牌标识",
+      "approval_status": "implementation_candidate_pending_user_review",
+      "inspection_status": "original_and_runtime_visually_inspected",
+      "source": {
+        "library_file_id": "libfile_8f94614de27c8191950fd83e706a7c06",
+        "original_name": "公司logo.png",
+        "sha256": "0cb9148dec04a6c2ae30701eb4895d54725c700f633a71602a81f85f51c1fc3d"
+      },
+      "transformation": "LANCZOS aspect-preserving resize to 300px; RGBA PNG optimized"
+    },
+    {
+      "id": "ENE-HOME-HERO-20261010",
+      "kind": "generated_runtime_derivative",
+      "original_name": "hero-ea.jpg",
+      "repo_path": "assets/showroom/hero-ea.jpg",
+      "bytes": 71919,
+      "sha256": "d13d848c2fb19119619ce32ae3000173068a54d14cb48d9c5131051b48d8c2ad",
+      "git_blob_sha": "e1159343929675ce3abb100e0093b8531f373296",
+      "storage_status": "repo_archived",
+      "purpose": "全新购机首页EA场景主视觉；机器形态参考公司EA168原图，工程细节以公司图为准",
+      "approval_status": "implementation_candidate_pending_user_review",
+      "inspection_status": "visually_inspected",
+      "source": {
+        "reference_repo_path": "assets/images/company-ea-overview.jpg",
+        "reference_sha256": "dd61c05f48bcf32b5b2a3fcf0426680fa0e14b13b7dc4eff5bf5b052f2ea92a8",
+        "generated_original_sha256": "716cee50b385dd3b7f6afae83bdb2eedad7dee485b281a5e0404c1b5d9c4003a",
+        "original_storage": "image_gen automatic persistent image; stable id not returned in tool result"
+      },
+      "transformation": "750x1333 JPEG quality63 progressive from generated PNG",
+      "prompt_record": "project-memory/references/generated/hero-ea-prompt.txt"
+    },
+    {
+      "id": "NAV-ICON-LUCIDE-LICENSE",
+      "kind": "license",
+      "original_name": "LUCIDE-LICENSE.txt",
+      "repo_path": "assets/nav-icons/LUCIDE-LICENSE.txt",
+      "bytes": 3209,
+      "sha256": "fdcc28746ccdcae999f4c38ac860d1e1e18f52d1a5e85033738918fea12fb6a3",
+      "git_blob_sha": "eb10abb74849bdead333e9071743ead810fcce67",
+      "storage_status": "repo_archived",
+      "purpose": "NAV-test01导航图标与Lucide许可；心愿单使用同源heart图标",
+      "approval_status": "implementation_candidate_pending_user_review",
+      "source": {
+        "branch": "NAV-test01",
+        "source_commit": "81a93cfb940677532c4e9bf95aa54e83e58e1171"
+      },
+      "inspection_status": "integrated_and_render_checked"
+    },
+    {
+      "id": "NAV-ICON-HEART-ACTIVE",
+      "kind": "navigation_icon",
+      "original_name": "heart-active.png",
+      "repo_path": "assets/nav-icons/heart-active.png",
+      "bytes": 2242,
+      "sha256": "30e0d4f72b7fb714fc058fc5c8879d4dfebb792dfdd76cb28b1e7b2c284994d4",
+      "git_blob_sha": "7d896cf651d20a9559a5d8d486e2a6feef5fd237",
+      "storage_status": "repo_archived",
+      "purpose": "NAV-test01导航图标与Lucide许可；心愿单使用同源heart图标",
+      "approval_status": "implementation_candidate_pending_user_review",
+      "source": {
+        "branch": "NAV-test01",
+        "source_commit": "81a93cfb940677532c4e9bf95aa54e83e58e1171"
+      },
+      "inspection_status": "integrated_and_render_checked"
+    },
+    {
+      "id": "NAV-ICON-HEART-IDLE",
+      "kind": "navigation_icon",
+      "original_name": "heart-idle.png",
+      "repo_path": "assets/nav-icons/heart-idle.png",
+      "bytes": 2019,
+      "sha256": "ba665f3c5fd71212cf690b6c377c5ccc573579657a53e5af266ed07131e64013",
+      "git_blob_sha": "c6f24bfd1c0fae81f4ab9f00014d5e03f16a2d9b",
+      "storage_status": "repo_archived",
+      "purpose": "NAV-test01导航图标与Lucide许可；心愿单使用同源heart图标",
+      "approval_status": "implementation_candidate_pending_user_review",
+      "source": {
+        "branch": "NAV-test01",
+        "source_commit": "81a93cfb940677532c4e9bf95aa54e83e58e1171"
+      },
+      "inspection_status": "integrated_and_render_checked"
+    },
+    {
+      "id": "NAV-ICON-HOME-ACTIVE",
+      "kind": "navigation_icon",
+      "original_name": "home-active.png",
+      "repo_path": "assets/nav-icons/home-active.png",
+      "bytes": 2014,
+      "sha256": "3eec99a0d9744d99493c0a350f33455118dcd001e554b0fcd36dd280fe7a59da",
+      "git_blob_sha": "0259adfc8c28e2e7271b6c92c00ae0d726777da7",
+      "storage_status": "repo_archived",
+      "purpose": "NAV-test01导航图标与Lucide许可；心愿单使用同源heart图标",
+      "approval_status": "implementation_candidate_pending_user_review",
+      "source": {
+        "branch": "NAV-test01",
+        "source_commit": "81a93cfb940677532c4e9bf95aa54e83e58e1171"
+      },
+      "inspection_status": "integrated_and_render_checked"
+    },
+    {
+      "id": "NAV-ICON-HOME-IDLE",
+      "kind": "navigation_icon",
+      "original_name": "home-idle.png",
+      "repo_path": "assets/nav-icons/home-idle.png",
+      "bytes": 2021,
+      "sha256": "77778be136e32d72fa6551e5c07fd26494e8193c0b5e6a77eb8048d3e48bbf04",
+      "git_blob_sha": "28ce060c60a151fd38e0704ac3d6bcdf2d21c1e5",
+      "storage_status": "repo_archived",
+      "purpose": "NAV-test01导航图标与Lucide许可；心愿单使用同源heart图标",
+      "approval_status": "implementation_candidate_pending_user_review",
+      "source": {
+        "branch": "NAV-test01",
+        "source_commit": "81a93cfb940677532c4e9bf95aa54e83e58e1171"
+      },
+      "inspection_status": "integrated_and_render_checked"
+    },
+    {
+      "id": "NAV-ICON-MACHINES-ACTIVE",
+      "kind": "navigation_icon",
+      "original_name": "machines-active.png",
+      "repo_path": "assets/nav-icons/machines-active.png",
+      "bytes": 753,
+      "sha256": "6f2911fb215d0acf6e27b1f7ca7a1fa014ce73619ca02939a9cb2d614f98802f",
+      "git_blob_sha": "bbb463ba1fc776a4a74a053bf2e417bb8169c247",
+      "storage_status": "repo_archived",
+      "purpose": "NAV-test01导航图标与Lucide许可；心愿单使用同源heart图标",
+      "approval_status": "implementation_candidate_pending_user_review",
+      "source": {
+        "branch": "NAV-test01",
+        "source_commit": "81a93cfb940677532c4e9bf95aa54e83e58e1171"
+      },
+      "inspection_status": "integrated_and_render_checked"
+    },
+    {
+      "id": "NAV-ICON-MACHINES-IDLE",
+      "kind": "navigation_icon",
+      "original_name": "machines-idle.png",
+      "repo_path": "assets/nav-icons/machines-idle.png",
+      "bytes": 727,
+      "sha256": "7d5871fef84c6cc1bc9c62b24730e23741d2ed327816e9f900f7140ff84eb100",
+      "git_blob_sha": "4a19e838067b3c6f79445520080937f205889a52",
+      "storage_status": "repo_archived",
+      "purpose": "NAV-test01导航图标与Lucide许可；心愿单使用同源heart图标",
+      "approval_status": "implementation_candidate_pending_user_review",
+      "source": {
+        "branch": "NAV-test01",
+        "source_commit": "81a93cfb940677532c4e9bf95aa54e83e58e1171"
+      },
+      "inspection_status": "integrated_and_render_checked"
+    },
+    {
+      "id": "NAV-ICON-PROFILE-ACTIVE",
+      "kind": "navigation_icon",
+      "original_name": "profile-active.png",
+      "repo_path": "assets/nav-icons/profile-active.png",
+      "bytes": 2895,
+      "sha256": "7ef9e821adf526465436a587202f1c60a453a931a3bb31302675268f44d4b787",
+      "git_blob_sha": "45a3d97c6ce6cd0778e33dbd2a870fec00424bcb",
+      "storage_status": "repo_archived",
+      "purpose": "NAV-test01导航图标与Lucide许可；心愿单使用同源heart图标",
+      "approval_status": "implementation_candidate_pending_user_review",
+      "source": {
+        "branch": "NAV-test01",
+        "source_commit": "81a93cfb940677532c4e9bf95aa54e83e58e1171"
+      },
+      "inspection_status": "integrated_and_render_checked"
+    },
+    {
+      "id": "NAV-ICON-PROFILE-IDLE",
+      "kind": "navigation_icon",
+      "original_name": "profile-idle.png",
+      "repo_path": "assets/nav-icons/profile-idle.png",
+      "bytes": 2868,
+      "sha256": "d1196b3b23ca4384792a1ddba6eb1045f2a5f6fbb7746b1557b5978c364c1c2e",
+      "git_blob_sha": "e783af1cd65385c3ff15d801a9167ebc6e7c2e96",
+      "storage_status": "repo_archived",
+      "purpose": "NAV-test01导航图标与Lucide许可；心愿单使用同源heart图标",
+      "approval_status": "implementation_candidate_pending_user_review",
+      "source": {
+        "branch": "NAV-test01",
+        "source_commit": "81a93cfb940677532c4e9bf95aa54e83e58e1171"
+      },
+      "inspection_status": "integrated_and_render_checked"
     }
   ],
   "historical_candidates": [
@@ -1621,8 +1891,8 @@
       "storage_status": "library_catalog_located"
     }
   ],
-  "inventory_scope": "现有46项运行资源 + 5张原素材/设计参考 + 本轮5张问题反馈原截图（各条目单独标明保存状态）；不声称穷尽历史所有会话上传",
+  "inventory_scope": "包含当前运行资源、本轮全新首页衍生图与导航资源，以及已登记的历史参考；不声称穷尽所有旧聊天素材。",
   "repository": "X-system/ENE-Zhixuan-WeChat-MiniProgram",
   "schema_version": 1,
-  "updated_at": "2026-09-12"
+  "updated_at": "2026-10-10"
 }

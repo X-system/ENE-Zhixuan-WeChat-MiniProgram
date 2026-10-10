@@ -7,7 +7,9 @@ const vm = require('node:vm')
 
 const root = path.resolve(__dirname, '../../..')
 const read = file => fs.readFileSync(path.join(root, file), 'utf8')
-const pageNames = ['home', 'products', 'configure', 'cart', 'settings']
+// Home is now a new showroom with the independently tested NAV-test01 component.
+// Keep all old glass constraints for the four pages the user asked us not to redesign.
+const pageNames = ['products', 'configure', 'cart', 'settings']
 const pageWxml = Object.fromEntries(pageNames.map(name => [name, read(`pages/${name}/index.wxml`)]))
 const pageWxss = Object.fromEntries(pageNames.map(name => [name, read(`pages/${name}/index.wxss`)]))
 const appWxss = read('app.wxss')
@@ -21,7 +23,7 @@ for (const [name, markup] of Object.entries(pageWxml)) {
     assert.ok(supportedTags.has(match[1]), `${name} contains an unregistered WXML element: ${match[1]}`)
   }
 }
-const pageJs = Object.fromEntries(['home', 'products', 'cart', 'settings'].map(name => [name, read(`pages/${name}/index.js`)]))
+const pageJs = Object.fromEntries(['products', 'cart', 'settings'].map(name => [name, read(`pages/${name}/index.js`)]))
 
 function ruleBody(css, selector) {
   const clean = css.replace(/\/\*[\s\S]*?\*\//g, '')
@@ -91,7 +93,7 @@ assert.equal(getGlassTier({ getDeviceInfo: () => ({ benchmarkLevel: -1, model: '
 assert.equal(getGlassTier({ getDeviceInfo: () => ({ benchmarkLevel: -1, model: 'unknown' }) }), 'lite')
 assert.equal(getGlassTier({ getDeviceInfo() { throw Error('unsupported') } }), 'lite')
 
-for (const name of ['home', 'products', 'cart', 'settings']) {
+for (const name of ['products', 'cart', 'settings']) {
   const source = pageJs[name]
   const file = `pages/${name}/index.js`
   const runtime = pageDefinition(source, file, 'standard')
@@ -127,11 +129,14 @@ for (const name of pageNames) {
   assert.ok(fixedBlurSurfaces <= 1, `${name} may expose at most one shared blurred fixed-control surface`)
 }
 
-// Preserve the established shell/compatibility navigation structure and events.
-const homeNavItems = viewNodesWithClass(pageWxml.home, 'navitem')
-assert.equal(homeNavItems.length, 4)
-assert.deepEqual(homeNavItems.map(node => (node.match(/data-index="([0-3])"/) || [])[1]), ['0', '1', '2', '3'])
-assert.ok(homeNavItems.every(node => node.includes('bindtap="navTap"')))
+// New shell navigation delegates to the requested NAV-test01 component.
+const showroomWxml = read('pages/home/index.wxml')
+const showroomConfig = JSON.parse(read('pages/home/index.json'))
+assert.equal(showroomConfig.usingComponents['liquid-dock'], '/components/liquid-dock/index')
+assert.equal((showroomWxml.match(/<liquid-dock\b/g) || []).length, 1)
+assert.match(showroomWxml, /<liquid-dock\b[^>]*active="{{activeTab}}"/)
+assert.match(showroomWxml, /<liquid-dock\b[^>]*bind:?(?:change)="[A-Za-z_$][A-Za-z0-9_$]*"/)
+assert.ok(!showroomWxml.includes('class="liquid-lens"'), 'home must not stack the retired CSS lens under NAV-test01')
 assert.equal(viewNodesWithClass(pageWxml.products, 'navitem').length, 3)
 assert.ok(pageWxml.products.includes('bindtap="home"'))
 assert.ok(pageWxml.products.includes('bindtap="cart"'))
@@ -170,13 +175,11 @@ assert.match(ruleBody(appWxss, '.glass'), /border:/,
 // must be remounted on actual tab changes so its one-shot settle animation runs.
 assert.match(ruleBody(appWxss, '.nav'), /height:150rpx/)
 assert.match(ruleBody(appWxss, '.safe'), /218rpx/)
-assert.match(ruleBody(pageWxss.home, '.pane-inner'), /218rpx/)
 assert.match(ruleBodies(pageWxss.cart, '.cart-action'), /192rpx/)
 assert.match(ruleBodies(pageWxss.configure, '.config-body'), /202rpx/)
-for (const name of ['home', 'products', 'cart']) {
+for (const name of ['products', 'cart']) {
   assert.ok(pageWxml[name].includes('class="liquid-lens"'), `${name} navigation needs a separate liquid lens`)
 }
-assert.ok(pageWxml.home.includes('wx:for="{{[activeTab]}}"'))
 assert.ok(pageWxml.products.includes('wx:for="{{[navIndex]}}"'))
 assert.ok(pageWxml.cart.includes('wx:for="{{[navIndex]}}"'))
 assert.match(glassWxss, /@keyframes liquidSettle/)
@@ -202,4 +205,4 @@ assert.ok(contrast('#1b302f', '#f4f6f5') >= 4.5)
 assert.ok(contrast('#526663', '#ffffff') >= 4.5)
 assert.ok(contrast('#ffffff', '#087f77') >= 4.5)
 
-console.log('PASS ice-glass tiering, native press feedback, blur budget and navigation contracts; no renderer or frame-rate claim')
+console.log('PASS unchanged-page ice-glass tiering, native press feedback and blur budget, plus new showroom dock binding; no renderer or frame-rate claim')

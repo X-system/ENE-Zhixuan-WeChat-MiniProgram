@@ -82,13 +82,16 @@ jobs:
           fi
           export CHROME_BIN="$(command -v google-chrome || command -v chromium || true)"
           test -n "$CHROME_BIN"
-          node project-memory/scripts/render-layout-review.cjs "$RUNNER_TEMP/layout-review"
+          node project-memory/scripts/render-layout-review.cjs "$RUNNER_TEMP/layout-review/393"
+          REVIEW_WIDTH=320 REVIEW_HEIGHT=740 node project-memory/scripts/render-layout-review.cjs "$RUNNER_TEMP/layout-review/320"
 
       - name: 保存排版检查图
         uses: actions/upload-artifact@v4
         with:
           name: ENE-layout-review-${{ github.run_number }}
-          path: ${{ runner.temp }}/layout-review/*.png
+          path: |
+            ${{ runner.temp }}/layout-review/**/*.png
+            ${{ runner.temp }}/layout-review/**/REVIEW-NOTES.txt
           retention-days: 2
 
       - name: 检查微信 CI 配置

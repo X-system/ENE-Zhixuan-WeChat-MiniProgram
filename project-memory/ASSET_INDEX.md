@@ -134,3 +134,25 @@ F06 来自同轮用户文字反馈：“选择产品系列点一下的时候，�
 
 方向箭头现在由components/direction-arrow代码组件绘制，旧RUN-005原件保留用于历史追溯，不再用于首页系列/推荐入口。
 
+
+## 2026-10-10 · 全新首页运行素材（待用户验收）
+
+旧首页 hero-v2 已退出主包，可由 KF 基线 `8d335e36dc03ad50790a45d233c2ca1cbc4291e1` 恢复。新EA场景图为生成式氛围视觉，近距离机械结构仍使用公司原图。所有运行素材均在 ASSETS.json 登记字节和哈希。
+
+| ID | 路径 | 用途 |
+|---|---|---|
+| ENE-HOME-EA-INJECTION-20261010 | `assets/showroom/ea-injection.jpg` | EA机械细节模块 |
+| ENE-HOME-MA-TWIN-20261010 | `assets/showroom/ma-injection.jpg` | MA机械细节模块 |
+| ENE-HOME-BARREL-20261010 | `assets/showroom/screw-barrel.jpg` | 注射单元细节模块 |
+| ENE-HOME-TOGGLE-20261010 | `assets/showroom/toggle.jpg` | 锁模机构细节模块 |
+| ENE-HOME-LOGO-20261010 | `assets/showroom/logo.png` | 首页及服务页品牌标识 |
+| ENE-HOME-HERO-20261010 | `assets/showroom/hero-ea.jpg` | 全新购机首页EA场景主视觉；机器形态参考公司EA168原图，工程细节以公司图为准 |
+| NAV-ICON-LUCIDE-LICENSE | `assets/nav-icons/LUCIDE-LICENSE.txt` | NAV-test01导航图标与Lucide许可；心愿单使用同源heart图标 |
+| NAV-ICON-HEART-ACTIVE | `assets/nav-icons/heart-active.png` | NAV-test01导航图标与Lucide许可；心愿单使用同源heart图标 |
+| NAV-ICON-HEART-IDLE | `assets/nav-icons/heart-idle.png` | NAV-test01导航图标与Lucide许可；心愿单使用同源heart图标 |
+| NAV-ICON-HOME-ACTIVE | `assets/nav-icons/home-active.png` | NAV-test01导航图标与Lucide许可；心愿单使用同源heart图标 |
+| NAV-ICON-HOME-IDLE | `assets/nav-icons/home-idle.png` | NAV-test01导航图标与Lucide许可；心愿单使用同源heart图标 |
+| NAV-ICON-MACHINES-ACTIVE | `assets/nav-icons/machines-active.png` | NAV-test01导航图标与Lucide许可；心愿单使用同源heart图标 |
+| NAV-ICON-MACHINES-IDLE | `assets/nav-icons/machines-idle.png` | NAV-test01导航图标与Lucide许可；心愿单使用同源heart图标 |
+| NAV-ICON-PROFILE-ACTIVE | `assets/nav-icons/profile-active.png` | NAV-test01导航图标与Lucide许可；心愿单使用同源heart图标 |
+| NAV-ICON-PROFILE-IDLE | `assets/nav-icons/profile-idle.png` | NAV-test01导航图标与Lucide许可；心愿单使用同源heart图标 |

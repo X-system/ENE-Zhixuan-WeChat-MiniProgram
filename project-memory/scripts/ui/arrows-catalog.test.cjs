@@ -1,10 +1,10 @@
 // Source/geometry regression, NOT a WeChat renderer or device screenshot test.
 const fs=require('fs'),path=require('path'),assert=require('assert/strict');
 const root=path.resolve(__dirname,'../../..'),read=p=>fs.readFileSync(path.join(root,p),'utf8');
-const home=read('pages/home/index.wxml'),products=read('pages/products/index.wxml');
-assert.equal((home.match(/<direction-arrow /g)||[]).length,4); // EA, MA, recommendation template, flight
-assert.ok(!home.includes('arrow-up-right.png'));
-assert.equal(JSON.parse(read('pages/home/index.json')).usingComponents['direction-arrow'],'/components/direction-arrow/index');
+const products=read('pages/products/index.wxml');
+// The new showroom has no flying series-card arrows. The unchanged standalone
+// catalog still owns this component and its horizontal arrival animation.
+if (products.includes('<direction-arrow')) assert.equal(JSON.parse(read('pages/products/index.json')).usingComponents?.['direction-arrow'],'/components/direction-arrow/index');
 assert.equal(JSON.parse(read('components/direction-arrow/index.json')).component,true);
 assert.ok(read('components/direction-arrow/index.js').includes("styleIsolation:'isolated'"));
 const css=read('components/direction-arrow/index.wxss');
@@ -23,7 +23,7 @@ for(const size of [32,38]){for(const viewport of [320,375,393,430,768,1024]){
  assert.ok(ex>=hx&&ex<=right&&ey>=hy&&ey<=hy+16,'shaft/head must overlap');
  assert.ok(bottom<100&&right<100);
 }}
-for(const [p,text,key]of [['home',home,'listRun'],['products',products,'arrivalKey']]){
+for(const [p,text,key]of [['products',products,'arrivalKey']]){
  assert.ok(text.includes('wx:for="{{['+key+']}}" wx:for-item="run" wx:key="*this"'));
  assert.ok(text.includes('animation-delay:{{index*28}}ms'));
  assert.ok(!text.includes('transition-delay:'));
@@ -32,4 +32,4 @@ for(const [p,text,key]of [['home',home,'listRun'],['products',products,'arrivalK
 const motion=read('styles/catalog.wxss');assert.ok(motion.includes('translateX(-56rpx)'));assert.ok(motion.includes('translateX(0)'));assert.ok(motion.includes('.22s'));
 assert.ok(!motion.includes('translateY')&&!motion.includes('scale('));
 assert.equal(220+2*28,276);assert.equal(220+15*28,640);
-console.log('PASS arrow registration, 4 usages, isolation, 12 size/viewport geometries, two catalog mounting contracts and one shared left-to-right motion');
+console.log('PASS preserved standalone catalog arrow registration, isolation, 12 size/viewport geometries and left-to-right motion');
