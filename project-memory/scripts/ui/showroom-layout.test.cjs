@@ -25,12 +25,18 @@ assert.match(markup,/class="header-brand-row"[^>]*top:{{layout\.headerTop}}px;[^
 assert.match(markup,/class="header-brand-row"[^>]*>\s*<view[^>]*class="series-masthead"/,'product categories must live inside the native row');
 assert.match(markup,/class="series-masthead"[^>]*gap:{{seriesGap}}px;/,'three series codes need a responsive gap');
 assert.match(markup,/class="series-code"[^>]*font-size:{{seriesFontSize}}px;[^>]*>{{item.signature}}/,'EA MA EV must be displayed as the primary series wordmarks');
-assert.ok(!markup.includes('heroMediaHeight')&&!markup.includes('heroMediaShift'),'campaign must not clip the scene into a separate image block');
+assert.match(markup,/class="hero-media"[^>]*height:{{heroMediaHeight}}px;/,'photography ends at the responsive campaign image boundary');
+assert.match(markup,/class="campaign-story"[^>]*top:{{heroStoryTop}}px;/,'campaign copy retains its position inside the photograph');
+assert.match(markup,/class="campaign-controls"[^>]*top:{{heroControlsTop}}px;/,'CTA has an independent surface below the photograph');
+assert.match(markup,/class="campaign-controls"[^>]*>\s*<view class="hero-actions campaign-actions"/,'CTA belongs to the separate controls block');
+assert.match(markup,/wx:if="{{!compactHero}}" class="campaign-shortcuts"/,'compact phones omit the shortcut row to preserve dock clearance');
 const css=read('pages/home/index.wxss');
 assert.match(css,/\.series-code\s*\{[^}]*font-style:italic/,'series codes retain the reference wordmark treatment');
-assert.match(css,/\.header-scene\s*\{[^}]*background:transparent/,'the first campaign header must keep the scene continuous');
-assert.match(css,/\.hero-media\s*\{[^}]*inset:0/,'the photographic stage spans the entire hero');
-assert.match(css,/\.hero-scene\s*\{[^}]*inset:0;[^}]*width:100%;height:100%/,'the scene must fill the viewport under campaign copy and dock');
+assert.match(css,/\.header-scene\s*\{[^}]*background:transparent/,'the confirmed campaign header stays over the photograph');
+assert.match(css,/\.product-hero\.hero-EA\s*\{[^}]*background:#edf1f1/,'the lower action area supplies a real pale surface behind the dock');
+assert.match(css,/\.hero-media\s*\{[^}]*top:0;[^}]*left:0;[^}]*right:0;[^}]*overflow:hidden/,'photography fills only its bounded upper stage');
+assert.match(css,/\.hero-scene\s*\{[^}]*inset:0;[^}]*width:100%;height:100%/,'the photograph fills the media container');
+assert.match(css,/\.campaign-controls\s*\{[^}]*position:absolute/,'controls position is independent of the photo copy');
 
 assert.ok(!css.includes('motion.wxss')&&!css.includes('catalog.wxss'),'new showroom must not inherit retired home/catalog scene layout');
 assert.match(css,/\.page-bottom\s*\{[^}]*padding:[^}]*150px/,'last content needs clearance above the floating dock');

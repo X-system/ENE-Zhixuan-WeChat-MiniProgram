@@ -9,15 +9,15 @@
   "bootstrap_branch": "KF",
   "checkpoint_policy": "本技能执行期间新增普通项目素材与确认决策及时归档，结束时核验远端；失败如实标待同步；非后台监控",
   "code_baseline_commit": "4218e0da7354a3a0d7b2e266dc429e6ef0451c3a",
-  "implementation_status": "preview35_fullbleed_wordmarks_liquid_glass_ci_success_pending_user_review",
+  "implementation_status": "preview35_header_accepted_photo_extent_and_frost_revision_in_progress",
   "main_baseline_commit": "b2459db55ea8a5d18fb99cf15a853b387a1086f9",
-  "next_action": "预览35已成功；二维码固定身份版本17和对话内嵌交付。等待用户查看EA/MA/EV字标、整屏主视觉及真实微信液态玻璃触控；未声称用户认可或真机性能通过。",
+  "next_action": "完成70%主视觉+独立操作区、从2008原图重新生成清晰照片、适度磨砂导航；三尺寸与Mesa检查后构建交付新二维码。",
   "phase": "v0.5_visual_rebuild",
   "platform_validation": "14_suites_passed_41_layout_PNGs_generated_key_three_sizes_reviewed_actual_Mesa_hero_white_texture_rendered_wechat_device_pending",
   "product_version": "V0.5-dev",
   "project": "ENE智选微信小程序",
   "repository": "X-system/ENE-Zhixuan-WeChat-MiniProgram",
-  "requirements_source": "用户否决预览34：需恢复小米整屏产品摄影视觉；液态玻璃不能像普通磨砂胶囊。追加EA/MA/EV系列字标。同胶囊行、浅界面、无新增导航描边仍有效。",
+  "requirements_source": "2026-10-10用户确认顶部系列满意并要求保持；首页图片只占大半页，导航适当高斯模糊磨砂，不纯白不纯透明；追加从资料库设备原图全新生成，禁止继续加工旧生成图。",
   "schema_version": 1,
   "storage_policy": {
     "existing_runtime_prefix": "assets",
@@ -30,7 +30,7 @@
     "sensitive_data": "do_not_auto_upload"
   },
   "updated_at": "2026-10-10",
-  "user_acceptance_status": "preview34_rejected_preview35_pending",
+  "user_acceptance_status": "preview35_header_accepted_only_rest_not_accepted",
   "working_branch": "KF",
   "current_feedback_batch": {
     "date": "2026-09-14",
@@ -536,5 +536,34 @@
     "qr_actual_mime": "image/jpeg (CI artifact filename preview.png retained)",
     "other_branches": "NAV-test01/main/0.0.04 heads reread unchanged",
     "handoff_check": "partial API workspace: 16 historical REF/FB originals not locally materialized; present and untouched in full remote base tree; no other errors"
+  },
+  "photo_frost_revision_20261010": {
+    "base_commit": "1badcdb51e6facb6bea6dfae8c16f4a03e6e6044",
+    "accepted_scope": "preview35 top EA MA EV wordmarks only; unchanged in this revision",
+    "image_layout": "Target 70% viewport height, capped at width*1.5; actual ~65–70% on 393x852/320x740/320x640. Copy remains within photo; independent CTA below.",
+    "image_source": "Library original EA左侧.1 拷贝.jpg, libfile_34509f2e82588191aff66fa593a75fa4, 2008x2008",
+    "old_generated_image_policy": "not an input; new generation from real machine original",
+    "navigation": "moderate Gaussian frost; light; no new outline; preserve motion",
+    "user_acceptance": "new content pending",
+    "runtime_image": {
+      "path": "assets/showroom/hero-ea.jpg",
+      "dimensions": [
+        750,
+        1000
+      ],
+      "jpeg_quality": 78,
+      "bytes": 69761,
+      "sha256": "2ce50754a943eb42fe6bdcdf00b6e082e3b6d7e227c10af43c702d414ae9f385"
+    },
+    "validation": {
+      "ui_suites": "14 passed",
+      "runtime_source_files": 110,
+      "runtime_source_bytes": 2030681,
+      "protected_files_unchanged": 21,
+      "image_inspection": "Original, selected new generation and encoded q78 asset visually inspected. Three viewport crop/copy geometry passed. CI screenshots pending.",
+      "dock_inspection": "Actual Mesa GLSL replay checked on gray, white and texture; browser static fallback is not WebGL proof.",
+      "handoff_check": "Only 16 historical reference originals are absent from partial local checkout; all retained in full remote base tree. No other checker errors.",
+      "device_validation": "not performed; user review pending"
+    }
   }
 }

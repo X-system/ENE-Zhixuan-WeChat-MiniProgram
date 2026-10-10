@@ -67,15 +67,15 @@ vec2 roundedBoxNormal(vec2 point, vec2 halfSize, float radius) {
 
 vec4 blur9(vec2 uv, float radius) {
   vec2 stepSize = u_texel * radius;
-  vec4 result = texture2D(u_input, uv) * 0.28;
-  result += texture2D(u_input, uv + vec2( stepSize.x, 0.0)) * 0.10;
-  result += texture2D(u_input, uv + vec2(-stepSize.x, 0.0)) * 0.10;
-  result += texture2D(u_input, uv + vec2(0.0,  stepSize.y)) * 0.10;
-  result += texture2D(u_input, uv + vec2(0.0, -stepSize.y)) * 0.10;
-  result += texture2D(u_input, uv + vec2( stepSize.x,  stepSize.y)) * 0.08;
-  result += texture2D(u_input, uv + vec2(-stepSize.x,  stepSize.y)) * 0.08;
-  result += texture2D(u_input, uv + vec2( stepSize.x, -stepSize.y)) * 0.08;
-  result += texture2D(u_input, uv + vec2(-stepSize.x, -stepSize.y)) * 0.08;
+  vec4 result = texture2D(u_input, uv) * 0.25;
+  result += texture2D(u_input, uv + vec2( stepSize.x, 0.0)) * 0.125;
+  result += texture2D(u_input, uv + vec2(-stepSize.x, 0.0)) * 0.125;
+  result += texture2D(u_input, uv + vec2(0.0,  stepSize.y)) * 0.125;
+  result += texture2D(u_input, uv + vec2(0.0, -stepSize.y)) * 0.125;
+  result += texture2D(u_input, uv + vec2( stepSize.x,  stepSize.y)) * 0.0625;
+  result += texture2D(u_input, uv + vec2(-stepSize.x,  stepSize.y)) * 0.0625;
+  result += texture2D(u_input, uv + vec2( stepSize.x, -stepSize.y)) * 0.0625;
+  result += texture2D(u_input, uv + vec2(-stepSize.x, -stepSize.y)) * 0.0625;
   return result;
 }
 
@@ -184,15 +184,18 @@ void main() {
     opticalUv += towardCenter * (.025 + .18 * u_lift) * (1.0 - .55 * edge);
   }
   vec2 refractedUv = clamp(opticalUv, vec2(0.001), vec2(0.999));
-  vec4 sampled = blur9(refractedUv, (0.75 + max(u_blur, 0.0) * (0.75 + edge * 1.50)) * u_dpr);
+  // Fixed spacing across the foundation; separable 1:2:1 Gaussian weights.
+  float blurRadius = u_mode < 2.5 ? max(u_blur, 0.0) * u_dpr
+    : (0.75 + max(u_blur, 0.0) * (0.75 + edge * 1.50)) * u_dpr;
+  vec4 sampled = blur9(refractedUv, blurRadius);
 
   vec3 crystal;
   if (u_mode < 2.5) {
     // Lightly frosted foundation: retain separation while revealing more backdrop.
     float backdropLight = clamp(u_backgroundLuminance, 0.0, 1.0);
-    // Clear on light photographs; lift transmission only enough to keep dark ink readable.
-    float frost = .24 + .46 * (1.0 - smoothstep(.12, .85, backdropLight));
-    crystal = mix(sampled.rgb, vec3(.995), frost + .025 * u_lift);
+    // Moderate neutral frost: soften a supplied scene without losing its color.
+    float frost = .44 + .09 * (1.0 - smoothstep(.12, .85, backdropLight));
+    crystal = mix(sampled.rgb, vec3(.965, .972, .975), frost);
     // Wide, quiet curvature lives inside the glass, with no added outline.
     float curvature = smoothstep(0.0, 3.0 * u_dpr, interiorDepth)
       * (1.0 - smoothstep(4.0 * u_dpr, 16.0 * u_dpr, interiorDepth));
@@ -583,7 +586,7 @@ function createRenderer(canvas, options) {
     const grow = lift * 3 * dpr
     const navRect = [16 * dpr - grow, localNavY * dpr - grow * .5, Math.max(1, width - 32) * dpr + grow * 2, 64 * dpr + grow]
     draw(baseTarget.texture, dockTarget, 1, [0, 0, 1, 1], 0, { refraction: 0, blur: 0, tint: 0, plain: true })
-    drawScissored(baseTarget.texture, dockTarget, 2, navRect, 32 * dpr, { refraction: .9, blur: .45, tint, plain, lift, backgroundLuminance: state.backgroundLuminance })
+    drawScissored(baseTarget.texture, dockTarget, 2, navRect, 32 * dpr, { refraction: .9, blur: 2.8, tint, plain, lift, backgroundLuminance: state.backgroundLuminance })
     const shape = lensGeometry(width, localNavY, active, lift, finite(state.lensX, NaN), finite(state.tailLag, 0))
     const squash = clamp(state.squash || 0, 0, 1) * (1 - lift)
     shape.x -= 3.5 * squash

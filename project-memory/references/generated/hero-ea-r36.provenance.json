@@ -1,0 +1,68 @@
+{
+  "created_utc": "2026-10-10T08:45:00.884803+00:00",
+  "mode": "built-in imagegen; every candidate was a NEW generation; no previous generated image used as input",
+  "selected_generation": {
+    "bytes": 1916175,
+    "sha256": "2accf0a8d0ed10d0d28b7066b9faba071b5116d62e5397d63340d38bbcb42793",
+    "storage": "Built-in imagegen automatic persistence; stable ID not returned"
+  },
+  "selected_native_dimensions": [
+    1086,
+    1448
+  ],
+  "original_equipment": {
+    "library_file_id": "libfile_34509f2e82588191aff66fa593a75fa4",
+    "file_id": "file_0000000086e48230b9082381f291a476",
+    "file_name": "EA左侧.1 拷贝.jpg",
+    "dimensions": [
+      2008,
+      2008
+    ],
+    "version": 0,
+    "bytes": 703524,
+    "sha256": "b12a7e5840a93b1397fdeede095e9e26615af971246eed73a4c84ad8c005f481"
+  },
+  "selected_input_references": [
+    "ENE-EA-ORIGINAL-LIB-20261010",
+    "ENE-XIAOMI-CAMPAIGN-REF-3"
+  ],
+  "prompt": {
+    "path": "project-memory/references/generated/hero-ea-r36-v2.prompt.txt",
+    "bytes": 6138,
+    "sha256": "822f718782268d0da7e129447bdd58e028760831144c7573d4113e6dc2a8da34"
+  },
+  "runtime_asset": {
+    "path": "assets/showroom/hero-ea.jpg",
+    "bytes": 69761,
+    "sha256": "2ce50754a943eb42fe6bdcdf00b6e082e3b6d7e227c10af43c702d414ae9f385"
+  },
+  "encoding": {
+    "dimensions": [
+      750,
+      1000
+    ],
+    "jpeg_quality": 78,
+    "progressive": true,
+    "subsampling": 2,
+    "resize": "Lanczos",
+    "byte_budget": 70000
+  },
+  "composition_actual": {
+    "machine_bbox_approx_px": [
+      82,
+      516,
+      1013,
+      1000
+    ],
+    "machine_bbox_approx_percent": [
+      7.6,
+      35.6,
+      93.3,
+      69.1
+    ],
+    "top_sky_clear": true,
+    "grounded_machine": true,
+    "bottom75_percent_continuous_light_concrete": true,
+    "limitation": "Generation did not meet requested x13–87% margins. Runtime media height is capped at 1.5× viewport width: aspectFill horizontal crop <=5.56% per side, retaining measured machine x7.6–93.3%. On tall/narrow screens copy moves upward to remain inside the photograph."
+  }
+}

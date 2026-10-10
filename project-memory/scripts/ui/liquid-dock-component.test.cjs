@@ -69,6 +69,8 @@ try {
  b.setBackgroundRect(null);def.properties.backgroundColor.observer.call(b,'#111827')
  assert(b._backdropBrightness<.22,'dynamic pure background color remains automatic without GL')
  def.properties.backgroundColor.observer.call(b,'#ffffff');assert(b._backdropBrightness>.9)
+ def.properties.backgroundColor.observer.call(b,'#edf1f1')
+ assert(b._backdropBrightness>.85&&b._backdropBrightness<.9,'real operation-area gray drives cached material brightness with no hidden hero source')
  b.dispose()
  const c=subject();let fallbackImage
  c._scene={createImage(){fallbackImage={width:375,height:1000};return fallbackImage},getContext(){return {drawImage(){},getImageData(){return split}}}}

@@ -8,7 +8,7 @@ Page({
     layout: getApp().globalData.layout || {}, activeTab: 0, seriesId: 'EA',
     seriesList: series, currentSeries: series[0], models: modelsFor('EA'), parts,
     partFilters: ['全部', '注射系统', '塑化部件', '锁模机构'], partFilter: '全部', visibleParts: parts,
-    applications, heroHeight: 780, heroStoryTop: 417, showroomContentTop: 96, seriesFontSize: 23, seriesGap: 14, compactHero: false, dockColor: '#ffffff', scrollTop: 0, scrollAnchor: '', headerDense: false,
+    applications, heroHeight: 780, heroMediaHeight: 546, heroControlsTop: 558, heroStoryTop: 417, showroomContentTop: 96, seriesFontSize: 23, seriesGap: 14, compactHero: false, dockColor: '#ffffff', scrollTop: 0, scrollAnchor: '', headerDense: false,
     cart: [], user: null, draft: null, loginOpen: false, phone: '', code: '',
     partDetail: null, catalogOpen: false, modelDetail: null, configTransition: false,
     dockImage: '', dockRect: { x: 0, y: 0, width: 375, height: 780 }, pageVisible: true
@@ -43,9 +43,13 @@ Page({
     try { info = wx.getWindowInfo ? wx.getWindowInfo() : wx.getSystemInfoSync() } catch (e) {}
     const layout = getLayout()
     const heroHeight = Math.max(640, Number(info.windowHeight) || 780)
+    // Limit crop of the new 3:4 artwork so both ends of the machine stay visible.
+    const heroMediaHeight = Math.min(Math.round(heroHeight * .70), Math.round(layout.windowWidth * 1.5))
     const available = layout.windowWidth - layout.headerLeft - layout.headerRight
-    this.setData({ layout, heroHeight,
-      heroStoryTop: Math.round(heroHeight * .535),
+    const safeBottom = info.safeArea ? Math.max(0, Math.min(44, (info.screenHeight || info.windowHeight) - info.safeArea.bottom)) : 0
+    this._dockNavTop = (Number(info.windowHeight) || heroHeight) - safeBottom - 76
+    this.setData({ layout, heroHeight, heroMediaHeight, heroControlsTop: heroMediaHeight + 12,
+      heroStoryTop: Math.min(Math.round(heroHeight * .535), heroMediaHeight - 110),
       showroomContentTop: layout.contentTop, compactHero: heroHeight < 720,
       seriesFontSize: available >= 248 ? 25 : available >= 221 ? 24 : 22,
       seriesGap: available >= 248 ? 16 : available >= 221 ? 12 : 8 })
@@ -79,11 +83,15 @@ Page({
   },
   updateDock(offset) {
     const top = offset === undefined ? (this._seriesScroll || {})[this.data.seriesId] || 0 : offset
-    // Match the full-bleed scene and its scroll position; never feed a hidden scene to other tabs.
-    const src = this.data.activeTab === 0 && this.data.seriesId === 'EA' ? this.data.currentSeries.hero : ''
+    // The 70% photo ends above the dock; the lower action surface is the real backdrop.
+    const src = ''
     const rect = { x: 0, y: -top, width: this.data.layout.windowWidth || 375, height: this.data.heroHeight }
     if (this.data.dockImage !== src) this.setData({ dockImage: src })
-    const dockColor = this.data.activeTab === 0 && this.data.seriesId === 'EL' && top < this.data.heroHeight - 100 ? '#e3ece7' : '#ffffff'
+    let dockColor = this.data.activeTab === 0 && this.data.seriesId === 'EL' && top < this.data.heroHeight - 100 ? '#e3ece7' : '#ffffff'
+    if (this.data.activeTab === 0 && this.data.seriesId === 'EA') {
+      const coverage = Math.max(0, Math.min(1, (this.data.heroHeight - top - this._dockNavTop) / 64))
+      dockColor = '#' + [237, 241, 241].map(c => Math.round(255 + (c - 255) * coverage).toString(16).padStart(2, '0')).join('')
+    }
     if (this.data.dockColor !== dockColor) this.setData({ dockColor })
     if (!this._lightChrome && typeof wx.setNavigationBarColor === 'function') {
       this._lightChrome = true

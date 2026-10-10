@@ -1,3 +1,5 @@
+> 2026-10-10 preview36：`ENE-EA-ORIGINAL-LIB-20261010` 为已读取核验的2008×2008设备原件；`ENE-HOME-HERO-20261010` 从此原件全新生成，750×1000/JPEG q78/69,761B，未使用任何旧生成图。原件复用既有Library身份，生成提示与来源在 `references/generated/hero-ea-r36.provenance.json`。旧35版仍可从历史提交恢复，当前图待用户验收。
+
 ### 2026-10-10 · 明亮整屏摄影替换
 
 ENE-HOME-HERO-20261010 运行路径不变，更新为59,965字节浅色海岸完整场景，源自SRC-001真实设备和公司EA图。原图通过内置生成工具保留；3轮提示词与哈希登记 `references/generated/ene-ea-daylight-r35.provenance.json`。深蓝V4衍生版由运行提交8cf216e6043ade3877161a2af7377a8952b8477d恢复，历史原件不覆盖。新画面仅候选实现，待扫码验收。

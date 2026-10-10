@@ -55,14 +55,15 @@ test('parts filter and details select actual mapped parts, invalid keys are iner
  const part=t.page.data.visibleParts[0];t.page.openPart(event({id:part.id}));assert.equal(t.page.data.partDetail.id,part.id);t.page.closePart();assert.equal(t.page.data.partDetail,null);
  t.page.openPart(event({id:'missing'}));assert.equal(t.page.data.partDetail,null);t.page.filterParts(event({value:'全部'}));assert.equal(t.page.data.visibleParts.length,t.page.data.parts.length);
 });
-test('resizing keeps EA MA EV beside the capsule and campaign copy in the lower scene',()=>{
+test('resizing keeps EA MA EV beside the capsule and photo copy clear of independent controls',()=>{
  const t=setup({viewport:{width:320,height:640}});t.page.selectSeries(event({value:'MA'}));
  const css=fs.readFileSync(path.join(root,'pages/home/index.wxss'),'utf8');
  const rule=selector=>css.match(new RegExp('\\.'+selector+'\\s*\\{([^}]*)}'))[1];
  const codeLineHeight=Number(rule('series-code').match(/line-height:([\d.]+)/)[1]);
  const label=rule('series-label'),labelHeight=Number(label.match(/font-size:([\d.]+)px/)[1])*Number(label.match(/line-height:([\d.]+)/)[1]);
  const labelMargin=Number(label.match(/margin-top:([\d.]+)px/)[1]);
- for(const viewport of [{width:320,height:640,font:22,gap:8},{width:350,height:740,font:24,gap:12},{width:393,height:852,font:25,gap:16}]){
+ const rpx=(selector,property)=>Number(rule(selector).match(new RegExp(property+':([\\d.]+)rpx'))[1]);
+ for(const viewport of [{width:320,height:640,font:22,gap:8},{width:320,height:740,font:22,gap:8},{width:350,height:740,font:24,gap:12},{width:393,height:852,font:25,gap:16}]){
   Object.assign(t.viewport,viewport);t.page.onResize();const data=t.page.data;
   assert.equal(data.layout.windowWidth,viewport.width);assert.equal(data.heroHeight,viewport.height);
   assert.equal(data.showroomContentTop,data.layout.contentTop,'series must share the native row without adding a second header row');
@@ -72,7 +73,23 @@ test('resizing keeps EA MA EV beside the capsule and campaign copy in the lower 
   assert.deepEqual(Array.from(data.seriesList,item=>item.label),['单缸注塑机','双缸注塑机','电动机']);
   assert.deepEqual(Array.from(data.seriesList,item=>item.signature),['EA','MA','EV']);
   assert.ok((available-2*data.seriesGap)/3>=45,'each complete code and auxiliary label needs room before the capsule; actual glyphs are checked in PNGs');
-  assert.ok(data.heroStoryTop>=data.heroHeight*.51&&data.heroStoryTop<=data.heroHeight*.57,'copy must stay below the upper machine area within the continuous scene');
+  assert.ok(data.heroMediaHeight/data.heroHeight>=.64&&data.heroMediaHeight/data.heroHeight<=.701,'photography occupies the majority of the page while allowing a crop limit on narrow phones');
+  assert.ok(data.heroMediaHeight<=viewport.width*1.5+.5,'the 3:4 photograph must not exceed the accepted portrait crop limit');
+  // Reviewed final 750 x 1000 artwork: complete machine bbox x7.6–93.3%, y35.6–69.1%.
+  // AspectFill scales the artwork uniformly and clips equally on each side.
+  const imageScale=Math.max(viewport.width/750,data.heroMediaHeight/1000);
+  const cropX=(750*imageScale-viewport.width)/2,cropY=(1000*imageScale-data.heroMediaHeight)/2;
+  const machineBox={left:750*.076*imageScale-cropX,right:750*.933*imageScale-cropX,top:1000*.356*imageScale-cropY,bottom:1000*.691*imageScale-cropY};
+  assert.ok(cropX/(750*imageScale)<=.056,'horizontal crop on either side stays below 5.6% including pixel rounding');
+  assert.ok(machineBox.left>=0&&machineBox.right<=viewport.width&&machineBox.top>=0&&machineBox.bottom<=data.heroMediaHeight,'accepted artwork machine bbox must remain completely inside the visible photo');
+  assert.ok(data.heroStoryTop>=machineBox.bottom+20&&data.heroStoryTop<=data.heroHeight*.57,'copy must begin at least twenty pixels below the complete machine');
+  assert.ok(data.heroControlsTop>=data.heroMediaHeight+12,'controls need separation below the photograph');
+  const scale=viewport.width/750,compact=viewport.height<720;
+  const copyRpx=rpx('campaign-signature','height')+rpx('campaign-title','font-size')*Number(rule('campaign-title').match(/line-height:([\d.]+)/)[1])+rpx(compact?'hero-compact \\.campaign-title':'campaign-title','margin-top')+rpx('campaign-description','font-size')*Number(rule('campaign-description').match(/line-height:([\d.]+)/)[1])+rpx(compact?'hero-compact \\.campaign-description':'campaign-description','margin-top');
+  assert.ok(data.heroStoryTop+copyRpx*scale<=data.heroMediaHeight-12,'campaign text line boxes must fit inside the photograph above its edge; PNG review checks actual glyphs');
+  const shortcutRowRpx=rpx('campaign-shortcuts>view','font-size')*1.5+2*rpx('campaign-shortcuts>view','padding');
+  const controlsRpx=rpx('showroom-button','height')+(compact?0:rpx('campaign-shortcuts','margin-top')+shortcutRowRpx);
+  assert.ok(data.heroControlsTop+controlsRpx*scale<=t.page._dockNavTop-20,'CTA and visible shortcut row need at least twenty pixels above the dock (shortcut row budget includes normal line height and padding)');
   assert.equal(data.compactHero,viewport.height<720);assert.equal(data.seriesId,'MA');assert.equal(data.models.length,11);
  }
  assert.ok(t.navigationColors.length,'native chrome color should be set');

@@ -168,7 +168,7 @@ function run() {
   renderer.render({navY:2,backgroundLuminance:1,lift:0})
   const restingOptics = gl.uniformEvents.slice(beforeRest)
   assert.ok(restingOptics.some(e=>e.name==='u_refraction'&&e.value>.4&&e.value<.7),'resting selection must retain real optical displacement')
-  assert.ok(restingOptics.some(e=>e.name==='u_blur'&&e.value<.6&&e.value>0),'foundation must preserve real surface details instead of heavy blur')
+  assert.ok(restingOptics.some(e=>e.name==='u_blur'&&e.value>=2&&e.value<=3),'foundation uses bounded, uniform CSS-pixel softening')
   renderer.render({navY:2,backgroundLuminance:.04,lift:1})
   assert.ok(gl.uniformEvents.filter(e=>e.name==='u_backgroundLuminance'&&e.value===.04).length>=3,'continuous brightness reaches the three material/content passes without new textures')
   const afterFirstRender = gl.texImageEvents.length
