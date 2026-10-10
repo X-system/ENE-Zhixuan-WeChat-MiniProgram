@@ -11,18 +11,23 @@
   <view class="showroom-pane {{activeTab === 0 ? 'pane-active' : ''}}">
     <scroll-view class="showroom-scroll" scroll-y enhanced show-scrollbar="{{false}}" scroll-top="{{scrollTop}}" scroll-into-view="{{scrollAnchor}}" scroll-with-animation data-tab="0" bindscroll="onShellScroll">
       <view class="product-hero hero-{{seriesId}} {{compactHero ? 'hero-compact' : ''}}" style="height:{{heroHeight}}px;">
-        <view wx:if="{{seriesId === 'EA'}}" class="hero-media" style="height:{{heroMediaHeight}}px;"><image class="hero-scene" src="{{currentSeries.hero}}" mode="aspectFill" /></view>
+        <view wx:if="{{seriesId === 'EA'}}" class="hero-media" style="height:{{heroMediaHeight}}px;"><image class="hero-scene" src="{{currentSeries.hero}}" mode="aspectFit" /><view class="hero-media-fade"></view></view>
         <image wx:if="{{seriesId === 'MA'}}" class="hero-machine" src="{{currentSeries.hero}}" mode="aspectFit" />
         <view wx:if="{{seriesId === 'EL'}}" class="electric-art"><view class="electric-orbit orbit-one"></view><view class="electric-orbit orbit-two"></view><view class="electric-orbit orbit-three"></view><text class="electric-word">EV</text></view>
         <block wx:if="{{seriesId === 'EA'}}">
         <view class="campaign-story" style="top:{{heroStoryTop}}px;">
-          <view class="campaign-signature"><text class="campaign-ene">ENE</text><view class="campaign-rule"></view><text class="campaign-series">EA <text>SERIES</text></text></view>
+          <text class="campaign-signature">EA 单缸系列</text>
           <text class="campaign-title">免烘干，注塑才简单</text>
-          <view class="campaign-description"><text>精密高速单缸注塑机</text><text class="campaign-link" bindtap="openCatalog" aria-role="button">参数配置 ↗</text></view>
+          <text class="campaign-description">精密高速单缸注塑机</text>
+          <text class="campaign-link" bindtap="openCatalog" aria-role="button">参数配置 ↗</text>
         </view>
         <view class="campaign-controls" style="top:{{heroControlsTop}}px;">
           <view class="hero-actions campaign-actions"><button class="showroom-button button-glass" bindtap="exploreDetails" hover-class="showroom-pressed">探索细节</button><button class="showroom-button button-teal" bindtap="openCatalog" hover-class="showroom-pressed">开始选配</button></view>
-          <view wx:if="{{!compactHero}}" class="campaign-shortcuts"><view bindtap="scrollToModels" aria-role="button"><text>01</text>机型总览</view><view bindtap="exploreDetails" aria-role="button"><text>02</text>产品细节</view><view bindtap="exploreApplications" aria-role="button"><text>03</text>应用领域</view></view>
+          <view wx:if="{{!compactHero}}" class="campaign-shortcuts">
+            <view bindtap="scrollToModels" aria-role="button" aria-label="机型总览"><image class="campaign-shortcut-image" src="{{currentSeries.image}}" mode="aspectFit" /><text>机型总览</text></view>
+            <view bindtap="exploreDetails" aria-role="button" aria-label="产品结构"><image class="campaign-shortcut-image" src="{{currentSeries.feature}}" mode="aspectFit" /><text>产品结构</text></view>
+            <view bindtap="exploreApplications" aria-role="button" aria-label="应用领域"><image class="campaign-shortcut-image shortcut-application" src="/assets/images/industry-eyewear.jpg" mode="aspectFill" /><text>应用领域</text></view>
+          </view>
         </view>
         </block>
         <block wx:else>

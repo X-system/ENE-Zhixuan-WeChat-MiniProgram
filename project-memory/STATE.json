@@ -9,9 +9,9 @@
   "bootstrap_branch": "KF",
   "checkpoint_policy": "本技能执行期间新增普通项目素材与确认决策及时归档，结束时核验远端；失败如实标待同步；非后台监控",
   "code_baseline_commit": "0b4c38abbb1589d465498433cadf5ceec55563da",
-  "implementation_status": "preview36_bounded_new_original_hero_and_frosted_dock_delivered_pending_user_review",
+  "implementation_status": "preview36_rejected_r37_industrial_hero_and_live_glass_in_progress",
   "main_baseline_commit": "b2459db55ea8a5d18fb99cf15a853b387a1086f9",
-  "next_action": "聪哥扫码preview36确认：全新设备照片清晰度与约65–70%首屏比例、磨砂玻璃导航；顶部字标维持已接受状态。真机尚未测试。",
+  "next_action": "完成全新工业棚拍与连贯首屏；修复玻璃底座覆盖真实WXML的问题并验证透景/模糊，CI通过交付新二维码。",
   "phase": "v0.5_visual_rebuild",
   "platform_validation": "14_suites_passed_41_layout_PNGs_generated_key_three_sizes_reviewed_actual_Mesa_hero_white_texture_rendered_wechat_device_pending",
   "product_version": "V0.5-dev",
@@ -30,7 +30,7 @@
     "sensitive_data": "do_not_auto_upload"
   },
   "updated_at": "2026-10-10",
-  "user_acceptance_status": "preview35_header_accepted_only_rest_not_accepted",
+  "user_acceptance_status": "preview36_rejected; only preview35 EA MA EV header accepted",
   "working_branch": "KF",
   "current_feedback_batch": {
     "date": "2026-09-14",
@@ -584,6 +584,28 @@
       "mime": "image/jpeg",
       "bytes": 46660,
       "sha256": "d28563db5bc77703182a34553c197081ab4654eac710e84ab81ce930d955fcbc"
+    }
+  },
+  "industrial_live_glass_revision_20261010": {
+    "base_commit": "3dfef04e97a0538409bfe67582b8322c8c386ced",
+    "user_request": "改改改 别浪费时间",
+    "rejection": "Beach machine composition is inappropriate; navigation does not show semitransparent frosted glass.",
+    "accepted_scope": "Existing EA MA EV header only",
+    "design": "Industrial studio from genuine equipment original, large-part-screen image naturally blends into light controls; consistent left-axis wordmark/title/parameters; readable visual entry points.",
+    "glass_root_cause": "Empty source creates uniform color input; shader foundation interior alpha1 hides actual WXML. Gaussian on uniform color cannot expose underlying page content.",
+    "glass_target": "Real backdrop-filter view with transparent WebGL optics for empty-source live mode; retain texture-backed mode and original NAV-test01 timing. Actual WeChat blur support requires device verification, no false device-tested claim.",
+    "approval": "not yet reviewed",
+    "status": "implementation_in_progress",
+    "runtime_image": {
+      "path": "assets/showroom/hero-ea.jpg",
+      "sha256": "9451c9398c7d9af6fc04107294e676d42d2f7e0e425dc4a17bf5757cc92eced7",
+      "bytes": 58629,
+      "dimensions": [
+        750,
+        1000
+      ],
+      "jpeg_quality": 90,
+      "mode": "new generation from real original only; no old generated input"
     }
   }
 }

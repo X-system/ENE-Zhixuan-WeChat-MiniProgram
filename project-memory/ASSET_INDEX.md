@@ -1,3 +1,5 @@
+> 2026-10-10 preview37候选：`ENE-HOME-HERO-20261010`已改为真实设备原件全新生成的银灰工业棚拍，750×1000/JPEG q90/58,629B；机器全貌使用aspectFit。preview36海滩图被用户明确否决，保留历史恢复记录，不再作为审美基线。
+
 > 2026-10-10 preview36：`ENE-EA-ORIGINAL-LIB-20261010` 为已读取核验的2008×2008设备原件；`ENE-HOME-HERO-20261010` 从此原件全新生成，750×1000/JPEG q78/69,761B，未使用任何旧生成图。原件复用既有Library身份，生成提示与来源在 `references/generated/hero-ea-r36.provenance.json`。旧35版仍可从历史提交恢复，当前图待用户验收。
 
 ### 2026-10-10 · 明亮整屏摄影替换

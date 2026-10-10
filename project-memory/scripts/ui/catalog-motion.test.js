@@ -44,10 +44,10 @@ test('bounded EA photography never reaches the dock; its real action surface fad
   t.page.selectSeries(event({value:id}));scroll(t.page,0);
   assert.equal(t.page.data.dockImage,'','hidden photo pixels must never be presented as the dock backdrop');
   assert.equal(t.page.data.dockRect.width,t.page.data.layout.windowWidth);assert.equal(t.page.data.dockRect.height,t.page.data.heroHeight);
-  assert.equal(t.page.data.dockColor,id==='EL'?'#e3ece7':id==='EA'?'#edf1f1':'#ffffff');
+  assert.equal(t.page.data.dockColor,id==='EL'?'#e3ece7':id==='EA'?'#f5f6f6':'#ffffff');
   if(id==='EA'){
    const sectionAtDock=t.page.data.heroHeight-t.page._dockNavTop;
-   scroll(t.page,sectionAtDock-32);assert.equal(t.page.data.dockColor,'#f6f8f8','half of the dock covers the pale action surface and half covers the white next section');
+   scroll(t.page,sectionAtDock-32);assert.equal(t.page.data.dockColor,'#fafbfb','half of the dock covers the neutral studio action surface and half covers the white next section');
    scroll(t.page,sectionAtDock);assert.equal(t.page.data.dockColor,'#ffffff','the dock becomes white when the action surface scrolls entirely above it');
   }
   scroll(t.page,t.page.data.heroHeight+1);
@@ -55,9 +55,9 @@ test('bounded EA photography never reaches the dock; its real action surface fad
   assert.ok(t.page.data.dockRect.y+t.page.data.dockRect.height<0,'scrolled-out photography has no visible viewport intersection');
   assert.equal(t.page.data.dockColor,'#ffffff');
  }
- t.page.selectSeries(event({value:'EA'}));scroll(t.page,0);assert.equal(t.page.data.dockImage,'');assert.equal(t.page.data.dockColor,'#edf1f1');
+ t.page.selectSeries(event({value:'EA'}));scroll(t.page,0);assert.equal(t.page.data.dockImage,'');assert.equal(t.page.data.dockColor,'#f5f6f6');
  for(const tab of [1,2,3]){t.page.setTab(tab);assert.equal(t.page.data.dockImage,'');assert.equal(t.page.data.dockColor,'#ffffff')}
- t.page.setTab(0);assert.equal(t.page.data.seriesId,'EA');assert.equal(t.page.data.dockImage,'');assert.equal(t.page.data.dockColor,'#edf1f1');
+ t.page.setTab(0);assert.equal(t.page.data.seriesId,'EA');assert.equal(t.page.data.dockImage,'');assert.equal(t.page.data.dockColor,'#f5f6f6');
 });
 test('retired flight overlay cannot overlap the rebuilt homepage',()=>{
  for(const ext of ['js','wxml','wxss'])assert.ok(!fs.readFileSync(path.join(root,'pages/home/index.'+ext),'utf8').includes('seriesFlight'));

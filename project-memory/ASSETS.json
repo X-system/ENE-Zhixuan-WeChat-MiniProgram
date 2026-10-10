@@ -1832,23 +1832,22 @@
       "kind": "generated_runtime_derivative",
       "original_name": "hero-ea.jpg",
       "repo_path": "assets/showroom/hero-ea.jpg",
-      "bytes": 69761,
-      "sha256": "2ce50754a943eb42fe6bdcdf00b6e082e3b6d7e227c10af43c702d414ae9f385",
-      "git_blob_sha": "c03ce031f13c85c98740cee063192760188e28af",
+      "bytes": 58629,
+      "sha256": "9451c9398c7d9af6fc04107294e676d42d2f7e0e425dc4a17bf5757cc92eced7",
+      "git_blob_sha": "1680c5ff65c6533e199313a7dea213ff6821be1f",
       "storage_status": "repo_archived",
-      "purpose": "EA海岸新品主视觉；从2008×2008设备原件全新生成；约65–70%首屏图片区，独立下方操作区；机身完整，工程细节以官方原图为准",
-      "approval_status": "preview36_candidate_pending_user_review",
+      "purpose": "EA银灰工业棚拍首屏；真实设备原件全新生成，摄影及浅色操作区自然衔接；机身使用aspectFit完整展示，非海岸风景。技术细节以官方原件为准。",
+      "approval_status": "preview37_candidate_pending_user_review",
       "inspection_status": "visually_inspected",
       "source": {
-        "generated_original_sha256": "2accf0a8d0ed10d0d28b7066b9faba071b5116d62e5397d63340d38bbcb42793",
+        "generated_original_sha256": "e453eb0bbf7ba2917d70d0ba355601a53107e7fc22b9b908d3e04a8b6279b935",
         "original_storage": "Built-in imagegen automatic persistence; stable ID not returned",
         "parent_ids": [
-          "ENE-EA-ORIGINAL-LIB-20261010",
-          "ENE-XIAOMI-CAMPAIGN-REF-3"
+          "ENE-EA-ORIGINAL-LIB-20261010"
         ]
       },
-      "transformation": "750x1000 LANCZOS, JPEG quality78 progressive optimized subsampling2; no prior generated image as input",
-      "prompt_record": "project-memory/references/generated/hero-ea-r36.provenance.json",
+      "transformation": "750x1000 LANCZOS JPEG q90 progressive subsampling2; new generation from real original only",
+      "prompt_record": "project-memory/references/generated/hero-ea-r37.provenance.json",
       "revision_history": [
         {
           "id": "ENE-HOME-HERO-20261010",
@@ -1922,6 +1921,30 @@
           "transformation": "750x1333 LANCZOS, JPEG quality27 progressive optimized",
           "prompt_record": "project-memory/references/generated/ene-ea-daylight-r35.provenance.json",
           "source_commit": "4218e0da7354a3a0d7b2e266dc429e6ef0451c3a"
+        },
+        {
+          "id": "ENE-HOME-HERO-20261010",
+          "kind": "generated_runtime_derivative",
+          "original_name": "hero-ea.jpg",
+          "repo_path": "assets/showroom/hero-ea.jpg",
+          "bytes": 69761,
+          "sha256": "2ce50754a943eb42fe6bdcdf00b6e082e3b6d7e227c10af43c702d414ae9f385",
+          "git_blob_sha": "c03ce031f13c85c98740cee063192760188e28af",
+          "storage_status": "retired_runtime_recoverable",
+          "purpose": "EA海岸新品主视觉；从2008×2008设备原件全新生成；约65–70%首屏图片区，独立下方操作区；机身完整，工程细节以官方原图为准",
+          "approval_status": "preview36_rejected_beach_composition_and_glass",
+          "inspection_status": "visually_inspected",
+          "source": {
+            "generated_original_sha256": "2accf0a8d0ed10d0d28b7066b9faba071b5116d62e5397d63340d38bbcb42793",
+            "original_storage": "Built-in imagegen automatic persistence; stable ID not returned",
+            "parent_ids": [
+              "ENE-EA-ORIGINAL-LIB-20261010",
+              "ENE-XIAOMI-CAMPAIGN-REF-3"
+            ]
+          },
+          "transformation": "750x1000 LANCZOS, JPEG quality78 progressive optimized subsampling2; no prior generated image as input",
+          "prompt_record": "project-memory/references/generated/hero-ea-r36.provenance.json",
+          "source_commit": "0b4c38abbb1589d465498433cadf5ceec55563da"
         }
       ]
     }

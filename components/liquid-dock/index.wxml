@@ -1,4 +1,5 @@
 <view class="dock-shell" hidden="{{!visible}}" style="bottom:{{canvasBottom}}px;">
+  <view wx:if="{{liveBackground || !ready}}" class="live-backdrop" style="background:rgba(244,247,248,{{backdropAlpha}})"></view>
   <canvas id="glassCanvas" type="webgl" class="glass-canvas" style="opacity:{{ready ? 1 : 0}}" binderror="onCanvasError"></canvas>
   <view class="nav-content {{!ready ? 'fallback' : ''}}" catchtouchstart="onNavStart" catchtouchmove="onNavMove" catchtouchend="onNavEnd" catchtouchcancel="onNavCancel">
     <button wx:for="{{tabs}}" wx:key="id" class="nav-item {{selected===index ? 'selected' : ''}}" data-index="{{index}}" bindtap="selectTab" hover-class="none" aria-label="{{item.label}}" aria-role="button">

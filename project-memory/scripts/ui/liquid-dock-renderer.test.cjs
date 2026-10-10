@@ -202,6 +202,20 @@ function run() {
   assert.throws(() => renderer.setBackdrop(first), /renderer is unavailable/)
   renderer.dispose()
 
+  const liveGl=makeFakeGl()
+  let contextOptions
+  const live=createRenderer({getContext(name,options){contextOptions=options;return liveGl}},{width:375,height:128,dpr:3,transparent:true})
+  assert.equal(contextOptions.alpha,true,'native page requires an alpha-enabled WebGL canvas')
+  live.setBackdrop({width:1,height:1,data:new Uint8Array([255,255,255,255])})
+  live.setNavContent({width:1,height:2,data:new Uint8Array([32,32,32,255,44,111,165,255])})
+  live.render({navY:32,liveBackground:true,controlledBackground:true,backgroundRect:{width:0,height:0},backgroundColor:[237/255,241/255,241/255]})
+  assert.equal(liveGl.uniformEvents.filter(e=>e.name==='u_live'&&e.value===1).length,3,'content, final dock and lens all use native translucent composition')
+  const beforeBitmap=liveGl.uniformEvents.length
+  live.render({navY:32,liveBackground:false})
+  assert(liveGl.uniformEvents.slice(beforeBitmap).filter(e=>e.name==='u_live').every(e=>e.value===0),'supplied image mode remains separate from native-page composition')
+  live.dispose()
+  assert.deepEqual(liveCount(liveGl),{texture:0,framebuffer:0,buffer:0,program:0,shader:0})
+
   console.log('PASS renderer lifecycle/cache/resource checks')
 }
 

@@ -1,0 +1,61 @@
+{
+  "created_utc": "2026-10-10T09:07:04.672787+00:00",
+  "generation_mode": "Built-in imagegen; two INDEPENDENT new generations from original real EA equipment source; no old generated image used as reference or edit target",
+  "original_equipment_source": {
+    "library_file_id": "libfile_34509f2e82588191aff66fa593a75fa4",
+    "file_id": "file_0000000086e48230b9082381f291a476",
+    "file_name": "EA左侧.1 拷贝.jpg",
+    "current_version_number": 0,
+    "dimensions": [
+      2008,
+      2008
+    ],
+    "bytes": 703524,
+    "sha256": "b12a7e5840a93b1397fdeede095e9e26615af971246eed73a4c84ad8c005f481"
+  },
+  "selected_prompt": {
+    "repo_path": "project-memory/references/generated/hero-ea-r37-v2.prompt.txt",
+    "sha256": "10fdeec81ab21ff7fb67f05f79d76334248245a74eea1796bb88bb64c85de39d"
+  },
+  "selected_generation": {
+    "tool_output_name": "exec-eed9fc7d-8144-40f2-a9f9-dbad4547da1b.png",
+    "dimensions": [
+      1086,
+      1448
+    ],
+    "sha256": "e453eb0bbf7ba2917d70d0ba355601a53107e7fc22b9b908d3e04a8b6279b935"
+  },
+  "runtime_asset": {
+    "repo_path": "assets/showroom/hero-ea.jpg",
+    "dimensions": [
+      750,
+      1000
+    ],
+    "bytes": 58629,
+    "sha256": "9451c9398c7d9af6fc04107294e676d42d2f7e0e425dc4a17bf5757cc92eced7",
+    "jpeg_quality": 90,
+    "progressive": true,
+    "subsampling": 2
+  },
+  "visual_review": {
+    "studio": "Neutral silver-gray industrial studio, no outdoor scenery, no props",
+    "machine": "Matches real left-front EA machine structure; all components visible and physically grounded",
+    "light": "Large neutral directional soft light, authentic metallic finishes, attached foot shadows",
+    "machine_complete_bbox_native_px": [
+      62,
+      432,
+      1037,
+      933
+    ],
+    "machine_complete_bbox_percent": [
+      5.7,
+      29.8,
+      95.5,
+      64.4
+    ],
+    "bottom": "Very light smooth floor with restrained gradient and no noisy grain or seam",
+    "top": "Reserved top20% clean studio background",
+    "limitation": "Both independent generations did not follow requested horizontal safe margins. Use aspectFit or widthFix to preserve full device; do not apply narrower aspectFill cropping."
+  },
+  "only_runtime_mutation": "assets/showroom/hero-ea.jpg; no UI edits"
+}

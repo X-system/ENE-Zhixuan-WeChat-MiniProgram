@@ -30,12 +30,18 @@ assert.match(markup,/class="campaign-story"[^>]*top:{{heroStoryTop}}px;/,'campai
 assert.match(markup,/class="campaign-controls"[^>]*top:{{heroControlsTop}}px;/,'CTA has an independent surface below the photograph');
 assert.match(markup,/class="campaign-controls"[^>]*>\s*<view class="hero-actions campaign-actions"/,'CTA belongs to the separate controls block');
 assert.match(markup,/wx:if="{{!compactHero}}" class="campaign-shortcuts"/,'compact phones omit the shortcut row to preserve dock clearance');
+assert.match(markup,/class="hero-scene"[^>]*mode="aspectFit"/,'the studio artwork must preserve both complete machine ends');
+assert.match(markup,/class="campaign-signature">EA 单缸系列/,'the product identity stays concise without a repeated brand lockup');
+assert.match(markup,/class="campaign-description">精密高速单缸注塑机<\/text>\s*<text class="campaign-link"/,'description and parameters follow the same left reading axis on separate lines');
+assert.equal((markup.match(/class="campaign-shortcut-image/g)||[]).length,3,'three entries need recognizable product, structure and application graphics');
+assert.ok(!markup.includes('campaign-ene')&&!markup.includes('campaign-rule'),'retired decorative lockup must not return');
 const css=read('pages/home/index.wxss');
 assert.match(css,/\.series-code\s*\{[^}]*font-style:italic/,'series codes retain the reference wordmark treatment');
 assert.match(css,/\.header-scene\s*\{[^}]*background:transparent/,'the confirmed campaign header stays over the photograph');
-assert.match(css,/\.product-hero\.hero-EA\s*\{[^}]*background:#edf1f1/,'the lower action area supplies a real pale surface behind the dock');
+assert.match(css,/\.product-hero\.hero-EA\s*\{[^}]*background:#f5f6f6/,'the lower action area supplies the real neutral studio surface behind the dock');
 assert.match(css,/\.hero-media\s*\{[^}]*top:0;[^}]*left:0;[^}]*right:0;[^}]*overflow:hidden/,'photography fills only its bounded upper stage');
 assert.match(css,/\.hero-scene\s*\{[^}]*inset:0;[^}]*width:100%;height:100%/,'the photograph fills the media container');
+assert.match(css,/\.hero-media-fade\s*\{[^}]*linear-gradient\([^}]*#f5f6f6/,'the photograph fades into the action surface rather than ending at a hard seam');
 assert.match(css,/\.campaign-controls\s*\{[^}]*position:absolute/,'controls position is independent of the photo copy');
 
 assert.ok(!css.includes('motion.wxss')&&!css.includes('catalog.wxss'),'new showroom must not inherit retired home/catalog scene layout');
