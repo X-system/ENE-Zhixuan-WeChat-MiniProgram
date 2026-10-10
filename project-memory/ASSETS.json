@@ -1557,8 +1557,8 @@
       "bytes": 34816,
       "sha256": "8700c0f843809fa8c0a3f37f374c4638ccf96fdbf09dd18eb4799606d831a150",
       "git_blob_sha": "30796b69efad56aa8169edad581ad60e9d734476",
-      "storage_status": "repo_archived",
-      "purpose": "EA机械细节模块",
+      "storage_status": "retired_runtime_recoverable",
+      "purpose": "EA机械细节模块；首轮候选现退出主包，主页复用现有公司机构图以保留清晰度并减少重复资源",
       "approval_status": "implementation_candidate_pending_user_review",
       "inspection_status": "original_and_runtime_visually_inspected",
       "source": {
@@ -1566,7 +1566,8 @@
         "original_name": "EA射台 拷贝.jpg",
         "sha256": "3ba7d8dda50bbb2cbf2270c111517cfb748c2048c49749ff7f23a5acc0d3056f"
       },
-      "transformation": "LANCZOS aspect-preserving resize to 650px; JPEG quality45, progressive optimize 4:2:0"
+      "transformation": "LANCZOS aspect-preserving resize to 650px; JPEG quality45, progressive optimize 4:2:0",
+      "source_commit": "933698ad77b0414be634d06a82c4e609f865645b"
     },
     {
       "id": "ENE-HOME-MA-TWIN-20261010",
@@ -1576,8 +1577,8 @@
       "bytes": 34770,
       "sha256": "51970b719231aa8337d30cc7d88db9f725fa4fda5b134ee09a9138dd625d05e8",
       "git_blob_sha": "983d53f80350ec37c6ec25ce0bc164120565e549",
-      "storage_status": "repo_archived",
-      "purpose": "MA机械细节模块",
+      "storage_status": "retired_runtime_recoverable",
+      "purpose": "MA机械细节模块；首轮候选现退出主包，主页复用现有公司机构图以保留清晰度并减少重复资源",
       "approval_status": "implementation_candidate_pending_user_review",
       "inspection_status": "original_and_runtime_visually_inspected",
       "source": {
@@ -1585,7 +1586,8 @@
         "original_name": "MA双缸 拷贝.jpg",
         "sha256": "0807df66f769508e9c354f5fec91664b67e739367e87cdeca8bed0a586e3fe8e"
       },
-      "transformation": "LANCZOS aspect-preserving resize to 650px; JPEG quality40, progressive optimize 4:2:0"
+      "transformation": "LANCZOS aspect-preserving resize to 650px; JPEG quality40, progressive optimize 4:2:0",
+      "source_commit": "933698ad77b0414be634d06a82c4e609f865645b"
     },
     {
       "id": "ENE-HOME-BARREL-20261010",
@@ -1649,9 +1651,9 @@
       "kind": "generated_runtime_derivative",
       "original_name": "hero-ea.jpg",
       "repo_path": "assets/showroom/hero-ea.jpg",
-      "bytes": 71919,
-      "sha256": "d13d848c2fb19119619ce32ae3000173068a54d14cb48d9c5131051b48d8c2ad",
-      "git_blob_sha": "e1159343929675ce3abb100e0093b8531f373296",
+      "bytes": 71558,
+      "sha256": "34b7e24c3b346935911db140ad630865613e0c9d739cf8c2eaadaf76b8bef1d4",
+      "git_blob_sha": "b481ff05c9917a1b49dff5562e50ccc204d2eca4",
       "storage_status": "repo_archived",
       "purpose": "全新购机首页EA场景主视觉；机器形态参考公司EA168原图，工程细节以公司图为准",
       "approval_status": "implementation_candidate_pending_user_review",
@@ -1659,10 +1661,10 @@
       "source": {
         "reference_repo_path": "assets/images/company-ea-overview.jpg",
         "reference_sha256": "dd61c05f48bcf32b5b2a3fcf0426680fa0e14b13b7dc4eff5bf5b052f2ea92a8",
-        "generated_original_sha256": "716cee50b385dd3b7f6afae83bdb2eedad7dee485b281a5e0404c1b5d9c4003a",
+        "generated_original_sha256": "fec34f2ec12ef4bcb0cbcf77a95ebcee2b01dd002ca91f66d11625e3dc0e1fe7",
         "original_storage": "image_gen automatic persistent image; stable id not returned in tool result"
       },
-      "transformation": "750x1333 JPEG quality63 progressive from generated PNG",
+      "transformation": "750x1333 JPEG quality59 progressive from revised wide-frame PNG",
       "prompt_record": "project-memory/references/generated/hero-ea-prompt.txt"
     },
     {

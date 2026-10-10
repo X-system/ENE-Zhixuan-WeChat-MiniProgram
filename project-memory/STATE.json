@@ -424,8 +424,14 @@
     "navigation_source": "NAV-test01@81a93cfb940677532c4e9bf95aa54e83e58e1171",
     "navigation_accepted_runtime": "3f2eaa1a14e4eb154cc6cce381fc5a416b3d4a49",
     "glass": "actual shader, transparent 128px band, controlled hero texture or solid color; does not capture arbitrary WXML",
-    "preview": "pending",
+    "preview": "retry_pending",
     "device_validation": "not_run",
-    "visual_status": "implementation_candidate"
+    "visual_status": "implementation_candidate",
+    "first_runtime_commit": "933698ad77b0414be634d06a82c4e609f865645b",
+    "failed_preview_run_id": 38023626697,
+    "failed_preview_number": 31,
+    "failure": "80051 compiled source2076KB exceeds2MB",
+    "local_runtime_bytes": 2020617,
+    "compiler_reserve_bytes": 65536
   }
 }

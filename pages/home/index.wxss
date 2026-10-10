@@ -58,3 +58,6 @@ page { background:#fff; color:#191c1c; }
 .hero-caption,.series-spec-label,.model-image-note,.model-series,.model-index,.fact-label,.image-index,.mechanical-kicker,.part-category,.part-series,.wishlist-top,.wishlist-configuration text,.wishlist-materials,.wishlist-storage-note,.catalog-row-copy>text:last-child,.sheet-image-note,.sheet-footnote,.login-footnote,.parts-feature-kicker,.draft-model,.my-collection-kicker{font-size:11px;}
 .model-image-note,.wishlist-materials,.catalog-row-copy>text:last-child,.sheet-image-note,.sheet-footnote,.login-footnote{color:#778073;}
 .part-category,.part-series,.wishlist-storage-note,.account-description{color:#778370;}
+
+.collection-section,.engineering-section,.applications-section{position:relative;}
+.section-anchor{position:absolute;left:0;width:1px;height:1px;pointer-events:none;}

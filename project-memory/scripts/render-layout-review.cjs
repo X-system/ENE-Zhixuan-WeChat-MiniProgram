@@ -26,11 +26,12 @@ function state(page,overrides={},invoke){
  return {...instance.data,glassTier:'standard',...overrides};
 }
 function parse(source){
+ const expressions=[];const prepared=source.replace(/{{[\s\S]*?}}/g,expression=>{const id=expressions.push(expression)-1;return '__WXML_EXPR_'+id+'__'});const restore=text=>text.replace(/__WXML_EXPR_(\d+)__/g,(_,index)=>expressions[Number(index)]);
  const doc={children:[]},stack=[doc],pattern=/<(\/?)([\w:-]+)((?:"[^"]*"|'[^']*'|[^'">])*)>|([^<]+)/g;
- for(const m of source.replace(/<!--[\s\S]*?-->/g,'').matchAll(pattern)){
-  if(m[4]){stack.at(-1).children.push({text:m[4]});continue}
+ for(const m of prepared.replace(/<!--[\s\S]*?-->/g,'').matchAll(pattern)){
+  if(m[4]){stack.at(-1).children.push({text:restore(m[4])});continue}
   if(m[1]){if(stack.at(-1).tag!==m[2])throw Error('Tag mismatch '+m[2]);stack.pop();continue}
-  const node={tag:m[2],attrs:{},children:[]};for(const a of m[3].matchAll(/([\w:-]+)(?:=(?:"([^"]*)"|'([^']*)'))?/g))node.attrs[a[1]]=(a[2]??a[3]??'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'");
+  const node={tag:m[2],attrs:{},children:[]};for(const a of m[3].matchAll(/([\w:-]+)(?:=(?:"([^"]*)"|'([^']*)'))?/g))node.attrs[a[1]]=restore(a[2]??a[3]??'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'");
   stack.at(-1).children.push(node);if(!m[3].trim().endsWith('/'))stack.push(node);
  }
  if(stack.length!==1)throw Error('Unclosed tags');return doc.children;
@@ -75,7 +76,7 @@ function render(n,d){
  const str=Object.entries(attrs).map(([k,v])=>` ${k}="${escape(String(v).replace(/(-?[\d.]+)rpx/g,(_,num)=>Number(num)*scale+'px'))}"`).join('');
  return `<${tag}${str}>`+(n.tag==='direction-arrow'?'↗':children(n.children,d))+(tag==='img'||tag==='input'?'':`</${tag}>`);
 }
-function css(file){return fs.readFileSync(file,'utf8').replace(/@import\s+"([^"]+)";/g,(_,p)=>css(path.resolve(path.dirname(file),p))).replace(/(-?[\d.]+)rpx/g,(_,n)=>Number(n)*scale+'px').replace(/\bpage\s*\{/g,'body{').replace(/env\(safe-area-inset-bottom\)/g,'22px').replace(/(?<![\w.#-])view(?=[\s>{.,:#])/g,'div').replace(/(?<![\w.#-])text(?=[\s>{.,:#])/g,'span').replace(/(?<![\w.#-])image(?=[\s>{.,:#])/g,'img');}
+function css(file){return fs.readFileSync(file,'utf8').replace(/@import\s+"([^"]+)";/g,(_,p)=>css(path.resolve(path.dirname(file),p))).replace(/(-?[\d.]+)rpx/g,(_,n)=>Number(n)*scale+'px').replace(/(?<![\w.#-])page(?=\s*\{)/g,'body').replace(/env\(safe-area-inset-bottom\)/g,'22px').replace(/(?<![\w.#-])view(?=[\s>{.,:#])/g,'div').replace(/(?<![\w.#-])text(?=[\s>{.,:#])/g,'span').replace(/(?<![\w.#-])image(?=[\s>{.,:#])/g,'img');}
 // Scene overrides and scroll targets are updated with the current showroom contract below.
 const scenes=[
  {name:'01-home',page:'home',data:{activeTab:0}},
@@ -103,7 +104,7 @@ for(const scene of scenes){
  const dockCss=page==='home'&&fs.existsSync(path.join(root,'components/liquid-dock/index.wxss'))?css(path.join(root,'components/liquid-dock/index.wxss')):'';
  const style=css(path.join(root,'app.wxss'))+css(path.join(root,`pages/${page}/index.wxss`))+dockCss,target=path.join(out,name+'.html');
  const scrollScript=scene.scroll?`<script>const scroller=document.querySelector(${JSON.stringify(scene.scroll.selector)});const anchor=document.querySelector(${JSON.stringify(scene.scroll.anchor)});if(scroller&&anchor)scroller.scrollTop=anchor.getBoundingClientRect().top-scroller.getBoundingClientRect().top+scroller.scrollTop;</script>`:'';
- fs.writeFileSync(target,`<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>Browser approximation · ${name}</title><style>html,body{margin:0;padding:0;width:${width}px;min-height:${height}px}body{font-family:'Noto Sans CJK SC',sans-serif}div,span,img,input,button{box-sizing:border-box}img{display:inline-block}.review-swiper>div{width:100%;height:100%}.review-swiper>div:not(:first-child){display:none}input[type=checkbox]{accent-color:#087f77}*{animation-duration:0s!important;transition-duration:0s!important}</style><style>${style}</style>${html}${scrollScript}</html>`);
+ fs.writeFileSync(target,`<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>Browser approximation · ${name}</title><style>html,body{margin:0;padding:0;width:${width}px;min-height:${height}px}body{font-family:'Noto Sans CJK SC',sans-serif}div,span,img,input,button{box-sizing:border-box}img{display:inline-block}button{display:block;border:0;outline:0}input{border:0;outline:0}.review-swiper>div{width:100%;height:100%}.review-swiper>div:not(:first-child){display:none}input[type=checkbox]{accent-color:#087f77}*{animation-duration:0s!important;transition-duration:0s!important}</style><style>${style}</style>${html}${scrollScript}</html>`);
  if(process.env.CHROME_BIN)cp.execFileSync(process.env.CHROME_BIN,['--headless=new','--no-sandbox','--disable-gpu','--hide-scrollbars',`--window-size=${width},${height}`,'--force-device-scale-factor=1','--virtual-time-budget=1200',`--screenshot=${path.join(out,name+'.png')}`,'file://'+target],{stdio:'pipe'});
  console.log('Layout approximation:',name);
 }

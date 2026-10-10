@@ -156,3 +156,8 @@ F06 来自同轮用户文字反馈：“选择产品系列点一下的时候，�
 | NAV-ICON-MACHINES-IDLE | `assets/nav-icons/machines-idle.png` | NAV-test01导航图标与Lucide许可；心愿单使用同源heart图标 |
 | NAV-ICON-PROFILE-ACTIVE | `assets/nav-icons/profile-active.png` | NAV-test01导航图标与Lucide许可；心愿单使用同源heart图标 |
 | NAV-ICON-PROFILE-IDLE | `assets/nav-icons/profile-idle.png` | NAV-test01导航图标与Lucide许可；心愿单使用同源heart图标 |
+
+### 预览31之后的素材修正
+
+- 首屏改为更宽松取景的EA场景，避免长屏左右裁切机身。
+- `assets/showroom/ea-injection.jpg` 与 `ma-injection.jpg` 退出主包；主页分别复用 `company-ea-mechanism.jpg` 与 `company-ma-mechanism.jpg`，选配原资源文件未改。原始候选可从 `933698ad77b0414be634d06a82c4e609f865645b` 恢复。
