@@ -8,10 +8,10 @@
   ],
   "bootstrap_branch": "KF",
   "checkpoint_policy": "本技能执行期间新增普通项目素材与确认决策及时归档，结束时核验远端；失败如实标待同步；非后台监控",
-  "code_baseline_commit": "4218e0da7354a3a0d7b2e266dc429e6ef0451c3a",
-  "implementation_status": "preview35_header_accepted_photo_extent_and_frost_revision_in_progress",
+  "code_baseline_commit": "0b4c38abbb1589d465498433cadf5ceec55563da",
+  "implementation_status": "preview36_bounded_new_original_hero_and_frosted_dock_delivered_pending_user_review",
   "main_baseline_commit": "b2459db55ea8a5d18fb99cf15a853b387a1086f9",
-  "next_action": "完成70%主视觉+独立操作区、从2008原图重新生成清晰照片、适度磨砂导航；三尺寸与Mesa检查后构建交付新二维码。",
+  "next_action": "聪哥扫码preview36确认：全新设备照片清晰度与约65–70%首屏比例、磨砂玻璃导航；顶部字标维持已接受状态。真机尚未测试。",
   "phase": "v0.5_visual_rebuild",
   "platform_validation": "14_suites_passed_41_layout_PNGs_generated_key_three_sizes_reviewed_actual_Mesa_hero_white_texture_rendered_wechat_device_pending",
   "product_version": "V0.5-dev",
@@ -185,11 +185,11 @@
     "security": "private_key_temp_file_only_cleanup_verified",
     "node_version": "22",
     "miniprogram_ci_version": "2.1.31",
-    "verified_run_id": 38037569627,
-    "verified_commit": "4218e0da7354a3a0d7b2e266dc429e6ef0451c3a",
-    "verified_artifact_id": 11664219898,
-    "verified_artifact_name": "ENE微信预览二维码-35",
-    "verified_at": "2026-10-10T08:23:28Z",
+    "verified_run_id": 38039143230,
+    "verified_commit": "0b4c38abbb1589d465498433cadf5ceec55563da",
+    "verified_artifact_id": 11665400621,
+    "verified_artifact_name": "ENE微信预览二维码-36",
+    "verified_at": "2026-10-10T08:52:00.718312+00:00",
     "artifact_policy": "keep_latest_preview_only_max_7_days",
     "chat_delivery": "automatic_after_runtime_change_same_work_turn; also_on_request",
     "runner_temp_cleanup": "verified",
@@ -198,13 +198,13 @@
     "audit_and_release": "manual_explicit_user_authorization_required",
     "compile_settings_source": "project.config.json",
     "minify": false,
-    "upload_zip_bytes": 1847263,
+    "upload_zip_bytes": 1857432,
     "preflight": "all_14_UI_suites_passed",
     "latest_qr_library_file_id": "libfile_73a7607277108191b8aea013d23248ee",
-    "latest_qr_library_version": 17,
+    "latest_qr_library_version": 18,
     "latest_qr_file_name": "ENE-latest-preview.png",
-    "latest_qr_library_runtime_commit": "4218e0da7354a3a0d7b2e266dc429e6ef0451c3a",
-    "latest_qr_library_update_status": "preview35_saved_inline_prepared"
+    "latest_qr_library_runtime_commit": "0b4c38abbb1589d465498433cadf5ceec55563da",
+    "latest_qr_library_update_status": "preview36_saved_inline_prepared"
   },
   "branch_model": "permanent_KF_with_version_snapshots",
   "version_snapshot_policy": "日常仅写KF；用户明确确认并要求保存时建立或推进0.0.03、0.0.04等纯版本号快照；main仅在正式发布授权后推进",
@@ -544,7 +544,7 @@
     "image_source": "Library original EA左侧.1 拷贝.jpg, libfile_34509f2e82588191aff66fa593a75fa4, 2008x2008",
     "old_generated_image_policy": "not an input; new generation from real machine original",
     "navigation": "moderate Gaussian frost; light; no new outline; preserve motion",
-    "user_acceptance": "new content pending",
+    "user_acceptance": "pending; only preview35 header explicitly accepted",
     "runtime_image": {
       "path": "assets/showroom/hero-ea.jpg",
       "dimensions": [
@@ -560,10 +560,30 @@
       "runtime_source_files": 110,
       "runtime_source_bytes": 2030681,
       "protected_files_unchanged": 21,
-      "image_inspection": "Original, selected new generation and encoded q78 asset visually inspected. Three viewport crop/copy geometry passed. CI screenshots pending.",
+      "image_inspection": "Original, fresh generated result, JPEG q78 and CI home screenshots visually inspected; machine complete and sharper than preview35.",
       "dock_inspection": "Actual Mesa GLSL replay checked on gray, white and texture; browser static fallback is not WebGL proof.",
       "handoff_check": "Only 16 historical reference originals are absent from partial local checkout; all retained in full remote base tree. No other checker errors.",
-      "device_validation": "not performed; user review pending"
+      "device_validation": "not performed; user review pending",
+      "ci": "preview36 success; 14 UI suites passed",
+      "layout_artifact_id": 11664633196,
+      "layout_png_count": 41,
+      "layout_viewed": "Root: 3 EA home sizes, 393 model anchor, 320 accessories/model detail. QA: 3 EA home sizes, 393 model anchor, 320 model detail, short MA/EV; no blocking layout issue. Static browser fallback not WebGL or real-device proof.",
+      "observations": "Auxiliary photo text is pale; real-device readability remains for user review."
+    },
+    "runtime_commit": "0b4c38abbb1589d465498433cadf5ceec55563da",
+    "qr": {
+      "artifact_id": 11665400621,
+      "library_file_id": "libfile_73a7607277108191b8aea013d23248ee",
+      "library_version": 18,
+      "mime_from_bytes": "image/jpeg",
+      "format": "JPEG",
+      "dimensions": [
+        470,
+        470
+      ],
+      "mime": "image/jpeg",
+      "bytes": 46660,
+      "sha256": "d28563db5bc77703182a34553c197081ab4654eac710e84ab81ce930d955fcbc"
     }
   }
 }
