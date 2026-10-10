@@ -8,7 +8,7 @@ Page({
     layout: getApp().globalData.layout || {}, activeTab: 0, seriesId: 'EA',
     seriesList: series, currentSeries: series[0], models: modelsFor('EA'), parts,
     partFilters: ['全部', '注射系统', '塑化部件', '锁模机构'], partFilter: '全部', visibleParts: parts,
-    applications, heroHeight: 780, heroMediaHeight: 552, heroControlsTop: 560, heroStoryTop: 386, showroomContentTop: 96, seriesFontSize: 23, seriesGap: 14, compactHero: false, dockColor: '#ffffff', scrollTop: 0, scrollAnchor: '', headerDense: false,
+    applications, heroHeight: 780, heroMediaHeight: 330, showroomContentTop: 96, seriesFontSize: 23, seriesGap: 14, compactHero: false, dockColor: '#ffffff', scrollTop: 0, scrollAnchor: '', headerDense: false,
     cart: [], user: null, draft: null, loginOpen: false, phone: '', code: '',
     partDetail: null, catalogOpen: false, modelDetail: null, configTransition: false,
     dockImage: '', dockRect: { x: 0, y: 0, width: 375, height: 780 }, pageVisible: true
@@ -46,11 +46,11 @@ Page({
     const available = layout.windowWidth - layout.headerLeft - layout.headerRight
     const safeBottom = info.safeArea ? Math.max(0, Math.min(44, (info.screenHeight || info.windowHeight) - info.safeArea.bottom)) : 0
     this._dockNavTop = (Number(info.windowHeight) || heroHeight) - safeBottom - 76
-    // Preserve the complete studio artwork, and reserve room for readable actions above the dock.
-    const controlsHeight = heroHeight < 720 ? 44 : 118
-    const heroMediaHeight = Math.min(Math.round(heroHeight * .70), Math.round(layout.windowWidth * 1.5), this._dockNavTop - controlsHeight - 28)
-    this.setData({ layout, heroHeight, heroMediaHeight, heroControlsTop: heroMediaHeight + 8,
-      heroStoryTop: Math.round(heroMediaHeight * .70),
+    // Separate heading, photo and action; the photo crops only empty ceiling/floor.
+    const photoWidth = layout.windowWidth - 32
+    const photoMax = this._dockNavTop - 24 - 44 - 16 - (layout.contentTop + 99)
+    const heroMediaHeight = Math.max(140, Math.min(Math.round(heroHeight * .50), Math.round(photoWidth * 1.22), Math.floor(photoMax)))
+    this.setData({ layout, heroHeight, heroMediaHeight,
       showroomContentTop: layout.contentTop, compactHero: heroHeight < 720,
       seriesFontSize: available >= 248 ? 25 : available >= 221 ? 24 : 22,
       seriesGap: available >= 248 ? 16 : available >= 221 ? 12 : 8 })
@@ -84,15 +84,11 @@ Page({
   },
   updateDock(offset) {
     const top = offset === undefined ? (this._seriesScroll || {})[this.data.seriesId] || 0 : offset
-    // The bounded photograph fades into the real neutral action surface above the dock.
+    // The independent photo panel does not extend invisibly beneath navigation.
     const src = ''
     const rect = { x: 0, y: -top, width: this.data.layout.windowWidth || 375, height: this.data.heroHeight }
     if (this.data.dockImage !== src) this.setData({ dockImage: src })
     let dockColor = this.data.activeTab === 0 && this.data.seriesId === 'EL' && top < this.data.heroHeight - 100 ? '#e3ece7' : '#ffffff'
-    if (this.data.activeTab === 0 && this.data.seriesId === 'EA') {
-      const coverage = Math.max(0, Math.min(1, (this.data.heroHeight - top - this._dockNavTop) / 64))
-      dockColor = '#' + [245, 246, 246].map(c => Math.round(255 + (c - 255) * coverage).toString(16).padStart(2, '0')).join('')
-    }
     if (this.data.dockColor !== dockColor) this.setData({ dockColor })
     if (!this._lightChrome && typeof wx.setNavigationBarColor === 'function') {
       this._lightChrome = true

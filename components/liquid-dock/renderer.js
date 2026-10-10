@@ -41,7 +41,6 @@ uniform float u_tint;
 uniform float u_plain;
 uniform float u_mode;
 uniform float u_overlay;
-uniform float u_live;
 uniform vec4 u_outputRect;
 uniform float u_controlled;
 uniform vec4 u_backgroundClip;
@@ -61,6 +60,8 @@ vec2 roundedBoxNormal(vec2 point, vec2 halfSize, float radius) {
   vec2 inner = max(halfSize - vec2(radius), vec2(0.0));
   vec2 nearest = clamp(point, -inner, inner);
   vec2 delta = point - nearest;
+  // A unit normal jumps at the medial axis. Keep its continuous magnitude:
+  // zero in the center, reaching one at the rounded boundary.
   return delta / max(radius, 0.001);
 }
 
@@ -116,32 +117,16 @@ float dockShadow(vec2 pixel) {
     * (1.0 - smoothstep(8.0 * u_dpr, 12.0 * u_dpr, distance));
 }
 
-// Premultiplied optics over the native backdrop; glyphs stay opaque.
-vec4 liveSurface(vec3 color, vec2 pixel, float body, float lens, float shadow) {
-  float surface = max(body, lens);
-  vec3 delta = color - u_backgroundColor;
-  float shade = max(-min(min(delta.r, delta.g), delta.b), 0.0) * surface;
-  float base = .06 * body + lens * (.14 * (1.0 - u_lift) + .04 * u_lift);
-  float alpha = min(.55, base + shade);
-  vec3 rgb = clamp(vec3(.97) * base + max(delta, vec3(0.0)) * surface, vec3(0.0), vec3(alpha));
-  alpha += (1.0 - surface) * shadow;
-  vec4 ink = navInk(pixel);
-  ink.a *= surface;
-  return vec4(ink.rgb * ink.a + rgb * (1.0 - ink.a), ink.a + alpha * (1.0 - ink.a));
-}
-
 void main() {
+  // Final composition only: expose native WXML around the supplied glass surface.
   if (u_mode > 4.5) {
     vec2 pixel = vec2(v_uv.x * u_resolution.x, (1.0 - v_uv.y) * u_resolution.y);
     float body = outputMask(pixel);
-    if (u_live > .5) {
-      gl_FragColor = liveSurface(texture2D(u_input, v_uv).rgb, pixel, body, 0.0, dockShadow(pixel));
-      return;
-    }
     float alpha = body + (1.0 - body) * dockShadow(pixel);
     gl_FragColor = vec4(texture2D(u_input, v_uv).rgb * body, alpha);
     return;
   }
+  // The background pass maps viewport pixels to the supplied, scrollable page texture.
   if (u_mode < 0.5) {
     vec2 point = vec2(v_uv.x, 1.0 - v_uv.y);
     if (u_controlled > 0.5 && (point.x < u_backgroundClip.x || point.y < u_backgroundClip.y || point.x > u_backgroundClip.x + u_backgroundClip.z || point.y > u_backgroundClip.y + u_backgroundClip.w)) {
@@ -152,16 +137,18 @@ void main() {
     gl_FragColor = vec4(texture2D(u_input, backgroundUv).rgb, 1.0);
     return;
   }
+  // FBOs already use WebGL's bottom-up UV convention, so copies must not flip Y.
   if (u_mode < 1.5) {
     gl_FragColor = vec4(texture2D(u_input, v_uv).rgb, 1.0);
     return;
   }
 
   vec2 pixel = vec2(v_uv.x * u_resolution.x, (1.0 - v_uv.y) * u_resolution.y);
+  // Dock input contains ink only: never place a gray pill beneath clear glass.
   if (u_mode > 3.5) {
     vec3 base = texture2D(u_input, v_uv).rgb;
     vec4 ink = navInk(pixel);
-    gl_FragColor = vec4(u_live > .5 ? base : mix(base, ink.rgb, ink.a), 1.0);
+    gl_FragColor = vec4(mix(base, ink.rgb, ink.a), 1.0);
     return;
   }
   vec2 center = u_rect.xy + u_rect.zw * 0.5;
@@ -174,10 +161,6 @@ void main() {
     float shadow = u_mode > 2.5 ? exp(-max(distance, 0.0) / (4.0 * u_dpr)) * 0.10 * u_lift * (1.0 - u_plain) : 0.0;
     if (u_overlay > 0.5) {
       float dockAlpha = outputMask(pixel);
-      if (u_live > .5) {
-        gl_FragColor = liveSurface(original.rgb * (1.0 - shadow), pixel, dockAlpha, 0.0, max(shadow, dockShadow(pixel)));
-        return;
-      }
       float alpha = dockAlpha + (1.0 - dockAlpha) * max(shadow, dockShadow(pixel));
       gl_FragColor = vec4(original.rgb * (1.0 - shadow) * dockAlpha, alpha);
     } else gl_FragColor = vec4(original.rgb * (1.0 - shadow), 1.0);
@@ -193,40 +176,48 @@ void main() {
   float edge = 1.0 - smoothstep(1.5 * u_dpr, 14.0 * u_dpr, interiorDepth);
   float nearEdge = 1.0 - smoothstep(0.0, 1.2 * u_dpr, abs(distance));
   float refractPx = (1.5 + edge * 5.0) * max(u_refraction, 0.0) * u_dpr;
+  // Shape coordinates use a top-down screen Y axis; texture UV uses bottom-up Y.
   vec2 opticalUv = v_uv + vec2(normal.x, -normal.y) * u_texel * refractPx;
   if (u_mode > 2.5) {
+    // A thick convex body magnifies the real input, including a quiet resting lens.
     vec2 towardCenter = (pixel - center) * vec2(-1.0, 1.0) * u_texel;
     opticalUv += towardCenter * (.025 + .18 * u_lift) * (1.0 - .55 * edge);
   }
   vec2 refractedUv = clamp(opticalUv, vec2(0.001), vec2(0.999));
+  // Fixed spacing across the foundation; separable 1:2:1 Gaussian weights.
   float blurRadius = u_mode < 2.5 ? max(u_blur, 0.0) * u_dpr
     : (0.75 + max(u_blur, 0.0) * (0.75 + edge * 1.50)) * u_dpr;
   vec4 sampled = blur9(refractedUv, blurRadius);
 
   vec3 crystal;
   if (u_mode < 2.5) {
+    // Lightly frosted foundation: retain separation while revealing more backdrop.
     float backdropLight = clamp(u_backgroundLuminance, 0.0, 1.0);
+    // Moderate neutral frost: soften a supplied scene without losing its color.
     float frost = .44 + .09 * (1.0 - smoothstep(.12, .85, backdropLight));
     crystal = mix(sampled.rgb, vec3(.965, .972, .975), frost);
+    // Wide, quiet curvature lives inside the glass, with no added outline.
     float curvature = smoothstep(0.0, 3.0 * u_dpr, interiorDepth)
       * (1.0 - smoothstep(4.0 * u_dpr, 16.0 * u_dpr, interiorDepth));
     float shade = .45 + .55 * (.5 + .5 * dot(normal, vec2(.45, .89)));
     crystal -= vec3(.09, .087, .084) * curvature * shade * smoothstep(.45, .95, backdropLight);
     crystal += vec3(.06) * nearEdge;
   } else {
+    // Clear lifted lens. Text stays sharp in the center and refracts at the rim.
     vec3 clearSample = texture2D(u_dock, refractedUv).rgb;
     vec2 dispersion = vec2(normal.x, -normal.y) * u_texel * 0.85 * u_dpr * edge * u_lift;
     clearSample.r = texture2D(u_dock, clamp(refractedUv + dispersion, vec2(.001), vec2(.999))).r;
     clearSample.b = texture2D(u_dock, clamp(refractedUv - dispersion, vec2(.001), vec2(.999))).b;
     vec3 glass = mix(clearSample, vec3(0.98, 0.99, 1.0), 0.035);
+    // The resting gray state transmits the same backdrop instead of hiding it under a solid pill.
     vec3 gray = mix(texture2D(u_dock, refractedUv).rgb, vec3(adaptiveGray()), .42);
     vec4 ink = navInk(pixel);
     vec2 bentPixel = vec2(refractedUv.x * u_resolution.x, (1.0 - refractedUv.y) * u_resolution.y);
     vec4 glassInk = navInk(mix(pixel, bentPixel, edge * edge));
-    if (u_live < .5) {
-      glass = mix(glass, glassInk.rgb, glassInk.a);
-      gray = mix(gray, ink.rgb, ink.a);
-    }
+    glass = mix(glass, glassInk.rgb, glassInk.a);
+    gray = mix(gray, ink.rgb, ink.a);
+    // One surface, one material blend. Optical edges fade faster than the
+    // body changes gray, so no bright glass shell encloses an emerging pill.
     crystal = mix(gray, glass, u_lift);
     float light = 0.5 + 0.5 * dot(normal, vec2(-0.45, -0.89));
     float shoulder = smoothstep(0.0, 2.0 * u_dpr, interiorDepth)
@@ -235,10 +226,6 @@ void main() {
     crystal += vec3(0.18, 0.20, 0.22) * nearEdge * light * u_lift * u_lift;
   }
   vec3 result = mix(original.rgb, crystal, mask);
-  if (u_live > .5 && u_overlay > .5) {
-    gl_FragColor = liveSurface(result, pixel, outputMask(pixel), mask, dockShadow(pixel));
-    return;
-  }
   float alpha = u_overlay > 0.5 ? max(mask, outputMask(pixel)) : 1.0;
   if (u_overlay > 0.5) result = mix(crystal, result, outputMask(pixel));
   gl_FragColor = vec4(result * alpha, alpha);
@@ -277,6 +264,7 @@ function createRenderer(canvas, options) {
   let lastBackdrop = null
   let navContent = null
   let lastNavContent = null
+  // Full-size output, but both multi-pass targets are only a 128 CSS-pixel band.
   let bandTop = 0
   function bandHeight() { return Math.min(backingHeight(), Math.round(128 * dpr)) }
   function bandBottom() { return backingHeight() - bandTop - bandHeight() }
@@ -403,7 +391,6 @@ function createRenderer(canvas, options) {
       plain: gl.getUniformLocation(program, 'u_plain'),
       mode: gl.getUniformLocation(program, 'u_mode'),
       overlay: gl.getUniformLocation(program, 'u_overlay'),
-      live: gl.getUniformLocation(program, 'u_live'),
       outputRect: gl.getUniformLocation(program, 'u_outputRect'),
       controlled: gl.getUniformLocation(program, 'u_controlled'),
       backgroundClip: gl.getUniformLocation(program, 'u_backgroundClip'),
@@ -447,6 +434,7 @@ function createRenderer(canvas, options) {
     }
     backdrop.width = textureWidth
     backdrop.height = textureHeight
+    // Width/height describe supplied texels; logical dimensions describe the page they depict.
     backdrop.logicalWidth = Math.max(1, finite(source.logicalWidth, textureWidth))
     backdrop.logicalHeight = Math.max(1, finite(source.logicalHeight, textureHeight))
     return true
@@ -490,7 +478,6 @@ function createRenderer(canvas, options) {
     gl.uniform1f(locations.plain, state.plain ? 1 : 0)
     gl.uniform1f(locations.mode, mode)
     gl.uniform1f(locations.overlay, state.overlay ? 1 : 0)
-    gl.uniform1f(locations.live, state.liveBackground ? 1 : 0)
     const out = state.outputRect || [0, 0, 1, 1]
     gl.uniform4f(locations.outputRect, out[0], out[1], out[2], out[3])
     gl.uniform1f(locations.controlled, state.controlled ? 1 : 0)
@@ -553,6 +540,7 @@ function createRenderer(canvas, options) {
     const tint = clamp(state.tint === undefined ? 0.14 : state.tint, 0, 0.35)
     const plain = !!state.plain
 
+    // Pass 1: map the long logical page texture into the opaque viewport FBO.
     const scaleX = backdrop.width / backdrop.logicalWidth
     const scaleY = backdrop.height / backdrop.logicalHeight
     const viewportX = width * scaleX
@@ -579,6 +567,7 @@ function createRenderer(canvas, options) {
         backgroundScale: width / imageW, backgroundScaleY: height / imageH,
         backgroundOffsetX: -left / imageW, backgroundOffsetY: -top / imageH})
     }
+    // One cheap full-screen background pass; optical passes stay in the band.
     if (!options.transparent) draw(backdrop.texture, null, 0, [0, 0, 1, 1], 0, background)
     else {
       gl.bindFramebuffer(gl.FRAMEBUFFER, null)
@@ -607,16 +596,16 @@ function createRenderer(canvas, options) {
     shape.height = compressedHeight
     const lensHeight = shape.height * dpr
     const rect = [shape.x * dpr, shape.y * dpr, shape.width * dpr, lensHeight]
-    const live = !!options.transparent && !!state.liveBackground
-    const inkRect = [16 * dpr, localNavY * dpr, (width - 32) * dpr, 64 * dpr]
-    draw(dockTarget.texture, baseTarget, navContent ? 4 : 1, rect, lensHeight * .5, { refraction: 0, blur: 0, tint: 0, plain, lift, active, liveBackground:live, backgroundLuminance: state.backgroundLuminance, squash: state.squash, navRect: inkRect })
-    draw(baseTarget.texture, null, options.transparent ? 5 : 1, [0, 0, 1, 1], 0, { refraction: 0, blur: 0, tint: 0, plain: true, liveBackground:live, backgroundColor:state.backgroundColor, active, navRect:inkRect, outputRect: navRect })
+    // Reuse the first target: complete dock + crisp text becomes the lens input.
+    draw(dockTarget.texture, baseTarget, navContent ? 4 : 1, rect, lensHeight * .5, { refraction: 0, blur: 0, tint: 0, plain, lift, active, backgroundLuminance: state.backgroundLuminance, squash: state.squash, navRect: [16 * dpr, localNavY * dpr, (width - 32) * dpr, 64 * dpr] })
+    draw(baseTarget.texture, null, options.transparent ? 5 : 1, [0, 0, 1, 1], 0, { refraction: 0, blur: 0, tint: 0, plain: true, outputRect: navRect })
     if ((lift > 0 || navContent) && !plain) {
+      // Leave space for the shadow outside the protruding ellipse.
       gl.enable(gl.SCISSOR_TEST)
       const x = Math.max(0, Math.floor(rect[0] - 12 * dpr))
       const y = Math.max(0, Math.floor(bandHeight() - rect[1] - rect[3] - 12 * dpr))
       gl.scissor(x, y + bandBottom(), Math.min(backingWidth() - x, Math.ceil(rect[2] + 24 * dpr)), Math.min(bandHeight() - y, Math.ceil(rect[3] + 24 * dpr)))
-      draw(baseTarget.texture, null, 3, rect, lensHeight * .5, {refraction: .55 + 1.85 * lift * lift, blur: 0, tint: 0, plain, lift, active, liveBackground:live, backgroundColor:state.backgroundColor, backgroundLuminance: state.backgroundLuminance, overlay: !!options.transparent, outputRect: navRect, dockTexture: dockTarget.texture, navRect:inkRect})
+      draw(baseTarget.texture, null, 3, rect, lensHeight * .5, {refraction: .55 + 1.85 * lift * lift, blur: 0, tint: 0, plain, lift, active, backgroundLuminance: state.backgroundLuminance, overlay: !!options.transparent, outputRect: navRect, dockTexture: dockTarget.texture, navRect: [16 * dpr, localNavY * dpr, (width - 32) * dpr, 64 * dpr]})
       gl.disable(gl.SCISSOR_TEST)
     }
     return true

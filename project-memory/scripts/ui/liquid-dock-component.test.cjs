@@ -18,8 +18,6 @@ try {
  const start=s._lensX
  s.onNavStart({touches:[{clientX:316,clientY:780}]})
  time+=16;callback();assert(s._lensX>start+30);assert.equal(s.data.selected,0)
- assert.equal(s._renderer.state.liveBackground,true,'empty source must expose native page content through GL')
- assert.equal(s.data.ready,true,'live-background GL rendering is not fallback')
  const began=s._motion.start
  time+=34;callback();s.onNavEnd()
  assert.equal(s._motion.start,began);assert.equal(s.data.selected,3);assert.equal(s.events.filter(e=>e.name==='change').length,1)
@@ -38,12 +36,12 @@ try {
  s.selectTab({currentTarget:{dataset:{index:0}}});assert.equal(s.data.selected,2)
  let uploads=0;s._renderer.setBackdrop=()=>uploads++
  s._backdropLoaded=true;s.setBackgroundRect({x:0,y:-180,width:375,height:844})
- callback();assert.equal(s._renderer.state.backgroundRect.y,-882);assert.equal(s._renderer.state.liveBackground,false);assert.equal(uploads,0,'scroll positions must not upload image textures')
+ callback();assert.equal(s._renderer.state.backgroundRect.y,-882);assert.equal(uploads,0,'scroll positions must not upload image textures')
  def.pageLifetimes.hide.call(s);assert.equal(s._frame,null);assert.equal(s._hidden,true);assert.equal(s._lift,0)
  def.properties.visible.observer.call(s,true);assert.equal(s._hidden,true,'prop true must not resume a hidden page')
  def.pageLifetimes.show.call(s);assert.equal(s._hidden,false)
  def.lifetimes.detached.call(s);assert.equal(s._renderer,null);assert.equal(s._canvas,null)
- const f=subject();f.fail('missing WebGL');assert.equal(f.data.ready,false);assert.equal(f._renderer,null);f.selectTab({currentTarget:{dataset:{index:1}}});assert.equal(f.data.selected,1);assert.equal(f.events.at(-1).name,'change','fallback is navigable')
+ const f=subject();f.fail('missing WebGL');f.selectTab({currentTarget:{dataset:{index:1}}});assert.equal(f.data.selected,1);assert.equal(f.events.at(-1).name,'change','fallback is navigable')
  const a=subject();a.properties.active=2;def.properties.active.observer.call(a,2);assert.equal(a.data.selected,2);assert.equal(a._lift,0)
  const {lensGeometry}=require('../../../components/liquid-dock/lens-spring')
  for(const index of [0,3])for(const lag of [-70,70]){
@@ -63,7 +61,6 @@ try {
  b._canvas={requestAnimationFrame(){return 1},cancelAnimationFrame(){}}
  b._renderer={setBackdrop(){backdrops++},dispose(){}}
  b.setBackgroundRect({x:0,y:0,width:375,height:1000});b.loadBackdrop('/floor.png');image.onload()
- assert.equal(b.data.liveBackground,false,'loaded bitmap retains its existing refraction renderer')
  assert(b._backdropBrightness<.22);assert.equal(reads,1);assert.equal(backdrops,2)
  for(let i=0;i<40;i++)b.setBackgroundRect({x:0,y:-i*10,width:375,height:1000})
  assert(b._backdropBrightness>.9);assert.equal(reads,1,'scroll must never read canvas pixels');assert.equal(backdrops,2,'scroll must never upload textures')
@@ -71,12 +68,9 @@ try {
  assert(b._backdropBrightness<.22,'fallback keeps the measured dark backdrop');assert.equal(b._renderer,null)
  b.setBackgroundRect(null);def.properties.backgroundColor.observer.call(b,'#111827')
  assert(b._backdropBrightness<.22,'dynamic pure background color remains automatic without GL')
- assert(b.data.backdropAlpha>.5,'known dark background gets a light translucent substrate for dark ink')
  def.properties.backgroundColor.observer.call(b,'#ffffff');assert(b._backdropBrightness>.9)
- assert.equal(b.data.backdropAlpha,.32)
  def.properties.backgroundColor.observer.call(b,'#edf1f1')
  assert(b._backdropBrightness>.85&&b._backdropBrightness<.9,'real operation-area gray drives cached material brightness with no hidden hero source')
- b.loadBackdrop('');assert.equal(b.data.liveBackground,true,'empty source restores the native translucent background layer')
  b.dispose()
  const c=subject();let fallbackImage
  c._scene={createImage(){fallbackImage={width:375,height:1000};return fallbackImage},getContext(){return {drawImage(){},getImageData(){return split}}}}

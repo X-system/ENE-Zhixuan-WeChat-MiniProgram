@@ -33,7 +33,7 @@ Component({
     backgroundRect: {type:Object,value:null,observer(value) { this.setBackgroundRect(value) }},
     backgroundColor: {type:String,value:'#ffffff',observer(value) { this._backgroundColor = colorRgb(value); this.updateTone(); this.requestFrame() }}
   },
-  data: {ready:false,liveBackground:true,backdropAlpha:.32,selected:0,tabs:TABS,canvasBottom:0},
+  data: {ready:false,selected:0,tabs:TABS,canvasBottom:0},
   lifetimes: {
     attached() {
       this._initialized = true; this._destroyed = false; this._generation = 0; this._imageGeneration = 0
@@ -96,7 +96,6 @@ Component({
     },
     uploadSolid() {
       this._backdropLoaded=false; this._backdropLuminance=null
-      if(!this.data.liveBackground) this.setData({liveBackground:true})
       this.updateTone()
       if (!this._renderer) return
       this._renderer.setBackdrop({width:1,height:1,logicalWidth:1,logicalHeight:1,data:new Uint8Array([255,255,255,255])})
@@ -129,7 +128,7 @@ Component({
           this._backdropLuminance=cacheLuminance(pixels,img.width,img.height)
           if(this._renderer) this._renderer.setBackdrop({width:w,height:h,logicalWidth:img.width,logicalHeight:img.height,
             data:new Uint8Array(pixels.data.buffer,pixels.data.byteOffset,pixels.data.byteLength)})
-          this._backdropLoaded=true; this.setData({liveBackground:false}); this.updateTone(); this.requestFrame()
+          this._backdropLoaded=true; this.updateTone(); this.requestFrame()
         } catch(_) {fail()}
       }
       img.onerror=fail
@@ -144,8 +143,7 @@ Component({
       if(!this._initialized||!this._width) return
       const value=dockLuminance(this._backdropLuminance,this._backgroundRect,this._backgroundColor,this._width,this._stageTop)
       this._backdropBrightness=value
-      const alpha=Math.round((.32+.30*(1-Math.min(1,value/.6)))*100)/100
-      if(this.data.backdropAlpha!==alpha) this.setData({backdropAlpha:alpha})
+
     },
     renderBackgroundRect() {
       const r=this._backgroundRect
@@ -232,7 +230,7 @@ Component({
       }
       this._springTime = now
       try {
-        if (this._renderer.render({scrollY: 0, liveBackground:!this._backdropLoaded, controlledBackground: true, backgroundRect: this.renderBackgroundRect(), backgroundColor: this._backgroundColor, backgroundLuminance: this._backdropBrightness, active: (this._lensX - navLayout(this._width).left) / navLayout(this._width).item - .5, press: this._press,
+        if (this._renderer.render({scrollY: 0, controlledBackground: true, backgroundRect: this.renderBackgroundRect(), backgroundColor: this._backgroundColor, backgroundLuminance: this._backdropBrightness, active: (this._lensX - navLayout(this._width).left) / navLayout(this._width).item - .5, press: this._press,
           navY: this._navY, lensX: this._lensX, lensDY: 0, tailLag: this._tailLag, lift: this._lift, squash: this._squash, stretch: this._stretch, refraction: 1, blur: 1, tint: .14, plain: false}) === false) {
           throw new Error('图形上下文不可用，请点重新尝试')
         }

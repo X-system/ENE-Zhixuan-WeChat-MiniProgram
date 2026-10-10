@@ -9,9 +9,9 @@
   "bootstrap_branch": "KF",
   "checkpoint_policy": "本技能执行期间新增普通项目素材与确认决策及时归档，结束时核验远端；失败如实标待同步；非后台监控",
   "code_baseline_commit": "b69ab7f2d50bc76cb5db0a85aae1fc4fa4cc01a5",
-  "implementation_status": "preview38_ready_industrial_studio_and_live_frosted_dock",
+  "implementation_status": "preview38_rejected_home_hierarchy_and_nav_restore_in_progress",
   "main_baseline_commit": "b2459db55ea8a5d18fb99cf15a853b387a1086f9",
-  "next_action": "聪哥扫码预览38验收工业主视觉、真实磨砂透景和微信真机兼容性；只按新反馈继续KF，不变更选配/快照/main。",
+  "next_action": "恢复37/38之前的导航；首页清晰分区减量；CI截图检查后同轮交付新二维码。",
   "phase": "v0.5_visual_rebuild",
   "platform_validation": "14_UI_suites_passed_CI38; 41_browser_layouts_generated_3_final_EA_sizes_reviewed; live_backdrop_blur_visible_browser; production_Mesa_GL_passed; WeChat_device_pending",
   "product_version": "V0.5-dev",
@@ -30,7 +30,7 @@
     "sensitive_data": "do_not_auto_upload"
   },
   "updated_at": "2026-10-10",
-  "user_acceptance_status": "preview36_rejected; preview38_pending_user_review; only EA MA EV header accepted",
+  "user_acceptance_status": "preview38_rejected; EA MA EV header only accepted",
   "working_branch": "KF",
   "current_feedback_batch": {
     "date": "2026-09-14",
@@ -594,7 +594,7 @@
     "design": "Industrial studio from genuine equipment original, large-part-screen image naturally blends into light controls; consistent left-axis wordmark/title/parameters; readable visual entry points.",
     "glass_root_cause": "Empty source creates uniform color input; shader foundation interior alpha1 hides actual WXML. Gaussian on uniform color cannot expose underlying page content.",
     "glass_target": "Real backdrop-filter view with transparent WebGL optics for empty-source live mode; retain texture-backed mode and original NAV-test01 timing. Actual WeChat blur support requires device verification, no false device-tested claim.",
-    "approval": "not yet reviewed",
+    "approval": "REJECTED: restore bottom navigation; home visually cluttered with no clear sections or focal point",
     "status": "preview38_ready_user_review_pending",
     "runtime_image": {
       "path": "assets/showroom/hero-ea.jpg",
@@ -639,5 +639,13 @@
       "library_file_id": "libfile_73a7607277108191b8aea013d23248ee",
       "library_version": 19
     }
+  },
+  "home_hierarchy_revision_20261010": {
+    "base_commit": "486b58cf651290b841b12180e50f430e94961b59",
+    "user_request": "把底部导航栏改回来；主页排版乱、没有分区、看不出视觉焦点，内容过多",
+    "navigation_restore_source": "3dfef04e97a0538409bfe67582b8322c8c386ced",
+    "navigation_scope": "7 navigation files byte-identical rollback of37/38 changes, not repository rollback; preserve NAV-test01 branch",
+    "home_plan": "One headline, one product visual, one main CTA above fold. Three lower sections: models, structure, applications. Remove duplicated copy and shortcut/stat/brand clutter; preserve function access.",
+    "acceptance": "pending; preview38 rejected"
   }
 }

@@ -55,7 +55,7 @@ test('parts filter and details select actual mapped parts, invalid keys are iner
  const part=t.page.data.visibleParts[0];t.page.openPart(event({id:part.id}));assert.equal(t.page.data.partDetail.id,part.id);t.page.closePart();assert.equal(t.page.data.partDetail,null);
  t.page.openPart(event({id:'missing'}));assert.equal(t.page.data.partDetail,null);t.page.filterParts(event({value:'全部'}));assert.equal(t.page.data.visibleParts.length,t.page.data.parts.length);
 });
-test('resizing keeps EA MA EV beside the capsule and photo copy clear of independent controls',()=>{
+test('resizing keeps the frozen header and separated heading photo action clear of navigation',()=>{
  const t=setup({viewport:{width:320,height:640}});t.page.selectSeries(event({value:'MA'}));
  const css=fs.readFileSync(path.join(root,'pages/home/index.wxss'),'utf8');
  const rule=selector=>css.match(new RegExp('\\.'+selector+'\\s*\\{([^}]*)}'))[1];
@@ -73,23 +73,18 @@ test('resizing keeps EA MA EV beside the capsule and photo copy clear of indepen
   assert.deepEqual(Array.from(data.seriesList,item=>item.label),['单缸注塑机','双缸注塑机','电动机']);
   assert.deepEqual(Array.from(data.seriesList,item=>item.signature),['EA','MA','EV']);
   assert.ok((available-2*data.seriesGap)/3>=45,'each complete code and auxiliary label needs room before the capsule; actual glyphs are checked in PNGs');
-  assert.ok(data.heroMediaHeight/data.heroHeight>=.64&&data.heroMediaHeight/data.heroHeight<=.701,'studio photography occupies the majority of the page with room reserved for actions');
-  // Reviewed CI37 studio artwork is 750 x 1000; complete machine bbox x5.7–95.5%, y29.8–64.4%.
-  // The width-sized 3:4 image starts at y0; the floor fades into the remaining stage.
-  const imageScale=viewport.width/750;
-  const offsetX=0,offsetY=0;
-  const machineBox={left:750*.057*imageScale+offsetX,right:750*.955*imageScale+offsetX,top:1000*.298*imageScale+offsetY,bottom:1000*.644*imageScale+offsetY};
-  assert.ok(machineBox.left>=0&&machineBox.right<=viewport.width&&machineBox.top>=0&&machineBox.bottom<=data.heroMediaHeight,'accepted artwork machine bbox must remain completely inside the visible photo');
-  assert.ok(data.heroStoryTop>=machineBox.bottom+20&&data.heroStoryTop<=data.heroHeight*.57,'copy must begin at least twenty pixels below the complete machine');
-  assert.ok(data.heroControlsTop>=data.heroMediaHeight+8,'actions follow the photographic stage without a hard block gap');
-  const compact=viewport.height<720;
-  const titleFont=viewport.width<=350?Number(css.match(/@media \(max-width:350px\)\{\.campaign-title\{font-size:(\d+)px;/)[1]):px('campaign-title','font-size');
-  const copyHeight=px('campaign-signature','height')+px('campaign-title','margin-top')+titleFont*Number(rule('campaign-title').match(/line-height:([\d.]+)/)[1])+px('campaign-description','margin-top')+px('campaign-description','font-size')*Number(rule('campaign-description').match(/line-height:([\d.]+)/)[1])+px('campaign-link','margin-top')+px('campaign-link','line-height')+2*px('campaign-link','padding');
-  assert.ok(data.heroStoryTop+copyHeight<=data.heroMediaHeight-12,'left-aligned signature, headline, description and parameter line fit before the photo edge');
-  assert.ok(px('campaign-description','font-size')>=12&&px('campaign-link','font-size')>=12&&px('campaign-shortcuts text','font-size')>=12,'campaign auxiliary text remains readable on narrow screens');
-  const buttonHeight=px('campaign-actions \\.showroom-button','height');assert.equal(buttonHeight,44);
-  const controlsHeight=buttonHeight+(compact?0:px('campaign-shortcuts','margin-top')+px('campaign-shortcut-image','height')+px('campaign-shortcuts text','margin-top')+px('campaign-shortcuts text','line-height'));
-  assert.ok(data.heroControlsTop+controlsHeight<=t.page._dockNavTop-20,'44px CTA and real graphic entry row need at least twenty pixels above the dock');
+  const photoWidth=viewport.width-32,imageScale=photoWidth/750;
+  assert.ok(data.heroMediaHeight<=photoWidth*1.22+.5,'the photo frame is wide enough to crop only vertical blank space');
+  const verticalCrop=(1000*imageScale-data.heroMediaHeight)/2;
+  const machineBox={left:750*.057*imageScale,right:750*.955*imageScale,top:1000*.298*imageScale-verticalCrop,bottom:1000*.644*imageScale-verticalCrop};
+  assert.ok(verticalCrop>=0&&machineBox.left>=0&&machineBox.right<=photoWidth&&machineBox.top>=0&&machineBox.bottom<=data.heroMediaHeight,'only ceiling and floor may be cropped from the reviewed 750x1000 studio image, never the complete machine');
+  const titleFont=viewport.width<=350?Number(css.match(/@media \(max-width:350px\)\{\.showroom-home-pane \.campaign-title\{font-size:(\d+)px;/)[1]):px('campaign-title','font-size');
+  const headingHeight=px('campaign-kicker','line-height')+px('campaign-title','margin-top')+titleFont*Number(rule('campaign-title').match(/line-height:([\d.]+)/)[1])+px('campaign-heading','padding-bottom');
+  const photoTop=data.showroomContentTop+18+headingHeight;
+  const buttonHeight=px('campaign-primary \\.showroom-button','height');assert.equal(buttonHeight,44);
+  const buttonBottom=photoTop+data.heroMediaHeight+px('campaign-primary','margin')+buttonHeight;
+  assert.ok(buttonBottom<=t.page._dockNavTop-24,'the single primary CTA must remain at least 24 pixels above navigation, including 320x640');
+  assert.ok(px('campaign-kicker','font-size')>=12,'the only auxiliary first-screen label remains readable');
   assert.equal(data.compactHero,viewport.height<720);assert.equal(data.seriesId,'MA');assert.equal(data.models.length,11);
  }
  assert.ok(t.navigationColors.length,'native chrome color should be set');

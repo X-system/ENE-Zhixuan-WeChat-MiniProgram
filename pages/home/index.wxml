@@ -8,27 +8,18 @@
     </view>
   </view>
 
-  <view class="showroom-pane {{activeTab === 0 ? 'pane-active' : ''}}">
+  <view class="showroom-pane showroom-home-pane {{activeTab === 0 ? 'pane-active' : ''}}">
     <scroll-view class="showroom-scroll" scroll-y enhanced show-scrollbar="{{false}}" scroll-top="{{scrollTop}}" scroll-into-view="{{scrollAnchor}}" scroll-with-animation data-tab="0" bindscroll="onShellScroll">
       <view class="product-hero hero-{{seriesId}} {{compactHero ? 'hero-compact' : ''}}" style="height:{{heroHeight}}px;">
-        <view wx:if="{{seriesId === 'EA'}}" class="hero-media" style="height:{{heroMediaHeight}}px;"><image class="hero-scene" src="{{currentSeries.hero}}" mode="aspectFit" /><view class="hero-media-fade"></view></view>
         <image wx:if="{{seriesId === 'MA'}}" class="hero-machine" src="{{currentSeries.hero}}" mode="aspectFit" />
         <view wx:if="{{seriesId === 'EL'}}" class="electric-art"><view class="electric-orbit orbit-one"></view><view class="electric-orbit orbit-two"></view><view class="electric-orbit orbit-three"></view><text class="electric-word">EV</text></view>
         <block wx:if="{{seriesId === 'EA'}}">
-        <view class="campaign-story" style="top:{{heroStoryTop}}px;">
-          <text class="campaign-signature">EA 单缸系列</text>
-          <text class="campaign-title">免烘干，注塑才简单</text>
-          <text class="campaign-description">精密高速单缸注塑机</text>
-          <text class="campaign-link" bindtap="openCatalog" aria-role="button">参数配置 ↗</text>
-        </view>
-        <view class="campaign-controls" style="top:{{heroControlsTop}}px;">
-          <view class="hero-actions campaign-actions"><button class="showroom-button button-glass" bindtap="exploreDetails" hover-class="showroom-pressed">探索细节</button><button class="showroom-button button-teal" bindtap="openCatalog" hover-class="showroom-pressed">开始选配</button></view>
-          <view wx:if="{{!compactHero}}" class="campaign-shortcuts">
-            <view bindtap="scrollToModels" aria-role="button" aria-label="机型总览"><image class="campaign-shortcut-image" src="{{currentSeries.image}}" mode="aspectFit" /><text>机型总览</text></view>
-            <view bindtap="exploreDetails" aria-role="button" aria-label="产品结构"><image class="campaign-shortcut-image" src="{{currentSeries.feature}}" mode="aspectFit" /><text>产品结构</text></view>
-            <view bindtap="exploreApplications" aria-role="button" aria-label="应用领域"><image class="campaign-shortcut-image shortcut-application" src="/assets/images/industry-eyewear.jpg" mode="aspectFill" /><text>应用领域</text></view>
+          <view class="campaign-heading" style="padding-top:{{showroomContentTop + 18}}px;">
+            <text class="campaign-kicker">EA 单缸注塑机</text>
+            <text class="campaign-title">免烘干，注塑才简单</text>
           </view>
-        </view>
+          <view class="campaign-product-photo" style="height:{{heroMediaHeight}}px;"><image class="campaign-photo" src="{{currentSeries.hero}}" mode="aspectFill" /></view>
+          <view class="campaign-primary"><button class="showroom-button button-teal" bindtap="openCatalog" hover-class="showroom-pressed">开始选配</button></view>
         </block>
         <block wx:else>
         <view class="hero-copy" style="top:{{showroomContentTop + 20}}px;">
@@ -49,18 +40,12 @@
       </view>
 
       <block wx:if="{{currentSeries.count}}">
-        <view class="series-specs">
-          <view><text class="series-spec-value">{{currentSeries.count}}<text class="series-spec-unit">款</text></text><text class="series-spec-label">可选机型</text></view>
-          <view><text class="series-spec-value range-value">{{currentSeries.range}}</text><text class="series-spec-label">锁模力 · kN</text></view>
-          <view><text class="series-spec-value">{{currentSeries.structure}}</text><text class="series-spec-label">注射结构</text></view>
-        </view>
-        <view wx:if="{{draft}}" class="draft-line" bindtap="resumeDraft" hover-class="showroom-pressed"><view><text class="draft-label">继续上次的灵感</text><text class="draft-model">{{draft.machineId}} · 未完成的选配</text></view><text class="text-link">继续选配 ↗</text></view>
         <view class="collection-section"><view id="models" class="section-anchor" style="top:-{{showroomContentTop}}px;"></view>
-          <view class="section-heading"><text class="editorial-eyebrow">FIND YOUR ENE</text><text class="section-title">选一台，适合你的。</text><view class="section-subline"><text>{{currentSeries.name}} · {{currentSeries.count}} 款机型</text><text class="text-link" bindtap="openCatalog">全部机型 ↗</text></view></view>
+          <view class="section-heading section-heading-row"><text class="section-title">选择机型</text><text class="text-link" bindtap="openCatalog">全部机型 ↗</text></view>
+        <view wx:if="{{draft}}" class="draft-line" bindtap="resumeDraft" hover-class="showroom-pressed"><view><text class="draft-label">继续上次的配置</text><text class="draft-model">{{draft.machineId}}</text></view><text class="text-link">继续选配 ↗</text></view>
           <scroll-view class="model-track" scroll-x enhanced show-scrollbar="{{false}}">
             <view class="model-track-inner">
               <view wx:for="{{models}}" wx:key="id" class="model-card">
-                <view class="model-card-top"><text class="model-series">{{item.series}} SERIES</text><text class="model-index">{{index + 1 < 10 ? '0' : ''}}{{index + 1}}</text></view>
                 <image class="model-visual" src="{{currentSeries.image}}" mode="aspectFill" data-id="{{item.id}}" bindtap="openModelDetail" lazy-load />
                 <view class="model-name-line"><text class="model-name">{{item.id}}</text><text class="model-kind">{{item.displaySeries}}注塑机</text></view>
                 <text class="model-image-note">系列外观示意 · {{currentSeries.modelCaption}}</text>
@@ -71,15 +56,14 @@
           </scroll-view>
         </view>
         <view class="engineering-section"><view id="engineering" class="section-anchor" style="top:-{{showroomContentTop}}px;"></view>
-          <view class="section-heading"><text class="editorial-eyebrow">ENGINEERED BY ENE</text><text class="section-title">看见每一处讲究。</text><text class="section-description">好设备，经得起近看。</text></view>
-          <view class="engineering-image"><image src="{{currentSeries.feature}}" mode="aspectFit" lazy-load /><text class="image-index">01 / 注射系统</text></view>
-          <view class="engineering-copy"><text class="detail-title">{{currentSeries.featureTitle}}</text><text class="section-description">{{currentSeries.featureText}}</text><text class="text-link" data-id="{{seriesId === 'EA' ? 'injection' : 'twin'}}" bindtap="openPart">近距离了解 ↗</text></view>
-          <view class="mechanical-pair"><view class="mechanical-card" data-id="barrel" bindtap="openPart"><image src="/assets/showroom/screw-barrel.jpg" mode="aspectFit" lazy-load /><text class="mechanical-kicker">02 / 塑化部件</text><text class="mechanical-title">从材料，到成型。</text><text class="mechanical-link">螺杆与料筒 ↗</text></view><view class="mechanical-card" data-id="toggle" bindtap="openPart"><image src="/assets/showroom/toggle.jpg" mode="aspectFit" lazy-load /><text class="mechanical-kicker">03 / 锁模机构</text><text class="mechanical-title">每一环，都有分量。</text><text class="mechanical-link">机铰机构 ↗</text></view></view>
+          <view class="section-heading"><text class="section-title">核心结构</text></view>
+          <view class="engineering-image"><image src="{{currentSeries.feature}}" mode="aspectFit" lazy-load /></view>
+          <view class="engineering-copy"><text class="section-description">{{currentSeries.featureText}}</text><text class="text-link" data-id="{{seriesId === 'EA' ? 'injection' : 'twin'}}" bindtap="openPart">了解结构 ↗</text></view>
+          <view class="mechanical-pair"><view class="mechanical-card" data-id="barrel" bindtap="openPart"><image src="/assets/showroom/screw-barrel.jpg" mode="aspectFit" lazy-load /><text class="mechanical-title">螺杆与料筒</text><text class="mechanical-link">了解部件 ↗</text></view><view class="mechanical-card" data-id="toggle" bindtap="openPart"><image src="/assets/showroom/toggle.jpg" mode="aspectFit" lazy-load /><text class="mechanical-title">锁模机构</text><text class="mechanical-link">了解部件 ↗</text></view></view>
         </view>
-        <view class="applications-section"><view id="applications" class="section-anchor" style="top:-{{showroomContentTop}}px;"></view><view class="section-heading"><text class="editorial-eyebrow">MADE FOR YOUR IDEAS</text><text class="section-title">让想法，成型。</text><text class="section-description">从不同应用出发，找到自己的配置。</text></view><scroll-view class="application-track" scroll-x enhanced show-scrollbar="{{false}}"><view class="application-track-inner"><view wx:for="{{applications}}" wx:key="id" class="application-card" data-id="{{item.id}}" bindtap="applicationInfo"><image src="{{item.image}}" mode="aspectFill" lazy-load /><view class="application-caption"><text>{{item.name}}</text><text>↗</text></view></view></view></scroll-view></view>
+        <view class="applications-section"><view id="applications" class="section-anchor" style="top:-{{showroomContentTop}}px;"></view><view class="section-heading"><text class="section-title">应用领域</text></view><scroll-view class="application-track" scroll-x enhanced show-scrollbar="{{false}}"><view class="application-track-inner"><view wx:for="{{applications}}" wx:key="id" class="application-card" data-id="{{item.id}}" bindtap="applicationInfo"><image src="{{item.image}}" mode="aspectFill" lazy-load /><view class="application-caption"><text>{{item.name}}</text><text>↗</text></view></view></view></scroll-view></view>
       </block>
-      <view class="brand-section"><image class="brand-logo" src="/assets/showroom/logo.png" mode="aspectFit" lazy-load /><text class="brand-statement">让制造
-回归简单。</text><text class="brand-description">从探索机型，到建立自己的设备方案。</text><view class="brand-link" bindtap="aboutBrand">认识 ENE<text>↗</text></view></view>
+      <view class="home-about" bindtap="aboutBrand" aria-role="button"><text>关于 ENE</text><text>↗</text></view>
       <view class="page-bottom"><text>ENE 智选 · 为每一次成型</text><text>产品图片为展示示意，实际配置以双方确认为准</text></view>
     </scroll-view>
   </view>

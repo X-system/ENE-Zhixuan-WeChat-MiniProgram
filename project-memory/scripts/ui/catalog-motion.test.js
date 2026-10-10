@@ -38,26 +38,21 @@ test('hidden page ignores navigation and stale failure, returns without losing s
 test('settings keeps selected machine, invalid product IDs do not route',()=>{
  const t=setup();t.app.globalData.selectedMachine=machines[3];t.page.openMachine(event({id:'invalid'}));assert.equal(t.routes.length,0);t.page.openSettings();assert.equal(t.routes[0].url,'/pages/settings/index');assert.equal(t.app.globalData.selectedMachine.id,machines[3].id);
 });
-test('bounded EA photography never reaches the dock; its real action surface fades to the next white section',()=>{
+test('separate EA photography never leaks into the white interface or other tabs',()=>{
  const t=setup();
  for(const id of ['EA','MA','EL']){
   t.page.selectSeries(event({value:id}));scroll(t.page,0);
   assert.equal(t.page.data.dockImage,'','hidden photo pixels must never be presented as the dock backdrop');
   assert.equal(t.page.data.dockRect.width,t.page.data.layout.windowWidth);assert.equal(t.page.data.dockRect.height,t.page.data.heroHeight);
-  assert.equal(t.page.data.dockColor,id==='EL'?'#e3ece7':id==='EA'?'#f5f6f6':'#ffffff');
-  if(id==='EA'){
-   const sectionAtDock=t.page.data.heroHeight-t.page._dockNavTop;
-   scroll(t.page,sectionAtDock-32);assert.equal(t.page.data.dockColor,'#fafbfb','half of the dock covers the neutral studio action surface and half covers the white next section');
-   scroll(t.page,sectionAtDock);assert.equal(t.page.data.dockColor,'#ffffff','the dock becomes white when the action surface scrolls entirely above it');
-  }
+  assert.equal(t.page.data.dockColor,id==='EL'?'#e3ece7':'#ffffff');
   scroll(t.page,t.page.data.heroHeight+1);
   assert.equal(t.page.data.dockImage,'');
   assert.ok(t.page.data.dockRect.y+t.page.data.dockRect.height<0,'scrolled-out photography has no visible viewport intersection');
   assert.equal(t.page.data.dockColor,'#ffffff');
  }
- t.page.selectSeries(event({value:'EA'}));scroll(t.page,0);assert.equal(t.page.data.dockImage,'');assert.equal(t.page.data.dockColor,'#f5f6f6');
+ t.page.selectSeries(event({value:'EA'}));scroll(t.page,0);assert.equal(t.page.data.dockImage,'');assert.equal(t.page.data.dockColor,'#ffffff');
  for(const tab of [1,2,3]){t.page.setTab(tab);assert.equal(t.page.data.dockImage,'');assert.equal(t.page.data.dockColor,'#ffffff')}
- t.page.setTab(0);assert.equal(t.page.data.seriesId,'EA');assert.equal(t.page.data.dockImage,'');assert.equal(t.page.data.dockColor,'#f5f6f6');
+ t.page.setTab(0);assert.equal(t.page.data.seriesId,'EA');assert.equal(t.page.data.dockImage,'');assert.equal(t.page.data.dockColor,'#ffffff');
 });
 test('retired flight overlay cannot overlap the rebuilt homepage',()=>{
  for(const ext of ['js','wxml','wxss'])assert.ok(!fs.readFileSync(path.join(root,'pages/home/index.'+ext),'utf8').includes('seriesFlight'));
