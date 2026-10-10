@@ -26,6 +26,8 @@ function state(page,overrides={},invoke){
   setTimeout:()=>0,clearTimeout(){},console});
  const instance={...def,data:structuredClone(def.data),setData(patch,cb){for(const[key,v]of Object.entries(patch)){const parts=key.replace(/\[(\d+)\]/g,'.$1').split('.');let target=this.data;while(parts.length>1){const part=parts.shift();target=target[part]||(target[part]={})}target[parts[0]]=v}if(cb)cb()}};
  if(instance.onLoad)instance.onLoad({});if(instance.onShow)instance.onShow();
+ // Apply a tab through real page logic before visual/modal overrides so backdrop state is current.
+ if(page==='home'&&Number.isInteger(overrides.activeTab)&&instance.setTab)instance.setTab(overrides.activeTab);
  if(invoke)invoke(instance);
  return {...instance.data,glassTier:'standard',...overrides};
 }

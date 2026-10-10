@@ -1,0 +1,103 @@
+{
+  "created_utc": "2026-10-10T08:16:37.975800+00:00",
+  "mode": "built-in image_gen.imagegen; no API/CLI",
+  "input_references": [
+    {
+      "bytes": 1743521,
+      "sha256": "80cdc685d35e3278f8ccf3f33f59438af5e99e38a9263023fb2a976e232a4f09",
+      "reference_id": "ENE-XIAOMI-CAMPAIGN-REF-3"
+    },
+    {
+      "bytes": 1260998,
+      "sha256": "79d7b05455a2d4af0ce7c5a33101ee448d7e70a9ddbcb62da94447c64dc507a1",
+      "reference_id": "ENE-XIAOMI-CAMPAIGN-REF-4"
+    },
+    {
+      "bytes": 70870,
+      "sha256": "dd61c05f48bcf32b5b2a3fcf0426680fa0e14b13b7dc4eff5bf5b052f2ea92a8",
+      "reference_id": "RUN-047"
+    },
+    {
+      "bytes": 58389,
+      "sha256": "13454bee6ec6dd2c62c85bd4731272dc6953aee93bee3923881453b3d053e8a0",
+      "reference_id": "SRC-001"
+    }
+  ],
+  "candidates": [
+    {
+      "image": {
+        "bytes": 2275926,
+        "sha256": "c1a696fdeb90b77adeb91ae28567b93071e52a2e93bad3d6d4107a30dd287357"
+      },
+      "prompt": {
+        "bytes": 5080,
+        "sha256": "fc9c61b4d0621ea6250f8d27ca6bed9ec224815188acc04b9ede1ef011c832a8",
+        "repo_path": "project-memory/references/generated/ene-ea-daylight-r35-v1.prompt.txt"
+      },
+      "original_storage": "Built-in imagegen automatic persistence; stable ID not supplied. SHA256 identifies original, not a scratch path."
+    },
+    {
+      "image": {
+        "bytes": 2324587,
+        "sha256": "e86519e890af67069e0dcbb0f06ae386eca27e2032c309c5032cd7a9b0e15ae3"
+      },
+      "prompt": {
+        "bytes": 2483,
+        "sha256": "af4ff3f1160686196059d74f90ec84de27ac7ea5bd1bc86886561c8d6b746be3",
+        "repo_path": "project-memory/references/generated/ene-ea-daylight-r35-v2.prompt.txt"
+      },
+      "original_storage": "Built-in imagegen automatic persistence; stable ID not supplied. SHA256 identifies original, not a scratch path."
+    },
+    {
+      "image": {
+        "bytes": 2486113,
+        "sha256": "98bc1e57fa0c6a4168b7050050b9b6ec1d07d7e136680802f0e29422fe46896d"
+      },
+      "prompt": {
+        "bytes": 1992,
+        "sha256": "9e26a7158346b26ec4eaa42533a1360b8181fc78526b38ec1cf327aa5a6d2a5b",
+        "repo_path": "project-memory/references/generated/ene-ea-daylight-r35-v3.prompt.txt"
+      },
+      "original_storage": "Built-in imagegen automatic persistence; stable ID not supplied. SHA256 identifies original, not a scratch path."
+    }
+  ],
+  "selected": "ene-ea-daylight-r35-v3.png",
+  "runtime_asset": {
+    "bytes": 59965,
+    "sha256": "66bec0b615cd2acc6f8a0711bf0342f239d2ad33055b0909a1ccf6a36ac37c5c",
+    "repo_path": "assets/showroom/hero-ea.jpg"
+  },
+  "runtime_dimensions": [
+    750,
+    1333
+  ],
+  "compression": {
+    "format": "JPEG",
+    "quality": 27,
+    "progressive": true,
+    "subsampling": 2,
+    "resize": "Lanczos; no image-content editing outside built-in imagegen",
+    "budget_bytes": 60000
+  },
+  "visual_review": {
+    "machine_bbox_approx_source_px": [
+      146,
+      400,
+      813,
+      758
+    ],
+    "machine_bbox_approx_percent": [
+      15.5,
+      23.9,
+      86.4,
+      45.3
+    ],
+    "entire_machine_visible": true,
+    "physically_grounded": true,
+    "nav_area": "bright clean sky at top; no UI in generated image",
+    "copy_start_y_percent": 53.5,
+    "copy_area": "continuous light architectural concrete",
+    "bottom_liquid_glass_cues": "natural diagonal concrete seams y74–90%, broad soft gray shadow and restrained daylight reflection",
+    "remaining_limit": "Fine generated panel details are visual approximation; official machine references remain technical source"
+  }
+}

@@ -26,10 +26,10 @@ function lensGeometry(width, navY, active, lift, x, lag) {
   const base = item + 6 + 6 * lift
   const tail = clamp(Number(lag) || 0, -base * .85, base * .85) * lift
   const stretch = Math.abs(tail)
-  const w = Math.min(width - 20, base + stretch * .82)
-  const h = (56 + 21 * lift) * (1 - Math.min(.13, stretch / base * .16))
+  const w = Math.min(width - 20, base + stretch * .96)
+  const h = (56 + 21 * lift) * (1 - Math.min(.16, stretch / base * .20))
   const head = Number.isFinite(x) ? x : navLayout(width).center(active)
-  const cx = clamp(head - tail * .36, w / 2 + 20 - 10 * lift, width - w / 2 - 20 + 10 * lift)
+  const cx = clamp(head - tail * .40, w / 2 + 20 - 10 * lift, width - w / 2 - 20 + 10 * lift)
   return {x: cx - w / 2, y: navY + 32 - h / 2, width: w, height: h}
 }
 module.exports = {createSpring, stepSpring, lensGeometry}

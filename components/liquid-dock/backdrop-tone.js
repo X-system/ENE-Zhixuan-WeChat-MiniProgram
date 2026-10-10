@@ -43,3 +43,4 @@ function dockLuminance(cache, rect, color, width, stageTop) {
   return sum / 120
 }
 module.exports = {cacheLuminance, dockLuminance}
+

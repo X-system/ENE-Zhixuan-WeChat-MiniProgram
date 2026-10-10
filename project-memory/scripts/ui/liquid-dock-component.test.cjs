@@ -43,6 +43,12 @@ try {
  def.lifetimes.detached.call(s);assert.equal(s._renderer,null);assert.equal(s._canvas,null)
  const f=subject();f.fail('missing WebGL');f.selectTab({currentTarget:{dataset:{index:1}}});assert.equal(f.data.selected,1);assert.equal(f.events.at(-1).name,'change','fallback is navigable')
  const a=subject();a.properties.active=2;def.properties.active.observer.call(a,2);assert.equal(a.data.selected,2);assert.equal(a._lift,0)
+ const {lensGeometry}=require('../../../components/liquid-dock/lens-spring')
+ for(const index of [0,3])for(const lag of [-70,70]){
+  const shape=lensGeometry(375,32,index,1,23+(375-46)/4*(index+.5),lag)
+  assert(shape.x>=9.9&&shape.x+shape.width<=365.1,'stronger liquid drag remains in the transparent optical stage')
+  assert(shape.y>=0&&shape.y+shape.height<=128,'drag curvature remains inside the bounded 128px band')
+ }
  const {cacheLuminance,dockLuminance}=require('../../../components/liquid-dock/backdrop-tone')
  const split={width:4,height:8,data:new Uint8Array(4*8*4)}
  for(let y=0;y<8;y++)for(let x=0;x<4;x++){const i=(y*4+x)*4;const c=y<4?255:16;split.data.set([c,c,c,255],i)}

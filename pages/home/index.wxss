@@ -5,39 +5,41 @@ page { background:#fff; color:#191c1c; }
 .showroom-pane.pane-active { visibility:visible;pointer-events:auto; }
 .showroom-scroll { height:100%;width:100%; }
 .showroom-header { position:absolute;top:0;left:0;right:0;z-index:20;box-sizing:border-box;color:#16201e;background:rgba(255,255,255,.97); }
+.header-scene { background:transparent; }
 .header-dense { backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px); }
 .header-brand-row { position:absolute; }
 .header-wordmark { display:flex;align-items:center;height:100%;font-size:37rpx;font-weight:850;letter-spacing:-3rpx;font-style:italic; }
 .header-submark { font-size:20rpx;font-style:normal;font-weight:500;letter-spacing:4rpx;margin-left:22rpx;opacity:.65; }
-.series-masthead { display:flex;align-items:stretch;justify-content:space-between;width:100%;height:100%;white-space:nowrap; }
-.series-choice { position:relative;flex-shrink:0;display:flex;align-items:center;padding-bottom:2px;color:#87918e; }
-.series-label { display:block;font-size:inherit;font-weight:600;line-height:1.2;letter-spacing:0;white-space:nowrap; }
-.series-chosen { color:#173b33; }
-.series-chosen .series-label { font-weight:750; }
-.series-mark { position:absolute;bottom:0;left:0;width:100%;height:2px;background:#48746a;transform:scaleX(.48);opacity:0; }
+.series-masthead { display:flex;align-items:center;justify-content:space-between;width:100%;height:100%;white-space:nowrap; }
+.series-choice { position:relative;flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;height:100%;color:#4a6264; }
+.series-code { display:block;font-family:"Helvetica Neue",Arial,sans-serif;font-weight:750;font-style:italic;letter-spacing:-1.6px;line-height:.88;transform:scaleX(1.08);transform-origin:left center; }
+.series-label { display:block;font-size:8px;font-weight:500;line-height:1;letter-spacing:.3px;white-space:nowrap;margin-top:2px; }
+.series-chosen { color:#163d33; }
+.series-chosen .series-code { font-weight:850; }
+.series-mark { position:absolute;top:3px;left:43px;width:4px;height:4px;border-radius:50%;background:#00796b;opacity:0; }
 .series-chosen .series-mark { opacity:1; }
-.product-hero.hero-EA { background:#fff; }
-.hero-media { position:absolute;left:0;right:0;overflow:hidden;background:#102c4c; }
+.product-hero.hero-EA { background:#e5e9e7; }
+.hero-media { position:absolute;inset:0;overflow:hidden;background:#e5e9e7; }
 .campaign-story { position:absolute;left:40rpx;right:40rpx;z-index:2;color:#1b2724; }
-.campaign-signature { display:flex;align-items:center;gap:18rpx;height:36rpx; }
-.campaign-ene { font-size:34rpx;letter-spacing:-2.5rpx;font-weight:850;font-style:italic; }
+.campaign-signature { display:flex;align-items:center;gap:18rpx;height:40rpx; }
+.campaign-ene { font-size:38rpx;letter-spacing:-2.5rpx;font-weight:850;font-style:italic; }
 .campaign-rule { width:1px;height:22rpx;background:#b9c7c2; }
-.campaign-series { font-size:32rpx;letter-spacing:-.5rpx;font-weight:600;font-style:italic; }
+.campaign-series { font-size:38rpx;letter-spacing:-.5rpx;font-weight:600;font-style:italic; }
 .campaign-series text { font-size:16rpx;letter-spacing:2rpx;font-weight:400;margin-left:6rpx;font-style:normal; }
 .campaign-title { display:block;white-space:nowrap;font-size:53rpx;line-height:1.3;letter-spacing:-1.3rpx;font-weight:600;margin-top:20rpx; }
-.campaign-description { display:flex;align-items:center;justify-content:space-between;gap:12rpx;margin-top:20rpx;color:#7a8581;font-size:22rpx;line-height:1.6; }
+.campaign-description { display:flex;align-items:center;justify-content:space-between;gap:12rpx;margin-top:20rpx;color:#566660;font-size:22rpx;line-height:1.6; }
 .campaign-link { color:#315f52;font-size:21rpx; }
 .campaign-actions { margin-top:35rpx; }
-.button-glass { background:#eef2f0;color:#34483f; }
-.button-teal { background:#d2e9e1;color:#17483c; }
+.button-glass { background:rgba(255,255,255,.57);color:#263e35;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px); }
+.button-teal { background:#08766b;color:#fff; }
 .campaign-shortcuts { display:flex;justify-content:space-between;margin-top:32rpx; }
-.campaign-shortcuts>view { display:flex;align-items:center;gap:12rpx;font-size:20rpx;color:#62756b;padding:10rpx 0; }
-.campaign-shortcuts text { font-size:15rpx;letter-spacing:1rpx;color:#9aa9a0; }
+.campaign-shortcuts>view { display:flex;align-items:center;gap:12rpx;font-size:20rpx;color:#4d6359;padding:10rpx 0; }
+.campaign-shortcuts text { font-size:15rpx;letter-spacing:1rpx;color:#6d8277; }
 .hero-compact .campaign-title { margin-top:16rpx; }
 .hero-compact .campaign-description { margin-top:14rpx; }
 .hero-compact .campaign-actions { margin-top:25rpx; }
 .product-hero { position:relative;overflow:hidden;background:#f0f1f0; }
-.hero-scene { position:absolute;left:0;width:100%; }
+.hero-scene { position:absolute;inset:0;width:100%;height:100%; }
 .hero-copy { position:absolute;left:40rpx;right:40rpx;z-index:2;text-align:center; }
 .editorial-eyebrow { display:block;font-size:19rpx;letter-spacing:3.4rpx;font-weight:600;line-height:1.5;color:#4f5854; }
 .hero-title { display:block;font-size:66rpx;line-height:1.22;font-weight:600;letter-spacing:-2.4rpx;white-space:pre-line;margin-top:25rpx; }

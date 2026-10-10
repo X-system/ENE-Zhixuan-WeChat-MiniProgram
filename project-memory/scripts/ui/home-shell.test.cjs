@@ -55,18 +55,24 @@ test('parts filter and details select actual mapped parts, invalid keys are iner
  const part=t.page.data.visibleParts[0];t.page.openPart(event({id:part.id}));assert.equal(t.page.data.partDetail.id,part.id);t.page.closePart();assert.equal(t.page.data.partDetail,null);
  t.page.openPart(event({id:'missing'}));assert.equal(t.page.data.partDetail,null);t.page.filterParts(event({value:'全部'}));assert.equal(t.page.data.visibleParts.length,t.page.data.parts.length);
 });
-test('resizing keeps complete series labels beside the capsule and preserves the chosen series',()=>{
+test('resizing keeps EA MA EV beside the capsule and campaign copy in the lower scene',()=>{
  const t=setup({viewport:{width:320,height:640}});t.page.selectSeries(event({value:'MA'}));
- for(const viewport of [{width:320,height:640,font:13,gap:8},{width:350,height:740,font:15,gap:10},{width:393,height:852,font:16,gap:16}]){
+ const css=fs.readFileSync(path.join(root,'pages/home/index.wxss'),'utf8');
+ const rule=selector=>css.match(new RegExp('\\.'+selector+'\\s*\\{([^}]*)}'))[1];
+ const codeLineHeight=Number(rule('series-code').match(/line-height:([\d.]+)/)[1]);
+ const label=rule('series-label'),labelHeight=Number(label.match(/font-size:([\d.]+)px/)[1])*Number(label.match(/line-height:([\d.]+)/)[1]);
+ const labelMargin=Number(label.match(/margin-top:([\d.]+)px/)[1]);
+ for(const viewport of [{width:320,height:640,font:22,gap:8},{width:350,height:740,font:24,gap:12},{width:393,height:852,font:25,gap:16}]){
   Object.assign(t.viewport,viewport);t.page.onResize();const data=t.page.data;
   assert.equal(data.layout.windowWidth,viewport.width);assert.equal(data.heroHeight,viewport.height);
   assert.equal(data.showroomContentTop,data.layout.contentTop,'series must share the native row without adding a second header row');
   assert.equal(data.seriesFontSize,viewport.font);assert.equal(data.seriesGap,viewport.gap);
+  assert.ok(data.seriesFontSize*codeLineHeight+labelHeight+labelMargin<=data.layout.headerHeight,'English code and Chinese label must fit inside the same capsule-height band');
   const available=viewport.width-data.layout.headerLeft-data.layout.headerRight;
   assert.deepEqual(Array.from(data.seriesList,item=>item.label),['单缸注塑机','双缸注塑机','电动机']);
-  const glyphs=data.seriesList.reduce((sum,item)=>sum+Array.from(item.label).length,0);
-  assert.ok(glyphs*data.seriesFontSize+2*data.seriesGap<=available,'full labels need space inside the capsule reservation; PNG review verifies actual glyph widths');
-  assert.ok(data.heroStoryTop>=data.showroomContentTop+data.heroMediaHeight+18,'copy must start below the photograph');
+  assert.deepEqual(Array.from(data.seriesList,item=>item.signature),['EA','MA','EV']);
+  assert.ok((available-2*data.seriesGap)/3>=45,'each complete code and auxiliary label needs room before the capsule; actual glyphs are checked in PNGs');
+  assert.ok(data.heroStoryTop>=data.heroHeight*.51&&data.heroStoryTop<=data.heroHeight*.57,'copy must stay below the upper machine area within the continuous scene');
   assert.equal(data.compactHero,viewport.height<720);assert.equal(data.seriesId,'MA');assert.equal(data.models.length,11);
  }
  assert.ok(t.navigationColors.length,'native chrome color should be set');

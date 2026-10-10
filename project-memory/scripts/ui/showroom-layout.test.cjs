@@ -23,11 +23,14 @@ for(const anchor of ['models','engineering','applications'])assert.ok(markup.inc
 for(const anchor of ['models','engineering','applications'])assert.match(markup,new RegExp('id="'+anchor+'"[^>]*top:-{{showroomContentTop}}px;'),'section anchor must clear the native header: '+anchor);
 assert.match(markup,/class="header-brand-row"[^>]*top:{{layout\.headerTop}}px;[^>]*height:{{layout\.headerHeight}}px;[^>]*left:{{layout\.headerLeft}}px;[^>]*right:{{layout\.headerRight}}px;/,'series row must share the native capsule vertical band and reserve its width');
 assert.match(markup,/class="header-brand-row"[^>]*>\s*<view[^>]*class="series-masthead"/,'product categories must live inside the native row');
-assert.match(markup,/class="series-masthead"[^>]*font-size:{{seriesFontSize}}px;gap:{{seriesGap}}px;/,'three complete labels need responsive font and gap');
-assert.ok(!markup.includes('class="series-signature"'),'no extra signature row above the product labels');
+assert.match(markup,/class="series-masthead"[^>]*gap:{{seriesGap}}px;/,'three series codes need a responsive gap');
+assert.match(markup,/class="series-code"[^>]*font-size:{{seriesFontSize}}px;[^>]*>{{item.signature}}/,'EA MA EV must be displayed as the primary series wordmarks');
+assert.ok(!markup.includes('heroMediaHeight')&&!markup.includes('heroMediaShift'),'campaign must not clip the scene into a separate image block');
 const css=read('pages/home/index.wxss');
-assert.match(css,/\.series-label\s*\{[^}]*letter-spacing:0/,'compact native row must not gain hidden tracking width');
-assert.match(css,/\.showroom-header\s*\{[^}]*background:(?:#fff|rgba?\(255,\s*255,\s*255)/,'header remains light independently of the photograph');
+assert.match(css,/\.series-code\s*\{[^}]*font-style:italic/,'series codes retain the reference wordmark treatment');
+assert.match(css,/\.header-scene\s*\{[^}]*background:transparent/,'the first campaign header must keep the scene continuous');
+assert.match(css,/\.hero-media\s*\{[^}]*inset:0/,'the photographic stage spans the entire hero');
+assert.match(css,/\.hero-scene\s*\{[^}]*inset:0;[^}]*width:100%;height:100%/,'the scene must fill the viewport under campaign copy and dock');
 
 assert.ok(!css.includes('motion.wxss')&&!css.includes('catalog.wxss'),'new showroom must not inherit retired home/catalog scene layout');
 assert.match(css,/\.page-bottom\s*\{[^}]*padding:[^}]*150px/,'last content needs clearance above the floating dock');

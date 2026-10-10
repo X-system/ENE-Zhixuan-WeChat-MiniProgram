@@ -113,7 +113,7 @@ float outputMask(vec2 pixel) {
 float dockShadow(vec2 pixel) {
   vec2 halfSize = u_outputRect.zw * 0.5;
   float distance = roundedBoxSdf(pixel - u_outputRect.xy - halfSize - vec2(0.0, 3.0 * u_dpr), halfSize, 32.0 * u_dpr);
-  return exp(-max(distance, 0.0) / (4.5 * u_dpr)) * .065
+  return exp(-max(distance, 0.0) / (4.5 * u_dpr)) * .095
     * (1.0 - smoothstep(8.0 * u_dpr, 12.0 * u_dpr, distance));
 }
 
@@ -177,34 +177,49 @@ void main() {
   float nearEdge = 1.0 - smoothstep(0.0, 1.2 * u_dpr, abs(distance));
   float refractPx = (1.5 + edge * 5.0) * max(u_refraction, 0.0) * u_dpr;
   // Shape coordinates use a top-down screen Y axis; texture UV uses bottom-up Y.
-  vec2 refractedUv = clamp(v_uv + vec2(normal.x, -normal.y) * u_texel * refractPx, vec2(0.001), vec2(0.999));
+  vec2 opticalUv = v_uv + vec2(normal.x, -normal.y) * u_texel * refractPx;
+  if (u_mode > 2.5) {
+    // A thick convex body magnifies the real input, including a quiet resting lens.
+    vec2 towardCenter = (pixel - center) * vec2(-1.0, 1.0) * u_texel;
+    opticalUv += towardCenter * (.025 + .18 * u_lift) * (1.0 - .55 * edge);
+  }
+  vec2 refractedUv = clamp(opticalUv, vec2(0.001), vec2(0.999));
   vec4 sampled = blur9(refractedUv, (0.75 + max(u_blur, 0.0) * (0.75 + edge * 1.50)) * u_dpr);
 
   vec3 crystal;
   if (u_mode < 2.5) {
     // Lightly frosted foundation: retain separation while revealing more backdrop.
     float backdropLight = clamp(u_backgroundLuminance, 0.0, 1.0);
-    crystal = mix(sampled.rgb, vec3(.995), .76 + .06 * (1.0 - backdropLight) + .10 * u_lift);
+    // Clear on light photographs; lift transmission only enough to keep dark ink readable.
+    float frost = .24 + .46 * (1.0 - smoothstep(.12, .85, backdropLight));
+    crystal = mix(sampled.rgb, vec3(.995), frost + .025 * u_lift);
     // Wide, quiet curvature lives inside the glass, with no added outline.
     float curvature = smoothstep(0.0, 3.0 * u_dpr, interiorDepth)
       * (1.0 - smoothstep(4.0 * u_dpr, 16.0 * u_dpr, interiorDepth));
     float shade = .45 + .55 * (.5 + .5 * dot(normal, vec2(.45, .89)));
-    crystal -= vec3(.045, .041, .037) * curvature * shade * smoothstep(.45, .95, backdropLight);
+    crystal -= vec3(.09, .087, .084) * curvature * shade * smoothstep(.45, .95, backdropLight);
     crystal += vec3(.06) * nearEdge;
   } else {
     // Clear lifted lens. Text stays sharp in the center and refracts at the rim.
-    vec3 clearSample = texture2D(u_input, refractedUv).rgb;
+    vec3 clearSample = texture2D(u_dock, refractedUv).rgb;
     vec2 dispersion = vec2(normal.x, -normal.y) * u_texel * 0.85 * u_dpr * edge * u_lift;
-    clearSample.r = texture2D(u_input, clamp(refractedUv + dispersion, vec2(.001), vec2(.999))).r;
-    clearSample.b = texture2D(u_input, clamp(refractedUv - dispersion, vec2(.001), vec2(.999))).b;
+    clearSample.r = texture2D(u_dock, clamp(refractedUv + dispersion, vec2(.001), vec2(.999))).r;
+    clearSample.b = texture2D(u_dock, clamp(refractedUv - dispersion, vec2(.001), vec2(.999))).b;
     vec3 glass = mix(clearSample, vec3(0.98, 0.99, 1.0), 0.035);
-    vec3 gray = mix(texture2D(u_dock, v_uv).rgb, vec3(adaptiveGray()), 0.96);
+    // The resting gray state transmits the same backdrop instead of hiding it under a solid pill.
+    vec3 gray = mix(texture2D(u_dock, refractedUv).rgb, vec3(adaptiveGray()), .42);
     vec4 ink = navInk(pixel);
+    vec2 bentPixel = vec2(refractedUv.x * u_resolution.x, (1.0 - refractedUv.y) * u_resolution.y);
+    vec4 glassInk = navInk(mix(pixel, bentPixel, edge * edge));
+    glass = mix(glass, glassInk.rgb, glassInk.a);
     gray = mix(gray, ink.rgb, ink.a);
     // One surface, one material blend. Optical edges fade faster than the
     // body changes gray, so no bright glass shell encloses an emerging pill.
     crystal = mix(gray, glass, u_lift);
     float light = 0.5 + 0.5 * dot(normal, vec2(-0.45, -0.89));
+    float shoulder = smoothstep(0.0, 2.0 * u_dpr, interiorDepth)
+      * (1.0 - smoothstep(3.0 * u_dpr, 13.0 * u_dpr, interiorDepth));
+    crystal += vec3(.10) * shoulder * light * u_lift * u_lift;
     crystal += vec3(0.18, 0.20, 0.22) * nearEdge * light * u_lift * u_lift;
   }
   vec3 result = mix(original.rgb, crystal, mask);
@@ -568,7 +583,7 @@ function createRenderer(canvas, options) {
     const grow = lift * 3 * dpr
     const navRect = [16 * dpr - grow, localNavY * dpr - grow * .5, Math.max(1, width - 32) * dpr + grow * 2, 64 * dpr + grow]
     draw(baseTarget.texture, dockTarget, 1, [0, 0, 1, 1], 0, { refraction: 0, blur: 0, tint: 0, plain: true })
-    drawScissored(baseTarget.texture, dockTarget, 2, navRect, 32 * dpr, { refraction: .20, blur: 1.8, tint, plain, lift, backgroundLuminance: state.backgroundLuminance })
+    drawScissored(baseTarget.texture, dockTarget, 2, navRect, 32 * dpr, { refraction: .9, blur: .45, tint, plain, lift, backgroundLuminance: state.backgroundLuminance })
     const shape = lensGeometry(width, localNavY, active, lift, finite(state.lensX, NaN), finite(state.tailLag, 0))
     const squash = clamp(state.squash || 0, 0, 1) * (1 - lift)
     shape.x -= 3.5 * squash
@@ -587,7 +602,7 @@ function createRenderer(canvas, options) {
       const x = Math.max(0, Math.floor(rect[0] - 12 * dpr))
       const y = Math.max(0, Math.floor(bandHeight() - rect[1] - rect[3] - 12 * dpr))
       gl.scissor(x, y + bandBottom(), Math.min(backingWidth() - x, Math.ceil(rect[2] + 24 * dpr)), Math.min(bandHeight() - y, Math.ceil(rect[3] + 24 * dpr)))
-      draw(baseTarget.texture, null, 3, rect, lensHeight * .5, {refraction: 1.7 * lift * lift, blur: 0, tint: 0, plain, lift, active, backgroundLuminance: state.backgroundLuminance, overlay: !!options.transparent, outputRect: navRect, dockTexture: dockTarget.texture, navRect: [16 * dpr, localNavY * dpr, (width - 32) * dpr, 64 * dpr]})
+      draw(baseTarget.texture, null, 3, rect, lensHeight * .5, {refraction: .55 + 1.85 * lift * lift, blur: 0, tint: 0, plain, lift, active, backgroundLuminance: state.backgroundLuminance, overlay: !!options.transparent, outputRect: navRect, dockTexture: dockTarget.texture, navRect: [16 * dpr, localNavY * dpr, (width - 32) * dpr, 64 * dpr]})
       gl.disable(gl.SCISSOR_TEST)
     }
     return true

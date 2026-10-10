@@ -163,6 +163,12 @@ function run() {
   assert.equal(renderer.render({ scrollY: 6, active: 0, press: 0, navY: 2 }), true)
   assert.equal(gl.drawEvents.length, 6, 'background plus five local navigation passes')
 
+  renderer.setNavContent({width:1,height:2,data:new Uint8Array([32,32,32,255,44,111,165,255])})
+  const beforeRest = gl.uniformEvents.length
+  renderer.render({navY:2,backgroundLuminance:1,lift:0})
+  const restingOptics = gl.uniformEvents.slice(beforeRest)
+  assert.ok(restingOptics.some(e=>e.name==='u_refraction'&&e.value>.4&&e.value<.7),'resting selection must retain real optical displacement')
+  assert.ok(restingOptics.some(e=>e.name==='u_blur'&&e.value<.6&&e.value>0),'foundation must preserve real surface details instead of heavy blur')
   renderer.render({navY:2,backgroundLuminance:.04,lift:1})
   assert.ok(gl.uniformEvents.filter(e=>e.name==='u_backgroundLuminance'&&e.value===.04).length>=3,'continuous brightness reaches the three material/content passes without new textures')
   const afterFirstRender = gl.texImageEvents.length

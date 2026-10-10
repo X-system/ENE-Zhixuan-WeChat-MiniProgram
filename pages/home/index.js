@@ -8,7 +8,7 @@ Page({
     layout: getApp().globalData.layout || {}, activeTab: 0, seriesId: 'EA',
     seriesList: series, currentSeries: series[0], models: modelsFor('EA'), parts,
     partFilters: ['全部', '注射系统', '塑化部件', '锁模机构'], partFilter: '全部', visibleParts: parts,
-    applications, heroHeight: 780, heroStoryTop: 455, showroomContentTop: 96, heroMediaHeight: 335, heroMediaShift: 78, seriesFontSize: 16, seriesGap: 16, compactHero: false, dockColor: '#ffffff', scrollTop: 0, scrollAnchor: '', headerDense: false,
+    applications, heroHeight: 780, heroStoryTop: 417, showroomContentTop: 96, seriesFontSize: 23, seriesGap: 14, compactHero: false, dockColor: '#ffffff', scrollTop: 0, scrollAnchor: '', headerDense: false,
     cart: [], user: null, draft: null, loginOpen: false, phone: '', code: '',
     partDetail: null, catalogOpen: false, modelDetail: null, configTransition: false,
     dockImage: '', dockRect: { x: 0, y: 0, width: 375, height: 780 }, pageVisible: true
@@ -44,12 +44,11 @@ Page({
     const layout = getLayout()
     const heroHeight = Math.max(640, Number(info.windowHeight) || 780)
     const available = layout.windowWidth - layout.headerLeft - layout.headerRight
-    const heroMediaHeight = Math.round(heroHeight * .43)
-    this.setData({ layout, heroHeight, heroMediaHeight, heroMediaShift: Math.round(heroHeight * .10),
-      heroStoryTop: layout.contentTop + heroMediaHeight + (heroHeight < 720 ? 18 : 24),
+    this.setData({ layout, heroHeight,
+      heroStoryTop: Math.round(heroHeight * .535),
       showroomContentTop: layout.contentTop, compactHero: heroHeight < 720,
-      seriesFontSize: available >= 248 ? 16 : available >= 221 ? 15 : 13,
-      seriesGap: available >= 248 ? 16 : available >= 221 ? 10 : 8 })
+      seriesFontSize: available >= 248 ? 25 : available >= 221 ? 24 : 22,
+      seriesGap: available >= 248 ? 16 : available >= 221 ? 12 : 8 })
     this.updateDock()
   },
   readCart() { const cart = wx.getStorageSync('ene-cart'); return Array.isArray(cart) ? cart : [] },
@@ -80,8 +79,8 @@ Page({
   },
   updateDock(offset) {
     const top = offset === undefined ? (this._seriesScroll || {})[this.data.seriesId] || 0 : offset
-    // The photo stays above the dock; do not refract hidden image pixels through the white interface.
-    const src = ''
+    // Match the full-bleed scene and its scroll position; never feed a hidden scene to other tabs.
+    const src = this.data.activeTab === 0 && this.data.seriesId === 'EA' ? this.data.currentSeries.hero : ''
     const rect = { x: 0, y: -top, width: this.data.layout.windowWidth || 375, height: this.data.heroHeight }
     if (this.data.dockImage !== src) this.setData({ dockImage: src })
     const dockColor = this.data.activeTab === 0 && this.data.seriesId === 'EL' && top < this.data.heroHeight - 100 ? '#e3ece7' : '#ffffff'

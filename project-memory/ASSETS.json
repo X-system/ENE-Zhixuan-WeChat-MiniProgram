@@ -1832,24 +1832,25 @@
       "kind": "generated_runtime_derivative",
       "original_name": "hero-ea.jpg",
       "repo_path": "assets/showroom/hero-ea.jpg",
-      "bytes": 57021,
-      "sha256": "ab40a930e1b05894c349d25fb43e9cbf9e92d5b660c7886a34890de25e684eea",
-      "git_blob_sha": "6b6e4eb0f140228072d394de58c599def8c7f182",
+      "bytes": 59965,
+      "sha256": "66bec0b615cd2acc6f8a0711bf0342f239d2ad33055b0909a1ccf6a36ac37c5c",
+      "git_blob_sha": "c02c3f74bad2dbce3cd41ae81102966595b5cc66",
       "storage_status": "repo_archived",
-      "purpose": "EA单缸首页深蓝海岸发布场景；机器约x21–82%、y33–50%，短窄屏保护，技术细节以官方图为准",
+      "purpose": "EA明亮海岸全屏主视觉；机器x15.5–86.4%、y23.9–45.3%，浅地面延续至玻璃导航，工程细节以官方图为准",
       "approval_status": "implementation_candidate_pending_user_review",
       "inspection_status": "visually_inspected",
       "source": {
-        "generated_original_sha256": "1971859b6b549d684b25f198d9afb717a5f8d69ddb349c9166fa37ee6f67dd45",
-        "original_storage": "Built-in imagegen automatically persists originals; stable IDs not returned. Hashes identify candidates; local paths are not persistent locators.",
+        "generated_original_sha256": "98bc1e57fa0c6a4168b7050050b9b6ec1d07d7e136680802f0e29422fe46896d",
+        "original_storage": "Built-in imagegen automatic persistence; stable ID not returned",
         "parent_ids": [
           "SRC-001",
+          "RUN-047",
           "ENE-XIAOMI-CAMPAIGN-REF-3",
           "ENE-XIAOMI-CAMPAIGN-REF-4"
         ]
       },
-      "transformation": "750x1333 LANCZOS, JPEG quality60 progressive optimized",
-      "prompt_record": "project-memory/references/generated/ene-ea-coast-hero.provenance.json",
+      "transformation": "750x1333 LANCZOS, JPEG quality27 progressive optimized",
+      "prompt_record": "project-memory/references/generated/ene-ea-daylight-r35.provenance.json",
       "revision_history": [
         {
           "id": "ENE-HOME-HERO-20261010",
@@ -1872,6 +1873,31 @@
           "transformation": "750x1333 JPEG quality59 progressive from revised wide-frame PNG",
           "prompt_record": "project-memory/references/generated/hero-ea-prompt.txt",
           "source_commit": "1a020128eff466cb28f151f13f1e13f0e5228658"
+        },
+        {
+          "id": "ENE-HOME-HERO-20261010",
+          "kind": "generated_runtime_derivative",
+          "original_name": "hero-ea.jpg",
+          "repo_path": "assets/showroom/hero-ea.jpg",
+          "bytes": 57021,
+          "sha256": "ab40a930e1b05894c349d25fb43e9cbf9e92d5b660c7886a34890de25e684eea",
+          "git_blob_sha": "6b6e4eb0f140228072d394de58c599def8c7f182",
+          "storage_status": "retired_runtime_recoverable",
+          "purpose": "EA单缸首页深蓝海岸发布场景；机器约x21–82%、y33–50%，短窄屏保护，技术细节以官方图为准",
+          "approval_status": "preview34_rejected_layout_and_glass",
+          "inspection_status": "visually_inspected",
+          "source": {
+            "generated_original_sha256": "1971859b6b549d684b25f198d9afb717a5f8d69ddb349c9166fa37ee6f67dd45",
+            "original_storage": "Built-in imagegen automatically persists originals; stable IDs not returned. Hashes identify candidates; local paths are not persistent locators.",
+            "parent_ids": [
+              "SRC-001",
+              "ENE-XIAOMI-CAMPAIGN-REF-3",
+              "ENE-XIAOMI-CAMPAIGN-REF-4"
+            ]
+          },
+          "transformation": "750x1333 LANCZOS, JPEG quality60 progressive optimized",
+          "prompt_record": "project-memory/references/generated/ene-ea-coast-hero.provenance.json",
+          "source_commit": "8cf216e6043ade3877161a2af7377a8952b8477d"
         }
       ]
     }

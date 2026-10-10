@@ -9,15 +9,15 @@
   "bootstrap_branch": "KF",
   "checkpoint_policy": "本技能执行期间新增普通项目素材与确认决策及时归档，结束时核验远端；失败如实标待同步；非后台监控",
   "code_baseline_commit": "8cf216e6043ade3877161a2af7377a8952b8477d",
-  "implementation_status": "light_correction_preview34_success_visual_review_pending_executor",
+  "implementation_status": "fullbleed_campaign_series_wordmarks_liquid_material_implemented_ci_pending",
   "main_baseline_commit": "b2459db55ea8a5d18fb99cf15a853b387a1086f9",
-  "next_action": "预览34真实二维码已更新版本16并内嵌交付。等待用户验收；本轮布局PNG目检/Mesa重测仍未补做，后续编辑前先按远端runtime重新同步本地。",
+  "next_action": "完成明亮整屏EA主视觉、EA/MA/EV字标与更通透立体的液态玻璃；实际GL渲染及三尺寸布局检查后交付本轮新微信二维码。",
   "phase": "v0.5_visual_rebuild",
-  "platform_validation": "CI14_suites_passed_41_layout_images_generated_not_viewed_executor_disconnected_wechat_device_pending",
+  "platform_validation": "14_suites_passed_Mesa_actual_hero_white_texture_rendered_CI_layout_and_wechat_pending",
   "product_version": "V0.5-dev",
   "project": "ENE智选微信小程序",
   "repository": "X-system/ENE-Zhixuan-WeChat-MiniProgram",
-  "requirements_source": "当前用户明确否决预览33的第二行系列、暗色界面/导航及新增导航描边；仅色彩适配，恢复NAV-test01浅色玻璃形态，白底也需明显液态玻璃体积。",
+  "requirements_source": "用户否决预览34：需恢复小米整屏产品摄影视觉；液态玻璃不能像普通磨砂胶囊。追加EA/MA/EV系列字标。同胶囊行、浅界面、无新增导航描边仍有效。",
   "schema_version": 1,
   "storage_policy": {
     "existing_runtime_prefix": "assets",
@@ -30,7 +30,7 @@
     "sensitive_data": "do_not_auto_upload"
   },
   "updated_at": "2026-10-10",
-  "user_acceptance_status": "preview34_pending_user_review",
+  "user_acceptance_status": "preview34_rejected_new_revision_pending",
   "working_branch": "KF",
   "current_feedback_batch": {
     "date": "2026-09-14",
@@ -495,13 +495,33 @@
     "upload_zip_bytes": 1842422,
     "ui_suites_passed": 14,
     "layout_screenshots_generated": 41,
-    "layout_visual_inspection": "not_done_executor_disconnected",
+    "layout_visual_inspection": "followup_actual_EA393_and320_short_review_confirmed_white_panel_split",
     "wechat_device_validation": "not_run",
     "mesa_current_revision": "not_run_executor_disconnected",
     "logic_check": "CI Node suites plus Functions V8 dock tests passed",
     "protected_files": "21 blobs unchanged against full base tree",
     "qr_download": "preview34 extracted, original PNG verified and fixed file v16 saved; inline delivery restored",
-    "user_acceptance": "pending",
+    "user_acceptance": "rejected_visual_mismatch_and_insufficient_liquid_glass",
     "qr_sha256": "b22fe657346bf9bbed4ad075ac130284753f71527979000e5358fa49c5f42471"
+  },
+  "liquid_campaign_revision_20261010": {
+    "base_commit": "d2e5148feaaab4ee41b18cd7be9f891a7d1ef8e0",
+    "user_feedback": "preview34 does not match Xiaomi reference; glass insufficient; add EA MA EV wordmarks",
+    "hero_layout": "fullbleed bright photograph; story starts 53.5 percent; no separate white story panel",
+    "series_wordmarks": [
+      "EA",
+      "MA",
+      "EV"
+    ],
+    "native_header": "same capsule row with full Chinese secondary labels",
+    "navigation": "same photograph and scroll rectangle; clearer transmission and thicker curved material; light with no added hard outline; not arbitrary WXML capture",
+    "wechat_device_validation": "pending",
+    "user_acceptance": "pending",
+    "ui_suites_passed": 14,
+    "protected_files_unchanged": 21,
+    "runtime_bytes": 2019751,
+    "hero_candidate": "daylight_v3",
+    "mesa_validation": "production_renderer_393x852_dpr3_actual_runtime_jpeg_rect_luminance_rest_held_drag; white34_vs_current_exact_premultiplied_alpha; not_wechat_device",
+    "layout_validation": "CI_three_sizes_pending"
   }
 }

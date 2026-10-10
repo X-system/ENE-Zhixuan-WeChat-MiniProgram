@@ -1,8 +1,8 @@
 <view class="ene-showroom {{configTransition ? 'showroom-leaving' : ''}}">
-  <view class="showroom-header {{headerDense ? 'header-dense' : ''}}" style="height:{{layout.contentTop}}px;">
+  <view class="showroom-header {{headerDense ? 'header-dense' : ''}} {{activeTab === 0 && seriesId === 'EA' && !headerDense ? 'header-scene' : ''}}" style="height:{{layout.contentTop}}px;">
     <view class="header-brand-row" style="top:{{layout.headerTop}}px;height:{{layout.headerHeight}}px;left:{{layout.headerLeft}}px;right:{{layout.headerRight}}px;">
-      <view wx:if="{{activeTab === 0}}" class="series-masthead" style="font-size:{{seriesFontSize}}px;gap:{{seriesGap}}px;">
-        <view wx:for="{{seriesList}}" wx:key="id" class="series-choice {{seriesId === item.id ? 'series-chosen' : ''}}" data-value="{{item.id}}" bindtap="selectSeries" hover-class="showroom-pressed" aria-role="button" aria-label="{{item.label}}" aria-selected="{{seriesId === item.id}}"><text class="series-label">{{item.label}}</text><view class="series-mark"></view></view>
+      <view wx:if="{{activeTab === 0}}" class="series-masthead" style="gap:{{seriesGap}}px;">
+        <view wx:for="{{seriesList}}" wx:key="id" class="series-choice {{seriesId === item.id ? 'series-chosen' : ''}}" data-value="{{item.id}}" bindtap="selectSeries" hover-class="showroom-pressed" aria-role="button" aria-label="{{item.label}}" aria-selected="{{seriesId === item.id}}"><text class="series-code" style="font-size:{{seriesFontSize}}px;">{{item.signature}}</text><text class="series-label">{{item.label}}</text><view class="series-mark"></view></view>
       </view>
       <view wx:else class="header-wordmark">ENE<text class="header-submark">智选</text></view>
     </view>
@@ -11,9 +11,9 @@
   <view class="showroom-pane {{activeTab === 0 ? 'pane-active' : ''}}">
     <scroll-view class="showroom-scroll" scroll-y enhanced show-scrollbar="{{false}}" scroll-top="{{scrollTop}}" scroll-into-view="{{scrollAnchor}}" scroll-with-animation data-tab="0" bindscroll="onShellScroll">
       <view class="product-hero hero-{{seriesId}} {{compactHero ? 'hero-compact' : ''}}" style="height:{{heroHeight}}px;">
-        <view wx:if="{{seriesId === 'EA'}}" class="hero-media" style="top:{{showroomContentTop}}px;height:{{heroMediaHeight}}px;"><image class="hero-scene" src="{{currentSeries.hero}}" mode="aspectFill" style="top:-{{heroMediaShift}}px;height:{{heroHeight}}px;" /></view>
+        <view wx:if="{{seriesId === 'EA'}}" class="hero-media"><image class="hero-scene" src="{{currentSeries.hero}}" mode="aspectFill" /></view>
         <image wx:if="{{seriesId === 'MA'}}" class="hero-machine" src="{{currentSeries.hero}}" mode="aspectFit" />
-        <view wx:if="{{seriesId === 'EL'}}" class="electric-art"><view class="electric-orbit orbit-one"></view><view class="electric-orbit orbit-two"></view><view class="electric-orbit orbit-three"></view><text class="electric-word">NEXT</text></view>
+        <view wx:if="{{seriesId === 'EL'}}" class="electric-art"><view class="electric-orbit orbit-one"></view><view class="electric-orbit orbit-two"></view><view class="electric-orbit orbit-three"></view><text class="electric-word">EV</text></view>
         <view wx:if="{{seriesId === 'EA'}}" class="campaign-story" style="top:{{heroStoryTop}}px;">
           <view class="campaign-signature"><text class="campaign-ene">ENE</text><view class="campaign-rule"></view><text class="campaign-series">EA <text>SERIES</text></text></view>
           <text class="campaign-title">免烘干，注塑才简单</text>

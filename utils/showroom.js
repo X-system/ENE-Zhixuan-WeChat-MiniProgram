@@ -2,7 +2,7 @@ const { machines, industries } = require('./data')
 const series = [
   { id: 'EA', label: '单缸注塑机', signature: 'EA', name: 'EA 单缸系列', eyebrow: 'ENE · EA SERIES', title: '免烘干\n注塑才简单', subtitle: '精密高速单缸注塑机', hero: '/assets/showroom/hero-ea.jpg', image: '/assets/images/company-ea-overview.jpg', modelCaption: '画面机型 EA 168', count: 5, range: '1180–2880', structure: '单缸', feature: '/assets/images/company-ea-mechanism.jpg', featureTitle: '力量，有序传递。', featureText: '走近单缸射台，了解从驱动到注射的机械结构。' },
   { id: 'MA', label: '双缸注塑机', signature: 'MA', name: 'MA 双缸系列', eyebrow: 'ENE · MA SERIES', title: '双缸协同\n从容成型', subtitle: '精密高速双缸注塑机', hero: '/assets/images/company-ma-overview.jpg', image: '/assets/images/company-ma-overview.jpg', modelCaption: '画面机型 MA 138', count: 11, range: '1180–11800', structure: '双缸', feature: '/assets/images/company-ma-mechanism.jpg', featureTitle: '结构之中，自有秩序。', featureText: '双缸注射结构与射台布局，用真实细节呈现。' },
-  { id: 'EL', label: '电动机', signature: 'NEXT', name: '电动机系列', eyebrow: 'ENE · NEXT', title: '新的篇章\n敬请期待', subtitle: '更多产品信息，即将呈现', hero: '', image: '', modelCaption: '', count: 0, range: '', structure: '', feature: '' }
+  { id: 'EL', label: '电动机', signature: 'EV', name: '电动机系列', eyebrow: 'ENE · EV SERIES', title: '新的篇章\n敬请期待', subtitle: '更多产品信息，即将呈现', hero: '', image: '', modelCaption: '', count: 0, range: '', structure: '', feature: '' }
 ]
 const parts = [
   { id: 'injection', category: '注射系统', name: '单缸射台', subtitle: '看见驱动与注射的连接', image: '/assets/images/company-ea-mechanism.jpg', series: 'EA 系列', description: '从整体布局到连接细节，了解单缸射台结构。实际部件需结合设备型号、出厂配置与工况确认。' },
