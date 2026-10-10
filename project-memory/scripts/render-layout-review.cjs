@@ -66,7 +66,7 @@ function component(name,props){
   data.ready=false;data.selected=props.active||0;data.canvasBottom=2;
   // This converter does not execute canvas/lifecycle luminance sampling.
   // The EA hero-visible scene deliberately uses its dark fallback theme fixture.
-  data.dark=props['background-src']==='/assets/showroom/hero-ea.jpg';
+  data.dark=Number(props.active)===0&&props['background-src']==='/assets/showroom/hero-ea.jpg';
  }
  return children(nodes,data);
 }
@@ -111,7 +111,6 @@ const scenes=[
 const requestedScenes=process.env.REVIEW_SCENES?.split(',').map(name=>name.trim()).filter(Boolean);
 if(requestedScenes?.some(name=>!scenes.some(scene=>scene.name===name)))throw Error('Unknown REVIEW_SCENES scene');
 const selectedScenes=requestedScenes?scenes.filter(scene=>requestedScenes.includes(scene.name)):scenes;
-const geometryNotes=[];
 for(const scene of selectedScenes){
  const {name,page}=scene,data=state(page,scene.data,scene.invoke),html=children(parse(fs.readFileSync(path.join(root,`pages/${page}/index.wxml`),'utf8')),data);
  const dockCss=page==='home'&&fs.existsSync(path.join(root,'components/liquid-dock/index.wxss'))?css(path.join(root,'components/liquid-dock/index.wxss')):'';
@@ -119,29 +118,8 @@ for(const scene of selectedScenes){
  const scrollScript=scene.scroll?`<script>const scroller=document.querySelector(${JSON.stringify(scene.scroll.selector)});const anchor=document.querySelector(${JSON.stringify(scene.scroll.anchor)});if(scroller&&anchor)scroller.scrollTop=anchor.getBoundingClientRect().top-scroller.getBoundingClientRect().top+scroller.scrollTop;</script>`:'';
  const lightHeader=data.activeTab===0&&data.seriesId==='EA'&&!data.headerDense;
  const capsule=page==='home'?`<aside id="review-native-capsule" aria-label="Simulated native WeChat capsule" style="position:fixed;left:${nativeCapsule.left}px;top:${nativeCapsule.top}px;width:${nativeCapsule.width}px;height:${nativeCapsule.height}px;z-index:200;border:1px solid ${lightHeader?'rgba(255,255,255,.28)':'rgba(20,30,25,.16)'};background:${lightHeader?'rgba(0,0,0,.1)':'rgba(255,255,255,.45)'};color:${lightHeader?'#fff':'#17221e'};border-radius:18px;display:flex;justify-content:space-evenly;align-items:center;font:700 15px sans-serif;pointer-events:none"><span>···</span><span style="width:1px;height:15px;background:currentColor;opacity:.2"></span><span style="font-size:18px">⊙</span></aside>`:'';
- const geometryScript=page==='home'?`<pre id="review-layout-metrics" style="display:none"></pre><script>addEventListener('load',()=>{
-  const rect=el=>{if(!el)return null;const r=el.getBoundingClientRect();return {left:r.left,top:r.top,right:r.right,bottom:r.bottom,width:r.width,height:r.height}};
-  const at=s=>rect(document.querySelector(s));const intersects=(a,b)=>a&&b&&a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top;
-  const header=at('.showroom-header'),native=at('#review-native-capsule'),masthead=at('.series-masthead'),actions=at('.pane-active .hero-actions'),shortcuts=at('.pane-active .campaign-shortcuts');
-  const dockEl=document.querySelector('.dock-shell');const dock=dockEl&&getComputedStyle(dockEl).display!=='none'?at('.dock-shell .nav-content'):null;
-  const brandEl=document.querySelector('.header-wordmark'),brandRange=document.createRange();brandRange.selectNodeContents(brandEl);const brand=rect(brandRange);
-  const labels=[...document.querySelectorAll('.series-label')].map(el=>({text:el.textContent,width:el.clientWidth,scrollWidth:el.scrollWidth}));
-  const anchorSelector=${JSON.stringify(scene.scroll?.anchor||'')};const heading=anchorSelector?rect(document.querySelector(anchorSelector)?.parentElement.querySelector('.section-heading')):null;
-  const warnings=[];if(intersects(brand,native))warnings.push('brand/capsule overlap');if(intersects(masthead,native))warnings.push('categories/capsule overlap');
-  if(labels.some(el=>el.scrollWidth>el.width+1))warnings.push('category label overflow');if(intersects(actions,dock))warnings.push('CTA/dock overlap');if(intersects(shortcuts,dock))warnings.push('shortcuts/dock overlap');
-  if(heading&&heading.top<header.bottom-1)warnings.push('anchor heading behind header');
-  document.getElementById('review-layout-metrics').textContent=JSON.stringify({header,native,brand,masthead,actions,shortcuts,dock,heading,labels,warnings});
- });</script>`:'';
- fs.writeFileSync(target,`<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>Browser approximation · ${name}</title><style>html,body{margin:0;padding:0;width:${width}px;min-height:${height}px}body{font-family:'Noto Sans CJK SC',sans-serif}div,span,img,input,button{box-sizing:border-box}img{display:inline-block}button{display:block;border:0;outline:0}input{border:0;outline:0}.review-swiper>div{width:100%;height:100%}.review-swiper>div:not(:first-child){display:none}input[type=checkbox]{accent-color:#087f77}*{animation-duration:0s!important;transition-duration:0s!important}</style><style>${style}</style>${html}${capsule}${scrollScript}${geometryScript}</html>`);
- if(process.env.CHROME_BIN){
-  const dom=cp.execFileSync(process.env.CHROME_BIN,['--headless=new','--no-sandbox','--disable-gpu','--hide-scrollbars',`--window-size=${width},${height}`,'--force-device-scale-factor=1','--virtual-time-budget=1200','--dump-dom',`--screenshot=${path.join(out,name+'.png')}`,'file://'+target],{encoding:'utf8',stdio:'pipe',maxBuffer:4*1024*1024});
-  if(page==='home'){
-   const raw=dom.match(/<pre id="review-layout-metrics"[^>]*>([^<]+)<\/pre>/)?.[1];
-   if(!raw)throw Error('Browser geometry missing for '+name);
-   const metrics=JSON.parse(raw.replace(/&quot;/g,'"').replace(/&amp;/g,'&'));
-   geometryNotes.push(name+': '+JSON.stringify(metrics));console.log('Browser geometry:',name,metrics.warnings.length?metrics.warnings.join('; '):'no overlap/overflow detected');
-  }
- }
+ fs.writeFileSync(target,`<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>Browser approximation · ${name}</title><style>html,body{margin:0;padding:0;width:${width}px;min-height:${height}px}body{font-family:'Noto Sans CJK SC',sans-serif}div,span,img,input,button{box-sizing:border-box}img{display:inline-block}button{display:block;border:0;outline:0}input{border:0;outline:0}.review-swiper>div{width:100%;height:100%}.review-swiper>div:not(:first-child){display:none}input[type=checkbox]{accent-color:#087f77}*{animation-duration:0s!important;transition-duration:0s!important}</style><style>${style}</style>${html}${capsule}${scrollScript}</html>`);
+ if(process.env.CHROME_BIN)cp.execFileSync(process.env.CHROME_BIN,['--headless=new','--no-sandbox','--disable-gpu','--hide-scrollbars',`--window-size=${width},${height}`,'--force-device-scale-factor=1','--virtual-time-budget=1200',`--screenshot=${path.join(out,name+'.png')}`,'file://'+target],{stdio:'pipe'});
  console.log('Layout approximation:',name);
 }
-fs.writeFileSync(path.join(out,'REVIEW-NOTES.txt'),`Real WXML/WXSS converted for browser layout review at ${width} × ${height}. Scenes: ${selectedScenes.map(scene=>scene.name).join(', ')}. Real utils/layout.js with simulated native capsule fixture ${JSON.stringify(nativeCapsule)} drawn only for browser review. Not WeChat renderer. NAV-test01 uses its static fallback in these images; EA hero-visible scenes use an explicit dark fallback theme fixture. No production lifecycle, brightness sampling or automatic theme validation is claimed. See independent GLSL/component tests for glass material and brightness decisions. Chinese font: Noto Sans CJK SC. No real-device motion/performance claim.\nBrowser geometry (pixels; review warnings are not a real-device pass):\n${geometryNotes.length?geometryNotes.join('\n'):'Not measured: CHROME_BIN unavailable.'}\n`);
+fs.writeFileSync(path.join(out,'REVIEW-NOTES.txt'),`Real WXML/WXSS converted for browser layout review at ${width} × ${height}. Scenes: ${selectedScenes.map(scene=>scene.name).join(', ')}. Real utils/layout.js with simulated native capsule fixture ${JSON.stringify(nativeCapsule)} drawn only for browser review. Not WeChat renderer. NAV-test01 uses its static fallback in these images; EA hero-visible scenes use an explicit dark fallback theme fixture. No production lifecycle, brightness sampling or automatic theme validation is claimed. See independent GLSL/component tests for glass material and brightness decisions. Chinese font: Noto Sans CJK SC. No real-device motion/performance claim.\nNo DOM geometry is reported: Chrome's load-time viewport can differ from screenshot capture on narrow windows. Review the actual PNGs for overlap, clipping and anchor visibility.\n`);

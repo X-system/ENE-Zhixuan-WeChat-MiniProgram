@@ -8,12 +8,12 @@
   ],
   "bootstrap_branch": "KF",
   "checkpoint_policy": "本技能执行期间新增普通项目素材与确认决策及时归档，结束时核验远端；失败如实标待同步；非后台监控",
-  "code_baseline_commit": "1a020128eff466cb28f151f13f1e13f0e5228658",
-  "implementation_status": "campaign_hero_adaptive_dock_pending_current_preview",
+  "code_baseline_commit": "e77f838e6fb1180e204003bc5cca261ff849692d",
+  "implementation_status": "campaign_hero_adaptive_dock_preview33_success",
   "main_baseline_commit": "b2459db55ea8a5d18fb99cf15a853b387a1086f9",
-  "next_action": "运行当前CI并检查393/320宽与640短屏截图，生成对应新二维码交付；微信真机明暗适配与玻璃触控待用户验收。",
+  "next_action": "用户扫码预览33验收单缸发布首屏与三类字标，重点看滚动明暗适配、底座轮廓和玻璃触控；选配不动，后续仅KF。",
   "phase": "v0.5_visual_rebuild",
-  "platform_validation": "browser_layout_two_widths_and_actual_GL_verified_wechat_real_devices_pending",
+  "platform_validation": "41_browser_PNGs_generated_key_scenes_visually_reviewed_actual_GL_verified_device_pending",
   "product_version": "V0.5-dev",
   "project": "ENE智选微信小程序",
   "repository": "X-system/ENE-Zhixuan-WeChat-MiniProgram",
@@ -30,7 +30,7 @@
     "sensitive_data": "do_not_auto_upload"
   },
   "updated_at": "2026-10-10",
-  "user_acceptance_status": "campaign_revision_pending_user_review",
+  "user_acceptance_status": "preview33_ready_pending_user_review",
   "working_branch": "KF",
   "current_feedback_batch": {
     "date": "2026-09-14",
@@ -185,11 +185,11 @@
     "security": "private_key_temp_file_only_cleanup_verified",
     "node_version": "22",
     "miniprogram_ci_version": "2.1.31",
-    "verified_run_id": 38024022321,
-    "verified_commit": "1a020128eff466cb28f151f13f1e13f0e5228658",
-    "verified_artifact_id": 11659181446,
-    "verified_artifact_name": "ENE微信预览二维码-32",
-    "verified_at": "2026-10-10T04:27:50Z",
+    "verified_run_id": 38035117635,
+    "verified_commit": "e77f838e6fb1180e204003bc5cca261ff849692d",
+    "verified_artifact_id": 11663735944,
+    "verified_artifact_name": "ENE微信预览二维码-33",
+    "verified_at": "2026-10-10T07:41:13Z",
     "artifact_policy": "keep_latest_preview_only_max_7_days",
     "chat_delivery": "automatic_after_runtime_change_same_work_turn; also_on_request",
     "runner_temp_cleanup": "verified",
@@ -198,10 +198,10 @@
     "audit_and_release": "manual_explicit_user_authorization_required",
     "compile_settings_source": "project.config.json",
     "minify": false,
-    "upload_zip_bytes": 1851955,
+    "upload_zip_bytes": 1843634,
     "preflight": "all_14_UI_suites_passed",
     "latest_qr_library_file_id": "libfile_73a7607277108191b8aea013d23248ee",
-    "latest_qr_library_version": 14,
+    "latest_qr_library_version": 15,
     "latest_qr_file_name": "ENE-latest-preview.png"
   },
   "branch_model": "permanent_KF_with_version_snapshots",
@@ -446,5 +446,40 @@
     "qr_sha256": "beecf77d9853e3dd57ca331b320a1c105db889b24d2441eeb1e3fd369fabbf0b",
     "qr_library_version": 14,
     "other_branches": "NAV-test01/main/0.0.04 heads reread unchanged"
+  },
+  "campaign_revision_20261010": {
+    "base_commit": "182925a88930cc54288c47f3c218b67ba712b6f9",
+    "runtime_commit": "e77f838e6fb1180e204003bc5cca261ff849692d",
+    "series": [
+      "单缸注塑机",
+      "双缸注塑机",
+      "电动机"
+    ],
+    "reference_ids": [
+      "ENE-XIAOMI-CAMPAIGN-REF-3",
+      "ENE-XIAOMI-CAMPAIGN-REF-4"
+    ],
+    "hero_runtime_id": "ENE-HOME-HERO-20261010",
+    "hero_candidate": "V4",
+    "navigation": "cached_image_luminance_plus_host_background_color; adaptive GL and fallback ink/boundary; no arbitrary WXML capture",
+    "preview_number": 33,
+    "run_id": 38035117635,
+    "artifact_id": 11663735944,
+    "layout_artifact_id": 11664545286,
+    "ui_suites_passed": 14,
+    "protected_files_unchanged": 21,
+    "layout_screenshots_generated": 41,
+    "reviewed_sizes": [
+      "393x852",
+      "320x740",
+      "320x640"
+    ],
+    "dom_metrics": "invalid_initial_500px_viewport_not_used; QA-only followup removes unreliable measurements",
+    "runtime_bytes": 2017168,
+    "upload_zip_bytes": 1843634,
+    "qr_sha256": "862bbc712b4d106c7ebc73b4663c1e2880ad40e177120ee3571405eabc3d9f92",
+    "qr_library_version": 15,
+    "wechat_device_validation": "pending",
+    "user_acceptance": "pending"
   }
 }
