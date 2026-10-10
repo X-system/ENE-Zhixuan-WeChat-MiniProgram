@@ -9,15 +9,15 @@
   "bootstrap_branch": "KF",
   "checkpoint_policy": "本技能执行期间新增普通项目素材与确认决策及时归档，结束时核验远端；失败如实标待同步；非后台监控",
   "code_baseline_commit": "1a020128eff466cb28f151f13f1e13f0e5228658",
-  "implementation_status": "new_home_showroom_nav_test01_preview32_success",
+  "implementation_status": "campaign_hero_adaptive_dock_pending_current_preview",
   "main_baseline_commit": "b2459db55ea8a5d18fb99cf15a853b387a1086f9",
-  "next_action": "用户扫码验收预览32：全新首屏、滚动机型展台、配件/心愿单/我的、NAV-test01玻璃触控。选配保持原样；后续仍只写KF。",
+  "next_action": "运行当前CI并检查393/320宽与640短屏截图，生成对应新二维码交付；微信真机明暗适配与玻璃触控待用户验收。",
   "phase": "v0.5_visual_rebuild",
   "platform_validation": "browser_layout_two_widths_and_actual_GL_verified_wechat_real_devices_pending",
   "product_version": "V0.5-dev",
   "project": "ENE智选微信小程序",
   "repository": "X-system/ENE-Zhixuan-WeChat-MiniProgram",
-  "requirements_source": "当前用户明确授权：全新重构，非原样微调；小米主视觉+iOS排版+NAV-test01液态玻璃；选配暂不改。",
+  "requirements_source": "用户授权全新重构；追加小米发布首屏参考、单缸注塑机/双缸注塑机/电动机字标排版、导航随背景自动适配始终可辨。",
   "schema_version": 1,
   "storage_policy": {
     "existing_runtime_prefix": "assets",
@@ -30,7 +30,7 @@
     "sensitive_data": "do_not_auto_upload"
   },
   "updated_at": "2026-10-10",
-  "user_acceptance_status": "preview32_ready_pending_user_review",
+  "user_acceptance_status": "campaign_revision_pending_user_review",
   "working_branch": "KF",
   "current_feedback_batch": {
     "date": "2026-09-14",

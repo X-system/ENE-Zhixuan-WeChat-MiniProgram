@@ -1,3 +1,9 @@
+## 2026-10-10 · 小米发布首屏追加参考
+
+- ENE-XIAOMI-CAMPAIGN-REF-3/4：用户两张新参考，职责与稳定身份见ASSETS。
+- ENE-HOME-HERO-20261010：V4海岸整机运行图，替换原浅色厂房主图；原厂房图保留历史提交恢复。
+- 4轮生成与来源：`references/generated/ene-ea-coast-hero.provenance.json`。
+
 ## V0.5 视觉方案
 
 - REQ-005：《要求.txt》，已读取原件，稳定身份 `libfile_90ee5546354c8191b5be358192b3db90`，哈希见 ASSETS。参考材质、版式与青绿工业品牌方向；页面和功能结构以用户补充优先。

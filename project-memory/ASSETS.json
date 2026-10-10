@@ -1647,27 +1647,6 @@
       "transformation": "LANCZOS aspect-preserving resize to 300px; RGBA PNG optimized"
     },
     {
-      "id": "ENE-HOME-HERO-20261010",
-      "kind": "generated_runtime_derivative",
-      "original_name": "hero-ea.jpg",
-      "repo_path": "assets/showroom/hero-ea.jpg",
-      "bytes": 71558,
-      "sha256": "34b7e24c3b346935911db140ad630865613e0c9d739cf8c2eaadaf76b8bef1d4",
-      "git_blob_sha": "b481ff05c9917a1b49dff5562e50ccc204d2eca4",
-      "storage_status": "repo_archived",
-      "purpose": "全新购机首页EA场景主视觉；机器形态参考公司EA168原图，工程细节以公司图为准",
-      "approval_status": "implementation_candidate_pending_user_review",
-      "inspection_status": "visually_inspected",
-      "source": {
-        "reference_repo_path": "assets/images/company-ea-overview.jpg",
-        "reference_sha256": "dd61c05f48bcf32b5b2a3fcf0426680fa0e14b13b7dc4eff5bf5b052f2ea92a8",
-        "generated_original_sha256": "fec34f2ec12ef4bcb0cbcf77a95ebcee2b01dd002ca91f66d11625e3dc0e1fe7",
-        "original_storage": "image_gen automatic persistent image; stable id not returned in tool result"
-      },
-      "transformation": "750x1333 JPEG quality59 progressive from revised wide-frame PNG",
-      "prompt_record": "project-memory/references/generated/hero-ea-prompt.txt"
-    },
-    {
       "id": "NAV-ICON-LUCIDE-LICENSE",
       "kind": "license",
       "original_name": "LUCIDE-LICENSE.txt",
@@ -1819,6 +1798,82 @@
         "source_commit": "81a93cfb940677532c4e9bf95aa54e83e58e1171"
       },
       "inspection_status": "integrated_and_render_checked"
+    },
+    {
+      "id": "ENE-XIAOMI-CAMPAIGN-REF-3",
+      "kind": "design_reference",
+      "original_name": "image(3).png",
+      "bytes": 1743521,
+      "sha256": "80cdc685d35e3278f8ccf3f33f59438af5e99e38a9263023fb2a976e232a4f09",
+      "source": {
+        "library_file_id": "libfile_6c7a852b76708191abd46ec689bd7b95"
+      },
+      "storage_status": "library_existing",
+      "inspection_status": "visually_inspected",
+      "purpose": "小米移动产品发布首屏：上部场景/整机、下部左对齐产品标识与CTA、上部系列导航层次",
+      "approval_status": "reference_role_confirmed_not_implementation_approved"
+    },
+    {
+      "id": "ENE-XIAOMI-CAMPAIGN-REF-4",
+      "kind": "design_reference",
+      "original_name": "image(4).png",
+      "bytes": 1260998,
+      "sha256": "79d7b05455a2d4af0ce7c5a33101ee448d7e70a9ddbcb62da94447c64dc507a1",
+      "source": {
+        "library_file_id": "libfile_7f3833269244819188e0f6ae9f1f91fb"
+      },
+      "storage_status": "library_existing",
+      "inspection_status": "visually_inspected",
+      "purpose": "深色产品详情与场景摄影的编辑式排版；不照搬小米商标、汽车文案和参数",
+      "approval_status": "reference_role_confirmed_not_implementation_approved"
+    },
+    {
+      "id": "ENE-HOME-HERO-20261010",
+      "kind": "generated_runtime_derivative",
+      "original_name": "hero-ea.jpg",
+      "repo_path": "assets/showroom/hero-ea.jpg",
+      "bytes": 57021,
+      "sha256": "ab40a930e1b05894c349d25fb43e9cbf9e92d5b660c7886a34890de25e684eea",
+      "git_blob_sha": "6b6e4eb0f140228072d394de58c599def8c7f182",
+      "storage_status": "repo_archived",
+      "purpose": "EA单缸首页深蓝海岸发布场景；机器约x21–82%、y33–50%，短窄屏保护，技术细节以官方图为准",
+      "approval_status": "implementation_candidate_pending_user_review",
+      "inspection_status": "visually_inspected",
+      "source": {
+        "generated_original_sha256": "1971859b6b549d684b25f198d9afb717a5f8d69ddb349c9166fa37ee6f67dd45",
+        "original_storage": "Built-in imagegen automatically persists originals; stable IDs not returned. Hashes identify candidates; local paths are not persistent locators.",
+        "parent_ids": [
+          "SRC-001",
+          "ENE-XIAOMI-CAMPAIGN-REF-3",
+          "ENE-XIAOMI-CAMPAIGN-REF-4"
+        ]
+      },
+      "transformation": "750x1333 LANCZOS, JPEG quality60 progressive optimized",
+      "prompt_record": "project-memory/references/generated/ene-ea-coast-hero.provenance.json",
+      "revision_history": [
+        {
+          "id": "ENE-HOME-HERO-20261010",
+          "kind": "generated_runtime_derivative",
+          "original_name": "hero-ea.jpg",
+          "repo_path": "assets/showroom/hero-ea.jpg",
+          "bytes": 71558,
+          "sha256": "34b7e24c3b346935911db140ad630865613e0c9d739cf8c2eaadaf76b8bef1d4",
+          "git_blob_sha": "b481ff05c9917a1b49dff5562e50ccc204d2eca4",
+          "storage_status": "retired_runtime_recoverable",
+          "purpose": "全新购机首页EA场景主视觉；机器形态参考公司EA168原图，工程细节以公司图为准；已由深蓝海岸构图替换，历史提交可恢复",
+          "approval_status": "implementation_candidate_pending_user_review",
+          "inspection_status": "visually_inspected",
+          "source": {
+            "reference_repo_path": "assets/images/company-ea-overview.jpg",
+            "reference_sha256": "dd61c05f48bcf32b5b2a3fcf0426680fa0e14b13b7dc4eff5bf5b052f2ea92a8",
+            "generated_original_sha256": "fec34f2ec12ef4bcb0cbcf77a95ebcee2b01dd002ca91f66d11625e3dc0e1fe7",
+            "original_storage": "image_gen automatic persistent image; stable id not returned in tool result"
+          },
+          "transformation": "750x1333 JPEG quality59 progressive from revised wide-frame PNG",
+          "prompt_record": "project-memory/references/generated/hero-ea-prompt.txt",
+          "source_commit": "1a020128eff466cb28f151f13f1e13f0e5228658"
+        }
+      ]
     }
   ],
   "historical_candidates": [

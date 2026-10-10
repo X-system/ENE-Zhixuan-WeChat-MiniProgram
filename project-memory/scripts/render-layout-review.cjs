@@ -6,15 +6,19 @@ const root=path.resolve(__dirname,'../..'),out=process.argv[2];
 if(!out)throw Error('Output directory required');
 fs.mkdirSync(out,{recursive:true});
 const width=Number(process.env.REVIEW_WIDTH||393),height=Number(process.env.REVIEW_HEIGHT||852),scale=width/750;
-const layout={headerTop:50,headerHeight:32,headerLeft:13,headerRight:106,contentTop:96,windowWidth:width,windowHeight:height,headerCompact:true};
+const windowInfo={windowWidth:width,windowHeight:height,statusBarHeight:44,safeArea:{bottom:height-22}};
+const nativeCapsule={left:width-103,top:50,width:90,height:32};
+const layoutContext={wx:{getWindowInfo:()=>windowInfo,getMenuButtonBoundingClientRect:()=>nativeCapsule},module:{exports:{}}};
+vm.runInNewContext(fs.readFileSync(path.join(root,'utils/layout.js'),'utf8'),layoutContext);
+const layout={...layoutContext.module.exports.getLayout(),windowHeight:height};
 const {machines}=require(path.join(root,'utils/data.js'));
 const example={key:'review-example',machine:machines[0],screw:machines[0].screws[0][0],shot:machines[0].screws[0][1],application:'眼镜',materials:['PC','PMMA'],materialsText:'PC · 聚碳酸酯 / PMMA · 亚克力',other:'',quantity:1};
 function state(page,overrides={},invoke){
  let def;const app={globalData:{layout,selectedMachine:machines[0],shellTab:null}};
  const storage={'ene-cart':[example]};
  const wx={getStorageSync:key=>storage[key],setStorageSync:(key,value)=>{storage[key]=value},
-  getWindowInfo:()=>({windowWidth:width,windowHeight:height,statusBarHeight:44,safeArea:{bottom:height-22}}),
-  getMenuButtonBoundingClientRect:()=>({left:width-103,top:50,width:90,height:32}),
+  getWindowInfo:()=>windowInfo,
+  getMenuButtonBoundingClientRect:()=>nativeCapsule,
   createSelectorQuery:()=>({in(){return this},select(){return this},selectAll(){return this},boundingClientRect(){return this},fields(){return this},exec(){}}),
   createIntersectionObserver:()=>({relativeTo(){return this},relativeToViewport(){return this},observe(){return this},disconnect(){}}),nextTick:fn=>fn()};
  vm.runInNewContext(fs.readFileSync(path.join(root,`pages/${page}/index.js`),'utf8'),{
@@ -58,7 +62,12 @@ function component(name,props){
  const{def,nodes}=componentCache.get(name),data={...structuredClone(def.data)};
  for(const[k,v]of Object.entries(def.properties||{}))data[k]=props[k]??v.value;
  Object.assign(data,props);
- if(name==='liquid-dock'){data.ready=false;data.selected=props.active||0;data.canvasBottom=2;}
+ if(name==='liquid-dock'){
+  data.ready=false;data.selected=props.active||0;data.canvasBottom=2;
+  // This converter does not execute canvas/lifecycle luminance sampling.
+  // The EA hero-visible scene deliberately uses its dark fallback theme fixture.
+  data.dark=props['background-src']==='/assets/showroom/hero-ea.jpg';
+ }
  return children(nodes,data);
 }
 function render(n,d){
@@ -67,7 +76,7 @@ function render(n,d){
  for(const[k,v]of Object.entries(n.attrs)){if(/^(wx:|bind|catch|hover|scroll|enhanced|indicator)/.test(k))continue;const actual=value(v,d);if(k==='hidden'){isHidden=!!actual;continue}attrs[k]=actual}
  if(isHidden)attrs.style=(attrs.style||'')+';display:none';
  if(n.tag==='liquid-dock')return component('liquid-dock',attrs);
- if(n.tag==='image'&&attrs.src?.startsWith('/assets/')){const asset=root+attrs.src;if(!fs.existsSync(asset))throw Error('Missing layout asset '+attrs.src);attrs.src='file://'+asset}
+ if(n.tag==='image'&&/^\/(?:assets|components)\//.test(attrs.src)){const asset=root+attrs.src;if(!fs.existsSync(asset))throw Error('Missing layout asset '+attrs.src);attrs.src='file://'+asset}
  if(n.tag==='image')attrs.style=(attrs.style||'')+';object-fit:'+(attrs.mode==='aspectFill'?'cover':'contain');
  if(n.tag==='scroll-view'){attrs.style=(attrs.style||'')+('scroll-y'in n.attrs?';overflow-y:auto':';overflow-x:auto');attrs['data-review-scroll']='true';}
  if(n.tag==='swiper')attrs.class=(attrs.class||'')+' review-swiper';
@@ -99,13 +108,40 @@ const scenes=[
  {name:'18-model-detail',page:'home',invoke:page=>page.openModelDetail({currentTarget:{dataset:{id:machines[0].id}}})},
  {name:'19-wishlist-empty',page:'home',data:{activeTab:2,cart:[]}}
 ];
-for(const scene of scenes){
+const requestedScenes=process.env.REVIEW_SCENES?.split(',').map(name=>name.trim()).filter(Boolean);
+if(requestedScenes?.some(name=>!scenes.some(scene=>scene.name===name)))throw Error('Unknown REVIEW_SCENES scene');
+const selectedScenes=requestedScenes?scenes.filter(scene=>requestedScenes.includes(scene.name)):scenes;
+const geometryNotes=[];
+for(const scene of selectedScenes){
  const {name,page}=scene,data=state(page,scene.data,scene.invoke),html=children(parse(fs.readFileSync(path.join(root,`pages/${page}/index.wxml`),'utf8')),data);
  const dockCss=page==='home'&&fs.existsSync(path.join(root,'components/liquid-dock/index.wxss'))?css(path.join(root,'components/liquid-dock/index.wxss')):'';
  const style=css(path.join(root,'app.wxss'))+css(path.join(root,`pages/${page}/index.wxss`))+dockCss,target=path.join(out,name+'.html');
  const scrollScript=scene.scroll?`<script>const scroller=document.querySelector(${JSON.stringify(scene.scroll.selector)});const anchor=document.querySelector(${JSON.stringify(scene.scroll.anchor)});if(scroller&&anchor)scroller.scrollTop=anchor.getBoundingClientRect().top-scroller.getBoundingClientRect().top+scroller.scrollTop;</script>`:'';
- fs.writeFileSync(target,`<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>Browser approximation · ${name}</title><style>html,body{margin:0;padding:0;width:${width}px;min-height:${height}px}body{font-family:'Noto Sans CJK SC',sans-serif}div,span,img,input,button{box-sizing:border-box}img{display:inline-block}button{display:block;border:0;outline:0}input{border:0;outline:0}.review-swiper>div{width:100%;height:100%}.review-swiper>div:not(:first-child){display:none}input[type=checkbox]{accent-color:#087f77}*{animation-duration:0s!important;transition-duration:0s!important}</style><style>${style}</style>${html}${scrollScript}</html>`);
- if(process.env.CHROME_BIN)cp.execFileSync(process.env.CHROME_BIN,['--headless=new','--no-sandbox','--disable-gpu','--hide-scrollbars',`--window-size=${width},${height}`,'--force-device-scale-factor=1','--virtual-time-budget=1200',`--screenshot=${path.join(out,name+'.png')}`,'file://'+target],{stdio:'pipe'});
+ const lightHeader=data.activeTab===0&&data.seriesId==='EA'&&!data.headerDense;
+ const capsule=page==='home'?`<aside id="review-native-capsule" aria-label="Simulated native WeChat capsule" style="position:fixed;left:${nativeCapsule.left}px;top:${nativeCapsule.top}px;width:${nativeCapsule.width}px;height:${nativeCapsule.height}px;z-index:200;border:1px solid ${lightHeader?'rgba(255,255,255,.28)':'rgba(20,30,25,.16)'};background:${lightHeader?'rgba(0,0,0,.1)':'rgba(255,255,255,.45)'};color:${lightHeader?'#fff':'#17221e'};border-radius:18px;display:flex;justify-content:space-evenly;align-items:center;font:700 15px sans-serif;pointer-events:none"><span>···</span><span style="width:1px;height:15px;background:currentColor;opacity:.2"></span><span style="font-size:18px">⊙</span></aside>`:'';
+ const geometryScript=page==='home'?`<pre id="review-layout-metrics" style="display:none"></pre><script>addEventListener('load',()=>{
+  const rect=el=>{if(!el)return null;const r=el.getBoundingClientRect();return {left:r.left,top:r.top,right:r.right,bottom:r.bottom,width:r.width,height:r.height}};
+  const at=s=>rect(document.querySelector(s));const intersects=(a,b)=>a&&b&&a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top;
+  const header=at('.showroom-header'),native=at('#review-native-capsule'),masthead=at('.series-masthead'),actions=at('.pane-active .hero-actions'),shortcuts=at('.pane-active .campaign-shortcuts');
+  const dockEl=document.querySelector('.dock-shell');const dock=dockEl&&getComputedStyle(dockEl).display!=='none'?at('.dock-shell .nav-content'):null;
+  const brandEl=document.querySelector('.header-wordmark'),brandRange=document.createRange();brandRange.selectNodeContents(brandEl);const brand=rect(brandRange);
+  const labels=[...document.querySelectorAll('.series-label')].map(el=>({text:el.textContent,width:el.clientWidth,scrollWidth:el.scrollWidth}));
+  const anchorSelector=${JSON.stringify(scene.scroll?.anchor||'')};const heading=anchorSelector?rect(document.querySelector(anchorSelector)?.parentElement.querySelector('.section-heading')):null;
+  const warnings=[];if(intersects(brand,native))warnings.push('brand/capsule overlap');if(intersects(masthead,native))warnings.push('categories/capsule overlap');
+  if(labels.some(el=>el.scrollWidth>el.width+1))warnings.push('category label overflow');if(intersects(actions,dock))warnings.push('CTA/dock overlap');if(intersects(shortcuts,dock))warnings.push('shortcuts/dock overlap');
+  if(heading&&heading.top<header.bottom-1)warnings.push('anchor heading behind header');
+  document.getElementById('review-layout-metrics').textContent=JSON.stringify({header,native,brand,masthead,actions,shortcuts,dock,heading,labels,warnings});
+ });</script>`:'';
+ fs.writeFileSync(target,`<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>Browser approximation · ${name}</title><style>html,body{margin:0;padding:0;width:${width}px;min-height:${height}px}body{font-family:'Noto Sans CJK SC',sans-serif}div,span,img,input,button{box-sizing:border-box}img{display:inline-block}button{display:block;border:0;outline:0}input{border:0;outline:0}.review-swiper>div{width:100%;height:100%}.review-swiper>div:not(:first-child){display:none}input[type=checkbox]{accent-color:#087f77}*{animation-duration:0s!important;transition-duration:0s!important}</style><style>${style}</style>${html}${capsule}${scrollScript}${geometryScript}</html>`);
+ if(process.env.CHROME_BIN){
+  const dom=cp.execFileSync(process.env.CHROME_BIN,['--headless=new','--no-sandbox','--disable-gpu','--hide-scrollbars',`--window-size=${width},${height}`,'--force-device-scale-factor=1','--virtual-time-budget=1200','--dump-dom',`--screenshot=${path.join(out,name+'.png')}`,'file://'+target],{encoding:'utf8',stdio:'pipe',maxBuffer:4*1024*1024});
+  if(page==='home'){
+   const raw=dom.match(/<pre id="review-layout-metrics"[^>]*>([^<]+)<\/pre>/)?.[1];
+   if(!raw)throw Error('Browser geometry missing for '+name);
+   const metrics=JSON.parse(raw.replace(/&quot;/g,'"').replace(/&amp;/g,'&'));
+   geometryNotes.push(name+': '+JSON.stringify(metrics));console.log('Browser geometry:',name,metrics.warnings.length?metrics.warnings.join('; '):'no overlap/overflow detected');
+  }
+ }
  console.log('Layout approximation:',name);
 }
-fs.writeFileSync(path.join(out,'REVIEW-NOTES.txt'),`Real WXML/WXSS converted for browser layout review at ${width} × ${height}. Not WeChat renderer. NAV-test01 uses its static fallback in these images; see independent GLSL tests for glass material. Chinese font: Noto Sans CJK SC. No real-device motion/performance claim.\n`);
+fs.writeFileSync(path.join(out,'REVIEW-NOTES.txt'),`Real WXML/WXSS converted for browser layout review at ${width} × ${height}. Scenes: ${selectedScenes.map(scene=>scene.name).join(', ')}. Real utils/layout.js with simulated native capsule fixture ${JSON.stringify(nativeCapsule)} drawn only for browser review. Not WeChat renderer. NAV-test01 uses its static fallback in these images; EA hero-visible scenes use an explicit dark fallback theme fixture. No production lifecycle, brightness sampling or automatic theme validation is claimed. See independent GLSL/component tests for glass material and brightness decisions. Chinese font: Noto Sans CJK SC. No real-device motion/performance claim.\nBrowser geometry (pixels; review warnings are not a real-device pass):\n${geometryNotes.length?geometryNotes.join('\n'):'Not measured: CHROME_BIN unavailable.'}\n`);

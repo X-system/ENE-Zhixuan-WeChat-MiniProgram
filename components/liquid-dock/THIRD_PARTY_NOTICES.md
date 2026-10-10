@@ -37,3 +37,5 @@ SOFTWARE.
 Source: https://github.com/lucide-icons/lucide/tree/66d8f9fc394b8530377e5f6112f0b8908ba01280/icons
 Icons in the integrated component: house, layout-grid, heart, user-round. Original geometry retained; colors and raster export size changed. Heart read from the same pinned source commit, icons/heart.svg (blob 9e0ba0601acd8d872c1e31ab21bab3bee8f96feb). Full license: /assets/nav-icons/LUCIDE-LICENSE.txt.
 
+
+Dark fallback derivatives: /components/liquid-dock/icons/*-night.png retain the same Lucide geometry with white ink at 48px.

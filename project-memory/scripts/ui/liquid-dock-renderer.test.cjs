@@ -20,6 +20,7 @@ function makeFakeGl() {
   }
   const texImageEvents = []
   const drawEvents = []
+  const uniformEvents = []
 
   function create(kind) {
     const value = { kind, id: nextId++ }
@@ -105,7 +106,7 @@ function makeFakeGl() {
     viewport() {},
     activeTexture() {},
     uniform1i() {},
-    uniform1f() {},
+    uniform1f(name,value) { uniformEvents.push({name,value}) },
     uniform2f() {},
     uniform3f() {},
     uniform4f() {},
@@ -114,7 +115,8 @@ function makeFakeGl() {
     live,
     deleted,
     texImageEvents,
-    drawEvents
+    drawEvents,
+    uniformEvents
   }
   return gl
 }
@@ -161,6 +163,8 @@ function run() {
   assert.equal(renderer.render({ scrollY: 6, active: 0, press: 0, navY: 2 }), true)
   assert.equal(gl.drawEvents.length, 6, 'background plus five local navigation passes')
 
+  renderer.render({navY:2,dark:true,lift:1})
+  assert.ok(gl.uniformEvents.filter(e=>e.name==='u_dark'&&e.value===1).length>=3,'night material and ink must reach all three optical/content passes')
   const afterFirstRender = gl.texImageEvents.length
   assert.equal(renderer.render({ scrollY: 6, active: 3, press: 0.5, navY: 2 }), true)
   assert.equal(gl.texImageEvents.length, afterFirstRender, 'render-only state changes must not upload textures')
@@ -179,6 +183,11 @@ function run() {
   assert.equal(renderer.resize(375, 650, 3), true)
   const allocations = gl.texImageEvents.filter(e => e.data === null).slice(-2)
   assert.ok(allocations.every(e => e.width === 1125 && e.height === 384), 'optical buffers must stay in 128px band at native DPR')
+  let prevented=false
+  listeners.get('webglcontextlost')({preventDefault(){prevented=true}})
+  assert.equal(prevented,true);assert.equal(renderer.render({dark:true}),false)
+  listeners.get('webglcontextrestored')()
+  assert.equal(renderer.render({navY:2,dark:true,lift:1}),true,'restored context renders the retained background with current tone')
   renderer.dispose()
   assert.deepEqual(liveCount(gl), { texture: 0, framebuffer: 0, buffer: 0, program: 0, shader: 0 })
   assert.equal(listeners.size, 0, 'dispose must remove context lifecycle listeners')

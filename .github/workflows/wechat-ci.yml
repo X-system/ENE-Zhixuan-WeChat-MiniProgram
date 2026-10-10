@@ -84,6 +84,7 @@ jobs:
           test -n "$CHROME_BIN"
           node project-memory/scripts/render-layout-review.cjs "$RUNNER_TEMP/layout-review/393"
           REVIEW_WIDTH=320 REVIEW_HEIGHT=740 node project-memory/scripts/render-layout-review.cjs "$RUNNER_TEMP/layout-review/320"
+          REVIEW_WIDTH=320 REVIEW_HEIGHT=640 REVIEW_SCENES=01-home,12-home-ma,13-home-electric node project-memory/scripts/render-layout-review.cjs "$RUNNER_TEMP/layout-review/320-short"
 
       - name: 保存排版检查图
         uses: actions/upload-artifact@v4

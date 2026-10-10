@@ -55,4 +55,21 @@ test('parts filter and details select actual mapped parts, invalid keys are iner
  const part=t.page.data.visibleParts[0];t.page.openPart(event({id:part.id}));assert.equal(t.page.data.partDetail.id,part.id);t.page.closePart();assert.equal(t.page.data.partDetail,null);
  t.page.openPart(event({id:'missing'}));assert.equal(t.page.data.partDetail,null);t.page.filterParts(event({value:'全部'}));assert.equal(t.page.data.visibleParts.length,t.page.data.parts.length);
 });
+test('resizing recomputes the two-row header and hero without losing the selected series',()=>{
+ const t=setup({viewport:{width:320,height:640}});t.page.selectSeries(event({value:'MA'}));
+ for(const viewport of [{width:320,height:640},{width:375,height:740},{width:393,height:852}]){
+  Object.assign(t.viewport,viewport);t.page.onResize();const data=t.page.data;
+  assert.equal(data.layout.windowWidth,viewport.width);assert.equal(data.heroHeight,viewport.height);
+  assert.ok(data.showroomContentTop>=data.layout.headerTop+data.layout.headerHeight+58,'full category row must fit below native capsule row');
+  assert.ok(data.heroStoryTop>data.showroomContentTop&&data.heroStoryTop<data.heroHeight-140,'campaign copy must leave room above and below');
+  assert.equal(data.compactHero,viewport.height<720);assert.equal(data.seriesId,'MA');assert.equal(data.models.length,11);
+ }
+});
+test('campaign shortcuts target sections and parameter entry opens the real model catalog',()=>{
+ const t=setup();for(const [action,anchor] of [['scrollToModels','models'],['exploreDetails','engineering'],['exploreApplications','applications']]){
+  t.page[action]();assert.equal(t.page.data.scrollAnchor,anchor);t.page[action]();
+  assert.equal(t.updates.at(-2).scrollAnchor,'');assert.equal(t.updates.at(-1).scrollAnchor,anchor,'repeated shortcut must retrigger scroll-into-view');
+ }
+ t.page.openCatalog();assert.equal(t.page.data.catalogOpen,true);assert.equal(t.page.data.models.length,5);assert.equal(t.routes.length,0);
+});
 console.log(`${passed} rebuilt home shell behavior scenarios passed.`);

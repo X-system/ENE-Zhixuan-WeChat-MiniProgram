@@ -2,6 +2,7 @@ const {navLayout, recoverySquash} = require('./nav-layout')
 const {createRenderer} = require('./renderer')
 const {buildNavContent} = require('./nav-content')
 const {createSpring, stepSpring} = require('./lens-spring')
+const {cacheLuminance, dockLuminance, darkTone} = require('./backdrop-tone')
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value))
 const TABS = [{id:'purchase',label:'购机',icon:'home'},{id:'accessories',label:'配件',icon:'machines'},
   {id:'wishlist',label:'心愿单',icon:'heart'},{id:'account',label:'我的',icon:'profile'}]
@@ -30,9 +31,9 @@ Component({
     }},
     backgroundSrc: {type:String,value:'',observer(value) { if (this._initialized) this.loadBackdrop(value) }},
     backgroundRect: {type:Object,value:null,observer(value) { this.setBackgroundRect(value) }},
-    backgroundColor: {type:String,value:'#ffffff',observer(value) { this._backgroundColor = colorRgb(value); this.requestFrame() }}
+    backgroundColor: {type:String,value:'#ffffff',observer(value) { this._backgroundColor = colorRgb(value); this.updateTone(); this.requestFrame() }}
   },
-  data: {ready:false,selected:0,tabs:TABS,canvasBottom:0},
+  data: {ready:false,selected:0,tabs:TABS,canvasBottom:0,dark:false},
   lifetimes: {
     attached() {
       this._initialized = true; this._destroyed = false; this._generation = 0; this._imageGeneration = 0
@@ -65,6 +66,7 @@ Component({
       this._navY=32
       this._lensX=navLayout(this._width).center(this.data.selected)
       this._tailSpring=createSpring(this._lensX); this._springTime=0; this._tailLag=0
+      this.updateTone()
       this.setData({canvasBottom},done)
     },
     startRenderer() {
@@ -93,8 +95,9 @@ Component({
         })
     },
     uploadSolid() {
+      this._backdropLoaded=false; this._backdropLuminance=null
+      this.updateTone()
       if (!this._renderer) return
-      this._backdropLoaded=false
       this._renderer.setBackdrop({width:1,height:1,logicalWidth:1,logicalHeight:1,data:new Uint8Array([255,255,255,255])})
       this.requestFrame()
     },
@@ -103,7 +106,7 @@ Component({
       clearTimeout(this._imageTimeout)
       if(this._image) {this._image.onload=null;this._image.onerror=null}
       this._image=null
-      if(!this._renderer||!this._scene) return
+      if(!this._scene) {this.updateTone(); return}
       this.uploadSolid()
       if(!src) return
       const img=this._scene.createImage(); this._image=img
@@ -113,7 +116,7 @@ Component({
         this.triggerEvent('backdroperror',{src})
       }
       img.onload=() => {
-        if(this._destroyed||generation!==this._imageGeneration||!this._renderer) return
+        if(this._destroyed||generation!==this._imageGeneration) return
         clearTimeout(this._imageTimeout)
         try {
           const scale=Math.min(1,2048/Math.max(img.width,img.height))
@@ -122,9 +125,10 @@ Component({
           const ctx=this._scene.getContext('2d')
           ctx.drawImage(img,0,0,w,h)
           const pixels=ctx.getImageData(0,0,w,h)
-          this._renderer.setBackdrop({width:w,height:h,logicalWidth:img.width,logicalHeight:img.height,
+          this._backdropLuminance=cacheLuminance(pixels,img.width,img.height)
+          if(this._renderer) this._renderer.setBackdrop({width:w,height:h,logicalWidth:img.width,logicalHeight:img.height,
             data:new Uint8Array(pixels.data.buffer,pixels.data.byteOffset,pixels.data.byteLength)})
-          this._backdropLoaded=true; this.requestFrame()
+          this._backdropLoaded=true; this.updateTone(); this.requestFrame()
         } catch(_) {fail()}
       }
       img.onerror=fail
@@ -133,7 +137,14 @@ Component({
     },
     setBackgroundRect(rect) {
       this._backgroundRect=rect
-      this.requestFrame()
+      this.updateTone(); this.requestFrame()
+    },
+    updateTone() {
+      if(!this._initialized||!this._width) return
+      const value=dockLuminance(this._backdropLuminance,this._backgroundRect,this._backgroundColor,this._width,this._stageTop)
+      this._backdropBrightness=value
+      const dark=darkTone(value,this.data.dark)
+      if(dark!==this.data.dark) this.setData({dark})
     },
     renderBackgroundRect() {
       const r=this._backgroundRect
@@ -220,7 +231,7 @@ Component({
       }
       this._springTime = now
       try {
-        if (this._renderer.render({scrollY: 0, controlledBackground: true, backgroundRect: this.renderBackgroundRect(), backgroundColor: this._backgroundColor, active: (this._lensX - navLayout(this._width).left) / navLayout(this._width).item - .5, press: this._press,
+        if (this._renderer.render({scrollY: 0, controlledBackground: true, backgroundRect: this.renderBackgroundRect(), backgroundColor: this._backgroundColor, dark: this.data.dark, active: (this._lensX - navLayout(this._width).left) / navLayout(this._width).item - .5, press: this._press,
           navY: this._navY, lensX: this._lensX, lensDY: 0, tailLag: this._tailLag, lift: this._lift, squash: this._squash, stretch: this._stretch, refraction: 1, blur: 1, tint: .14, plain: false}) === false) {
           throw new Error('图形上下文不可用，请点重新尝试')
         }
@@ -334,13 +345,15 @@ Component({
       if(this._renderer) this._renderer.dispose()
       this._renderer=null;this.setData({ready:false})
       this.triggerEvent('rendererror',{message:String(message||'WebGL unavailable')})
+      // Background sampling is independent of WebGL and remains useful to the fallback.
+      if(this._scene&&!this._backdropLuminance) this.loadBackdrop(this.properties.backgroundSrc)
     },
     dispose() {
       this._destroyed=true;this._generation++;this._imageGeneration++;this.pause()
       clearTimeout(this._imageTimeout);clearTimeout(this._iconTimeout);this.clearNavImages()
       if(this._image){this._image.onload=null;this._image.onerror=null}
       if(this._renderer)this._renderer.dispose()
-      this._renderer=null;this._canvas=null;this._scene=null;this._navCanvas=null;this._image=null
+      this._renderer=null;this._canvas=null;this._scene=null;this._navCanvas=null;this._image=null;this._backdropLuminance=null
     }
   }
 })

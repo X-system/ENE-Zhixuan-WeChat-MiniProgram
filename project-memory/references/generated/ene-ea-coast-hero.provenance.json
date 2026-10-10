@@ -1,0 +1,124 @@
+{
+  "created_utc": "2026-10-10T07:33:37.009857+00:00",
+  "mode": "built-in image_gen.imagegen; no API or CLI",
+  "input_references": [
+    {
+      "path": "upload/image(3).png",
+      "bytes": 1743521,
+      "sha256": "80cdc685d35e3278f8ccf3f33f59438af5e99e38a9263023fb2a976e232a4f09",
+      "library_file_id": "libfile_6c7a852b76708191abd46ec689bd7b95"
+    },
+    {
+      "path": "upload/image(4).png",
+      "bytes": 1260998,
+      "sha256": "79d7b05455a2d4af0ce7c5a33101ee448d7e70a9ddbcb62da94447c64dc507a1",
+      "library_file_id": "libfile_7f3833269244819188e0f6ae9f1f91fb"
+    },
+    {
+      "path": "project_sources/01-jpg",
+      "bytes": 58389,
+      "sha256": "13454bee6ec6dd2c62c85bd4731272dc6953aee93bee3923881453b3d053e8a0",
+      "library_file_id": "libfile_e161af0d19308191b188fc5b331ce75f"
+    },
+    {
+      "path": "ene-kf/assets/images/company-ea-overview.jpg",
+      "bytes": 70870,
+      "sha256": "dd61c05f48bcf32b5b2a3fcf0426680fa0e14b13b7dc4eff5bf5b052f2ea92a8"
+    }
+  ],
+  "candidates": [
+    {
+      "path": "hero-campaign-work/ene-ea-coast-hero-v1.png",
+      "bytes": 2268616,
+      "sha256": "6e5b76460401fd68c286ac43a5471eeb04e3a29f48ea164fd43dbeff93eee07b",
+      "generator_original_path": "/workspace/scratch/4dcafb8e0cf8/generated_images/exec-dc10a3bd-a7a7-4b2a-aae1-f8de554c2272.png",
+      "dimensions": [
+        941,
+        1672
+      ],
+      "prompt": {
+        "path": "hero-campaign-work/ene-ea-coast-hero-v1.prompt.txt",
+        "bytes": 4775,
+        "sha256": "54ccf064c2af33af1b1b1de2e9bb273ad3b090ee1a7315e34157a2dc1ccb3474"
+      }
+    },
+    {
+      "path": "hero-campaign-work/ene-ea-coast-hero-v2.png",
+      "bytes": 1970182,
+      "sha256": "4445c6342c8e882c3081eda0e56e7fc710b7811abb37599c7d6e61cf309f9b9f",
+      "generator_original_path": "/workspace/scratch/4dcafb8e0cf8/generated_images/exec-8045ada2-8c98-4984-9598-ead61018a8e0.png",
+      "dimensions": [
+        941,
+        1672
+      ],
+      "prompt": {
+        "path": "hero-campaign-work/ene-ea-coast-hero-v2.prompt.txt",
+        "bytes": 2699,
+        "sha256": "84d8dee994963b09e0fd341f25dac97b512593b76bdf15cd27630f83fc2aa420"
+      }
+    },
+    {
+      "path": "hero-campaign-work/ene-ea-coast-hero-v3.png",
+      "bytes": 1908611,
+      "sha256": "925be481c1c56ffa5567cfed7adf78c00260e578acd57a36877af4c0e2305753",
+      "generator_original_path": "/workspace/scratch/4dcafb8e0cf8/generated_images/exec-b9a4490b-077f-4a82-bd4b-db36a722cb03.png",
+      "dimensions": [
+        941,
+        1672
+      ],
+      "prompt": {
+        "path": "hero-campaign-work/ene-ea-coast-hero-v3.prompt.txt",
+        "bytes": 1927,
+        "sha256": "a8cace74aa9785774ca613447051c91bacdaba1da40c721a3aaaafe20377dd22"
+      }
+    },
+    {
+      "path": "hero-campaign-work/ene-ea-coast-hero-v4.png",
+      "bytes": 1886499,
+      "sha256": "1971859b6b549d684b25f198d9afb717a5f8d69ddb349c9166fa37ee6f67dd45",
+      "generator_original_path": "/workspace/scratch/4dcafb8e0cf8/generated_images/exec-d099ecb9-5e93-4dc5-b0b8-97eb0e47b3a2.png",
+      "dimensions": [
+        941,
+        1672
+      ],
+      "prompt": {
+        "path": "hero-campaign-work/ene-ea-coast-hero-v4.prompt.txt",
+        "bytes": 1464,
+        "sha256": "cfe74d967c554208f7ce09cbe996a2606c3828e00ecce3193ac5dcbdbe2089ed"
+      }
+    }
+  ],
+  "selected": "ene-ea-coast-hero-v4.png",
+  "visual_review": {
+    "selected_complete_machine_bbox_px": [
+      198,
+      558,
+      772,
+      836
+    ],
+    "selected_complete_machine_bbox_percent": [
+      21.0,
+      33.4,
+      82.0,
+      50.0
+    ],
+    "machine_grounded": true,
+    "contact_shadow": true,
+    "all_machine_parts_visible": true,
+    "top_navigation_area": "0–24% dark blue sky",
+    "copy_cta_area": "53–100% graphite concrete; gradual darkening",
+    "narrow_screen_crop": "320x740 aspectFill shows source x~11.6–88.4%; complete selected machine x21–82% remains inside",
+    "quality_limit": "Generated reference recreation; tiny labels and panel details require real product review if used as technical specification",
+    "not_selected_reasons": {
+      "v1": "machine too wide (x6–96%), bottom58%; sunset too bright",
+      "v2": "machine x14–88%, bottom54%; insufficient clearance for copy at53%",
+      "v3": "machine bottom53%; lower than intended"
+    }
+  },
+  "original_storage": "Built-in imagegen automatically persists originals; stable IDs not returned. Hashes identify candidates; local paths are not persistent locators.",
+  "runtime": {
+    "repo_path": "assets/showroom/hero-ea.jpg",
+    "transform": "750x1333 LANCZOS, JPEG quality60 progressive optimized",
+    "sha256": "ab40a930e1b05894c349d25fb43e9cbf9e92d5b660c7886a34890de25e684eea"
+  }
+}

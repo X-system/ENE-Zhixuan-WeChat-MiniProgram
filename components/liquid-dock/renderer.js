@@ -26,6 +26,7 @@ uniform sampler2D u_dock;
 uniform vec4 u_navRect;
 uniform float u_active;
 uniform float u_lift;
+uniform float u_dark;
 uniform float u_squash;
 uniform vec2 u_resolution;
 uniform vec2 u_texel;
@@ -87,7 +88,10 @@ vec4 navInk(vec2 pixel) {
   vec4 idleInk = texture2D(u_navContent, vec2(uv.x, uv.y * 0.5));
   vec4 activeInk = texture2D(u_navContent, vec2(uv.x, 0.5 + uv.y * 0.5));
   float selectedInk = 1.0 - smoothstep(item * 0.40, item * 0.52, abs(pixel.x - centerX));
-  return mix(idleInk, activeInk, selectedInk);
+  vec4 ink = mix(idleInk, activeInk, selectedInk);
+  vec3 nightInk = mix(vec3(.96, .975, .99), vec3(.56, .81, 1.0), selectedInk);
+  ink.rgb = mix(ink.rgb, nightInk, u_dark);
+  return ink;
 }
 
 float adaptiveGray() {
@@ -99,7 +103,8 @@ float adaptiveGray() {
   vec3 surface = texture2D(u_dock, uv).rgb * 0.4;
   surface += (texture2D(u_dock, uv + dx).rgb + texture2D(u_dock, uv - dx).rgb
     + texture2D(u_dock, uv + dy).rgb + texture2D(u_dock, uv - dy).rgb) * 0.15;
-  return mix(0.855, 0.69, 1.0 - smoothstep(0.09, 0.17, length(surface - vec3(0.855))));
+  float lightGray = mix(0.855, 0.69, 1.0 - smoothstep(0.09, 0.17, length(surface - vec3(0.855))));
+  return mix(lightGray, .28, u_dark);
 }
 
 float outputMask(vec2 pixel) {
@@ -173,8 +178,11 @@ void main() {
   vec3 crystal;
   if (u_mode < 2.5) {
     // Lightly frosted foundation: retain separation while revealing more backdrop.
-    crystal = mix(sampled.rgb, vec3(0.995), 0.76 + 0.10 * u_lift);
-    crystal += vec3(0.06) * nearEdge;
+    vec3 frost = mix(vec3(.995), vec3(.16, .21, .28), u_dark);
+    crystal = mix(sampled.rgb, frost, .66 + .08 * u_lift);
+    // A contrasting fine rim defines both light and dark glass without an opaque panel.
+    vec3 rim = mix(vec3(.48, .55, .63), vec3(.75, .85, .98), u_dark);
+    crystal = mix(crystal, rim, nearEdge * .48);
   } else {
     // Clear lifted lens. Text stays sharp in the center and refracts at the rim.
     vec3 clearSample = texture2D(u_input, refractedUv).rgb;
@@ -342,6 +350,7 @@ function createRenderer(canvas, options) {
       navRect: gl.getUniformLocation(program, 'u_navRect'),
       active: gl.getUniformLocation(program, 'u_active'),
       lift: gl.getUniformLocation(program, 'u_lift'),
+      dark: gl.getUniformLocation(program, 'u_dark'),
       squash: gl.getUniformLocation(program, 'u_squash'),
       resolution: gl.getUniformLocation(program, 'u_resolution'),
       texel: gl.getUniformLocation(program, 'u_texel'),
@@ -427,6 +436,7 @@ function createRenderer(canvas, options) {
     gl.uniform4f(locations.navRect, nr[0], nr[1], nr[2], nr[3])
     gl.uniform1f(locations.active, state.active || 0)
     gl.uniform1f(locations.lift, state.lift || 0)
+    gl.uniform1f(locations.dark, state.dark ? 1 : 0)
     gl.uniform1f(locations.squash, clamp(state.squash || 0, -.25, 1))
     gl.activeTexture(gl.TEXTURE0)
     gl.uniform2f(locations.resolution, backingWidth(), viewportHeight)
@@ -550,7 +560,7 @@ function createRenderer(canvas, options) {
     const grow = lift * 3 * dpr
     const navRect = [16 * dpr - grow, localNavY * dpr - grow * .5, Math.max(1, width - 32) * dpr + grow * 2, 64 * dpr + grow]
     draw(baseTarget.texture, dockTarget, 1, [0, 0, 1, 1], 0, { refraction: 0, blur: 0, tint: 0, plain: true })
-    drawScissored(baseTarget.texture, dockTarget, 2, navRect, 32 * dpr, { refraction: .20, blur: 1.8, tint, plain, lift })
+    drawScissored(baseTarget.texture, dockTarget, 2, navRect, 32 * dpr, { refraction: .20, blur: 1.8, tint, plain, lift, dark: state.dark })
     const shape = lensGeometry(width, localNavY, active, lift, finite(state.lensX, NaN), finite(state.tailLag, 0))
     const squash = clamp(state.squash || 0, 0, 1) * (1 - lift)
     shape.x -= 3.5 * squash
@@ -561,7 +571,7 @@ function createRenderer(canvas, options) {
     const lensHeight = shape.height * dpr
     const rect = [shape.x * dpr, shape.y * dpr, shape.width * dpr, lensHeight]
     // Reuse the first target: complete dock + crisp text becomes the lens input.
-    draw(dockTarget.texture, baseTarget, navContent ? 4 : 1, rect, lensHeight * .5, { refraction: 0, blur: 0, tint: 0, plain, lift, active, squash: state.squash, navRect: [16 * dpr, localNavY * dpr, (width - 32) * dpr, 64 * dpr] })
+    draw(dockTarget.texture, baseTarget, navContent ? 4 : 1, rect, lensHeight * .5, { refraction: 0, blur: 0, tint: 0, plain, lift, active, dark: state.dark, squash: state.squash, navRect: [16 * dpr, localNavY * dpr, (width - 32) * dpr, 64 * dpr] })
     draw(baseTarget.texture, null, options.transparent ? 5 : 1, [0, 0, 1, 1], 0, { refraction: 0, blur: 0, tint: 0, plain: true, outputRect: navRect })
     if ((lift > 0 || navContent) && !plain) {
       // Leave space for the shadow outside the protruding ellipse.
@@ -569,7 +579,7 @@ function createRenderer(canvas, options) {
       const x = Math.max(0, Math.floor(rect[0] - 12 * dpr))
       const y = Math.max(0, Math.floor(bandHeight() - rect[1] - rect[3] - 12 * dpr))
       gl.scissor(x, y + bandBottom(), Math.min(backingWidth() - x, Math.ceil(rect[2] + 24 * dpr)), Math.min(bandHeight() - y, Math.ceil(rect[3] + 24 * dpr)))
-      draw(baseTarget.texture, null, 3, rect, lensHeight * .5, {refraction: 1.7 * lift * lift, blur: 0, tint: 0, plain, lift, active, overlay: !!options.transparent, outputRect: navRect, dockTexture: dockTarget.texture, navRect: [16 * dpr, localNavY * dpr, (width - 32) * dpr, 64 * dpr]})
+      draw(baseTarget.texture, null, 3, rect, lensHeight * .5, {refraction: 1.7 * lift * lift, blur: 0, tint: 0, plain, lift, active, dark: state.dark, overlay: !!options.transparent, outputRect: navRect, dockTexture: dockTarget.texture, navRect: [16 * dpr, localNavY * dpr, (width - 32) * dpr, 64 * dpr]})
       gl.disable(gl.SCISSOR_TEST)
     }
     return true

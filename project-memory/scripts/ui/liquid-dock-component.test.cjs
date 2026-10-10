@@ -43,5 +43,31 @@ try {
  def.lifetimes.detached.call(s);assert.equal(s._renderer,null);assert.equal(s._canvas,null)
  const f=subject();f.fail('missing WebGL');f.selectTab({currentTarget:{dataset:{index:1}}});assert.equal(f.data.selected,1);assert.equal(f.events.at(-1).name,'change','fallback is navigable')
  const a=subject();a.properties.active=2;def.properties.active.observer.call(a,2);assert.equal(a.data.selected,2);assert.equal(a._lift,0)
- console.log('PASS component: native DPR, safe inset, press/drag/cancel, event once, no texture upload on scroll, hide/resume/dispose, functional fallback')
+ const {cacheLuminance,dockLuminance,darkTone}=require('../../../components/liquid-dock/backdrop-tone')
+ const split={width:4,height:8,data:new Uint8Array(4*8*4)}
+ for(let y=0;y<8;y++)for(let x=0;x<4;x++){const i=(y*4+x)*4;const c=y<4?255:16;split.data.set([c,c,c,255],i)}
+ const cache=cacheLuminance(split,375,1000)
+ assert.equal(darkTone(dockLuminance(cache,{x:0,y:0,width:375,height:1000},[1,1,1],375,702),false),true,'dock samples the dark floor, not the whole image average')
+ assert.equal(darkTone(dockLuminance(cache,{x:0,y:600,width:375,height:1000},[1,1,1],375,702),true),false,'aspectFill projects the light upper region')
+ assert.equal(darkTone(dockLuminance(cache,{x:0,y:-400,width:375,height:1000},[1,1,1],375,702),true),false,'outside-image pixels use actual page color')
+ assert.equal(darkTone(.25,true),true);assert.equal(darkTone(.25,false),false,'threshold hysteresis prevents rapid color flips')
+ const b=subject();let reads=0,backdrops=0;let image
+ b._scene={createImage(){image={width:375,height:1000};return image},getContext(){return {drawImage(){},getImageData(){reads++;return split}}}}
+ b._canvas={requestAnimationFrame(){return 1},cancelAnimationFrame(){}}
+ b._renderer={setBackdrop(){backdrops++},dispose(){}}
+ b.setBackgroundRect({x:0,y:0,width:375,height:1000});b.loadBackdrop('/floor.png');image.onload()
+ assert.equal(b.data.dark,true);assert.equal(reads,1);assert.equal(backdrops,2)
+ for(let i=0;i<40;i++)b.setBackgroundRect({x:0,y:-i*10,width:375,height:1000})
+ assert.equal(b.data.dark,false);assert.equal(reads,1,'scroll must never read canvas pixels');assert.equal(backdrops,2,'scroll must never upload textures')
+ b.setBackgroundRect({x:0,y:0,width:375,height:1000});b.fail('WebGL unavailable')
+ assert.equal(b.data.dark,true,'fallback keeps the measured dark backdrop');assert.equal(b._renderer,null)
+ b.setBackgroundRect(null);def.properties.backgroundColor.observer.call(b,'#111827')
+ assert.equal(b.data.dark,true,'dynamic pure background color remains automatic without GL')
+ def.properties.backgroundColor.observer.call(b,'#ffffff');assert.equal(b.data.dark,false)
+ b.dispose()
+ const c=subject();let fallbackImage
+ c._scene={createImage(){fallbackImage={width:375,height:1000};return fallbackImage},getContext(){return {drawImage(){},getImageData(){return split}}}}
+ c.properties.backgroundSrc='/floor.png';c.setBackgroundRect({x:0,y:0,width:375,height:1000});c.fail('initial GL creation failed');fallbackImage.onload()
+ assert.equal(c.data.dark,true,'initial non-WebGL fallback still samples source imagery');c.dispose()
+ console.log('PASS component: native DPR, safe inset, press/drag/cancel, event once, no texture upload on scroll, hide/resume/dispose, functional fallback, cached auto tone, image-region clipping, dynamic color')
 } finally {Date.now=nativeNow}
