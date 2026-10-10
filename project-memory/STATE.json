@@ -11,7 +11,7 @@
   "code_baseline_commit": "8cf216e6043ade3877161a2af7377a8952b8477d",
   "implementation_status": "light_correction_preview34_success_visual_review_pending_executor",
   "main_baseline_commit": "b2459db55ea8a5d18fb99cf15a853b387a1086f9",
-  "next_action": "用户预览34核对同排系列/浅界面/无新增描边的浅玻璃。执行器恢复后，解压并目检CI34截图、将真实QR34更新固定身份及内嵌交付；本轮未完成图像目检/Mesa重测。",
+  "next_action": "预览34真实二维码已更新版本16并内嵌交付。等待用户验收；本轮布局PNG目检/Mesa重测仍未补做，后续编辑前先按远端runtime重新同步本地。",
   "phase": "v0.5_visual_rebuild",
   "platform_validation": "CI14_suites_passed_41_layout_images_generated_not_viewed_executor_disconnected_wechat_device_pending",
   "product_version": "V0.5-dev",
@@ -201,10 +201,10 @@
     "upload_zip_bytes": 1842422,
     "preflight": "all_14_UI_suites_passed",
     "latest_qr_library_file_id": "libfile_73a7607277108191b8aea013d23248ee",
-    "latest_qr_library_version": 15,
+    "latest_qr_library_version": 16,
     "latest_qr_file_name": "ENE-latest-preview.png",
-    "latest_qr_library_runtime_commit": "e77f838e6fb1180e204003bc5cca261ff849692d",
-    "latest_qr_library_update_status": "pending_preview34_executor_unavailable_existing_file_is_preview33"
+    "latest_qr_library_runtime_commit": "8cf216e6043ade3877161a2af7377a8952b8477d",
+    "latest_qr_library_update_status": "preview34_saved_inline_delivered"
   },
   "branch_model": "permanent_KF_with_version_snapshots",
   "version_snapshot_policy": "日常仅写KF；用户明确确认并要求保存时建立或推进0.0.03、0.0.04等纯版本号快照；main仅在正式发布授权后推进",
@@ -500,7 +500,8 @@
     "mesa_current_revision": "not_run_executor_disconnected",
     "logic_check": "CI Node suites plus Functions V8 dock tests passed",
     "protected_files": "21 blobs unchanged against full base tree",
-    "qr_download": "artifact ZIP obtained via connector; not extracted, inline and fixed file update blocked",
-    "user_acceptance": "pending"
+    "qr_download": "preview34 extracted, original PNG verified and fixed file v16 saved; inline delivery restored",
+    "user_acceptance": "pending",
+    "qr_sha256": "b22fe657346bf9bbed4ad075ac130284753f71527979000e5358fa49c5f42471"
   }
 }
