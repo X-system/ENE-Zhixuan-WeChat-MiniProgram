@@ -40,8 +40,9 @@ assert.match(css,/\.series-code\s*\{[^}]*font-style:italic/,'series codes retain
 assert.match(css,/\.header-scene\s*\{[^}]*background:transparent/,'the confirmed campaign header stays over the photograph');
 assert.match(css,/\.product-hero\.hero-EA\s*\{[^}]*background:#f5f6f6/,'the lower action area supplies the real neutral studio surface behind the dock');
 assert.match(css,/\.hero-media\s*\{[^}]*top:0;[^}]*left:0;[^}]*right:0;[^}]*overflow:hidden/,'photography fills only its bounded upper stage');
-assert.match(css,/\.hero-scene\s*\{[^}]*inset:0;[^}]*width:100%;height:100%/,'the photograph fills the media container');
+assert.match(css,/\.hero-scene\s*\{[^}]*top:0;left:0;[^}]*width:100%;height:133\.333333vw/,'the 3:4 photograph starts at the top at its natural height without centered letterbox bands');
 assert.match(css,/\.hero-media-fade\s*\{[^}]*linear-gradient\([^}]*#f5f6f6/,'the photograph fades into the action surface rather than ending at a hard seam');
+assert.match(css,/\.hero-media-fade\s*\{[^}]*top:calc\(133\.333333vw - 88px\);bottom:0/,'the fade begins inside the photograph and continues through the remaining stage');
 assert.match(css,/\.campaign-controls\s*\{[^}]*position:absolute/,'controls position is independent of the photo copy');
 
 assert.ok(!css.includes('motion.wxss')&&!css.includes('catalog.wxss'),'new showroom must not inherit retired home/catalog scene layout');

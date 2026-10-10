@@ -75,9 +75,9 @@ test('resizing keeps EA MA EV beside the capsule and photo copy clear of indepen
   assert.ok((available-2*data.seriesGap)/3>=45,'each complete code and auxiliary label needs room before the capsule; actual glyphs are checked in PNGs');
   assert.ok(data.heroMediaHeight/data.heroHeight>=.64&&data.heroMediaHeight/data.heroHeight<=.701,'studio photography occupies the majority of the page with room reserved for actions');
   // Reviewed CI37 studio artwork is 750 x 1000; complete machine bbox x5.7–95.5%, y29.8–64.4%.
-  // AspectFit preserves all pixels rather than cropping the machine ends.
-  const imageScale=Math.min(viewport.width/750,data.heroMediaHeight/1000);
-  const offsetX=(viewport.width-750*imageScale)/2,offsetY=(data.heroMediaHeight-1000*imageScale)/2;
+  // The width-sized 3:4 image starts at y0; the floor fades into the remaining stage.
+  const imageScale=viewport.width/750;
+  const offsetX=0,offsetY=0;
   const machineBox={left:750*.057*imageScale+offsetX,right:750*.955*imageScale+offsetX,top:1000*.298*imageScale+offsetY,bottom:1000*.644*imageScale+offsetY};
   assert.ok(machineBox.left>=0&&machineBox.right<=viewport.width&&machineBox.top>=0&&machineBox.bottom<=data.heroMediaHeight,'accepted artwork machine bbox must remain completely inside the visible photo');
   assert.ok(data.heroStoryTop>=machineBox.bottom+20&&data.heroStoryTop<=data.heroHeight*.57,'copy must begin at least twenty pixels below the complete machine');
