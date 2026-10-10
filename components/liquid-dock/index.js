@@ -2,7 +2,7 @@ const {navLayout, recoverySquash} = require('./nav-layout')
 const {createRenderer} = require('./renderer')
 const {buildNavContent} = require('./nav-content')
 const {createSpring, stepSpring} = require('./lens-spring')
-const {cacheLuminance, dockLuminance, darkTone} = require('./backdrop-tone')
+const {cacheLuminance, dockLuminance} = require('./backdrop-tone')
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value))
 const TABS = [{id:'purchase',label:'购机',icon:'home'},{id:'accessories',label:'配件',icon:'machines'},
   {id:'wishlist',label:'心愿单',icon:'heart'},{id:'account',label:'我的',icon:'profile'}]
@@ -33,7 +33,7 @@ Component({
     backgroundRect: {type:Object,value:null,observer(value) { this.setBackgroundRect(value) }},
     backgroundColor: {type:String,value:'#ffffff',observer(value) { this._backgroundColor = colorRgb(value); this.updateTone(); this.requestFrame() }}
   },
-  data: {ready:false,selected:0,tabs:TABS,canvasBottom:0,dark:false},
+  data: {ready:false,selected:0,tabs:TABS,canvasBottom:0},
   lifetimes: {
     attached() {
       this._initialized = true; this._destroyed = false; this._generation = 0; this._imageGeneration = 0
@@ -143,8 +143,7 @@ Component({
       if(!this._initialized||!this._width) return
       const value=dockLuminance(this._backdropLuminance,this._backgroundRect,this._backgroundColor,this._width,this._stageTop)
       this._backdropBrightness=value
-      const dark=darkTone(value,this.data.dark)
-      if(dark!==this.data.dark) this.setData({dark})
+
     },
     renderBackgroundRect() {
       const r=this._backgroundRect
@@ -231,7 +230,7 @@ Component({
       }
       this._springTime = now
       try {
-        if (this._renderer.render({scrollY: 0, controlledBackground: true, backgroundRect: this.renderBackgroundRect(), backgroundColor: this._backgroundColor, dark: this.data.dark, active: (this._lensX - navLayout(this._width).left) / navLayout(this._width).item - .5, press: this._press,
+        if (this._renderer.render({scrollY: 0, controlledBackground: true, backgroundRect: this.renderBackgroundRect(), backgroundColor: this._backgroundColor, backgroundLuminance: this._backdropBrightness, active: (this._lensX - navLayout(this._width).left) / navLayout(this._width).item - .5, press: this._press,
           navY: this._navY, lensX: this._lensX, lensDY: 0, tailLag: this._tailLag, lift: this._lift, squash: this._squash, stretch: this._stretch, refraction: 1, blur: 1, tint: .14, plain: false}) === false) {
           throw new Error('图形上下文不可用，请点重新尝试')
         }

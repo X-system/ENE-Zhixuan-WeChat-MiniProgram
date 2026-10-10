@@ -9,15 +9,15 @@
   "bootstrap_branch": "KF",
   "checkpoint_policy": "本技能执行期间新增普通项目素材与确认决策及时归档，结束时核验远端；失败如实标待同步；非后台监控",
   "code_baseline_commit": "e77f838e6fb1180e204003bc5cca261ff849692d",
-  "implementation_status": "campaign_hero_adaptive_dock_preview33_success",
+  "implementation_status": "light_interface_same_row_series_glass_correction_pending_ci",
   "main_baseline_commit": "b2459db55ea8a5d18fb99cf15a853b387a1086f9",
-  "next_action": "用户扫码预览33验收单缸发布首屏与三类字标，重点看滚动明暗适配、底座轮廓和玻璃触控；选配不动，后续仅KF。",
+  "next_action": "按最新用户纠正：类目与胶囊同排、图片可暗但界面与导航保持浅色、取消导航新增描边、纯白底以材质内部光学层次体现液态玻璃。等待当前CI与截图，选配不动。",
   "phase": "v0.5_visual_rebuild",
   "platform_validation": "41_browser_PNGs_generated_key_scenes_visually_reviewed_actual_GL_verified_device_pending",
   "product_version": "V0.5-dev",
   "project": "ENE智选微信小程序",
   "repository": "X-system/ENE-Zhixuan-WeChat-MiniProgram",
-  "requirements_source": "用户授权全新重构；追加小米发布首屏参考、单缸注塑机/双缸注塑机/电动机字标排版、导航随背景自动适配始终可辨。",
+  "requirements_source": "当前用户明确否决预览33的第二行系列、暗色界面/导航及新增导航描边；仅色彩适配，恢复NAV-test01浅色玻璃形态，白底也需明显液态玻璃体积。",
   "schema_version": 1,
   "storage_policy": {
     "existing_runtime_prefix": "assets",
@@ -30,7 +30,7 @@
     "sensitive_data": "do_not_auto_upload"
   },
   "updated_at": "2026-10-10",
-  "user_acceptance_status": "preview33_ready_pending_user_review",
+  "user_acceptance_status": "preview33_visual_rejected_current_correction_pending",
   "working_branch": "KF",
   "current_feedback_batch": {
     "date": "2026-09-14",

@@ -8,10 +8,10 @@ Page({
     layout: getApp().globalData.layout || {}, activeTab: 0, seriesId: 'EA',
     seriesList: series, currentSeries: series[0], models: modelsFor('EA'), parts,
     partFilters: ['全部', '注射系统', '塑化部件', '锁模机构'], partFilter: '全部', visibleParts: parts,
-    applications, heroHeight: 780, heroStoryTop: 421, showroomContentTop: 158, compactHero: false, dockColor: '#ffffff', scrollTop: 0, scrollAnchor: '', headerDense: false,
+    applications, heroHeight: 780, heroStoryTop: 455, showroomContentTop: 96, heroMediaHeight: 335, heroMediaShift: 78, seriesFontSize: 16, seriesGap: 16, compactHero: false, dockColor: '#ffffff', scrollTop: 0, scrollAnchor: '', headerDense: false,
     cart: [], user: null, draft: null, loginOpen: false, phone: '', code: '',
     partDetail: null, catalogOpen: false, modelDetail: null, configTransition: false,
-    dockImage: series[0].hero, dockRect: { x: 0, y: 0, width: 375, height: 780 }, pageVisible: true
+    dockImage: '', dockRect: { x: 0, y: 0, width: 375, height: 780 }, pageVisible: true
   },
   onLoad(query = {}) {
     this._visible = true
@@ -43,8 +43,13 @@ Page({
     try { info = wx.getWindowInfo ? wx.getWindowInfo() : wx.getSystemInfoSync() } catch (e) {}
     const layout = getLayout()
     const heroHeight = Math.max(640, Number(info.windowHeight) || 780)
-    this.setData({ layout, heroHeight, heroStoryTop: Math.round(heroHeight * .54),
-      showroomContentTop: layout.contentTop + 62, compactHero: heroHeight < 720 })
+    const available = layout.windowWidth - layout.headerLeft - layout.headerRight
+    const heroMediaHeight = Math.round(heroHeight * .43)
+    this.setData({ layout, heroHeight, heroMediaHeight, heroMediaShift: Math.round(heroHeight * .10),
+      heroStoryTop: layout.contentTop + heroMediaHeight + (heroHeight < 720 ? 18 : 24),
+      showroomContentTop: layout.contentTop, compactHero: heroHeight < 720,
+      seriesFontSize: available >= 248 ? 16 : available >= 221 ? 15 : 13,
+      seriesGap: available >= 248 ? 16 : available >= 221 ? 10 : 8 })
     this.updateDock()
   },
   readCart() { const cart = wx.getStorageSync('ene-cart'); return Array.isArray(cart) ? cart : [] },
@@ -75,15 +80,15 @@ Page({
   },
   updateDock(offset) {
     const top = offset === undefined ? (this._seriesScroll || {})[this.data.seriesId] || 0 : offset
-    const src = this.data.activeTab === 0 && this.data.seriesId === 'EA' && top < this.data.heroHeight ? series[0].hero : ''
+    // The photo stays above the dock; do not refract hidden image pixels through the white interface.
+    const src = ''
     const rect = { x: 0, y: -top, width: this.data.layout.windowWidth || 375, height: this.data.heroHeight }
     if (this.data.dockImage !== src) this.setData({ dockImage: src })
     const dockColor = this.data.activeTab === 0 && this.data.seriesId === 'EL' && top < this.data.heroHeight - 100 ? '#e3ece7' : '#ffffff'
     if (this.data.dockColor !== dockColor) this.setData({ dockColor })
-    const light = this.data.activeTab === 0 && this.data.seriesId === 'EA' && !this.data.headerDense
-    if (this._lightHeader !== light && typeof wx.setNavigationBarColor === 'function') {
-      this._lightHeader = light
-      wx.setNavigationBarColor({ frontColor: light ? '#ffffff' : '#000000', backgroundColor: light ? '#111c2d' : '#ffffff' })
+    if (!this._lightChrome && typeof wx.setNavigationBarColor === 'function') {
+      this._lightChrome = true
+      wx.setNavigationBarColor({ frontColor: '#000000', backgroundColor: '#ffffff' })
     }
     const dock = this.selectComponent && this.selectComponent('#homeDock')
     if (dock && dock.setBackgroundRect) dock.setBackgroundRect(rect)

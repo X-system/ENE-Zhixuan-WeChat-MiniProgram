@@ -42,8 +42,4 @@ function dockLuminance(cache, rect, color, width, stageTop) {
   }
   return sum / 120
 }
-function darkTone(value, previous) {
-  // Hysteresis keeps the ink stable as a photograph edge crosses the dock.
-  return previous ? value < .30 : value < .22
-}
-module.exports = {cacheLuminance, dockLuminance, darkTone}
+module.exports = {cacheLuminance, dockLuminance}

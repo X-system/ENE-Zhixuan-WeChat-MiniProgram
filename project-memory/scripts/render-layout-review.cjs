@@ -64,9 +64,9 @@ function component(name,props){
  Object.assign(data,props);
  if(name==='liquid-dock'){
   data.ready=false;data.selected=props.active||0;data.canvasBottom=2;
-  // This converter does not execute canvas/lifecycle luminance sampling.
-  // The EA hero-visible scene deliberately uses its dark fallback theme fixture.
-  data.dark=Number(props.active)===0&&props['background-src']==='/assets/showroom/hero-ea.jpg';
+  // Current navigation stays light on every page and photograph.
+  // This converter does not execute the production canvas lifecycle.
+  data.dark=false;
  }
  return children(nodes,data);
 }
@@ -116,10 +116,10 @@ for(const scene of selectedScenes){
  const dockCss=page==='home'&&fs.existsSync(path.join(root,'components/liquid-dock/index.wxss'))?css(path.join(root,'components/liquid-dock/index.wxss')):'';
  const style=css(path.join(root,'app.wxss'))+css(path.join(root,`pages/${page}/index.wxss`))+dockCss,target=path.join(out,name+'.html');
  const scrollScript=scene.scroll?`<script>const scroller=document.querySelector(${JSON.stringify(scene.scroll.selector)});const anchor=document.querySelector(${JSON.stringify(scene.scroll.anchor)});if(scroller&&anchor)scroller.scrollTop=anchor.getBoundingClientRect().top-scroller.getBoundingClientRect().top+scroller.scrollTop;</script>`:'';
- const lightHeader=data.activeTab===0&&data.seriesId==='EA'&&!data.headerDense;
+ const lightHeader=false; // The native capsule stays light over every backdrop.
  const capsule=page==='home'?`<aside id="review-native-capsule" aria-label="Simulated native WeChat capsule" style="position:fixed;left:${nativeCapsule.left}px;top:${nativeCapsule.top}px;width:${nativeCapsule.width}px;height:${nativeCapsule.height}px;z-index:200;border:1px solid ${lightHeader?'rgba(255,255,255,.28)':'rgba(20,30,25,.16)'};background:${lightHeader?'rgba(0,0,0,.1)':'rgba(255,255,255,.45)'};color:${lightHeader?'#fff':'#17221e'};border-radius:18px;display:flex;justify-content:space-evenly;align-items:center;font:700 15px sans-serif;pointer-events:none"><span>···</span><span style="width:1px;height:15px;background:currentColor;opacity:.2"></span><span style="font-size:18px">⊙</span></aside>`:'';
  fs.writeFileSync(target,`<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>Browser approximation · ${name}</title><style>html,body{margin:0;padding:0;width:${width}px;min-height:${height}px}body{font-family:'Noto Sans CJK SC',sans-serif}div,span,img,input,button{box-sizing:border-box}img{display:inline-block}button{display:block;border:0;outline:0}input{border:0;outline:0}.review-swiper>div{width:100%;height:100%}.review-swiper>div:not(:first-child){display:none}input[type=checkbox]{accent-color:#087f77}*{animation-duration:0s!important;transition-duration:0s!important}</style><style>${style}</style>${html}${capsule}${scrollScript}</html>`);
  if(process.env.CHROME_BIN)cp.execFileSync(process.env.CHROME_BIN,['--headless=new','--no-sandbox','--disable-gpu','--hide-scrollbars',`--window-size=${width},${height}`,'--force-device-scale-factor=1','--virtual-time-budget=1200',`--screenshot=${path.join(out,name+'.png')}`,'file://'+target],{stdio:'pipe'});
  console.log('Layout approximation:',name);
 }
-fs.writeFileSync(path.join(out,'REVIEW-NOTES.txt'),`Real WXML/WXSS converted for browser layout review at ${width} × ${height}. Scenes: ${selectedScenes.map(scene=>scene.name).join(', ')}. Real utils/layout.js with simulated native capsule fixture ${JSON.stringify(nativeCapsule)} drawn only for browser review. Not WeChat renderer. NAV-test01 uses its static fallback in these images; EA hero-visible scenes use an explicit dark fallback theme fixture. No production lifecycle, brightness sampling or automatic theme validation is claimed. See independent GLSL/component tests for glass material and brightness decisions. Chinese font: Noto Sans CJK SC. No real-device motion/performance claim.\nNo DOM geometry is reported: Chrome's load-time viewport can differ from screenshot capture on narrow windows. Review the actual PNGs for overlap, clipping and anchor visibility.\n`);
+fs.writeFileSync(path.join(out,'REVIEW-NOTES.txt'),`Real WXML/WXSS converted for browser layout review at ${width} × ${height}. Scenes: ${selectedScenes.map(scene=>scene.name).join(', ')}. Real utils/layout.js with simulated light native capsule fixture ${JSON.stringify(nativeCapsule)} drawn only for browser review. Not WeChat renderer. NAV-test01 uses its light static fallback in these images, matching the current light interface requirement. No production canvas lifecycle is simulated. See independent GLSL/component tests for glass material and forced-light decisions. Chinese font: Noto Sans CJK SC. No real-device motion/performance claim.\nNo DOM geometry is reported: Chrome's load-time viewport can differ from screenshot capture on narrow windows. Review the actual PNGs for overlap, clipping and anchor visibility.\n`);
