@@ -35,8 +35,8 @@ Page({
     getApp().globalData.shellTab = null
     this.refreshLayout()
   },
-  onHide() { this._visible = false; this._epoch++; this.setData({ pageVisible: false }) },
-  onUnload() { this._visible = false; this._epoch++ },
+  onHide() { this._visible = false; this._epoch++; clearTimeout(this._glassTimer); this._glassTimer=null; this.setData({ pageVisible: false }) },
+  onUnload() { this._visible = false; this._epoch++; clearTimeout(this._glassTimer); this._glassTimer=null },
   onResize() { this.refreshLayout() },
   refreshLayout() {
     let info = {}
@@ -53,7 +53,7 @@ Page({
     this.setData({ layout, heroHeight, heroMediaHeight,
       showroomContentTop: layout.contentTop, compactHero: heroHeight < 720,
       seriesFontSize: available >= 248 ? 25 : available >= 221 ? 24 : 22,
-      seriesGap: available >= 248 ? 16 : available >= 221 ? 12 : 8 })
+      seriesGap: available >= 248 ? 16 : available >= 221 ? 12 : 8 }, () => this.scheduleGlassBand())
     this.updateDock()
   },
   readCart() { const cart = wx.getStorageSync('ene-cart'); return Array.isArray(cart) ? cart : [] },
@@ -63,14 +63,15 @@ Page({
       materialsText: Array.isArray(item.materials) ? item.materials.join(' · ') : item.materials || '未选择材料'
     }))
   },
-  onDockReady() { this.updateDock() },
+  onDockReady() { this.updateDock(); this.scheduleGlassBand() },
   onDockChange(e) { this.setTab(Number(e.detail.index)) },
   setTab(index) {
     if (this._routePending || !Number.isInteger(index) || index < 0 || index > 3) return
     if (index !== this.data.activeTab) tap()
     const top = index === 0 ? (this._seriesScroll || {})[this.data.seriesId] || 0 : (this._tabScroll || [])[index] || 0
-    this.setData({ activeTab: index, headerDense: top > 28, loginOpen: false, partDetail: null, catalogOpen: false, modelDetail: null })
+    this.setData({ activeTab: index, headerDense: top > 28, loginOpen: false, partDetail: null, catalogOpen: false, modelDetail: null }, () => this.scheduleGlassBand())
     this.updateDock(top)
+    this.scheduleGlassBand()
   },
   onShellScroll(e) {
     const tab = Number(e.currentTarget.dataset.tab)
@@ -81,6 +82,7 @@ Page({
     if (tab !== this.data.activeTab) return
     if (this.data.headerDense !== (top > 28)) this.setData({ headerDense: top > 28 })
     this.updateDock(top)
+    this.scheduleGlassBand()
   },
   updateDock(offset) {
     const top = offset === undefined ? (this._seriesScroll || {})[this.data.seriesId] || 0 : offset
@@ -98,6 +100,30 @@ Page({
     if (dock && dock.setBackgroundRect) dock.setBackgroundRect(rect)
     else this.setData({ dockRect: rect })
   },
+  scheduleGlassBand() {
+    if (!this._visible || this._glassTimer) return
+    this._glassTimer = setTimeout(() => {this._glassTimer=null;this.syncGlassBand()}, 65)
+  },
+  syncGlassBand() {
+    if (!this._visible || !wx.createSelectorQuery) return
+    const epoch=this._epoch, tab=this.data.activeTab
+    wx.createSelectorQuery().in(this).selectAll('.pane-active .glass-refract-source')
+      .fields({rect:true,dataset:true,computedStyle:['color','font-size','font-weight','text-align']})
+      .exec(results => {
+        if(!this._visible||epoch!==this._epoch||tab!==this.data.activeTab)return
+        const items=(results && results[0] || []).map(node=>({
+          left:node.left,top:node.top,width:node.width,height:node.height,
+          text:node.dataset&&node.dataset.glassText,
+          image:node.dataset&&node.dataset.glassImage,
+          mode:node.dataset&&node.dataset.glassMode,
+          surface:node.dataset&&node.dataset.glassSurface,
+          color:node.color||node['color'],fontSize:node.fontSize||node['font-size'],
+          fontWeight:node.fontWeight||node['font-weight'],align:node.textAlign||node['text-align']
+        }))
+        const dock=this.selectComponent&&this.selectComponent('#homeDock')
+        if(dock&&dock.setPageBand)dock.setPageBand(items,tab===0?'#f1f2f2':'#ffffff')
+      })
+  },
   selectSeries(e) {
     const id = e.currentTarget.dataset.value
     const current = series.find(item => item.id === id)
@@ -105,7 +131,7 @@ Page({
     tap()
     const top = this._seriesScroll[id] || 0
     this.setData({ seriesId: id, currentSeries: current, models: modelsFor(id), scrollTop: top,
-      scrollAnchor: '', headerDense: top > 28, catalogOpen: false, modelDetail: null }, () => this.updateDock(top))
+      scrollAnchor: '', headerDense: top > 28, catalogOpen: false, modelDetail: null }, () => {this.updateDock(top);this.scheduleGlassBand()})
   },
   scrollToModels() { this.scrollTo('models') },
   exploreDetails() { this.scrollTo('engineering') },

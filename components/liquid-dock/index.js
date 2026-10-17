@@ -3,6 +3,7 @@ const {createRenderer} = require('./renderer')
 const {buildNavContent} = require('./nav-content')
 const {createSpring, stepSpring} = require('./lens-spring')
 const {cacheLuminance, dockLuminance} = require('./backdrop-tone')
+const {paintPageBand} = require('./page-band')
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value))
 const TABS = [{id:'purchase',label:'购机',icon:'home'},{id:'accessories',label:'配件',icon:'machines'},
   {id:'wishlist',label:'心愿单',icon:'heart'},{id:'account',label:'我的',icon:'profile'}]
@@ -41,6 +42,7 @@ Component({
       this._active = clamp(Math.round(Number(this.properties.active) || 0),0,3)
       this._press = 0; this._lift = 0; this._squash = 0; this._scrollY = 0; this._height = 128
       this._backgroundColor = colorRgb(this.properties.backgroundColor)
+      this._pageItems = null; this._pageImages = {}; this._pageBandActive = false
       // The host can supply its measured viewport before attached finishes.
       // Preserve that direct update instead of restoring the initial bound rect.
       this._backgroundRect = this._backgroundRect || this.properties.backgroundRect
@@ -80,22 +82,26 @@ Component({
       this.setData({ready:false})
       this.createSelectorQuery().select('#glassCanvas').fields({node:true,size:true})
         .select('#sceneCanvas').fields({node:true,size:true})
-        .select('#navCanvas').fields({node:true,size:true}).exec(results => {
+        .select('#navCanvas').fields({node:true,size:true})
+        .select('#pageCanvas').fields({node:true,size:true}).exec(results => {
           if(this._destroyed||generation!==this._generation) return
           try {
             this._canvas=results && results[0] && results[0].node
             this._scene=results && results[1] && results[1].node
             this._navCanvas=results && results[2] && results[2].node
-            if(!this._canvas||!this._scene||!this._navCanvas) throw new Error('Canvas nodes unavailable')
+            this._pageCanvas=results && results[3] && results[3].node
+            if(!this._canvas||!this._scene||!this._navCanvas||!this._pageCanvas) throw new Error('Canvas nodes unavailable')
             this._renderer=createRenderer(this._canvas,{width:this._width,height:128,dpr:this._dpr,transparent:true,onRestore:()=>this.requestFrame()})
             this.uploadSolid()
             this.loadNavImages(generation)
             this.loadBackdrop(this.properties.backgroundSrc)
+            if(this._pageItems) this.drawPageBand()
           } catch(error) {this.fail(error.message)}
         })
     },
     uploadSolid() {
       this._backdropLoaded=false; this._backdropLuminance=null
+      this._pageBandActive=false
       this.updateTone()
       if (!this._renderer) return
       this._renderer.setBackdrop({width:1,height:1,logicalWidth:1,logicalHeight:1,data:new Uint8Array([255,255,255,255])})
@@ -108,7 +114,7 @@ Component({
       this._image=null
       if(!this._scene) {this.updateTone(); return}
       this.uploadSolid()
-      if(!src) return
+      if(!src) { if(this._pageItems) this.drawPageBand(); return }
       const img=this._scene.createImage(); this._image=img
       const fail=() => {
         if(this._destroyed||generation!==this._imageGeneration) return
@@ -138,6 +144,33 @@ Component({
     setBackgroundRect(rect) {
       this._backgroundRect=rect
       this.updateTone(); this.requestFrame()
+    },
+    setPageBand(items, backgroundColor) {
+      this._pageItems=Array.isArray(items) ? items : []
+      this._pageColor=backgroundColor || '#ffffff'
+      this.drawPageBand()
+    },
+    pageImage(src) {
+      if(!src || !this._pageCanvas) return null
+      const cached=this._pageImages[src]
+      if(cached) return cached.ready ? cached.image : null
+      const image=this._pageCanvas.createImage()
+      const entry={image,ready:false}
+      this._pageImages[src]=entry
+      image.onload=()=>{if(this._destroyed || this._pageImages[src]!==entry)return;entry.ready=true;this.drawPageBand()}
+      image.onerror=()=>{if(this._pageImages[src]===entry)entry.failed=true}
+      image.src=src
+      return null
+    },
+    drawPageBand() {
+      if(this._destroyed||!this._renderer||!this._pageCanvas||!this._pageItems)return
+      try {
+        const source=paintPageBand(this._pageCanvas,this._width,Math.min(this._dpr,2),this._stageTop,this._pageColor,this._pageItems,
+          src=>this.pageImage(src))
+        this._renderer.setBackdrop(source)
+        this._pageBandActive=true
+        this.requestFrame()
+      } catch(error) {this._pageBandActive=false;this.triggerEvent('backdroperror',{message:String(error.message||error)})}
     },
     updateTone() {
       if(!this._initialized||!this._width) return
@@ -230,7 +263,7 @@ Component({
       }
       this._springTime = now
       try {
-        if (this._renderer.render({scrollY: 0, controlledBackground: true, backgroundRect: this.renderBackgroundRect(), backgroundColor: this._backgroundColor, backgroundLuminance: this._backdropBrightness, active: (this._lensX - navLayout(this._width).left) / navLayout(this._width).item - .5, press: this._press,
+        if (this._renderer.render({scrollY: 0, controlledBackground: !this._pageBandActive, backgroundRect: this.renderBackgroundRect(), backgroundColor: this._backgroundColor, backgroundLuminance: this._backdropBrightness, active: (this._lensX - navLayout(this._width).left) / navLayout(this._width).item - .5, press: this._press,
           navY: this._navY, lensX: this._lensX, lensDY: 0, tailLag: this._tailLag, lift: this._lift, squash: this._squash, stretch: this._stretch, refraction: 1, blur: 1, tint: .14, plain: false}) === false) {
           throw new Error('图形上下文不可用，请点重新尝试')
         }
@@ -334,7 +367,7 @@ Component({
     },
     resume() {
       if(this._destroyed||this._pageHidden||!this.properties.visible) return
-      this._hidden=false;this.requestFrame()
+      this._hidden=false;if(this._pageItems)this.drawPageBand();this.requestFrame()
     },
     fail(message) {
       if(this._destroyed) return
@@ -351,8 +384,10 @@ Component({
       this._destroyed=true;this._generation++;this._imageGeneration++;this.pause()
       clearTimeout(this._imageTimeout);clearTimeout(this._iconTimeout);this.clearNavImages()
       if(this._image){this._image.onload=null;this._image.onerror=null}
+      Object.values(this._pageImages||{}).forEach(entry=>{entry.image.onload=null;entry.image.onerror=null})
+      this._pageImages={}
       if(this._renderer)this._renderer.dispose()
-      this._renderer=null;this._canvas=null;this._scene=null;this._navCanvas=null;this._image=null;this._backdropLuminance=null
+      this._renderer=null;this._canvas=null;this._scene=null;this._navCanvas=null;this._pageCanvas=null;this._image=null;this._backdropLuminance=null
     }
   }
 })

@@ -203,18 +203,25 @@ void main() {
     crystal -= vec3(.09, .087, .084) * curvature * shade * smoothstep(.45, .95, backdropLight);
     crystal += vec3(.06) * nearEdge;
   } else {
-    // Clear lifted lens. Text stays sharp in the center and refracts at the rim.
-    vec3 clearSample = texture2D(u_dock, refractedUv).rgb;
-    vec2 dispersion = vec2(normal.x, -normal.y) * u_texel * 0.85 * u_dpr * edge * u_lift;
-    clearSample.r = texture2D(u_dock, clamp(refractedUv + dispersion, vec2(.001), vec2(.999))).r;
-    clearSample.b = texture2D(u_dock, clamp(refractedUv - dispersion, vec2(.001), vec2(.999))).b;
+    // The input already contains the dock's icons and labels. Split channels
+    // from this actual scene, including any host-supplied page content behind it.
+    // A flat white field has zero contrast and therefore cannot gain a painted rainbow outline.
+    vec3 clearSample = texture2D(u_input, refractedUv).rgb;
+    vec2 spectrumStep = vec2(normal.x, -normal.y) * u_texel * (1.25 + 2.6 * u_lift) * u_dpr;
+    vec3 outward = texture2D(u_input, clamp(refractedUv + spectrumStep, vec2(.001), vec2(.999))).rgb;
+    vec3 inward = texture2D(u_input, clamp(refractedUv - spectrumStep, vec2(.001), vec2(.999))).rgb;
+    float sceneContrast = smoothstep(.035, .27, length(outward - inward));
+    float opticalRim = (1.0 - smoothstep(3.0 * u_dpr, 12.0 * u_dpr, interiorDepth)) * u_lift;
+    clearSample = mix(clearSample, vec3(outward.r, clearSample.g, inward.b), opticalRim * sceneContrast * .96);
     vec3 glass = mix(clearSample, vec3(0.98, 0.99, 1.0), 0.035);
     // The resting gray state transmits the same backdrop instead of hiding it under a solid pill.
     vec3 gray = mix(texture2D(u_dock, refractedUv).rgb, vec3(adaptiveGray()), .42);
     vec4 ink = navInk(pixel);
     vec2 bentPixel = vec2(refractedUv.x * u_resolution.x, (1.0 - refractedUv.y) * u_resolution.y);
     vec4 glassInk = navInk(mix(pixel, bentPixel, edge * edge));
-    glass = mix(glass, glassInk.rgb, glassInk.a);
+    // Keep the middle crisp; at the raised shoulder reveal the separated glyphs
+    // already sampled above rather than stamping an unbent icon over the optics.
+    glass = mix(glass, glassInk.rgb, glassInk.a * (1.0 - opticalRim * .92));
     gray = mix(gray, ink.rgb, ink.a);
     // One surface, one material blend. Optical edges fade faster than the
     // body changes gray, so no bright glass shell encloses an emerging pill.

@@ -9,3 +9,4 @@
 </view>
 <canvas id="navCanvas" type="2d" class="texture-canvas"></canvas>
 <canvas id="sceneCanvas" type="2d" class="texture-canvas"></canvas>
+<canvas id="pageCanvas" type="2d" class="texture-canvas"></canvas>
