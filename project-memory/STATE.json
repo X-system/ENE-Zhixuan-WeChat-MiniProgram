@@ -11,7 +11,7 @@
   "code_baseline_commit": "d0ab55e6c1433ffbda2c1e649f439ad89550b77c",
   "implementation_status": "preview39_ready_restored_dock_and_clear_home_sections",
   "main_baseline_commit": "b2459db55ea8a5d18fb99cf15a853b387a1086f9",
-  "next_action": "聪哥扫码预览39验收恢复旧导航与首屏减量/三区排版；按新反馈仅继续KF，选配等保护内容不改。",
+  "next_action": "本轮仅完成V0.0.5快照保存并通知；后续按用户继续指令在KF尝试浮起气泡边缘随文字、图标及导航外页面背景变化的彩虹色散。",
   "phase": "v0.5_visual_rebuild",
   "platform_validation": "14_UI_suites_passed_CI39;41_browser_layouts_generated;root_viewed3_EA_sizes_and_models_structure;7_nav_files_exact_restore;WeChat_device_pending",
   "product_version": "V0.5-dev",
@@ -29,7 +29,7 @@
     "readonly_requests": "no_external_writes",
     "sensitive_data": "do_not_auto_upload"
   },
-  "updated_at": "2026-10-10",
+  "updated_at": "2026-10-17",
   "user_acceptance_status": "preview38_rejected; preview39_pending_user_review; EA MA EV header only accepted",
   "working_branch": "KF",
   "current_feedback_batch": {
@@ -113,9 +113,9 @@
     "layout_cases_passed": 7,
     "visual_validation": "not_run_no_browser_or_wechat_runtime"
   },
-  "stable_branch": "0.0.04",
-  "stable_baseline_commit": "af05bf7f9a6c0be59fb022827525b1440e761270",
-  "stable_acceptance_status": "user_explicitly_saved_current_KF_as_0.0.04_snapshot",
+  "stable_branch": "V0.0.5",
+  "stable_baseline_commit": "339ff02ce98e3725999f3c13cbf051dc54dd3fbb",
+  "stable_acceptance_status": "user_explicitly_saved_current_KF_as_V0.0.5_snapshot_only_not_full_visual_or_device_acceptance",
   "branch_policy": "project-memory/BRANCHES.md",
   "previous_feedback_batch": {
     "date": "2026-09-13",
@@ -228,12 +228,12 @@
     "legacy_branches": "retained_as_migration_history_not_active"
   },
   "latest_version_snapshot": {
-    "version": "V0.0.04",
-    "branch": "0.0.04",
-    "previous_sha": "e1cbee79bf56c11d235383924225aeed6a81f233",
-    "saved_kf_sha": "af05bf7f9a6c0be59fb022827525b1440e761270",
-    "saved_at": "2026-09-26",
-    "save_scope": "用户明确要求：保存到04，新开05。保存当前KF，包括选配三处修复；不扩大为逐项真机验收。"
+    "version": "V0.0.5",
+    "branch": "V0.0.5",
+    "previous_sha": null,
+    "saved_kf_sha": "339ff02ce98e3725999f3c13cbf051dc54dd3fbb",
+    "saved_at": "2026-10-17",
+    "save_scope": "用户明确要求更改导航前原样保存当前版本，本次仅保存并通知；不等于全项目审美或真机验收。后续开发仍在KF。"
   },
   "compile_parity_fix": {
     "date": "2026-09-19",
@@ -677,5 +677,21 @@
       "library_file_id": "libfile_73a7607277108191b8aea013d23248ee",
       "library_version": 20
     }
+  },
+  "previous_version_snapshot": {
+    "version": "V0.0.04",
+    "branch": "0.0.04",
+    "previous_sha": "e1cbee79bf56c11d235383924225aeed6a81f233",
+    "saved_kf_sha": "af05bf7f9a6c0be59fb022827525b1440e761270",
+    "saved_at": "2026-09-26",
+    "save_scope": "用户明确要求：保存到04，新开05。保存当前KF，包括选配三处修复；不扩大为逐项真机验收。"
+  },
+  "pending_liquid_glass_edge_dispersion": {
+    "date": "2026-10-17",
+    "status": "requested_deferred_not_implemented",
+    "user_observation": "透明气泡浮起后不明显；希望边缘接触文字、图标和页面背景时呈现彩虹折射。",
+    "scope": "包含导航内部与导航外部页面内容的互动",
+    "current_turn": "save_snapshot_only_then_notify",
+    "working_branch": "KF"
   }
 }
