@@ -105,6 +105,7 @@ Component({
       this.updateTone()
       if (!this._renderer) return
       this._renderer.setBackdrop({width:1,height:1,logicalWidth:1,logicalHeight:1,data:new Uint8Array([255,255,255,255])})
+      this._renderer.setPageTextMask(null)
       this.requestFrame()
     },
     loadBackdrop(src) {
@@ -168,6 +169,7 @@ Component({
         const source=paintPageBand(this._pageCanvas,this._width,Math.min(this._dpr,2),this._stageTop,this._pageColor,this._pageItems,
           src=>this.pageImage(src))
         this._renderer.setBackdrop(source)
+        this._renderer.setPageTextMask(source.textMask)
         this._pageBandActive=true
         this.requestFrame()
       } catch(error) {this._pageBandActive=false;this.triggerEvent('backdroperror',{message:String(error.message||error)})}

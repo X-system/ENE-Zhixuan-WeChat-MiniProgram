@@ -23,6 +23,8 @@ varying vec2 v_uv;
 uniform sampler2D u_input;
 uniform sampler2D u_navContent;
 uniform sampler2D u_dock;
+uniform sampler2D u_pageText;
+uniform float u_hasPageText;
 uniform vec4 u_navRect;
 uniform float u_active;
 uniform float u_lift;
@@ -177,12 +179,10 @@ void main() {
   float nearEdge = 1.0 - smoothstep(0.0, 1.2 * u_dpr, abs(distance));
   float refractPx = (1.5 + edge * 5.0) * max(u_refraction, 0.0) * u_dpr;
   // Shape coordinates use a top-down screen Y axis; texture UV uses bottom-up Y.
-  vec2 opticalUv = v_uv + vec2(normal.x, -normal.y) * u_texel * refractPx;
-  if (u_mode > 2.5) {
-    // A thick convex body magnifies the real input, including a quiet resting lens.
-    vec2 towardCenter = (pixel - center) * vec2(-1.0, 1.0) * u_texel;
-    opticalUv += towardCenter * (.025 + .18 * u_lift) * (1.0 - .55 * edge);
-  }
+  // Only the foundation bends the whole background. The lifted lens keeps
+  // one stationary ink field; its RGB offsets are confined to the thin rim.
+  vec2 opticalUv = v_uv;
+  if (u_mode < 2.5) opticalUv += vec2(normal.x, -normal.y) * u_texel * refractPx;
   vec2 refractedUv = clamp(opticalUv, vec2(0.001), vec2(0.999));
   // Fixed spacing across the foundation; separable 1:2:1 Gaussian weights.
   float blurRadius = u_mode < 2.5 ? max(u_blur, 0.0) * u_dpr
@@ -203,25 +203,30 @@ void main() {
     crystal -= vec3(.09, .087, .084) * curvature * shade * smoothstep(.45, .95, backdropLight);
     crystal += vec3(.06) * nearEdge;
   } else {
-    // The input already contains the dock's icons and labels. Split channels
-    // from this actual scene, including any host-supplied page content behind it.
-    // A flat white field has zero contrast and therefore cannot gain a painted rainbow outline.
-    vec3 clearSample = texture2D(u_input, refractedUv).rgb;
-    vec2 spectrumStep = vec2(normal.x, -normal.y) * u_texel * (1.25 + 2.6 * u_lift) * u_dpr;
-    vec3 outward = texture2D(u_input, clamp(refractedUv + spectrumStep, vec2(.001), vec2(.999))).rgb;
-    vec3 inward = texture2D(u_input, clamp(refractedUv - spectrumStep, vec2(.001), vec2(.999))).rgb;
+    // mode4 already added the icons/labels exactly once. Never stamp another
+    // transformed glyph over that image: that creates two visible silhouettes.
+    float lensShoulder = (1.0 - smoothstep(.8 * u_dpr, 8.0 * u_dpr, interiorDepth)) * u_lift;
+    vec2 lensUv = clamp(v_uv + vec2(normal.x, -normal.y) * u_texel * 4.0 * u_dpr * lensShoulder, vec2(.001), vec2(.999));
+    vec3 clearSample = texture2D(u_input, lensUv).rgb;
+    float opticalRim = (1.0 - smoothstep(.65 * u_dpr, 3.0 * u_dpr, interiorDepth)) * u_lift;
+    vec2 spectrumStep = vec2(normal.x, -normal.y) * u_texel * 1.35 * u_dpr;
+    vec3 outward = texture2D(u_input, clamp(lensUv + spectrumStep, vec2(.001), vec2(.999))).rgb;
+    vec3 inward = texture2D(u_input, clamp(lensUv - spectrumStep, vec2(.001), vec2(.999))).rgb;
     float sceneContrast = smoothstep(.035, .27, length(outward - inward));
-    float opticalRim = (1.0 - smoothstep(3.0 * u_dpr, 12.0 * u_dpr, interiorDepth)) * u_lift;
     clearSample = mix(clearSample, vec3(outward.r, clearSample.g, inward.b), opticalRim * sceneContrast * .96);
+    // Native page text is NOT redrawn into the backdrop. Its optional alpha
+    // mask contributes only chromatic differences where it intersects the rim.
+    vec2 pageUv = vec2(v_uv.x, 1.0 - v_uv.y);
+    vec2 pageStep = vec2(spectrumStep.x, -spectrumStep.y);
+    float pageOut = texture2D(u_pageText, clamp(pageUv + pageStep, vec2(.001), vec2(.999))).a;
+    float pageIn = texture2D(u_pageText, clamp(pageUv - pageStep, vec2(.001), vec2(.999))).a;
+    float pageGradient = (pageOut - pageIn) * u_hasPageText;
+    clearSample = clamp(clearSample + vec3(-pageGradient, 0.0, pageGradient) * .52 * opticalRim, 0.0, 1.0);
     vec3 glass = mix(clearSample, vec3(0.98, 0.99, 1.0), 0.035);
     // The resting gray state transmits the same backdrop instead of hiding it under a solid pill.
-    vec3 gray = mix(texture2D(u_dock, refractedUv).rgb, vec3(adaptiveGray()), .42);
-    vec4 ink = navInk(pixel);
-    vec2 bentPixel = vec2(refractedUv.x * u_resolution.x, (1.0 - refractedUv.y) * u_resolution.y);
-    vec4 glassInk = navInk(mix(pixel, bentPixel, edge * edge));
-    // Keep the middle crisp; at the raised shoulder reveal the separated glyphs
-    // already sampled above rather than stamping an unbent icon over the optics.
-    glass = mix(glass, glassInk.rgb, glassInk.a * (1.0 - opticalRim * .92));
+    vec3 gray = mix(texture2D(u_dock, lensUv).rgb, vec3(adaptiveGray()), .42);
+    vec2 bentPixel = vec2(lensUv.x * u_resolution.x, (1.0 - lensUv.y) * u_resolution.y);
+    vec4 ink = navInk(bentPixel);
     gray = mix(gray, ink.rgb, ink.a);
     // One surface, one material blend. Optical edges fade faster than the
     // body changes gray, so no bright glass shell encloses an emerging pill.
@@ -230,10 +235,13 @@ void main() {
     float shoulder = smoothstep(0.0, 2.0 * u_dpr, interiorDepth)
       * (1.0 - smoothstep(3.0 * u_dpr, 13.0 * u_dpr, interiorDepth));
     crystal += vec3(.10) * shoulder * light * u_lift * u_lift;
-    crystal += vec3(0.18, 0.20, 0.22) * nearEdge * light * u_lift * u_lift;
+    crystal += vec3(.16) * nearEdge * light * u_lift * u_lift;
   }
   vec3 result = mix(original.rgb, crystal, mask);
-  float alpha = u_overlay > 0.5 ? max(mask, outputMask(pixel)) : 1.0;
+  // Beyond the dock, only the narrow optical edge is drawn. The center of
+  // the protruding lens exposes native WXML instead of covering it with a copy.
+  float rimCoverage = (1.0 - smoothstep(.65 * u_dpr, 3.0 * u_dpr, interiorDepth)) * u_lift;
+  float alpha = u_overlay > 0.5 ? max(mask * rimCoverage, outputMask(pixel)) : 1.0;
   if (u_overlay > 0.5) result = mix(crystal, result, outputMask(pixel));
   gl_FragColor = vec4(result * alpha, alpha);
 }`
@@ -271,6 +279,8 @@ function createRenderer(canvas, options) {
   let lastBackdrop = null
   let navContent = null
   let lastNavContent = null
+  let pageText = null
+  let lastPageText = null
   // Full-size output, but both multi-pass targets are only a 128 CSS-pixel band.
   let bandTop = 0
   function bandHeight() { return Math.min(backingHeight(), Math.round(128 * dpr)) }
@@ -285,6 +295,7 @@ function createRenderer(canvas, options) {
     initialize()
     if (lastBackdrop) setBackdrop(lastBackdrop)
     if (lastNavContent) setNavContent(lastNavContent)
+    if (lastPageText) setPageTextMask(lastPageText)
     if (options.onRestore) options.onRestore()
   }
 
@@ -352,6 +363,8 @@ function createRenderer(canvas, options) {
     backdrop = null
     if (navContent) gl.deleteTexture(navContent)
     navContent = null
+    if (pageText) gl.deleteTexture(pageText)
+    pageText = null
     if (quad) gl.deleteBuffer(quad)
     quad = null
     if (program) gl.deleteProgram(program)
@@ -380,6 +393,8 @@ function createRenderer(canvas, options) {
       input: gl.getUniformLocation(program, 'u_input'),
       dock: gl.getUniformLocation(program, 'u_dock'),
       navContent: gl.getUniformLocation(program, 'u_navContent'),
+      pageText: gl.getUniformLocation(program, 'u_pageText'),
+      hasPageText: gl.getUniformLocation(program, 'u_hasPageText'),
       navRect: gl.getUniformLocation(program, 'u_navRect'),
       active: gl.getUniformLocation(program, 'u_active'),
       lift: gl.getUniformLocation(program, 'u_lift'),
@@ -465,6 +480,10 @@ function createRenderer(canvas, options) {
     gl.activeTexture(gl.TEXTURE0 + 2)
     gl.bindTexture(gl.TEXTURE_2D, state.dockTexture || input)
     gl.uniform1i(locations.dock, 2)
+    gl.activeTexture(gl.TEXTURE0 + 3)
+    gl.bindTexture(gl.TEXTURE_2D, pageText || input)
+    gl.uniform1i(locations.pageText, 3)
+    gl.uniform1f(locations.hasPageText, pageText ? 1 : 0)
     const nr = state.navRect || [0, 0, 1, 1]
     gl.uniform4f(locations.navRect, nr[0], nr[1], nr[2], nr[3])
     gl.uniform1f(locations.active, state.active || 0)
@@ -526,12 +545,42 @@ function createRenderer(canvas, options) {
     return true
   }
 
+  function setPageTextMask(source) {
+    if (disposed || contextLost || !gl || !program) throw new Error('Page text texture unavailable')
+    if (!source) {
+      if (pageText) gl.deleteTexture(pageText)
+      pageText = null; lastPageText = null
+      return true
+    }
+    const maxSize = gl.getParameter(gl.MAX_TEXTURE_SIZE)
+    if (!(source.data instanceof Uint8Array) || !Number.isInteger(source.width) || !Number.isInteger(source.height)
+      || source.width < 1 || source.height < 1 || source.width > maxSize || source.height > maxSize
+      || source.data.length !== source.width * source.height * 4) throw new TypeError('Invalid page text mask')
+    const created = !pageText
+    if (created) pageText = gl.createTexture()
+    gl.activeTexture(gl.TEXTURE0 + 3)
+    gl.bindTexture(gl.TEXTURE_2D, pageText)
+    if (gl.getError) gl.getError()
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR)
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR)
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE)
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE)
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, source.width, source.height, 0, gl.RGBA, gl.UNSIGNED_BYTE, source.data)
+    gl.activeTexture(gl.TEXTURE0)
+    if (gl.getError && gl.getError() !== gl.NO_ERROR) {
+      if (created) {gl.deleteTexture(pageText);pageText=null}
+      throw new Error('Page text mask upload failed')
+    }
+    lastPageText = source
+    return true
+  }
+
   function resize(nextWidth, nextHeight, nextDpr) {
     width = Math.max(1, finite(nextWidth, width))
     height = Math.max(1, finite(nextHeight, height))
     dpr = clamp(nextDpr === undefined ? dpr : nextDpr, 1, 4)
     if (disposed || contextLost) return false
-    return initialize() && (!lastBackdrop || ensureTexture(lastBackdrop)) && (!lastNavContent || setNavContent(lastNavContent))
+    return initialize() && (!lastBackdrop || ensureTexture(lastBackdrop)) && (!lastNavContent || setNavContent(lastNavContent)) && (!lastPageText || setPageTextMask(lastPageText))
   }
 
   function render(state) {
@@ -630,6 +679,7 @@ function createRenderer(canvas, options) {
     }
     lastBackdrop = null
     lastNavContent = null
+    lastPageText = null
     gl = null
   }
 
@@ -646,7 +696,7 @@ function createRenderer(canvas, options) {
     gl = null
     throw new Error('WebGL liquid glass renderer could not initialize')
   }
-  return { setBackdrop, setNavContent, render, resize, dispose }
+  return { setBackdrop, setNavContent, setPageTextMask, render, resize, dispose }
 }
 
 module.exports = { createRenderer, VERTEX_SHADER, FRAGMENT_SHADER }

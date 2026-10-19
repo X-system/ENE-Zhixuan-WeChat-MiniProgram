@@ -40,6 +40,10 @@ function paintPageBand(canvas, width, scale, stageTop, backgroundColor, items, g
     ctx.drawImage(image, rect.x + (rect.w - drawW) / 2, rect.y + (rect.h - drawH) / 2, drawW, drawH)
     ctx.restore()
   }
+  // Freeze the actual surface/image field before drawing any approximate text.
+  // A separate transparent mask supplies edge color only, never a text copy.
+  const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height)
+  ctx.clearRect(0, 0, width, BAND_HEIGHT)
   for (const item of layers) {
     const rect = visibleRect(item, stageTop, width)
     if (!rect || !item.text) continue
@@ -51,9 +55,11 @@ function paintPageBand(canvas, width, scale, stageTop, backgroundColor, items, g
     ctx.textBaseline = 'middle'
     ctx.fillText(String(item.text).slice(0, 80), item.align === 'center' ? rect.x + rect.w / 2 : rect.x, rect.y + rect.h / 2, rect.w)
   }
-  const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height)
+  const textPixels = ctx.getImageData(0, 0, canvas.width, canvas.height)
   return {width:canvas.width,height:canvas.height,logicalWidth:width,logicalHeight:BAND_HEIGHT,
-    data:new Uint8Array(pixels.data.buffer,pixels.data.byteOffset,pixels.data.byteLength)}
+    data:new Uint8Array(pixels.data.buffer,pixels.data.byteOffset,pixels.data.byteLength),
+    textMask:{width:canvas.width,height:canvas.height,
+      data:new Uint8Array(textPixels.data.buffer,textPixels.data.byteOffset,textPixels.data.byteLength)}}
 }
 
 module.exports = {BAND_HEIGHT, paintPageBand, visibleRect}

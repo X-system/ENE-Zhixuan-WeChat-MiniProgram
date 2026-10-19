@@ -8,10 +8,11 @@ const ctx = {
   fillStyle: '', font: '', textAlign: '', textBaseline: '',
   scale(x,y) {calls.push(['scale',x,y])},
   fillRect(x,y,w,h) {calls.push(['surface',this.fillStyle,x,y,w,h])},
+  clearRect() {calls.push(['clear'])},
   beginPath() {}, rect() {}, clip() {}, save() {}, restore() {},
   drawImage(image,x,y,w,h) {calls.push(['image',image.id,x,y,w,h])},
   fillText(value,x,y,maxWidth) {calls.push(['text',value,this.fillStyle,x,y,maxWidth])},
-  getImageData(x,y,w,h) {return {data:new Uint8ClampedArray(w*h*4)}}
+  getImageData(x,y,w,h) {calls.push(['snapshot']);return {data:new Uint8ClampedArray(w*h*4)}}
 }
 const canvas = {getContext:()=>ctx}
 const image = {id:'machine',width:240,height:120}
@@ -24,6 +25,10 @@ const source = paintPageBand(canvas,375,2,600,'#f1f2f2',[
 ],src=>src==='/machine.png'?image:null)
 assert.deepEqual([source.width,source.height,source.logicalWidth,source.logicalHeight],[750,256,375,128])
 assert.equal(source.data.byteLength,750*256*4)
+assert.equal(source.textMask.data.byteLength,750*256*4)
+assert.notEqual(source.data.buffer,source.textMask.data.buffer,'page text cannot mutate the main backdrop')
+assert(calls.findIndex(x=>x[0]==='snapshot')<calls.findIndex(x=>x[0]==='text'),'main backdrop is frozen before approximate glyphs')
+assert(calls.findIndex(x=>x[0]==='clear')<calls.findIndex(x=>x[0]==='text'),'text is drawn into a transparent mask only')
 assert.equal(BAND_HEIGHT,128)
 assert.equal(visibleRect({left:20,top:605,width:50,height:30},600,375).y,5)
 assert.equal(visibleRect({left:20,top:850,width:50,height:30},600,375),null)
@@ -37,9 +42,8 @@ const root=path.resolve(__dirname,'../../..')
 const shader=fs.readFileSync(path.join(root,'components/liquid-dock/renderer.js'),'utf8')
 const host=fs.readFileSync(path.join(root,'pages/home/index.js'),'utf8')
 const markup=fs.readFileSync(path.join(root,'pages/home/index.wxml'),'utf8')
-assert.match(shader,/vec3 clearSample = texture2D\(u_input, refractedUv\)\.rgb/,'raised lens samples nav ink and page scene')
-assert.match(shader,/sceneContrast = smoothstep\([^;]+length\(outward - inward\)\)/,'dispersion depends on actual contrast')
-assert.match(shader,/vec3\(outward\.r, clearSample\.g, inward\.b\)/,'red and blue are optically separated')
+assert(!shader.includes('glassInk'),'an already composited icon must not be stamped a second time')
+assert(!shader.includes('towardCenter'),'the lifted lens must not enlarge a second glyph silhouette')
 assert.match(host,/selectAll\('\.pane-active \.glass-refract-source'\)/,'only active host pane is sampled')
 assert.match(host,/setPageBand\(items,tab===0\?'#f1f2f2':'#ffffff'\)/,'measured scene reaches the dock')
 assert.match(markup,/class="section-title glass-refract-source" data-glass-text="核心结构"/)

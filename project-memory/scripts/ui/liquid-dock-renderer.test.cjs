@@ -164,6 +164,8 @@ function run() {
   assert.equal(gl.drawEvents.length, 6, 'background plus five local navigation passes')
 
   renderer.setNavContent({width:1,height:2,data:new Uint8Array([32,32,32,255,44,111,165,255])})
+  renderer.setPageTextMask({width:1,height:1,data:new Uint8Array([0,0,0,128])})
+  assert.throws(()=>renderer.setPageTextMask({width:1,height:1,data:new Uint8Array(2)}),/Invalid page text mask/)
   const beforeRest = gl.uniformEvents.length
   renderer.render({navY:2,backgroundLuminance:1,lift:0})
   const restingOptics = gl.uniformEvents.slice(beforeRest)

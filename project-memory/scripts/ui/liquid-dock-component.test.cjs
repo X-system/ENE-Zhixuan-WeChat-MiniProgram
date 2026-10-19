@@ -59,7 +59,7 @@ try {
  const b=subject();let reads=0,backdrops=0;let image
  b._scene={createImage(){image={width:375,height:1000};return image},getContext(){return {drawImage(){},getImageData(){reads++;return split}}}}
  b._canvas={requestAnimationFrame(){return 1},cancelAnimationFrame(){}}
- b._renderer={setBackdrop(){backdrops++},dispose(){}}
+ b._renderer={setBackdrop(){backdrops++},setPageTextMask(){},dispose(){}}
  b.setBackgroundRect({x:0,y:0,width:375,height:1000});b.loadBackdrop('/floor.png');image.onload()
  assert(b._backdropBrightness<.22);assert.equal(reads,1);assert.equal(backdrops,2)
  for(let i=0;i<40;i++)b.setBackgroundRect({x:0,y:-i*10,width:375,height:1000})
