@@ -179,8 +179,7 @@ void main() {
   float nearEdge = 1.0 - smoothstep(0.0, 1.2 * u_dpr, abs(distance));
   float refractPx = (1.5 + edge * 5.0) * max(u_refraction, 0.0) * u_dpr;
   // Shape coordinates use a top-down screen Y axis; texture UV uses bottom-up Y.
-  // Only the foundation bends the whole background. The lifted lens keeps
-  // one stationary ink field; its RGB offsets are confined to the thin rim.
+  // Whole-scene displacement belongs to the foundation only.
   vec2 opticalUv = v_uv;
   if (u_mode < 2.5) opticalUv += vec2(normal.x, -normal.y) * u_texel * refractPx;
   vec2 refractedUv = clamp(opticalUv, vec2(0.001), vec2(0.999));
@@ -203,8 +202,7 @@ void main() {
     crystal -= vec3(.09, .087, .084) * curvature * shade * smoothstep(.45, .95, backdropLight);
     crystal += vec3(.06) * nearEdge;
   } else {
-    // mode4 already added the icons/labels exactly once. Never stamp another
-    // transformed glyph over that image: that creates two visible silhouettes.
+    // mode4 supplies one glyph field.
     float lensShoulder = (1.0 - smoothstep(.8 * u_dpr, 8.0 * u_dpr, interiorDepth)) * u_lift;
     vec2 lensUv = clamp(v_uv + vec2(normal.x, -normal.y) * u_texel * 4.0 * u_dpr * lensShoulder, vec2(.001), vec2(.999));
     vec3 clearSample = texture2D(u_input, lensUv).rgb;
@@ -214,8 +212,7 @@ void main() {
     vec3 inward = texture2D(u_input, clamp(lensUv - spectrumStep, vec2(.001), vec2(.999))).rgb;
     float sceneContrast = smoothstep(.035, .27, length(outward - inward));
     clearSample = mix(clearSample, vec3(outward.r, clearSample.g, inward.b), opticalRim * sceneContrast * .96);
-    // Native page text is NOT redrawn into the backdrop. Its optional alpha
-    // mask contributes only chromatic differences where it intersects the rim.
+    // Native text contributes chroma only.
     vec2 pageUv = vec2(v_uv.x, 1.0 - v_uv.y);
     vec2 pageStep = vec2(spectrumStep.x, -spectrumStep.y);
     float pageOut = texture2D(u_pageText, clamp(pageUv + pageStep, vec2(.001), vec2(.999))).a;
@@ -223,13 +220,10 @@ void main() {
     float pageGradient = (pageOut - pageIn) * u_hasPageText;
     clearSample = clamp(clearSample + vec3(-pageGradient, 0.0, pageGradient) * .52 * opticalRim, 0.0, 1.0);
     vec3 glass = mix(clearSample, vec3(0.98, 0.99, 1.0), 0.035);
-    // The resting gray state transmits the same backdrop instead of hiding it under a solid pill.
     vec3 gray = mix(texture2D(u_dock, lensUv).rgb, vec3(adaptiveGray()), .42);
     vec2 bentPixel = vec2(lensUv.x * u_resolution.x, (1.0 - lensUv.y) * u_resolution.y);
     vec4 ink = navInk(bentPixel);
     gray = mix(gray, ink.rgb, ink.a);
-    // One surface, one material blend. Optical edges fade faster than the
-    // body changes gray, so no bright glass shell encloses an emerging pill.
     crystal = mix(gray, glass, u_lift);
     float light = 0.5 + 0.5 * dot(normal, vec2(-0.45, -0.89));
     float shoulder = smoothstep(0.0, 2.0 * u_dpr, interiorDepth)
@@ -238,8 +232,7 @@ void main() {
     crystal += vec3(.16) * nearEdge * light * u_lift * u_lift;
   }
   vec3 result = mix(original.rgb, crystal, mask);
-  // Beyond the dock, only the narrow optical edge is drawn. The center of
-  // the protruding lens exposes native WXML instead of covering it with a copy.
+  // Beyond the dock, expose native WXML except at the optical rim.
   float rimCoverage = (1.0 - smoothstep(.65 * u_dpr, 3.0 * u_dpr, interiorDepth)) * u_lift;
   float alpha = u_overlay > 0.5 ? max(mask * rimCoverage, outputMask(pixel)) : 1.0;
   if (u_overlay > 0.5) result = mix(crystal, result, outputMask(pixel));
@@ -456,7 +449,6 @@ function createRenderer(canvas, options) {
     }
     backdrop.width = textureWidth
     backdrop.height = textureHeight
-    // Width/height describe supplied texels; logical dimensions describe the page they depict.
     backdrop.logicalWidth = Math.max(1, finite(source.logicalWidth, textureWidth))
     backdrop.logicalHeight = Math.max(1, finite(source.logicalHeight, textureHeight))
     return true
@@ -623,7 +615,6 @@ function createRenderer(canvas, options) {
         backgroundScale: width / imageW, backgroundScaleY: height / imageH,
         backgroundOffsetX: -left / imageW, backgroundOffsetY: -top / imageH})
     }
-    // One cheap full-screen background pass; optical passes stay in the band.
     if (!options.transparent) draw(backdrop.texture, null, 0, [0, 0, 1, 1], 0, background)
     else {
       gl.bindFramebuffer(gl.FRAMEBUFFER, null)
@@ -652,11 +643,9 @@ function createRenderer(canvas, options) {
     shape.height = compressedHeight
     const lensHeight = shape.height * dpr
     const rect = [shape.x * dpr, shape.y * dpr, shape.width * dpr, lensHeight]
-    // Reuse the first target: complete dock + crisp text becomes the lens input.
     draw(dockTarget.texture, baseTarget, navContent ? 4 : 1, rect, lensHeight * .5, { refraction: 0, blur: 0, tint: 0, plain, lift, active, backgroundLuminance: state.backgroundLuminance, squash: state.squash, navRect: [16 * dpr, localNavY * dpr, (width - 32) * dpr, 64 * dpr] })
     draw(baseTarget.texture, null, options.transparent ? 5 : 1, [0, 0, 1, 1], 0, { refraction: 0, blur: 0, tint: 0, plain: true, outputRect: navRect })
     if ((lift > 0 || navContent) && !plain) {
-      // Leave space for the shadow outside the protruding ellipse.
       gl.enable(gl.SCISSOR_TEST)
       const x = Math.max(0, Math.floor(rect[0] - 12 * dpr))
       const y = Math.max(0, Math.floor(bandHeight() - rect[1] - rect[3] - 12 * dpr))

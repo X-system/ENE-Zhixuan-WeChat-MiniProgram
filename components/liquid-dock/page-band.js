@@ -10,8 +10,7 @@ function visibleRect(item, stageTop, width) {
   return {x, y, w, h}
 }
 
-// The host supplies positions and content explicitly. Native WXML cannot be
-// read back as a bitmap; this small synchronized band covers marked elements.
+// Explicit host scene; this is not a native WXML snapshot.
 function paintPageBand(canvas, width, scale, stageTop, backgroundColor, items, getImage) {
   const resolution = clamp(Number(scale) || 1, 1, 2)
   canvas.width = Math.round(width * resolution)
@@ -40,8 +39,7 @@ function paintPageBand(canvas, width, scale, stageTop, backgroundColor, items, g
     ctx.drawImage(image, rect.x + (rect.w - drawW) / 2, rect.y + (rect.h - drawH) / 2, drawW, drawH)
     ctx.restore()
   }
-  // Freeze the actual surface/image field before drawing any approximate text.
-  // A separate transparent mask supplies edge color only, never a text copy.
+  // Keep approximate glyphs out of the main backdrop.
   const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height)
   ctx.clearRect(0, 0, width, BAND_HEIGHT)
   for (const item of layers) {
