@@ -9,15 +9,15 @@
   "bootstrap_branch": "KF",
   "checkpoint_policy": "本技能执行期间新增普通项目素材与确认决策及时归档，结束时核验远端；失败如实标待同步；非后台监控",
   "code_baseline_commit": "f94663faa7c77842627705c21dd5d0a7bf90b2c3",
-  "implementation_status": "preview43_inward_rim_stretch_neutral_bevel_ready",
+  "implementation_status": "preview43_navigation_accepted_snapshot_V0.0.5_saved",
   "main_baseline_commit": "b2459db55ea8a5d18fb99cf15a853b387a1086f9",
-  "next_action": "用户扫码preview43按住缓慢横拖，检查肩部拉伸、接触彩边、白底厚度与真机流畅度；随后讨论购机首页内容层级，后续方案未获授权实施。",
+  "next_action": "第43版已按用户要求保存到既有V0.0.5快照；等待讨论下一轮更新，后续开发继续在永久KF。",
   "phase": "v0.5_visual_rebuild",
   "platform_validation": "15_UI_suites_passed_CI43_39237348363;41_browser_layouts_generated_unchanged_layout;Mesa_production_fragment_DPR1_2_3_lift0_.25_.5_1_ghost0_beyond12.5px_color_within5px_visible_neutral_bevel;monotonic_source_rays_and_2D_Jacobian_positive;check_handoff_runtime_tree_passed;WeChat_device_pending",
   "product_version": "V0.5-dev",
   "project": "ENE智选微信小程序",
   "repository": "X-system/ENE-Zhixuan-WeChat-MiniProgram",
-  "requirements_source": "2026-10-19 18:20用户反馈preview42仍差点意思，要求重看正确折射样片、先优化导航，再讨论后续更新。",
+  "requirements_source": "2026-10-20用户明确认可第43版并要求“可以这版，保存到0.5，然后回复我”；沿用已存在V0.0.5版本快照命名。",
   "schema_version": 1,
   "storage_policy": {
     "existing_runtime_prefix": "assets",
@@ -29,8 +29,8 @@
     "readonly_requests": "no_external_writes",
     "sensitive_data": "do_not_auto_upload"
   },
-  "updated_at": "2026-10-19",
-  "user_acceptance_status": "preview40_rejected_ghost_copy;preview42_needs_improvement;preview43_pending;EA_MA_EV_header_only_accepted",
+  "updated_at": "2026-10-20",
+  "user_acceptance_status": "preview43_current_navigation_revision_accepted_and_current_KF_saved; EA_MA_EV_header_accepted; no_claim_of_all_project_feature_or_device_matrix_acceptance",
   "working_branch": "KF",
   "current_feedback_batch": {
     "date": "2026-09-14",
@@ -114,8 +114,8 @@
     "visual_validation": "not_run_no_browser_or_wechat_runtime"
   },
   "stable_branch": "V0.0.5",
-  "stable_baseline_commit": "339ff02ce98e3725999f3c13cbf051dc54dd3fbb",
-  "stable_acceptance_status": "user_explicitly_saved_current_KF_as_V0.0.5_snapshot_only_not_full_visual_or_device_acceptance",
+  "stable_baseline_commit": "b8bc14077916b2be09e992fecc574148769b120d",
+  "stable_acceptance_status": "user_approved_preview43_current_navigation_and_explicitly_saved_current_KF_as_V0.0.5; not_exhaustive_project_acceptance",
   "branch_policy": "project-memory/BRANCHES.md",
   "previous_feedback_batch": {
     "date": "2026-09-13",
@@ -230,10 +230,12 @@
   "latest_version_snapshot": {
     "version": "V0.0.5",
     "branch": "V0.0.5",
-    "previous_sha": null,
-    "saved_kf_sha": "339ff02ce98e3725999f3c13cbf051dc54dd3fbb",
-    "saved_at": "2026-10-17",
-    "save_scope": "用户明确要求更改导航前原样保存当前版本，本次仅保存并通知；不等于全项目审美或真机验收。后续开发仍在KF。"
+    "previous_sha": "339ff02ce98e3725999f3c13cbf051dc54dd3fbb",
+    "saved_kf_sha": "b8bc14077916b2be09e992fecc574148769b120d",
+    "runtime_commit": "f94663faa7c77842627705c21dd5d0a7bf90b2c3",
+    "saved_tree_sha": "c82af4667e6b74dcef19eff3a69183197d8ea2bb",
+    "saved_at": "2026-10-20",
+    "save_scope": "用户明确认可第43版并要求保存到0.5；沿用已有V0.0.5，非强制快进保存当前完整KF。认可范围为本轮导航效果与当前版本保存，不扩大为全项目逐项功能/设备验收。后续仍在KF。"
   },
   "compile_parity_fix": {
     "date": "2026-09-19",
@@ -688,10 +690,10 @@
   },
   "pending_liquid_glass_edge_dispersion": {
     "date": "2026-10-17",
-    "status": "implemented_preview43_pending_device_and_user_acceptance",
+    "status": "preview43_navigation_accepted_saved",
     "user_observation": "透明气泡浮起后不明显；希望边缘接触文字、图标和页面背景时呈现彩虹折射。",
     "scope": "包含导航内部与导航外部页面内容的互动",
-    "current_turn": "nav_optics_tuning_then_discuss_next_updates",
+    "current_turn": "save_snapshot_only_then_notify",
     "working_branch": "KF"
   },
   "dock_bevel_revision_20261019": {
@@ -728,7 +730,17 @@
       "bytes": 47071,
       "sha256": "bc808255c11509522c02e150c5a2aa7a2006f075bdacc10d3241142a9dbb6455"
     },
-    "user_acceptance": "pending",
+    "user_acceptance": "2026-10-20 user: 可以这版，保存到0.5，然后回复我; current navigation revision accepted, full current tree saved",
     "next_update_discussion": "Assistant suggests home content hierarchy first; not a user-approved implementation plan."
-  }
+  },
+  "version_snapshot_history": [
+    {
+      "version": "V0.0.5",
+      "branch": "V0.0.5",
+      "previous_sha": null,
+      "saved_kf_sha": "339ff02ce98e3725999f3c13cbf051dc54dd3fbb",
+      "saved_at": "2026-10-17",
+      "save_scope": "用户明确要求更改导航前原样保存当前版本，本次仅保存并通知；不等于全项目审美或真机验收。后续开发仍在KF。"
+    }
+  ]
 }
