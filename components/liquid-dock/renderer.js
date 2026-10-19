@@ -202,15 +202,15 @@ void main() {
     crystal -= vec3(.09, .087, .084) * curvature * shade * smoothstep(.45, .95, backdropLight);
     crystal += vec3(.06) * nearEdge;
   } else {
-    // mode4 supplies one glyph field.
-    float lensShoulder = (1.0 - smoothstep(.8 * u_dpr, 8.0 * u_dpr, interiorDepth)) * u_lift;
-    vec2 lensUv = clamp(v_uv + vec2(normal.x, -normal.y) * u_texel * 4.0 * u_dpr * lensShoulder, vec2(.001), vec2(.999));
+    // One continuous glyph field; the inward ray stretches only the bevel.
+    float lensShoulder = (1.0 - smoothstep(0.0, 12.0 * u_dpr, interiorDepth)) * u_lift;
+    vec2 lensUv = clamp(v_uv - vec2(normal.x, -normal.y) * u_texel * 7.0 * u_dpr * lensShoulder, vec2(.001), vec2(.999));
     vec3 clearSample = texture2D(u_input, lensUv).rgb;
-    float opticalRim = (1.0 - smoothstep(.65 * u_dpr, 3.0 * u_dpr, interiorDepth)) * u_lift;
-    vec2 spectrumStep = vec2(normal.x, -normal.y) * u_texel * 1.35 * u_dpr;
+    float opticalRim = (1.0 - smoothstep(.45 * u_dpr, 4.5 * u_dpr, interiorDepth)) * u_lift;
+    vec2 spectrumStep = vec2(normal.x, -normal.y) * u_texel * 2.4 * u_dpr;
     vec3 outward = texture2D(u_input, clamp(lensUv + spectrumStep, vec2(.001), vec2(.999))).rgb;
     vec3 inward = texture2D(u_input, clamp(lensUv - spectrumStep, vec2(.001), vec2(.999))).rgb;
-    float sceneContrast = smoothstep(.035, .27, length(outward - inward));
+    float sceneContrast = smoothstep(.012, .16, length(outward - inward));
     clearSample = mix(clearSample, vec3(outward.r, clearSample.g, inward.b), opticalRim * sceneContrast * .96);
     // Native text contributes chroma only.
     vec2 pageUv = vec2(v_uv.x, 1.0 - v_uv.y);
@@ -226,14 +226,14 @@ void main() {
     gray = mix(gray, ink.rgb, ink.a);
     crystal = mix(gray, glass, u_lift);
     float light = 0.5 + 0.5 * dot(normal, vec2(-0.45, -0.89));
-    float shoulder = smoothstep(0.0, 2.0 * u_dpr, interiorDepth)
-      * (1.0 - smoothstep(3.0 * u_dpr, 13.0 * u_dpr, interiorDepth));
-    crystal += vec3(.10) * shoulder * light * u_lift * u_lift;
+    float shoulder = smoothstep(.4 * u_dpr, 2.0 * u_dpr, interiorDepth)
+      * (1.0 - smoothstep(3.5 * u_dpr, 7.0 * u_dpr, interiorDepth));
+    crystal -= vec3(.065) * shoulder * (.65 + .35 * abs(normal.y)) * u_lift * u_lift;
     crystal += vec3(.16) * nearEdge * light * u_lift * u_lift;
   }
   vec3 result = mix(original.rgb, crystal, mask);
   // Beyond the dock, expose native WXML except at the optical rim.
-  float rimCoverage = (1.0 - smoothstep(.65 * u_dpr, 3.0 * u_dpr, interiorDepth)) * u_lift;
+  float rimCoverage = (1.0 - smoothstep(.45 * u_dpr, 4.5 * u_dpr, interiorDepth)) * u_lift;
   float alpha = u_overlay > 0.5 ? max(mask * rimCoverage, outputMask(pixel)) : 1.0;
   if (u_overlay > 0.5) result = mix(crystal, result, outputMask(pixel));
   gl_FragColor = vec4(result * alpha, alpha);

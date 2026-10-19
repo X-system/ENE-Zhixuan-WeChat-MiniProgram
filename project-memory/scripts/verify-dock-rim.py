@@ -122,8 +122,8 @@ def main():
         for x in range(137, 235, 7):
             scene[43 * dpr:86 * dpr, x * dpr:(x + 2) * dpr, :3] = 20
         depth = depth_field(dpr, (136, 25.5, 99, 77), 38.5)
-        deep = depth > 8.5
-        beyond_color_rim = depth > 3.5
+        deep = depth > 12.5
+        beyond_color_rim = depth > 5
         ink = scene[..., 0] < 128
         for lift in (0, .25, .5, 1):
             baseline, result = gl.render(white, dpr, lift), gl.render(scene, dpr, lift)
@@ -146,11 +146,22 @@ def main():
         assert not np.any(text_result[..., 3][protruding]), 'protruding lens center must expose native WXML'
         flat_chroma = baseline[..., :3].max(-1).astype(int) - baseline[..., :3].min(-1).astype(int)
         assert flat_chroma[baseline[..., 3] > 0].max() <= 2, 'flat white generated a colored outline'
+        # A white backdrop must still reveal the neutral inner bevel.
+        bevel = (depth > 2) & (depth < 4) & (np.abs(np.indices(depth.shape)[0] / dpr - 64) > 30)
+        assert baseline[..., :3][bevel].mean() < 250, 'white glass lost its visible inner thickness'
         if args.output and dpr == 3:
             Image.fromarray(text_result).save(args.output / 'page-text-edge-rgba.png')
     assert stats[-1][-1] > 0, 'high-contrast edge produced no dispersion'
+    # A folded source-coordinate map produces repeated strokes. Check both
+    # capsule normals and channel rays across the strongest lifted shoulder.
+    depth = np.linspace(0, 38.5, 2001)
+    normal = 1 - depth / 38.5
+    shoulder = 1 - np.clip(depth / 12, 0, 1) ** 2 * (3 - 2 * np.clip(depth / 12, 0, 1))
+    for channel in (-2.4, 0, 2.4):
+        source_radius = 38.5 - depth - normal * 7 * shoulder + normal * channel
+        assert np.all(np.diff(source_radius) < 0), 'bevel rays folded into repeated glyphs'
     print('PASS real GL pixels:', stats)
-    print('PASS page text contributes only edge color; no central copy; protruding center transparent; flat white neutral')
+    print('PASS neutral visible bevel, monotonic channel rays, page text only at edge, no central copy, transparent protruding center')
 
 
 if __name__ == '__main__':
