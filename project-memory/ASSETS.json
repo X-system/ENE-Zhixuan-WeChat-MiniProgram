@@ -1947,6 +1947,34 @@
           "source_commit": "0b4c38abbb1589d465498433cadf5ceec55563da"
         }
       ]
+    },
+    {
+      "id": "ENE-NAV-RIM-BASE-20261019",
+      "kind": "design_reference",
+      "original_name": "7979daa7f1298e3ff54bef5ccceb429f_content(1).jpg",
+      "bytes": 36755,
+      "sha256": "c9fbfb1eece0fee46c174f5a0e34593a299ee954efbf4ca9f32104f33fe2ad43",
+      "source": {
+        "library_file_id": "libfile_6e6ff32de480819183601393acb003b6"
+      },
+      "storage_status": "library_existing",
+      "inspection_status": "visually_inspected",
+      "purpose": "用户图1：正常菜单原始状态，用于对照气泡升起前后的图文位置和单一轮廓；不把样片首页/配置/数据/设置文案替换ENE四栏目",
+      "approval_status": "reference_role_confirmed_not_implementation_approved"
+    },
+    {
+      "id": "ENE-NAV-RIM-OPTICS-20261019",
+      "kind": "design_reference",
+      "original_name": "528b077480b57ef3107e45c0ba288925_content(1).jpg",
+      "bytes": 34734,
+      "sha256": "2fd6bd950cf77d99f4a17f30efdf0c3183d2d9df422d59518aef9aa42765699a",
+      "source": {
+        "library_file_id": "libfile_fa05943a43f88191ad85a35bdf16bfa9"
+      },
+      "storage_status": "library_existing",
+      "inspection_status": "visually_inspected",
+      "purpose": "用户补发正确图2：气泡肩部局部弯折文字/图标，紧贴最外沿出现虹彩分色，中央清晰单一；禁止整幅复制/放大产生鬼影",
+      "approval_status": "reference_role_confirmed_not_implementation_approved"
     }
   ],
   "historical_candidates": [
@@ -2024,5 +2052,5 @@
   "inventory_scope": "包含当前运行资源、本轮全新首页衍生图与导航资源，以及已登记的历史参考；不声称穷尽所有旧聊天素材。",
   "repository": "X-system/ENE-Zhixuan-WeChat-MiniProgram",
   "schema_version": 1,
-  "updated_at": "2026-10-10"
+  "updated_at": "2026-10-19"
 }

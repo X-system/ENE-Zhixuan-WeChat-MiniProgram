@@ -1,3 +1,11 @@
+## 2026-10-19 · 去除双墨层与全文复制（本条取代10-17整段图文取样方案）
+
+mode4已合成导航图文后，镜片只取单一图像，不再叠第二份glassInk。灰/玻璃使用同一lensUv；肩部8 CSS px内最多4px几何弯折，彩色通道分离限制在最外3px、偏移±1.35px。纯白无对比边界时不产生装饰性色带。
+
+`paintPageBand` 先冻结surface/image背景，再清空2D画布，仅绘制独立透明textMask。组件分别调用renderer的 `setBackdrop(source)` 与 `setPageTextMask(source.textMask)`；后者只采alpha差为窄rim提供色差，绝不把近似字形作为中央文字复制。凸出底座的中央alpha=0，原生WXML可以直接透出。新增纹理随clear、resize、context restore、dispose管理，仍只有两个128px光学FBO。
+
+验证脚本 `project-memory/scripts/verify-dock-rim.py` 通过Mesa实际执行生产fragment，覆盖DPR1/2/3、四个lift状态；该脚本不模拟完整微信合成流程，页面文字近似mask及真机效果仍待验收。前一轮“图文整段进入backdrop”已被用户以鬼影否决。
+
 ## 2026-10-17 · 实际图文色散补充（KF试版）
 
 浮起镜片从包括导航图文的合成画面取样，将外侧红、中心绿、内侧蓝在真实明暗边界处分离；白底无边界时不伪造彩虹环。宿主可调用 `setPageBand(items, backgroundColor)`，其中 items 是按当前视口测得的 `{left,top,width,height,text,image,surface,color,fontSize,fontWeight,align,mode}`。仅带 `glass-refract-source` 与对应 `data-glass-*` 的本页文字、图片、色块参与近似同步；四栏目切换与滚动时更新。新增离屏2D画布输出128px条带供原WebGL折射，未改底座形状、描边、动作和静态回退。
