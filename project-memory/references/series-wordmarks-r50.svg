@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="370" height="48" viewBox="0 0 370 48">
+  <title>ENE EA · MA · EV — original geometric series wordmarks</title>
+  <desc>Three related outlined letterforms. Crops EA 0 0 116 48; MA 126 0 128 48; EV 264 0 106 48. Navy ink, transparent background. Extended open horizontal E rails, flattened A roof with an interrupted crossbar, extended M crown and chiseled terminals form one original family. These are paths, not a substituted font.</desc>
+  <g fill="#172b40" fill-rule="evenodd">
+    <g transform="translate(7 3) skewX(-6)">
+      <path d="M4 0H48L44 8H3ZM2 17H40L36 25H1ZM1 34H45L41 42H0Z"/>
+      <path fill-rule="nonzero" d="M53 42L70 0H83L101 42H90L76 9H75L64 42ZM67 24H75V32H64ZM79 24H85L88 32H79Z"/>
+    </g>
+    <g transform="translate(133 3) skewX(-6)">
+      <path d="M0 42V0H9L31 24L53 0H62V42H52V16L34 36H28L10 16V42Z"/>
+      <path fill-rule="nonzero" d="M67 42L84 0H97L115 42H104L90 9H89L78 42ZM81 24H89V32H78ZM93 24H99L102 32H93Z"/>
+    </g>
+    <g transform="translate(271 3) skewX(-6)">
+      <path d="M4 0H48L44 8H3ZM2 17H40L36 25H1ZM1 34H45L41 42H0Z"/>
+      <path d="M51 0H62L73 31L85 0H96L79 42H67Z"/>
+    </g>
+  </g>
+</svg>

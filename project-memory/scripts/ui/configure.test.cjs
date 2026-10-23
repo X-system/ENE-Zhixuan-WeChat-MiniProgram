@@ -6,14 +6,15 @@ const root = path.resolve(__dirname, '../../..');
 const source = fs.readFileSync(path.join(root, 'pages/configure/index.js'), 'utf8');
 const { machines, industries } = require(path.join(root, 'utils/data.js'));
 
-function setup({ draft, cart = [], machine = machines[1], query = {} } = {}) {
+function setup({ draft, cart = [], machine = machines[1], query = {}, viewport = { width:375,height:780,safeBottom:22,contentTop:114 } } = {}) {
   let definition, time = 0, id = 0;
   const jobs = new Map(), events = [];
   const storage = { 'ene-cart': JSON.parse(JSON.stringify(cart)) };
   if (draft) storage['ene-config-draft'] = JSON.parse(JSON.stringify(draft));
   const app = { globalData: { selectedMachine: machine, layout: {} } };
-  const layout = { headerTop: 58, contentTop: 114, headerHeight: 32, windowWidth: 375 };
+  const layout = { headerTop: 58, contentTop: viewport.contentTop, headerHeight: 32, windowWidth: viewport.width };
   const wx = {
+    getWindowInfo: () => ({ windowWidth:viewport.width,windowHeight:viewport.height,screenHeight:viewport.height,safeArea:{bottom:viewport.height-viewport.safeBottom} }),
     getStorageSync: key => storage[key],
     setStorageSync: (key, value) => { storage[key] = JSON.parse(JSON.stringify(value)); },
     removeStorageSync: key => { delete storage[key]; },
@@ -214,6 +215,96 @@ check('reduced motion pauses parameter demo and completion always opens wishlist
  page.openSpec({currentTarget:{dataset:{spec:'clamp'}}});assert.equal(page.data.demoPaused,true);page.closeSpec();
  let target;wx.reLaunch=options=>{target=options.url;options.fail()};page.setData({successOpen:true});page.finishSuccess();advance(1);
  assert.equal(target,'/pages/home/index?tab=2');assert.equal(page.data.leaving,false);assert.equal(page.data.successOpen,true);
+});
+check('application viewport preserves a complete photo and at least two visible option rows at short phone sizes',()=>{
+ const wxml=fs.readFileSync(path.join(root,'pages/configure/index.wxml'),'utf8');
+ assert.match(wxml,/class="r6-application-image current[^"]*"[^>]*mode="aspectFit"/);
+ assert.ok(!wxml.includes('application-hero'),'application must not inherit the overlapping generic hero stage');
+ for(const [width,height] of [[320,640],[360,640],[393,640],[393,852],[430,932],[768,640]]){
+  for(const safeBottom of [0,22,34]){
+   const {page}=setup({viewport:{width,height,safeBottom,contentTop:96}}),d=page.data;
+   const available=height-96-d.applicationBottom;
+   assert.equal(d.applicationBottom,158+safeBottom);
+   assert.ok(d.applicationPhotoHeight>=84);
+   assert.ok(d.applicationPhotoHeight<=(width-28)*9/16,'photo frame must fit the complete landscape image without vertical crop');
+   assert.ok(d.applicationChoicesHeight>=112,'two 52px rows and 8px gap must remain visible');
+   assert.ok(Math.abs(d.applicationPhotoHeight+d.applicationChoicesHeight+112-available)<=1,'photo, fixed labels and choices must fit before the action area');
+  }
+ }
+});
+check('application photo budget adapts on resize without discarding the chosen screw or industry',()=>{
+ const viewport={width:393,height:852,safeBottom:22,contentTop:96},{page}=setup({viewport});
+ page.setData({step:1,screwIndex:1,industryIndex:3,selected:{PC:true}});
+ const largePhoto=page.data.applicationPhotoHeight;
+ viewport.width=320;viewport.height=640;page.onResize();
+ assert.ok(page.data.applicationPhotoHeight<largePhoto);
+ assert.equal(page.data.applicationPhotoHeight+page.data.applicationChoicesHeight+112,640-96-page.data.applicationBottom);
+ assert.equal(page.data.screwIndex,1);assert.equal(page.data.industryIndex,3);assert.equal(page.data.selected.PC,true);
+});
+check('scrolling choices and opening application technical details never scroll or replace the fixed photo',()=>{
+ const {page,events,advance}=setup();page.setData({step:1});const h=page.data.applicationPhotoHeight;
+ page.onIndustryScroll({detail:{scrollTop:290}});page.toggleTechnical();
+ assert.equal(page.data.applicationPhotoHeight,h);assert.equal(page._industryScrollTop,290);assert.equal(page.data.technicalOpen,true);
+ assert.equal(events.filter(event=>event[0]==='scroll').length,0);
+ page.changeStep(2);advance(500);page.changeStep(1);advance(500);
+ assert.equal(page.data.industryScrollTop,290);assert.equal(page.data.applicationPhotoHeight,h);
+ const wxml=fs.readFileSync(path.join(root,'pages/configure/index.wxml'),'utf8');
+ const scroller=wxml.match(/<scroll-view class="r6-application-scroll"[\s\S]*?<\/scroll-view>/)[0];
+ assert.ok(scroller.includes('wx:for="{{industries}}"'));
+ assert.ok(scroller.includes('wx:for="{{machine.specs}}"'),'all 11 technical entries must stay reachable in the independent scroller');
+});
+check('industry switching retains the viewport and rejects invalid selection while updating real material candidates',()=>{
+ const {page,advance}=setup();page.setData({step:1,screwIndex:1,selected:{PC:true}});page.onIndustryScroll({detail:{scrollTop:90}});
+ const geometry=[page.data.applicationPhotoHeight,page.data.applicationChoicesHeight];
+ page.chooseIndustry({currentTarget:{dataset:{index:1}}});advance(16);
+ page.chooseIndustry({currentTarget:{dataset:{index:2}}});advance(32);
+ assert.equal(page.data.industryIndex,2);assert.equal(page.data.previousIndustryIndex,1);assert.equal(page.data.industryMotion,true);
+ assert.equal(page._industryScrollTop,90);assert.equal(page.data.screwIndex,1);assert.equal(Object.keys(page.data.selected).length,0);
+ assert.deepEqual(page.data.materials.map(x=>x.code),industries[2][2]);
+ assert.deepEqual([page.data.applicationPhotoHeight,page.data.applicationChoicesHeight],geometry);
+ for(const index of [NaN,1.5,-1,100])page.chooseIndustry({currentTarget:{dataset:{index}}});
+ assert.equal(page.data.industryIndex,2);
+});
+check('hidden and reduced-motion application pages cannot leave a delayed crossfade running',()=>{
+ const {page,advance,jobs}=setup();page.setData({step:1});page.chooseIndustry({currentTarget:{dataset:{index:1}}});
+ page.onHide();advance(100);assert.equal(page.data.industryMotion,true);assert.equal(jobs.size,0);
+ page.onShow();page.setData({reducedMotion:true});page.chooseIndustry({currentTarget:{dataset:{index:2}}});
+ assert.equal(page.data.industryMotion,true);assert.equal(page.data.industryIndex,2);
+ advance(100);assert.equal(jobs.size,0);
+});
+check('native success scroll lock follows visibility, survives a failed return and preserves the saved page position',()=>{
+ const wxml=fs.readFileSync(path.join(root,'pages/configure/index.wxml'),'utf8');
+ const expression=wxml.match(/^<page-meta page-style="{{([\s\S]*?)}}"\/>/)[1];
+ const pageStyle=data=>vm.runInNewContext(expression,data);
+ const {page,wx,advance,events}=setup();
+ page.onPageScroll({scrollTop:173});assert.equal(page._pageScrollTop,173);assert.equal(pageStyle(page.data),'');
+ page.setData({step:3,selected:{PC:true}});page.addCart();assert.equal(pageStyle(page.data),'overflow:hidden;');
+ page.onPageScroll({scrollTop:999});assert.equal(page._pageScrollTop,173,'swiping a modal cannot update the background page position');
+ wx.reLaunch=options=>options.fail();page.finishSuccess();advance(160);
+ assert.equal(page.data.successOpen,true);assert.equal(pageStyle(page.data),'overflow:hidden;');
+ page.onHide();assert.equal(pageStyle(page.data),'');page.onShow();assert.equal(pageStyle(page.data),'overflow:hidden;');
+ assert.equal(events.filter(event=>event[0]==='scroll').length,0,'lock toggles must not jump/reset the page');
+ page.onUnload();assert.equal(pageStyle(page.data),'');
+ assert.match(wxml,/class="r6-success-mask" catchtouchmove="stop"/,'gestures over the card must bubble into the outer modal touch guard');
+});
+check('application native page lock leaves the independent options scroller enabled',()=>{
+ const {page}=setup();const wxml=fs.readFileSync(path.join(root,'pages/configure/index.wxml'),'utf8');
+ const expression=wxml.match(/^<page-meta page-style="{{([\s\S]*?)}}"\/>/)[1];
+ page.setData({step:1});assert.equal(vm.runInNewContext(expression,page.data),'overflow:hidden;');
+ assert.match(wxml,/<scroll-view class="r6-application-scroll"[^>]*scroll-y="{{!successOpen && !specDetail}}"/);
+ page.onHide();assert.equal(vm.runInNewContext(expression,page.data),'');
+});
+check('success icon uses two sequential drawing strokes with a complete static/reduced-motion fallback',()=>{
+ const wxml=fs.readFileSync(path.join(root,'pages/configure/index.wxml'),'utf8'),css=fs.readFileSync(path.join(root,'pages/configure/index.wxss'),'utf8');
+ const success=wxml.slice(wxml.indexOf('<view wx:if="{{successOpen}}"'));
+ assert.ok(!success.includes('✓'),'success must be drawn rather than a font glyph');
+ assert.match(success,/r6-check-stroke short/);assert.match(success,/r6-check-stroke long/);
+ assert.match(css,/@keyframes r6DrawCheck\{from\{transform:scaleX\(0\)\}to\{transform:scaleX\(1\)\}\}/);
+ assert.match(css,/\.r6-check-stroke>view\{[^}]*transform:scaleX\(1\)/,'disabled or unsupported animations must leave the full tick visible');
+ assert.match(css,/\.r6-check-stroke.short>view\{animation:r6DrawCheck .2s .16s/);
+ assert.match(css,/\.r6-check-stroke.long>view\{animation:r6DrawCheck .34s .34s/);
+ const systemReduced=css.slice(css.indexOf('@media(prefers-reduced-motion:reduce)'));
+ assert.match(systemReduced,/\.r6-success-card,\.r6-success-check view,\.r6-application-workspace,\.r6-application-image\{animation:none!important;transition:none!important\}/,'system reduced motion must override drawing keyframes as well as the application transitions');
 });
 console.log(`${passed} configure checks passed`);
 

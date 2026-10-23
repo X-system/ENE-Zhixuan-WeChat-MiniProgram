@@ -9,15 +9,15 @@
   "bootstrap_branch": "V0.0.6",
   "checkpoint_policy": "本技能执行期间新增普通项目素材与确认决策及时归档，结束时核验远端；失败如实标待同步；非后台监控",
   "code_baseline_commit": "e44fb462333b62ade65851c314ff6e031b328e58",
-  "implementation_status": "preview49_mobile_UI_feedback_implemented_compiled_QR_saved_pending_user_review",
+  "implementation_status": "ui50_series_application_success_implemented_local_checks_passed_pending_CI",
   "main_baseline_commit": "b2459db55ea8a5d18fb99cf15a853b387a1086f9",
-  "next_action": "User scans actual preview49 to review compact EA/MA/EV, MA architectural hero, screw highlight/lift/continuous guide, and small-screen options. Keep accepted NAV43. Cloud log reader remains prepared but awaiting secure credential configuration and actual API/delivery verification; PC startup root cause remains unconfirmed. No local download/compile/upload required.",
+  "next_action": "Safely commit UI50 to V0.0.6, wait for actual WeChat preview, save and inline its new original QR. User will review designed series wordmarks/continuous switching, complete pinned application photo with independent choices, and saved-modal scroll lock/drawn check. NAV43 remains frozen; PC diagnostics and log-reader credential remain separately pending.",
   "phase": "r6_full_ui_rebuild",
-  "platform_validation": "17_UI_suites_and21_configure_checks_passed_local_and_CI49;20_NAV43_files_byte_identical;local393x852_320x640_430x932_393x640_visual_review_and120mm_badge_passed;CI49_WeChat_preview_success;CI49_supplemental_cloud_screenshots_not_produced_font_download_timeout;WeChat_device_acceptance_pending;runtime_log_cloud_arrival_unverified;Windows_root_cause_unconfirmed",
+  "platform_validation": "UI50_local17_suites_home15_configure29_and20_frozen_NAV43_passed;34_browser_approximation_screenshots_four_viewports;actual_viewport_image_containment_independent_option_scrolling_modal_wheel_lock_staged_check_and_system_reduced_motion_passed;new_CI_pending;WeChat_device_acceptance_pending;runtime_log_cloud_arrival_unverified;Windows_root_cause_unconfirmed",
   "product_version": "V0.0.6-dev",
   "project": "ENE智选微信小程序",
   "repository": "X-system/ENE-Zhixuan-WeChat-MiniProgram",
-  "requirements_source": "2026-10-23 latest user requests fix overly separated/clipped EA/MA/EV, upgrade MA homepage to EA visual quality, and restore screw highlighted lift plus leader line. Work on authorized V0.0.6; preserve NAV43 and business. PC diagnostics remains a separate pending item.",
+  "requirements_source": "2026-10-23 latest user requests designed EA/MA/EV with smooth page transitions, whole application photo remaining visible during option scrolling, and saved-modal background scroll lock plus a drawn check. Work on V0.0.6; preserve NAV43/business and prior screw interaction. PC diagnostics remains separate.",
   "schema_version": 1,
   "storage_policy": {
     "existing_runtime_prefix": "assets",
@@ -30,9 +30,29 @@
     "sensitive_data": "do_not_auto_upload"
   },
   "updated_at": "2026-10-23",
-  "user_acceptance_status": "R5/R6 design direction previously accepted; preview49 changes implemented and awaiting user device review.",
+  "user_acceptance_status": "R5/R6 direction and NAV43 previously accepted; UI50 implementation pending current preview/device review, not approved by automated checks.",
   "working_branch": "V0.0.6",
   "current_feedback_batch": {
+    "date": "2026-10-23",
+    "base_remote_head": "fb3798681dfba794086c2ff3b1e315eb0b34dccf",
+    "feedback_requirements": ["R6-50-SERIES", "R6-50-APPLICATION", "R6-50-SAVED"],
+    "new_asset_ids": ["R6-SERIES-WORDMARKS-SOURCE", "R6-SERIES-EA", "R6-SERIES-MA", "R6-SERIES-EV"],
+    "status": "implemented_local_verified_pending_remote_CI",
+    "user_acceptance_status": "pending_current_preview_device_review",
+    "validation": {
+      "ui_suites": 17,
+      "home_scenarios": 15,
+      "configure_checks": 29,
+      "frozen_NAV43_files": 20,
+      "viewport_review": ["393x852", "320x640", "430x932", "393x640"],
+      "browser_approximation_screenshots": 34,
+      "runtime_source_files": 119,
+      "runtime_source_bytes": 1994498,
+      "browser_is_WeChat_device_proof": false,
+      "interaction_checks": ["independent_choices_scroll_photo_stationary", "whole_photo_contain", "last_choice_and_spec_reachable", "browser_modal_wheel_lock", "production_check_strokes_0_260_520_760ms", "system_reduced_motion_full_static_check"]
+    }
+  },
+  "feedback_batch_preview49": {
     "date": "2026-10-23",
     "base_remote_head": "d8df449d357467ea4a9d7ab2aed509ca213a91c3",
     "feedback_requirements": [

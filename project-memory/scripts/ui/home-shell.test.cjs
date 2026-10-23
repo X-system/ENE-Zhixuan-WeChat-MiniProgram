@@ -103,4 +103,58 @@ test('campaign shortcuts target sections and parameter entry opens the real mode
  }
  t.page.openCatalog();assert.equal(t.page.data.catalogOpen,true);assert.equal(t.page.data.models.length,5);assert.equal(t.routes.length,0);
 });
+test('rapid series taps keep the latest destination despite late native change and finish events',()=>{
+ const t=setup();
+ t.page.selectSeries(event({value:'MA'}));assert.equal(t.page.data.seriesInputLocked,true);
+ t.page.selectSeries(event({value:'EL'}));assert.equal(t.page.data.seriesIndex,2);
+ t.page.onSeriesSwipe({detail:{current:1,source:''}});
+ t.page.onSeriesAnimationFinish({detail:{current:1,source:''}});
+ assert.equal(t.page.data.seriesId,'EL');assert.equal(t.page.data.models.length,0);assert.equal(t.page.data.seriesInputLocked,true);
+ t.page.selectSeries(event({value:'EA'}));assert.equal(t.page.data.seriesIndex,0);
+ t.page.onSeriesAnimationFinish({detail:{current:2,source:''}});assert.equal(t.page.data.seriesInputLocked,true);
+ t.page.onSeriesAnimationFinish({detail:{current:0,source:''}});assert.equal(t.page.data.seriesInputLocked,false);
+ assert.equal(t.page._seriesIntentIndex,null);assert.equal(t.page._seriesMotionTimer,null);
+ t.advance(1500);assert.equal(t.page.data.seriesId,'EA');assert.equal(t.page.data.models.length,5);
+ t.page.selectSeries(event({value:'MA'}));assert.equal(t.page.data.seriesInputLocked,true);
+ t.page.onSeriesSwipe({detail:{current:2,source:'touch'}});
+ assert.equal(t.page.data.seriesId,'EL','a gesture already in flight before a tap remains aligned with the final native page');
+ assert.equal(t.page.data.seriesInputLocked,false);assert.equal(t.page._seriesMotionTimer,null);
+ t.advance(1000);assert.equal(t.page.data.seriesId,'EL');assert.equal(t.page.data.seriesIndex,2);
+});
+test('native gestures switch full pages and each outgoing scroll event retains its true owner',()=>{
+ const t=setup();
+ const scroll=(series,top)=>t.page.onShellScroll({currentTarget:{dataset:{tab:0,series}},detail:{scrollTop:top}});
+ scroll('EA',230);t.page.onSeriesSwipe({detail:{current:1,source:'touch'}});
+ assert.equal(t.page.data.seriesId,'MA');assert.equal(t.page.data.models.length,11);
+ scroll('MA',490);const before=t.page.data.dockRect.y;
+ scroll('EA',250);assert.equal(t.page._seriesScroll.EA,250);assert.equal(t.page._seriesScroll.MA,490);
+ assert.equal(t.page.data.dockRect.y,before,'late scroll from an outgoing pane cannot move active glass geometry');
+ t.page.selectSeries(event({value:'EA'}));assert.equal(t.page.data.scrollTop,250);assert.equal(t.page.data.seriesPages[0].scrollTop,250);
+ t.page.onSeriesAnimationFinish({detail:{current:0,source:''}});
+ t.page.exploreDetails();assert.equal(t.page.data.seriesPages[0].scrollAnchor,'EA-engineering');
+ assert.equal(t.page.data.seriesPages[1].scrollAnchor,'','anchors belong to one native scroller');
+ t.page.onSeriesSwipe({detail:{current:9,source:'touch'}});t.page.onSeriesSwipe({detail:{current:1,source:'autoplay'}});assert.equal(t.page.data.seriesId,'EA');
+});
+test('series gesture guard releases on missing finish, hide, resize, tab change and reduced motion',()=>{
+ const t=setup();t.page.selectSeries(event({value:'MA'}));t.advance(640);assert.equal(t.page.data.seriesInputLocked,false);
+ t.page.selectSeries(event({value:'EA'}));t.page.onHide();const count=t.updates.length;t.advance(1000);
+ assert.equal(t.updates.length,count,'hidden pages must not receive a delayed transition mutation');assert.equal(t.page._seriesMotionTimer,null);
+ t.page.onShow();t.page.selectSeries(event({value:'MA'}));t.page.onResize();assert.equal(t.page.data.seriesInputLocked,false);assert.equal(t.page._seriesMotionTimer,null);
+ t.page.selectSeries(event({value:'EA'}));t.page.setTab(2);assert.equal(t.page.data.seriesInputLocked,false);assert.equal(t.page._seriesMotionTimer,null);
+ t.page.onSeriesSwipe({detail:{current:1,source:'touch'}});assert.equal(t.page.data.seriesId,'EA','hidden series cannot accept gesture events');
+ t.page.setTab(0);t.storage['ene-reduced-motion']=true;t.page.onShow();t.page.selectSeries(event({value:'MA'}));
+ assert.equal(t.page.data.seriesId,'MA');assert.equal(t.page.data.seriesInputLocked,false);assert.equal(t.page._seriesIntentIndex,null);assert.equal(t.page._seriesMotionTimer,null);
+ t.page.onUnload();t.advance(1000);assert.equal(t.page.data.seriesId,'MA');
+});
+test('a series change invalidates old dock measurements and queries only the selected native page',()=>{
+ const t=setup(),pending=[],painted=[],selectors=[];
+ t.wx.createSelectorQuery=()=>({in(){return this},selectAll(selector){selectors.push(selector);return this},fields(){return this},exec(callback){pending.push(callback)}});
+ t.page.selectComponent=()=>({setPageBand(items){painted.push(items)}});
+ t.page.syncGlassBand();const old=pending.shift();t.page.selectSeries(event({value:'MA'}));
+ old([[{left:0,top:700,width:100,height:40,dataset:{glassText:'EA stale'}}]]);assert.equal(painted.length,0);
+ t.page.syncGlassBand();pending.shift()([[{left:0,top:700,width:100,height:40,dataset:{glassText:'MA current'}}]]);
+ assert.equal(painted.length,1);assert.equal(painted[0][0].text,'MA current');
+ assert.ok(selectors.every(selector=>selector==='.pane-active .series-page-current .glass-refract-source'));
+ t.page.setTab(1);t.page.syncGlassBand();assert.equal(selectors.at(-1),'.pane-active .glass-refract-source');
+});
 console.log(`${passed} rebuilt home shell behavior scenarios passed.`);

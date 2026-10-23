@@ -7,9 +7,11 @@ const { getLayout } = require('../../utils/layout')
 Page({
   data: {
     layout: getApp().globalData.layout || {}, activeTab: 0, seriesId: 'EA',
-    seriesList: series, currentSeries: series[0], models: modelsFor('EA'), parts,
+    seriesList: series.map(item => Object.assign({}, item, { wordmark: '/assets/r6/series/' + item.signature.toLowerCase() + '.png' })),
+    seriesPages: series.map(item => Object.assign({}, item, { models: modelsFor(item.id), scrollTop: 0, scrollAnchor: '' })),
+    seriesIndex: 0, seriesInputLocked: false, currentSeries: series[0], models: modelsFor('EA'), parts,
     partFilters: ['全部', '注射系统', '塑化部件', '锁模机构'], partFilter: '全部', visibleParts: parts,
-    applications, heroHeight: 780, heroMediaHeight: 330, showroomContentTop: 96, seriesFontSize: 24, seriesGap: 16, seriesEntryWidth: 56, compactHero: false, dockColor: '#ffffff', scrollTop: 0, scrollAnchor: '', headerDense: false,
+    applications, heroHeight: 780, heroMediaHeight: 330, showroomContentTop: 96, seriesGap: 16, seriesEntryWidth: 56, compactHero: false, dockColor: '#ffffff', scrollTop: 0, scrollAnchor: '', headerDense: false,
     cart: [], user: null, draft: null, loginOpen: false, phone: '', code: '',
     partDetail: null, catalogOpen: false, modelDetail: null, configTransition: false,
     dockImage: '', dockRect: { x: 0, y: 0, width: 375, height: 780 }, pageVisible: true
@@ -20,6 +22,7 @@ Page({
     this._epoch = 0
     this._routePending = false
     this._seriesScroll = { EA: 0, MA: 0, EL: 0 }
+    this._seriesIntentIndex = null
     this._tabScroll = [0, 0, 0, 0]
     const tab = Number(query.tab)
     this.setData({ activeTab: Number.isInteger(tab) && tab >= 0 && tab <= 3 ? tab : 0 })
@@ -38,9 +41,9 @@ Page({
     getApp().globalData.shellTab = null
     this.refreshLayout()
   },
-  onHide() { this._visible = false; this._epoch++; clearTimeout(this._glassTimer); this._glassTimer=null; this.setData({ pageVisible: false }) },
-  onUnload() { this._visible = false; this._epoch++; clearTimeout(this._glassTimer); this._glassTimer=null },
-  onResize() { this.refreshLayout() },
+  onHide() { this._visible = false; this._epoch++; clearTimeout(this._glassTimer); this._glassTimer=null; this.cancelSeriesMotion(); this.setData({ pageVisible: false }) },
+  onUnload() { this._visible = false; this._epoch++; clearTimeout(this._glassTimer); this._glassTimer=null; this.cancelSeriesMotion() },
+  onResize() { this.cancelSeriesMotion(); this.refreshLayout() },
   onReady() { startup.mark('home:ready') },
   refreshLayout() {
     let info = {}
@@ -62,7 +65,6 @@ Page({
     this.setData({ layout, heroHeight, heroMediaHeight,
       heroHeadingTop: layout.contentTop + (heroHeadingCompact ? 0 : 8), heroHeadingCompact,
       showroomContentTop: layout.contentTop, compactHero: windowHeight < 720,
-      seriesFontSize: available >= 221 ? 25 : 23,
       seriesEntryWidth, seriesGap }, () => this.scheduleGlassBand())
     this.updateDock()
     startup.mark('home:layout-ready')
@@ -80,6 +82,7 @@ Page({
   setTab(index) {
     if (this._routePending || !Number.isInteger(index) || index < 0 || index > 3) return
     if (index !== this.data.activeTab) tap()
+    this.cancelSeriesMotion()
     const top = index === 0 ? (this._seriesScroll || {})[this.data.seriesId] || 0 : (this._tabScroll || [])[index] || 0
     this.setData({ activeTab: index, headerDense: top > 28, loginOpen: false, partDetail: null, catalogOpen: false, modelDetail: null }, () => this.scheduleGlassBand())
     this.updateDock(top)
@@ -89,8 +92,15 @@ Page({
     const tab = Number(e.currentTarget.dataset.tab)
     const top = Math.max(0, Number(e.detail.scrollTop) || 0)
     if (!this._tabScroll) this._tabScroll = [0, 0, 0, 0]
+    // Each native scroll-view identifies its own series. A late event from the
+    // outgoing page must never overwrite the newly selected series' offset.
+    if (tab === 0) {
+      const id = e.currentTarget.dataset.series || this.data.seriesId
+      if (!series.some(item => item.id === id)) return
+      this._seriesScroll[id] = top
+      if (id !== this.data.seriesId) return
+    }
     this._tabScroll[tab] = top
-    if (tab === 0) this._seriesScroll[this.data.seriesId] = top
     if (tab !== this.data.activeTab) return
     if (this.data.headerDense !== (top > 28)) this.setData({ headerDense: top > 28 })
     this.updateDock(top)
@@ -119,7 +129,8 @@ Page({
   syncGlassBand() {
     if (!this._visible || !wx.createSelectorQuery) return
     const epoch=this._epoch, tab=this.data.activeTab
-    wx.createSelectorQuery().in(this).selectAll('.pane-active .glass-refract-source')
+    const selector = tab === 0 ? '.pane-active .series-page-current .glass-refract-source' : '.pane-active .glass-refract-source'
+    wx.createSelectorQuery().in(this).selectAll(selector)
       .fields({rect:true,dataset:true,computedStyle:['color','font-size','font-weight','text-align']})
       .exec(results => {
         if(!this._visible||epoch!==this._epoch||tab!==this.data.activeTab)return
@@ -138,17 +149,65 @@ Page({
   },
   selectSeries(e) {
     const id = e.currentTarget.dataset.value
-    const current = series.find(item => item.id === id)
-    if (!current || id === this.data.seriesId || this._routePending) return
+    const index = series.findIndex(item => item.id === id)
+    if (index < 0 || id === this.data.seriesId || this._routePending || !this._visible) return
     tap()
-    const top = this._seriesScroll[id] || 0
-    this.setData({ seriesId: id, currentSeries: current, models: modelsFor(id), scrollTop: top,
-      scrollAnchor: '', headerDense: top > 28, catalogOpen: false, modelDetail: null }, () => {this.updateDock(top);this.scheduleGlassBand()})
+    this.cancelSeriesMotion(false)
+    this._seriesIntentIndex = this.data.reducedMotion ? null : index
+    this.applySeries(index, !this.data.reducedMotion)
+    // Native animationfinish normally releases the gesture guard. The fallback
+    // also releases it if the app shell drops that event during a resize.
+    if (!this.data.reducedMotion) this._seriesMotionTimer = setTimeout(() => this.finishSeriesMotion(index), 640)
+  },
+  applySeries(index, lockInput) {
+    const current = series[index]
+    if (!current) return
+    const top = this._seriesScroll[current.id] || 0
+    this._epoch++
+    this.setData({ seriesIndex: index, seriesId: current.id, currentSeries: current,
+      models: modelsFor(current.id), scrollTop: top, scrollAnchor: '',
+      ['seriesPages[' + index + '].scrollTop']: top,
+      ['seriesPages[' + index + '].scrollAnchor']: '',
+      seriesInputLocked: !!lockInput, headerDense: top > 28, catalogOpen: false, modelDetail: null },
+    () => { this.updateDock(top); this.scheduleGlassBand() })
+  },
+  onSeriesSwipe(e) {
+    if (!this._visible || this._routePending || this.data.activeTab !== 0) return
+    const index = Number(e.detail.current)
+    if (!Number.isInteger(index) || index < 0 || index >= series.length) return
+    // Empty source acknowledges a bound current change and can arrive late.
+    // A real gesture may already have started before a header tap: its final
+    // native page wins, so header, models and the visible page cannot diverge.
+    if (e.detail.source !== 'touch') return
+    this.cancelSeriesMotion()
+    if (index === this.data.seriesIndex) return
+    tap()
+    this.applySeries(index, false)
+  },
+  onSeriesAnimationFinish(e) {
+    if (!this._visible || Number(e.detail.current) !== this.data.seriesIndex) return
+    this.finishSeriesMotion(this.data.seriesIndex)
+  },
+  finishSeriesMotion(index) {
+    if (index !== this.data.seriesIndex) return
+    this.cancelSeriesMotion()
+    this._epoch++
+    this.scheduleGlassBand()
+  },
+  cancelSeriesMotion(releaseInput = true) {
+    clearTimeout(this._seriesMotionTimer)
+    this._seriesMotionTimer = null
+    this._seriesIntentIndex = null
+    if (releaseInput && this.data.seriesInputLocked) this.setData({ seriesInputLocked: false })
   },
   scrollToModels() { this.scrollTo('models') },
   exploreDetails() { this.scrollTo('engineering') },
   exploreApplications() { this.scrollTo('applications') },
-  scrollTo(id) { tap(); this.setData({ scrollAnchor: '' }, () => this.setData({ scrollAnchor: id })) },
+  scrollTo(id) {
+    tap()
+    const key = 'seriesPages[' + this.data.seriesIndex + '].scrollAnchor'
+    this.setData({ scrollAnchor: '', [key]: '' }, () => this.setData({ scrollAnchor: id, [key]: this.data.seriesId + '-' + id }))
+  },
   openCatalog() { tap(); this.setData({ catalogOpen: true }) },
   closeCatalog() { this.setData({ catalogOpen: false }) },
   openModelDetail(e) {

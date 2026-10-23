@@ -5,7 +5,7 @@ const root=path.resolve(__dirname,'../../..'),read=p=>fs.readFileSync(path.join(
 const windowConfig=JSON.parse(read('app.json')).window;
 assert.equal(windowConfig.navigationBarTextStyle,'black');
 assert.equal(windowConfig.backgroundTextStyle,'dark');
-const native=new Set(['view','text','image','input','button','switch','scroll-view','swiper','swiper-item','block']);
+const native=new Set(['view','text','image','input','button','switch','scroll-view','swiper','swiper-item','block','page-meta']);
 for(const name of ['home','products','configure','cart','settings']){
  const markup=read('pages/'+name+'/index.wxml'),config=JSON.parse(read('pages/'+name+'/index.json'));
  const registered=new Set(Object.keys(config.usingComponents||{})),stack=[];
@@ -14,6 +14,11 @@ for(const name of ['home','products','configure','cart','settings']){
   const[,close,tag,attrs]=match;
   if(close){assert.equal(stack.pop(),tag,name+': unbalanced '+tag);continue}
   assert.ok(native.has(tag)||registered.has(tag),name+': unsupported WXML element '+tag);
+  if(tag==='page-meta'){
+   assert.equal(stack.length,0,name+': page-meta must be at page root');
+   assert.equal(match.index,0,name+': page-meta must be the first page node');
+   assert.equal((clean.match(/<page-meta\b/g)||[]).length,1,name+': only one page-meta node');
+  }
   if(tag==='liquid-dock')assert.ok(!stack.includes('scroll-view'),name+': fixed navigation cannot be inside scroll-view');
   if(!attrs.trim().endsWith('/'))stack.push(tag);
  }

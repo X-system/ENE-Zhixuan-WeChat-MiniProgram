@@ -78,11 +78,12 @@ function render(n,d){
  const tag=tags[n.tag]||n.tag,attrs={};let isHidden=false;
  for(const[k,v]of Object.entries(n.attrs)){if(/^(wx:|bind|catch|hover|scroll|enhanced|indicator)/.test(k))continue;const actual=value(v,d);if(k==='hidden'){isHidden=!!actual;continue}attrs[k]=actual}
  if(isHidden)attrs.style=(attrs.style||'')+';display:none';
+ if(n.tag==='page-meta')return `<style data-review-page-meta>body{${attrs['page-style']||''}}</style>`;
  if(n.tag==='liquid-dock')return component('liquid-dock',attrs);
  if(n.tag==='image'&&/^\/(?:assets|components)\//.test(attrs.src)){const asset=root+attrs.src;if(!fs.existsSync(asset))throw Error('Missing layout asset '+attrs.src);attrs.src='file://'+asset}
  if(n.tag==='image')attrs.style=(attrs.style||'')+';object-fit:'+(attrs.mode==='aspectFill'?'cover':'contain');
  if(n.tag==='scroll-view'){attrs.style=(attrs.style||'')+('scroll-y'in n.attrs?';overflow-y:auto':';overflow-x:auto');attrs['data-review-scroll']='true';}
- if(n.tag==='swiper')attrs.class=(attrs.class||'')+' review-swiper';
+ if(n.tag==='swiper'){attrs.class=(attrs.class||'')+' review-swiper';attrs['data-review-current']=Number(attrs.current)||0;}
  if(n.tag==='switch'){attrs.type='checkbox';if(value(n.attrs.checked||'',d))attrs.checked='checked';else delete attrs.checked;}
  if(n.tag==='block')attrs.style=(attrs.style||'')+';display:contents';
  const str=Object.entries(attrs).map(([k,v])=>` ${k}="${escape(String(v).replace(/(-?[\d.]+)rpx/g,(_,num)=>Number(num)*scale+'px'))}"`).join('');
@@ -104,12 +105,15 @@ const scenes=[
  {name:'11-products-route',page:'products'},
  {name:'12-home-ma',page:'home',invoke:page=>page.selectSeries({currentTarget:{dataset:{value:'MA'}}})},
  {name:'13-home-electric',page:'home',invoke:page=>page.selectSeries({currentTarget:{dataset:{value:'EL'}}})},
- {name:'14-home-models',page:'home',data:{headerDense:true,dockImage:''},scroll:{selector:'.r6-scroll[data-tab="0"]',anchor:'#models'}},
- {name:'15-home-engineering',page:'home',data:{headerDense:true,dockImage:''},scroll:{selector:'.r6-scroll[data-tab="0"]',anchor:'#engineering'}},
+ {name:'14-home-models',page:'home',data:{headerDense:true,dockImage:''},scroll:{selector:'.r6-scroll[data-series="EA"]',anchor:'#EA-models'}},
+ {name:'15-home-engineering',page:'home',data:{headerDense:true,dockImage:''},scroll:{selector:'.r6-scroll[data-series="EA"]',anchor:'#EA-engineering'}},
  {name:'16-home-login',page:'home',data:{activeTab:3,loginOpen:true}},
  {name:'17-part-detail',page:'home',data:{activeTab:1},invoke:page=>page.openPart({currentTarget:{dataset:{id:'injection'}}})},
  {name:'18-model-detail',page:'home',invoke:page=>page.openModelDetail({currentTarget:{dataset:{id:machines[0].id}}})},
- {name:'19-wishlist-empty',page:'home',data:{activeTab:2,cart:[]}}
+ {name:'19-wishlist-empty',page:'home',data:{activeTab:2,cart:[]}},
+ {name:'20-config-saved',page:'configure',data:{step:3,successOpen:true,selected:{PC:true},selectedCount:1,selectedLabels:'PC'}},
+ {name:'21-industry-last',page:'configure',data:{step:1,industryIndex:5},scroll:{selector:'.r6-application-scroll',bottom:true}},
+ {name:'22-industry-specs',page:'configure',data:{step:1,technicalOpen:true},scroll:{selector:'.r6-application-scroll',bottom:true}}
 ];
 const requestedScenes=process.env.REVIEW_SCENES?.split(',').map(name=>name.trim()).filter(Boolean);
 if(requestedScenes?.some(name=>!scenes.some(scene=>scene.name===name)))throw Error('Unknown REVIEW_SCENES scene');
@@ -119,10 +123,11 @@ for(const scene of selectedScenes){
  const usesDock=JSON.parse(fs.readFileSync(path.join(root,`pages/${page}/index.json`),'utf8')).usingComponents?.['liquid-dock'];
  const dockCss=usesDock?css(path.join(root,'components/liquid-dock/index.wxss')):'';
  const style=css(path.join(root,'app.wxss'))+css(path.join(root,`pages/${page}/index.wxss`))+dockCss,target=path.join(out,name+'.html');
- const scrollScript=scene.scroll?`<script>const scroller=document.querySelector(${JSON.stringify(scene.scroll.selector)});const anchor=document.querySelector(${JSON.stringify(scene.scroll.anchor)});if(scroller&&anchor)scroller.scrollTop=anchor.getBoundingClientRect().top-scroller.getBoundingClientRect().top+scroller.scrollTop;</script>`:'';
+ const scrollScript=scene.scroll?`<script>const scroller=document.querySelector(${JSON.stringify(scene.scroll.selector)});${scene.scroll.bottom?'if(scroller)scroller.scrollTop=scroller.scrollHeight;':`const anchor=document.querySelector(${JSON.stringify(scene.scroll.anchor)});if(scroller&&anchor)scroller.scrollTop=anchor.getBoundingClientRect().top-scroller.getBoundingClientRect().top+scroller.scrollTop;`}</script>`:'';
+ const swiperScript='<script>document.querySelectorAll(".review-swiper").forEach(el=>Array.from(el.children).forEach((child,index)=>child.style.display=index===Number(el.dataset.reviewCurrent)?"":"none"));</script>';
  const lightHeader=false; // The native capsule stays light over every backdrop.
  const capsule=page==='home'?`<aside id="review-native-capsule" aria-label="Simulated native WeChat capsule" style="position:fixed;left:${nativeCapsule.left}px;top:${nativeCapsule.top}px;width:${nativeCapsule.width}px;height:${nativeCapsule.height}px;z-index:200;border:1px solid ${lightHeader?'rgba(255,255,255,.28)':'rgba(20,30,25,.16)'};background:${lightHeader?'rgba(0,0,0,.1)':'rgba(255,255,255,.45)'};color:${lightHeader?'#fff':'#17221e'};border-radius:18px;display:flex;justify-content:space-evenly;align-items:center;font:700 15px sans-serif;pointer-events:none"><span>···</span><span style="width:1px;height:15px;background:currentColor;opacity:.2"></span><span style="font-size:18px">⊙</span></aside>`:'';
- fs.writeFileSync(target,`<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>Browser approximation · ${name}</title><style>html,body{margin:0;padding:0;width:${width}px;min-height:${height}px}body{font-family:'Noto Sans CJK SC',sans-serif}div,span,img,input,button{box-sizing:border-box}img{display:inline-block}button{display:block;width:100%;border:0;outline:0}input{border:0;outline:0}.review-swiper>div{width:100%;height:100%}.review-swiper>div:not(:first-child){display:none}input[type=checkbox]{accent-color:#087f77}*{animation-duration:0s!important;transition-duration:0s!important}</style><style>${style}</style>${html}${capsule}${scrollScript}</html>`);
+ fs.writeFileSync(target,`<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>Browser approximation · ${name}</title><style>html,body{margin:0;padding:0;width:${width}px;min-height:${height}px}body{font-family:'Noto Sans CJK SC',sans-serif}div,span,img,input,button{box-sizing:border-box}img{display:inline-block}button{display:block;width:100%;border:0;outline:0}input{border:0;outline:0}.review-swiper>div{width:100%;height:100%}input[type=checkbox]{accent-color:#087f77}*{animation-duration:0s!important;animation-delay:0s!important;transition-duration:0s!important}</style><style>${style}</style>${html}${capsule}${swiperScript}${scrollScript}</html>`);
  if(process.env.CHROME_BIN)cp.execFileSync(process.env.CHROME_BIN,['--headless=new','--no-sandbox','--disable-gpu','--hide-scrollbars',`--window-size=${width},${height}`,'--force-device-scale-factor=1','--virtual-time-budget=1200',`--screenshot=${path.join(out,name+'.png')}`,'file://'+target],{stdio:'pipe',timeout:60000});
  console.log('Layout approximation:',name);
 }

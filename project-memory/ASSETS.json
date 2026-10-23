@@ -1,6 +1,118 @@
 {
   "assets": [
     {
+      "repo_path": "project-memory/references/series-wordmarks-r50.svg",
+      "bytes": 1196,
+      "sha256": "6ed1e1d9b393976709eb94a171788a5e71469d150400e447aa8f442fbe5a2f5b",
+      "git_blob_sha": "9aa0499b5695ca1d8ca127b1577df9c175f6aa80",
+      "id": "R6-SERIES-WORDMARKS-SOURCE",
+      "kind": "vector_source",
+      "original_name": "series-wordmarks-r50.svg",
+      "mime": "image/svg+xml",
+      "purpose": "EA/MA/EV三种系列字标的可编辑几何路径源",
+      "source": {
+        "creation_method": "original_code_authored_vector_and_3x_transparent_rasterization"
+      },
+      "consumers": [
+        "assets/r6/series/ea.png",
+        "assets/r6/series/ma.png",
+        "assets/r6/series/ev.png"
+      ],
+      "requirements": [
+        "R6-50-SERIES"
+      ],
+      "inspection_status": "visually_inspected_393_and_320_browser_approximation",
+      "storage_status": "repo_archived",
+      "approval_status": "implemented_pending_user_device_review"
+    },
+    {
+      "repo_path": "assets/r6/series/ea.png",
+      "bytes": 1229,
+      "sha256": "33c36ab4824ea90c108470dfdc02bff5426b4e0a6a156071fa1ff8bdbfcf33be",
+      "git_blob_sha": "3037deebf3ba62057722eeab308e44b997fc7569",
+      "dimensions": [
+        174,
+        72
+      ],
+      "id": "R6-SERIES-EA",
+      "kind": "runtime_derivative",
+      "original_name": "ea.png",
+      "mime": "image/png",
+      "purpose": "EA/MA/EV系列入口定制字标；完整中文保留，只用于系列切换，不替换ENE品牌Logo",
+      "parent_id": "R6-SERIES-WORDMARKS-SOURCE",
+      "source": {
+        "creation_method": "original_code_authored_vector_and_3x_transparent_rasterization"
+      },
+      "consumers": [
+        "pages/home/index.js",
+        "pages/home/index.wxml"
+      ],
+      "requirements": [
+        "R6-50-SERIES"
+      ],
+      "inspection_status": "visually_inspected_393_and_320_browser_approximation",
+      "storage_status": "repo_archived",
+      "approval_status": "implemented_pending_user_device_review"
+    },
+    {
+      "repo_path": "assets/r6/series/ma.png",
+      "bytes": 1563,
+      "sha256": "e095c34d9f8e87b37b91529f092ff922a0c00fb1c0aaa4d947e2792f46d149cd",
+      "git_blob_sha": "e9992ccc72e82cdfbd15750025c9818c53b2e48d",
+      "dimensions": [
+        192,
+        72
+      ],
+      "id": "R6-SERIES-MA",
+      "kind": "runtime_derivative",
+      "original_name": "ma.png",
+      "mime": "image/png",
+      "purpose": "EA/MA/EV系列入口定制字标；完整中文保留，只用于系列切换，不替换ENE品牌Logo",
+      "parent_id": "R6-SERIES-WORDMARKS-SOURCE",
+      "source": {
+        "creation_method": "original_code_authored_vector_and_3x_transparent_rasterization"
+      },
+      "consumers": [
+        "pages/home/index.js",
+        "pages/home/index.wxml"
+      ],
+      "requirements": [
+        "R6-50-SERIES"
+      ],
+      "inspection_status": "visually_inspected_393_and_320_browser_approximation",
+      "storage_status": "repo_archived",
+      "approval_status": "implemented_pending_user_device_review"
+    },
+    {
+      "repo_path": "assets/r6/series/ev.png",
+      "bytes": 1086,
+      "sha256": "2261a0e24c5e38192ac46c81436b4ec8db5cdda2d01f0b1243565b2f3b4a79f9",
+      "git_blob_sha": "0c4ce708e20033d92cbff491a5c2cd3218ba1703",
+      "dimensions": [
+        159,
+        72
+      ],
+      "id": "R6-SERIES-EV",
+      "kind": "runtime_derivative",
+      "original_name": "ev.png",
+      "mime": "image/png",
+      "purpose": "EA/MA/EV系列入口定制字标；完整中文保留，只用于系列切换，不替换ENE品牌Logo",
+      "parent_id": "R6-SERIES-WORDMARKS-SOURCE",
+      "source": {
+        "creation_method": "original_code_authored_vector_and_3x_transparent_rasterization"
+      },
+      "consumers": [
+        "pages/home/index.js",
+        "pages/home/index.wxml"
+      ],
+      "requirements": [
+        "R6-50-SERIES"
+      ],
+      "inspection_status": "visually_inspected_393_and_320_browser_approximation",
+      "storage_status": "repo_archived",
+      "approval_status": "implemented_pending_user_device_review"
+    },
+    {
       "approval_status": "reference_role_confirmed_not_implementation_approved",
       "bytes": 58389,
       "id": "SRC-001",

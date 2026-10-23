@@ -181,3 +181,5 @@ F06 来自同轮用户文字反馈：“选择产品系列点一下的时候，�
 
 - 首屏改为更宽松取景的EA场景，避免长屏左右裁切机身。
 - `assets/showroom/ea-injection.jpg` 与 `ma-injection.jpg` 退出主包；主页分别复用 `company-ea-mechanism.jpg` 与 `company-ma-mechanism.jpg`，选配原资源文件未改。原始候选可从 `933698ad77b0414be634d06a82c4e609f865645b` 恢复。
+> 2026-10-23 · preview50新增系列字标：`R6-SERIES-WORDMARKS-SOURCE`为可编辑SVG源，`R6-SERIES-EA/MA/EV`为3倍透明PNG运行衍生件，共3,878B。开放E横轨、平顶断笔A、宽体M及统一切角组成同一家族；只用于系列入口，不替换ENE公司Logo。来源为本轮代码绘制，用户要求设计提升，当前字形仍待扫码验收。应用图沿用既有6张行业原运行图，无再次压缩。
+
