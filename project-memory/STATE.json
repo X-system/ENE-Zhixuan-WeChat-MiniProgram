@@ -9,9 +9,9 @@
   "bootstrap_branch": "V0.0.6",
   "checkpoint_policy": "本技能执行期间新增普通项目素材与确认决策及时归档，结束时核验远端；失败如实标待同步；非后台监控",
   "code_baseline_commit": "2fc817c8fc77459a476142616596288db79c98ad",
-  "implementation_status": "pc_diag_01_preview46_ready_pending_user_PC",
+  "implementation_status": "pc_diag_02_native_log_bridge_prepared_waiting_ci_readback_blocked",
   "main_baseline_commit": "b2459db55ea8a5d18fb99cf15a853b387a1086f9",
-  "next_action": "User imports ENE-V006-PC-Preview into WeChat DevTools, compiles the simulator and retries PC auto-preview in a newly launched desktop WeChat window. If still stuck, collect desktop WeChat version plus the first real PC-session error and ENE_STARTUP checkpoints. Windows root cause remains unconfirmed.",
+  "next_action": "Cloud-build PC-DIAG-02 and return QR without asking user to download/import/upload. Establish an authorized accessible log readback service and verify a known mobile launch before using missing PC logs to infer startup failure. mp.weixin.qq.com browser access is blocked by browser security policy; do not retry that blocked browser path or claim automatic readback.",
   "phase": "r6_full_ui_rebuild",
   "platform_validation": "17_UI_suites_passed_local_and_CI46;20_NAV43_files_byte_identical;CI46_browser_layout_generation_passed;114_PC_archive_runtime_files_match_CI46_tree;project_config_export_adjustment_validated;WeChat_CI46_success;preview45_mobile_opens_user_report;Windows_device_review_pending",
   "product_version": "V0.0.6-dev",
@@ -807,6 +807,26 @@
     "qr_library_version": 26,
     "qr_bytes": 46563,
     "qr_sha256": "a2cc767bffe762e1101645bf7c143f1e34dfb75b9b50f2aa8aee2dc6783e9e66",
-    "continuity_check": "passed; previously missing18 archived reference originals restored with current-tree blob verification"
+    "continuity_check": "passed; previously missing18 archived reference originals restored with current-tree blob verification",
+    "pending_build": "PC-DIAG-02",
+    "remote_diagnostics": {
+      "build": "PC-DIAG-02",
+      "transport": "wechat_native_realtime_log",
+      "filter": "ENE-PC-DIAG-02",
+      "limit_per_boot": 40,
+      "native_calls": "deferred with 0ms timer; no new early synchronous storage IO",
+      "readback_status": "blocked_not_connected",
+      "delivery_status": "unverified",
+      "readback_blocker": "Browser security policy rejected mp.weixin.qq.com before login; no authenticated runtime log API currently connected.",
+      "user_workflow": "CI compiles and generates QR; user only opens mini-program. No local download, compile or upload required.",
+      "data_scope": "allowlisted startup stages/version and sanitized short error; per-boot random trace, no stable identity or customer/cart/material content",
+      "failure_rules": "missing/throwing logger cannot block JS startup; no retry loop; native write success is not cloud acknowledgement",
+      "validation_required": [
+        "known mobile run appears in accessible backend",
+        "PC native log API support and preview-version collection",
+        "PC native launch before application JS cannot be observed by client code"
+      ],
+      "assistant_readback": "active task queries only; not a live push that wakes chat"
+    }
   }
 }

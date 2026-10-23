@@ -17,7 +17,11 @@ const config = JSON.parse(fs.readFileSync(path.join(target,'project.config.json'
 if (!/^wx[0-9a-f]{16}$/i.test(config.appid)) throw new Error('A real AppID is required for PC preview');
 config.projectname = 'ENE-V006-PC-Preview';
 fs.writeFileSync(path.join(target,'project.config.json'),JSON.stringify(config,null,2)+'\n');
-const guide = `ENE 智选 V0.0.6 · 电脑预览包（PC-DIAG-01）
+const diagnosticBuild = fs.readFileSync(path.join(root,'utils/startup-diagnostics.js'),'utf8').match(/const BUILD = '([^']+)'/)?.[1] || 'unknown';
+const guide = `ENE 智选 V0.0.6 · 可选电脑源码包（${diagnosticBuild}）
+
+日常测试仍使用云端编译生成的微信预览二维码，无需下载、编译或上传本包。
+以下导入方式仅为可选调试工具，不是扫码测试的前置条件。
 
 一、先在电脑上查看界面
 1. 安装微信开发者工具稳定版：
@@ -40,7 +44,9 @@ const guide = `ENE 智选 V0.0.6 · 电脑预览包（PC-DIAG-01）
 注意：普通模拟器控制台只反映模拟器，不等于电脑版微信进程；PC 卡住而模拟器正常也请说明。
 
 诊断只记录程序/首页/导航启动阶段与环境版本；不记录手机号、心愿单或材料配置，
-不上传日志到网络。页面、样式、业务数据与 NAV43 导航源码不因诊断改变。
+尝试通过微信原生实时日志服务上报，最多40个检查点；SDK调用成功不等于后台已经收到。
+后台读取与真机到达验证仍待接通，不能据此声称扫码后助手已经看到日志。
+页面、样式、业务数据与 NAV43 导航源码不因诊断改变。
 本包没有代码上传私钥，不需要安装 Node.js，不需要启动本地服务器。
 电脑版微信能否正常启动，仍须在你的电脑实际验证；云端编译成功不代表已经修复 PC 白屏。
 `;
