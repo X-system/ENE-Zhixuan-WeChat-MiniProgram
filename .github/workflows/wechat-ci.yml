@@ -76,6 +76,11 @@ jobs:
           done
 
       - name: 辅助页面排版检查（浏览器近似，非微信真机）
+        # Supplemental screenshots must not hold the QR preview behind a
+        # stalled font install or browser. Functional tests and WeChat build
+        # remain required; the screenshot outcome stays visible in Actions.
+        timeout-minutes: 3
+        continue-on-error: true
         shell: bash
         run: |
           if ! fc-list :lang=zh | head -1 | grep -q .; then
