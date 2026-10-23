@@ -1,5 +1,12 @@
 # V0.0.6 · Windows 预览与启动诊断 PC-DIAG-01
 
+## 本次可用构建 · preview46
+
+- `V0.0.6@2fc817c8fc77459a476142616596288db79c98ad`；[微信CI46](https://github.com/X-system/ENE-Zhixuan-WeChat-MiniProgram/actions/runs/39923422958) 成功。17套检查通过，NAV43的20个文件原字节不变，微信上传ZIP1,657,210B。
+- [电脑工程 Artifact 12487772686](https://github.com/X-system/ENE-Zhixuan-WeChat-MiniProgram/actions/runs/39923422958/artifacts/12487772686) 内含 `ENE-V006-PC-Preview.zip`（1,624,828B，SHA256 `dee1842990f75e3abf0a76da7a6b8174ddeec948cfe05cded06b8248ad51b111`）。114个运行文件与本次树blob一致，导出配置仅调整项目名；另有中文README。
+- 二维码 Artifact `12487493771`；固定身份 `libfile_73a7607277108191b8aea013d23248ee` 第26版（46,563B，SHA256 `a2cc767bffe762e1101645bf7c143f1e34dfb75b9b50f2aa8aee2dc6783e9e66`）。原始图字节未改写；扩展名PNG而实际MIME为JPEG，内嵌时使用image/jpeg。
+- Artifact保留7天；过期后从该运行提交重新生成。Windows本机结果尚未取得，不能把编译成功描述为启动故障已经修复。
+
 ## 已知现象与边界
 
 用户反馈电脑版微信能正常打开其他小程序；手机微信能正常打开 ENE 预览45；电脑版 ENE 停在品牌图标与三个点的微信启动画面。截图复用 Library `libfile_1657414e3e348191b61de888bc7c30ea`。尚未取得电脑版微信版本、PC进程日志或确认入口实际启动的包身份，不能宣称已定位或修复 Windows 根因。
