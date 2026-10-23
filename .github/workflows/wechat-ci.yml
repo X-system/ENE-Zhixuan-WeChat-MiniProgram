@@ -26,6 +26,7 @@ on:
     paths:
       - ".github/workflows/wechat-ci.yml"
       - "scripts/wechat-ci.mjs"
+      - "scripts/package-pc-preview.mjs"
       - "app.js"
       - "app.json"
       - "app.wxss"
@@ -108,6 +109,17 @@ jobs:
             echo "手动 upload 必须填写版本号"
             exit 1
           fi
+
+      - name: 打包电脑版开发者工具预览项目
+        run: node scripts/package-pc-preview.mjs "$RUNNER_TEMP/pc-preview"
+
+      - name: 保存电脑版预览项目
+        uses: actions/upload-artifact@v4
+        with:
+          name: ENE-PC-preview-project-${{ github.run_number }}
+          path: ${{ runner.temp }}/pc-preview/ENE-V006-PC-Preview.zip
+          if-no-files-found: error
+          retention-days: 7
 
       - name: 写入临时私钥
         shell: bash

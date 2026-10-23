@@ -1,3 +1,4 @@
+const startup = require('../../utils/startup-diagnostics')
 const { machines } = require('../../utils/data')
 const { series, parts, modelsFor, applications } = require('../../utils/showroom')
 const { tap } = require('../../utils/haptic')
@@ -14,6 +15,7 @@ Page({
     dockImage: '', dockRect: { x: 0, y: 0, width: 375, height: 780 }, pageVisible: true
   },
   onLoad(query = {}) {
+    startup.mark('home:load')
     this._visible = true
     this._epoch = 0
     this._routePending = false
@@ -24,6 +26,7 @@ Page({
     this.refreshLayout()
   },
   onShow() {
+    startup.mark('home:show')
     this._visible = true
     this._epoch = (this._epoch || 0) + 1
     this._routePending = false
@@ -38,6 +41,7 @@ Page({
   onHide() { this._visible = false; this._epoch++; clearTimeout(this._glassTimer); this._glassTimer=null; this.setData({ pageVisible: false }) },
   onUnload() { this._visible = false; this._epoch++; clearTimeout(this._glassTimer); this._glassTimer=null },
   onResize() { this.refreshLayout() },
+  onReady() { startup.mark('home:ready') },
   refreshLayout() {
     let info = {}
     try { info = wx.getWindowInfo ? wx.getWindowInfo() : wx.getSystemInfoSync() } catch (e) {}
@@ -56,6 +60,7 @@ Page({
       seriesFontSize: available >= 248 ? 25 : available >= 221 ? 24 : 22,
       seriesGap: available >= 248 ? 16 : available >= 221 ? 12 : 8 }, () => this.scheduleGlassBand())
     this.updateDock()
+    startup.mark('home:layout-ready')
   },
   readCart() { const cart = wx.getStorageSync('ene-cart'); return Array.isArray(cart) ? cart : [] },
   decorateCart(cart) {
@@ -64,7 +69,8 @@ Page({
       materialsText: Array.isArray(item.materials) ? item.materials.join(' · ') : item.materials || '未选择材料'
     }))
   },
-  onDockReady() { this.updateDock(); this.scheduleGlassBand() },
+  onDockReady() { startup.mark('dock:ready'); this.updateDock(); this.scheduleGlassBand() },
+  onDockRenderError(e) { startup.error('dock:error', e && e.detail) },
   onDockChange(e) { this.setTab(Number(e.detail.index)) },
   setTab(index) {
     if (this._routePending || !Number.isInteger(index) || index < 0 || index > 3) return

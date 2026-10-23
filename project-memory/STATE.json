@@ -9,15 +9,15 @@
   "bootstrap_branch": "V0.0.6",
   "checkpoint_policy": "本技能执行期间新增普通项目素材与确认决策及时归档，结束时核验远端；失败如实标待同步；非后台监控",
   "code_baseline_commit": "c3041fa224764c155cfe9fab9a1c4f1106fc2910",
-  "implementation_status": "r6_preview45_ready_for_user_review",
+  "implementation_status": "pc_diag_01_prepared_waiting_ci",
   "main_baseline_commit": "b2459db55ea8a5d18fb99cf15a853b387a1086f9",
-  "next_action": "User scans preview45 and reviews homepage, four tabs and four-step configuration on WeChat; iterate on V0.0.6.",
+  "next_action": "Build PC-DIAG-01 source import package and preview QR; user imports into WeChat DevTools and retries PC auto-preview. Windows root cause remains unconfirmed.",
   "phase": "r6_full_ui_rebuild",
   "platform_validation": "16_UI_suites_passed_local_and_CI45;20_NAV43_files_byte_identical;42_browser_layouts_plus_short_screw_recheck;78_archived_asset_tree_hashes_and_sizes_matched;WeChat_CI45_success;device_review_pending",
   "product_version": "V0.0.6-dev",
   "project": "ENE智选微信小程序",
   "repository": "X-system/ENE-Zhixuan-WeChat-MiniProgram",
-  "requirements_source": "2026-10-23 user explicitly authorized new V0.0.6 rebuild of all pages; reuse approved V0.0.5 navigation.",
+  "requirements_source": "2026-10-23 user requests PC preview and agrees to continue; preserve V0.0.6 UI and all existing functions. Previously authorized full rebuild retained.",
   "schema_version": 1,
   "storage_policy": {
     "existing_runtime_prefix": "assets",
@@ -770,5 +770,20 @@
       "resolved_by": "c3041fa224764c155cfe9fab9a1c4f1106fc2910"
     },
     "local_original_archive_validation": "18 historical original image files not materialized locally; all78 archived repository asset paths matched remote Git blob SHA and size; not claiming full local original check"
+  },
+  "pc_preview": {
+    "build": "PC-DIAG-01",
+    "baseline_runtime": "c3041fa224764c155cfe9fab9a1c4f1106fc2910",
+    "observations": [
+      "other_PC_miniprograms_open",
+      "mobile_ENE_preview45_opens",
+      "desktop_ENE_stuck_native_loading_logo_3dots"
+    ],
+    "root_cause": "unconfirmed",
+    "scope": "nonvisual bounded local startup checkpoints; real AppID project config; importable source archive; no NAV43/CSS/business changes",
+    "local_validation": "17 UI suites passed; NAV20 files unchanged; PC import archive structure verified",
+    "wechat_ci": "pending",
+    "windows_device_validation": "pending_user_PC",
+    "guide": "project-memory/PC-PREVIEW.md"
   }
 }
