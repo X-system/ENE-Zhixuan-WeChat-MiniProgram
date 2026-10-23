@@ -835,11 +835,19 @@
         "request": "cloud-assets/diagnostics/query.json",
         "secret": "WECHAT_LOG_APPSECRET",
         "initial_enabled": false,
-        "status": "prepared_waiting_cloud_preflight",
+        "status": "configuration_required",
         "validation": "offline mock tests passed; real authentication, API permission/IP allowance and runtime delivery unverified",
         "guide": "project-memory/RUNTIME-LOGS.md",
         "result_policy": "sanitized allowlist only; private GitHub artifact retained1day; no raw data in repo",
-        "activation": "explicit request commit or manual workflow dispatch; no polling daemon"
+        "activation": "explicit request commit or manual workflow dispatch; no polling daemon",
+        "preflight_run_id": 39932929057,
+        "preflight_artifact_id": 12492307750,
+        "configuration": {
+          "appidConfigured": true,
+          "appSecretConfigured": false
+        },
+        "cloud_delivery_confirmed": false,
+        "readback_transport_validation": "private sanitized GitHub artifact download succeeded; no actual WeChat API request made because initial query disabled/missing credentials"
       }
     },
     "previous_preview46": {
