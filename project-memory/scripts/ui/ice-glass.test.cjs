@@ -34,6 +34,10 @@ assert.equal(getGlassTier({getDeviceInfo:()=>({benchmarkLevel:-1,model:'iPhone 1
 assert.equal(getGlassTier({getDeviceInfo:()=>({model:'unknown'})}),'lite');
 assert.equal(getGlassTier({getDeviceInfo(){throw Error('unavailable')}}),'lite');
 const css=read('app.wxss');
+for(const file of ['app.wxss',...['home','configure','products','cart','settings'].map(name=>'pages/'+name+'/index.wxss')]){
+ const source=read(file).replace(/\/\*[\s\S]*?\*\//g,'');
+ for(const match of source.matchAll(/([^{}]+)\{/g))assert.ok(!match[1].includes('*'),'WeChat WXSS rejects universal selectors: '+file);
+}
 assert.match(css,/\.glass-pressed\s*{[^}]*transform:scale\(\.98\)/,'bounded shared press feedback');
 assert.match(css,/\.reduced-motion[^}]*animation:none!important/,'manual reduced-motion override');
 assert.match(css,/@media\s*\(prefers-reduced-motion:reduce\)/,'system reduced-motion fallback');

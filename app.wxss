@@ -4,6 +4,6 @@ view,text,image,scroll-view,swiper,input,button{box-sizing:border-box}
 button,input{font-family:inherit}button{margin:0;padding:0}button:after{border:0}
 .glass-press{transition:transform .2s cubic-bezier(.2,.8,.2,1),opacity .2s ease}.glass-pressed{transform:scale(.98);opacity:.88}
 .muted{color:#7b8797}.strong{font-weight:600}.small{font-size:24rpx}
-.reduced-motion,.reduced-motion *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.reduced-motion,.reduced-motion view,.reduced-motion text,.reduced-motion image,.reduced-motion button,.reduced-motion scroll-view{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 @media(prefers-reduced-motion:reduce){view,text,image,button{animation:none!important;transition:none!important}}
 
