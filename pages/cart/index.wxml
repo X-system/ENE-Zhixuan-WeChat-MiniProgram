@@ -1,61 +1,18 @@
-<view class="cart-page ambient safe ice-theme perf-{{glassTier}}" style="padding-top:{{layout.contentTop}}px">
-  <view class="header-backdrop" style="height:{{layout.contentTop}}px"></view>
-  <view class="glass topbar {{layout.headerCompact?'compact':''}}" style="top:{{layout.headerTop}}px;height:{{layout.headerHeight}}px;left:{{layout.headerLeft}}px;right:{{layout.headerRight}}px">
-    <view class="top-slot"><image class="logo" src="/assets/images/ene-logo-light.png" mode="aspectFit"/></view>
-    <view class="header-copy"><view class="header-title">购物车</view><view class="header-subtitle">我的选配方案</view></view>
-    <view class="iconbtn glass-press" hover-class="glass-pressed" hover-stay-time="80" bindtap="products"><image class="header-icon" src="/assets/icons/plus.png"/></view>
-  </view>
-
-  <view class="cart-content route-page">
-    <view class="cart-intro">
-      <view><view class="eyebrow">SAVED CONFIGURATIONS</view><view class="cart-title">我的设备档案</view><view class="cart-description">每一份方案，都从您的生产需求出发。</view></view>
-      <view wx:if="{{cart.length}}" class="cart-count">{{cart.length}} 项</view>
+<view class="wishlist-page {{reducedMotion?'reduce-motion':''}}" style="padding-top:{{layout.contentTop}}px">
+  <view class="chrome" style="height:{{layout.contentTop}}px"></view>
+  <view class="page-header" style="top:{{layout.headerTop}}px;height:{{layout.headerHeight}}px;left:{{layout.headerLeft}}px;right:{{layout.headerRight}}px"><text>心愿单</text><button class="add-button" bindtap="products" aria-label="添加选配方案">＋</button></view>
+  <view class="wishlist-intro"><text class="kicker">YOUR CONFIGURATIONS</text><view class="page-title">你的下一台 ENE。</view><view class="page-description">每个生产想法，都值得认真保存。</view></view>
+  <view wx:if="{{!cart.length}}" class="empty-panel"><image src="/assets/images/company-ea-overview.jpg" mode="aspectFit"/><view class="empty-title">从一份配置开始</view><view class="empty-copy">选择机型，完成专属选配。<view>心仪的方案会为你保存在这里。</view></view><button class="blue-button" hover-class="button-pressed" bindtap="products">探索机型</button></view>
+  <view wx:else>
+    <view class="list-heading"><text>{{cart.length}} 份选配方案</text><text>本机保存</text></view>
+    <view wx:for="{{cart}}" wx:key="key" class="wish-card">
+      <view class="wish-head"><view><text class="product-series">{{item.machine.series}} SERIES</text><view class="product-name glass-refract-source" data-glass-text="{{item.machine.name}}">{{item.machine.name}}</view></view><button class="edit-button" data-key="{{item.key}}" bindtap="openItem">编辑 <text>›</text></button></view>
+      <view class="wish-image" data-key="{{item.key}}" bindtap="openItem"><image class="glass-refract-source" data-glass-image="{{item.machine.image}}" data-glass-mode="aspectFit" src="{{item.machine.image}}" mode="aspectFit"/></view>
+      <view class="configuration-rows"><view><text>螺杆直径</text><text>Ø {{item.screw}} mm</text></view><view><text>应用方向</text><text>{{item.application}}</text></view><view wx:if="{{item.materialsText}}"><text>生产材料</text><text>{{item.materialsText}}</text></view></view>
+      <view class="wish-controls"><button class="remove-button" data-key="{{item.key}}" bindtap="del">移除</button><view class="quantity-control"><button data-key="{{item.key}}" bindtap="minus" aria-label="减少数量">−</button><text>{{item.quantity}}</text><button data-key="{{item.key}}" bindtap="plus" aria-label="增加数量">＋</button></view></view>
     </view>
-
-    <view wx:if="{{!cart.length}}" class="glass empty-panel">
-      <view class="empty-drawing"><text>ENE</text><image src="/assets/images/company-ea-overview.jpg" mode="aspectFit"/></view>
-      <view class="empty-title">还没有选配方案</view>
-      <view class="empty-copy">从合适的机型开始，完成的设备配置会自动保存在本机。</view>
-      <view class="primary empty-button glass-press" hover-class="glass-pressed" hover-stay-time="80" bindtap="products">去选品</view>
-    </view>
-
-    <view wx:else class="cart-list">
-      <view wx:for="{{cart}}" wx:key="key" class="glass cart-card" data-key="{{item.key}}" bindtap="openItem">
-        <view class="document-head"><text>ENE / 设备配置单</text><text class="document-number">{{index+1}}</text></view>
-        <view class="product-summary">
-          <view class="product-image-wrap"><view class="series-chip">{{item.machine.series || 'ENE'}}</view><image src="{{item.machine.image}}" mode="aspectFit"/></view>
-          <view class="product-copy">
-            <view class="product-kicker">{{item.machine.series}} SERIES · 已保存</view>
-            <view class="product-name">{{item.machine.name}}</view>
-            <view class="archive-spec"><text>螺杆直径</text><view>Ø {{item.screw}} <text>mm</text></view></view>
-            <view class="archive-spec"><text>应用行业</text><view>{{item.application}}</view></view>
-            <view wx:if="{{item.materialsText}}" class="material-text"><text>已选材料</text><view>{{item.materialsText}}</view></view>
-            <view class="edit-link">查看并编辑 <image src="/assets/icons/chevron.png"/></view>
-          </view>
-        </view>
-        <view class="card-divider"></view>
-        <view class="card-controls">
-          <view class="quantity-label"><text>数量</text><text class="quantity-unit">台</text></view>
-          <view class="quantity-control">
-            <view class="quantity-button glass-press" hover-class="glass-pressed" hover-stay-time="80" data-key="{{item.key}}" catchtap="minus"><image src="/assets/icons/minus.png"/></view>
-            <text class="quantity-value">{{item.quantity}}</text>
-            <view class="quantity-button glass-press" hover-class="glass-pressed" hover-stay-time="80" data-key="{{item.key}}" catchtap="plus"><image src="/assets/icons/plus.png"/></view>
-          </view>
-          <view class="delete-button glass-press" hover-class="glass-pressed" hover-stay-time="80" data-key="{{item.key}}" catchtap="del">删除</view>
-        </view>
-      </view>
-    </view>
+    <view class="save-note">配置仅保存在本机，清除小程序数据后可能丢失。</view>
   </view>
-
-  <view wx:if="{{cart.length}}" class="glass cart-action">
-    <view class="action-copy"><text>共 {{cart.length}} 项方案</text><text class="action-note">方案已保存在本机</text></view>
-    <view class="primary submit-button glass-press" hover-class="glass-pressed" hover-stay-time="80" bindtap="checkout">提交方案</view>
-  </view>
-
-  <view class="glass nav nav-{{navIndex}}">
-    <view class="nav-indicator"><block wx:for="{{[navIndex]}}" wx:for-item="lensKey" wx:key="*this"><view class="liquid-lens"></view></block></view>
-    <view class="navitem {{navIndex===0?'active':''}} glass-press" hover-class="glass-pressed" hover-stay-time="80" bindtap="home"><view class="navicon"><image src="/assets/icons/home.png"/></view><view>首页</view></view>
-    <view class="navitem {{navIndex===1?'active':''}} glass-press" hover-class="glass-pressed" hover-stay-time="80" bindtap="products"><view class="navicon"><image src="/assets/icons/machines.png"/></view><view>选品</view></view>
-    <view class="navitem {{navIndex===2?'active':''}}"><view class="navicon"><image src="/assets/icons/cart.png"/></view><view>购物车</view></view>
-  </view>
+  <liquid-dock id="pageDock" active="{{2}}" visible="{{pageVisible}}" background-color="#f2f5f8" bind:change="onDockChange" bind:ready="syncDock"/>
 </view>
+

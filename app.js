@@ -2,7 +2,7 @@ const { getLayout } = require('./utils/layout')
 
 App({
   globalData: {
-    version: '0.5-dev',
+    version: '0.0.6-dev',
     cart: [],
     selectedMachine: null,
     layout: getLayout()

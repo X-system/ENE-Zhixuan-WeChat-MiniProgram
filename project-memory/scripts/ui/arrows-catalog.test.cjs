@@ -23,13 +23,11 @@ for(const size of [32,38]){for(const viewport of [320,375,393,430,768,1024]){
  assert.ok(ex>=hx&&ex<=right&&ey>=hy&&ey<=hy+16,'shaft/head must overlap');
  assert.ok(bottom<100&&right<100);
 }}
-for(const [p,text,key]of [['products',products,'arrivalKey']]){
- assert.ok(text.includes('wx:for="{{['+key+']}}" wx:for-item="run" wx:key="*this"'));
- assert.ok(text.includes('animation-delay:{{index*28}}ms'));
- assert.ok(!text.includes('transition-delay:'));
- assert.ok(read('pages/'+p+'/index.wxss').includes('@import "../../styles/catalog.wxss"'));
-}
-const motion=read('styles/catalog.wxss');assert.ok(motion.includes('translateX(-56rpx)'));assert.ok(motion.includes('translateX(0)'));assert.ok(motion.includes('.22s'));
-assert.ok(!motion.includes('translateY')&&!motion.includes('scale('));
-assert.equal(220+2*28,276);assert.equal(220+15*28,640);
-console.log('PASS preserved standalone catalog arrow registration, isolation, 12 size/viewport geometries and left-to-right motion');
+// The rebuilt catalog uses a short bounded arrival, not the old left-flight layout.
+assert.match(products,/wx:for="{{list}}" wx:key="id"/);
+assert.match(products,/data-id="{{item.id}}" bindtap="open"/,'each visible machine can enter configuration');
+const catalog=read('pages/products/index.wxss');
+assert.ok(!catalog.includes('@import "../../styles/catalog.wxss"'),'new catalog must not import old page geometry');
+assert.match(catalog,/\.reduce-motion[^}]*animation:none/,'manual motion preference disables arrivals');
+assert.ok(!/animation[^;}]*infinite/.test(catalog),'catalog has no perpetual decoration');
+console.log('PASS preserved arrow geometry and rebuilt native catalog identity, action and reduced-motion guards');

@@ -6,18 +6,18 @@
     "所有旧会话素材尚不能证明穷尽",
     "V0.0.03已按用户指令保存为版本快照；该动作不扩大为所有历史细节逐项验收"
   ],
-  "bootstrap_branch": "KF",
+  "bootstrap_branch": "V0.0.6",
   "checkpoint_policy": "本技能执行期间新增普通项目素材与确认决策及时归档，结束时核验远端；失败如实标待同步；非后台监控",
-  "code_baseline_commit": "f94663faa7c77842627705c21dd5d0a7bf90b2c3",
-  "implementation_status": "preview43_navigation_accepted_snapshot_V0.0.5_saved",
+  "code_baseline_commit": "2ca39485899e15c40ff7c337ed198087546f312f",
+  "implementation_status": "r6_ui_rebuilt_ready_for_wechat_ci",
   "main_baseline_commit": "b2459db55ea8a5d18fb99cf15a853b387a1086f9",
-  "next_action": "第43版已按用户要求保存到既有V0.0.5快照；等待讨论下一轮更新，后续开发继续在永久KF。",
-  "phase": "v0.5_visual_rebuild",
-  "platform_validation": "15_UI_suites_passed_CI43_39237348363;41_browser_layouts_generated_unchanged_layout;Mesa_production_fragment_DPR1_2_3_lift0_.25_.5_1_ghost0_beyond12.5px_color_within5px_visible_neutral_bevel;monotonic_source_rays_and_2D_Jacobian_positive;check_handoff_runtime_tree_passed;WeChat_device_pending",
-  "product_version": "V0.5-dev",
+  "next_action": "Run WeChat CI preview on V0.0.6 and return original QR; user/device visual acceptance pending.",
+  "phase": "r6_full_ui_rebuild",
+  "platform_validation": "16_UI_suites_passed;20_NAV43_files_byte_identical;42_browser_WXML_layouts_393_320_320short_no_horizontal_overflow;short_screw_fix_rechecking;WeChat_CI_pending",
+  "product_version": "V0.0.6-dev",
   "project": "ENE智选微信小程序",
   "repository": "X-system/ENE-Zhixuan-WeChat-MiniProgram",
-  "requirements_source": "2026-10-20用户明确认可第43版并要求“可以这版，保存到0.5，然后回复我”；沿用已存在V0.0.5版本快照命名。",
+  "requirements_source": "2026-10-23 user explicitly authorized new V0.0.6 rebuild of all pages; reuse approved V0.0.5 navigation.",
   "schema_version": 1,
   "storage_policy": {
     "existing_runtime_prefix": "assets",
@@ -29,9 +29,9 @@
     "readonly_requests": "no_external_writes",
     "sensitive_data": "do_not_auto_upload"
   },
-  "updated_at": "2026-10-20",
-  "user_acceptance_status": "preview43_current_navigation_revision_accepted_and_current_KF_saved; EA_MA_EV_header_accepted; no_claim_of_all_project_feature_or_device_matrix_acceptance",
-  "working_branch": "KF",
+  "updated_at": "2026-10-23",
+  "user_acceptance_status": "R5 homepage and R6 detailed mockups accepted; runtime implementation pending user acceptance.",
+  "working_branch": "V0.0.6",
   "current_feedback_batch": {
     "date": "2026-09-14",
     "base_remote_head": "6c29d894d93c30c4673a789e42f7528f97dbc7bb",
@@ -206,8 +206,8 @@
     "latest_qr_library_runtime_commit": "d0ab55e6c1433ffbda2c1e649f439ad89550b77c",
     "latest_qr_library_update_status": "preview39_saved_inline_prepared"
   },
-  "branch_model": "permanent_KF_with_version_snapshots",
-  "version_snapshot_policy": "日常仅写KF；用户明确确认并要求保存时建立或推进0.0.03、0.0.04等纯版本号快照；main仅在正式发布授权后推进",
+  "branch_model": "explicit_user_authorized_V0.0.6_rebuild",
+  "version_snapshot_policy": "V0.0.5 preserved; V0.0.6 is active rebuild branch by explicit authorization; KF/main unchanged.",
   "branch_migration": {
     "date": "2026-09-19",
     "development_branch": "KF",
@@ -267,11 +267,10 @@
     "result": "ci_success_waiting_user_visual_recheck"
   },
   "development_target": {
-    "version": "V0.5-dev",
-    "branch": "KF",
-    "started_from_snapshot": "0.0.04",
-    "started_from_sha": "af05bf7f9a6c0be59fb022827525b1440e761270",
-    "snapshot_branch_created": false
+    "version": "V0.0.6-dev",
+    "branch": "V0.0.6",
+    "started_from_sha": "2ca39485899e15c40ff7c337ed198087546f312f",
+    "approved_navigation_snapshot": "V0.0.5"
   },
   "visual_sample": {
     "reference_ids": [
@@ -742,5 +741,19 @@
       "saved_at": "2026-10-17",
       "save_scope": "用户明确要求更改导航前原样保存当前版本，本次仅保存并通知；不等于全项目审美或真机验收。后续开发仍在KF。"
     }
-  ]
+  ],
+  "r6_rebuild": {
+    "base_commit": "2ca39485899e15c40ff7c337ed198087546f312f",
+    "navigation_commit": "f94663faa7c77842627705c21dd5d0a7bf90b2c3",
+    "scope": [
+      "home_four_tabs",
+      "products",
+      "configure_four_steps",
+      "cart",
+      "settings"
+    ],
+    "style_record": "project-memory/R6-REBUILD.md",
+    "tests": "16 suites passed; 20 frozen NAV43 files matched",
+    "user_acceptance": "approved design direction only; runtime pending"
+  }
 }

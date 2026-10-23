@@ -12,9 +12,10 @@ const layoutContext={wx:{getWindowInfo:()=>windowInfo,getMenuButtonBoundingClien
 vm.runInNewContext(fs.readFileSync(path.join(root,'utils/layout.js'),'utf8'),layoutContext);
 const layout={...layoutContext.module.exports.getLayout(),windowHeight:height};
 const {machines}=require(path.join(root,'utils/data.js'));
-const example={key:'review-example',machine:machines[0],screw:machines[0].screws[0][0],shot:machines[0].screws[0][1],application:'眼镜',materials:['PC','PMMA'],materialsText:'PC · 聚碳酸酯 / PMMA · 亚克力',other:'',quantity:1};
+const reviewMachine=machines.find(machine=>machine.id==='EA168')||machines[0];
+const example={key:'review-example',machine:reviewMachine,screw:reviewMachine.screws[0][0],shot:reviewMachine.screws[0][1],application:'眼镜',materials:['PC','PMMA'],materialsText:'PC · 聚碳酸酯 / PMMA · 亚克力',other:'',quantity:1};
 function state(page,overrides={},invoke){
- let def;const app={globalData:{layout,selectedMachine:machines[0],shellTab:null}};
+ let def;const app={globalData:{layout,selectedMachine:reviewMachine,shellTab:null}};
  const storage={'ene-cart':[example]};
  const wx={getStorageSync:key=>storage[key],setStorageSync:(key,value)=>{storage[key]=value},
   getWindowInfo:()=>windowInfo,
@@ -103,8 +104,8 @@ const scenes=[
  {name:'11-products-route',page:'products'},
  {name:'12-home-ma',page:'home',invoke:page=>page.selectSeries({currentTarget:{dataset:{value:'MA'}}})},
  {name:'13-home-electric',page:'home',invoke:page=>page.selectSeries({currentTarget:{dataset:{value:'EL'}}})},
- {name:'14-home-models',page:'home',data:{headerDense:true,dockImage:''},scroll:{selector:'.showroom-scroll[data-tab="0"]',anchor:'#models'}},
- {name:'15-home-engineering',page:'home',data:{headerDense:true,dockImage:''},scroll:{selector:'.showroom-scroll[data-tab="0"]',anchor:'#engineering'}},
+ {name:'14-home-models',page:'home',data:{headerDense:true,dockImage:''},scroll:{selector:'.r6-scroll[data-tab="0"]',anchor:'#models'}},
+ {name:'15-home-engineering',page:'home',data:{headerDense:true,dockImage:''},scroll:{selector:'.r6-scroll[data-tab="0"]',anchor:'#engineering'}},
  {name:'16-home-login',page:'home',data:{activeTab:3,loginOpen:true}},
  {name:'17-part-detail',page:'home',data:{activeTab:1},invoke:page=>page.openPart({currentTarget:{dataset:{id:'injection'}}})},
  {name:'18-model-detail',page:'home',invoke:page=>page.openModelDetail({currentTarget:{dataset:{id:machines[0].id}}})},
@@ -115,13 +116,15 @@ if(requestedScenes?.some(name=>!scenes.some(scene=>scene.name===name)))throw Err
 const selectedScenes=requestedScenes?scenes.filter(scene=>requestedScenes.includes(scene.name)):scenes;
 for(const scene of selectedScenes){
  const {name,page}=scene,data=state(page,scene.data,scene.invoke),html=children(parse(fs.readFileSync(path.join(root,`pages/${page}/index.wxml`),'utf8')),data);
- const dockCss=page==='home'&&fs.existsSync(path.join(root,'components/liquid-dock/index.wxss'))?css(path.join(root,'components/liquid-dock/index.wxss')):'';
+ const usesDock=JSON.parse(fs.readFileSync(path.join(root,`pages/${page}/index.json`),'utf8')).usingComponents?.['liquid-dock'];
+ const dockCss=usesDock?css(path.join(root,'components/liquid-dock/index.wxss')):'';
  const style=css(path.join(root,'app.wxss'))+css(path.join(root,`pages/${page}/index.wxss`))+dockCss,target=path.join(out,name+'.html');
  const scrollScript=scene.scroll?`<script>const scroller=document.querySelector(${JSON.stringify(scene.scroll.selector)});const anchor=document.querySelector(${JSON.stringify(scene.scroll.anchor)});if(scroller&&anchor)scroller.scrollTop=anchor.getBoundingClientRect().top-scroller.getBoundingClientRect().top+scroller.scrollTop;</script>`:'';
  const lightHeader=false; // The native capsule stays light over every backdrop.
  const capsule=page==='home'?`<aside id="review-native-capsule" aria-label="Simulated native WeChat capsule" style="position:fixed;left:${nativeCapsule.left}px;top:${nativeCapsule.top}px;width:${nativeCapsule.width}px;height:${nativeCapsule.height}px;z-index:200;border:1px solid ${lightHeader?'rgba(255,255,255,.28)':'rgba(20,30,25,.16)'};background:${lightHeader?'rgba(0,0,0,.1)':'rgba(255,255,255,.45)'};color:${lightHeader?'#fff':'#17221e'};border-radius:18px;display:flex;justify-content:space-evenly;align-items:center;font:700 15px sans-serif;pointer-events:none"><span>···</span><span style="width:1px;height:15px;background:currentColor;opacity:.2"></span><span style="font-size:18px">⊙</span></aside>`:'';
- fs.writeFileSync(target,`<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>Browser approximation · ${name}</title><style>html,body{margin:0;padding:0;width:${width}px;min-height:${height}px}body{font-family:'Noto Sans CJK SC',sans-serif}div,span,img,input,button{box-sizing:border-box}img{display:inline-block}button{display:block;border:0;outline:0}input{border:0;outline:0}.review-swiper>div{width:100%;height:100%}.review-swiper>div:not(:first-child){display:none}input[type=checkbox]{accent-color:#087f77}*{animation-duration:0s!important;transition-duration:0s!important}</style><style>${style}</style>${html}${capsule}${scrollScript}</html>`);
- if(process.env.CHROME_BIN)cp.execFileSync(process.env.CHROME_BIN,['--headless=new','--no-sandbox','--disable-gpu','--hide-scrollbars',`--window-size=${width},${height}`,'--force-device-scale-factor=1','--virtual-time-budget=1200',`--screenshot=${path.join(out,name+'.png')}`,'file://'+target],{stdio:'pipe'});
+ fs.writeFileSync(target,`<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>Browser approximation · ${name}</title><style>html,body{margin:0;padding:0;width:${width}px;min-height:${height}px}body{font-family:'Noto Sans CJK SC',sans-serif}div,span,img,input,button{box-sizing:border-box}img{display:inline-block}button{display:block;width:100%;border:0;outline:0}input{border:0;outline:0}.review-swiper>div{width:100%;height:100%}.review-swiper>div:not(:first-child){display:none}input[type=checkbox]{accent-color:#087f77}*{animation-duration:0s!important;transition-duration:0s!important}</style><style>${style}</style>${html}${capsule}${scrollScript}</html>`);
+ if(process.env.CHROME_BIN)cp.execFileSync(process.env.CHROME_BIN,['--headless=new','--no-sandbox','--disable-gpu','--hide-scrollbars',`--window-size=${width},${height}`,'--force-device-scale-factor=1','--virtual-time-budget=1200',`--screenshot=${path.join(out,name+'.png')}`,'file://'+target],{stdio:'pipe',timeout:60000});
  console.log('Layout approximation:',name);
 }
 fs.writeFileSync(path.join(out,'REVIEW-NOTES.txt'),`Real WXML/WXSS converted for browser layout review at ${width} × ${height}. Scenes: ${selectedScenes.map(scene=>scene.name).join(', ')}. Real utils/layout.js with simulated light native capsule fixture ${JSON.stringify(nativeCapsule)} drawn only for browser review. Not WeChat renderer. NAV-test01 uses its light static fallback in these images, matching the current light interface requirement. No production canvas lifecycle is simulated. See independent GLSL/component tests for glass material and forced-light decisions. Chinese font: Noto Sans CJK SC. No real-device motion/performance claim.\nNo DOM geometry is reported: Chrome's load-time viewport can differ from screenshot capture on narrow windows. Review the actual PNGs for overlap, clipping and anchor visibility.\n`);
+

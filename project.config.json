@@ -1,5 +1,5 @@
 {
-  "description": "ENE 智选微信小程序 V0.5-dev",
+  "description": "ENE 智选微信小程序 V0.0.6-dev",
   "compileType": "miniprogram",
   "miniprogramRoot": "./",
   "setting": {
@@ -54,3 +54,4 @@
     ]
   }
 }
+

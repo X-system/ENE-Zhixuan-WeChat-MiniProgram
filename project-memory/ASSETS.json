@@ -469,15 +469,26 @@
     },
     {
       "approval_status": "existing_implementation_not_user_approved",
-      "bytes": 104411,
-      "git_blob_sha": "0f202ca1d9d0355e66ae6dd0bc943dbb49afd550",
+      "bytes": 68042,
+      "git_blob_sha": "69985b3103d92ba9e10608a7840bf58898e08cb0",
       "id": "RUN-032",
       "inspection_status": "tree_inventory_only",
       "kind": "runtime_image",
       "original_name": "config-screw.jpg",
       "purpose": "选配螺杆说明底图（现有实现）",
       "repo_path": "assets/images/config-screw.jpg",
-      "storage_status": "repo_archived"
+      "storage_status": "repo_archived",
+      "revision_history": [
+        {
+          "source_commit": "2ca39485899e15c40ff7c337ed198087546f312f",
+          "bytes": 104411,
+          "sha256": null,
+          "git_blob_sha": "0f202ca1d9d0355e66ae6dd0bc943dbb49afd550",
+          "reason": "V0.0.6 package derivative; original runtime remains in V0.0.5"
+        }
+      ],
+      "sha256": "4cb52113a2e515020055ba1fe19e70908569a87432f069d98127280c7fe8c091",
+      "transformation": "V0.0.6 JPEG quality83 optimize, longest side<=1000; navigation untouched"
     },
     {
       "approval_status": "existing_implementation_not_user_approved",
@@ -578,75 +589,141 @@
     },
     {
       "approval_status": "existing_implementation_not_user_approved",
-      "bytes": 102435,
-      "git_blob_sha": "ff062c32531f9e1f7ed98db6bbcefbc25fdd868b",
+      "bytes": 63321,
+      "git_blob_sha": "e837687fc935839284fc355f3294da7a3d42b01e",
       "id": "RUN-041",
       "inspection_status": "tree_inventory_only",
       "kind": "runtime_image",
       "original_name": "industry-3c.jpg",
       "purpose": "行业场景图（现有实现）",
       "repo_path": "assets/images/industry-3c.jpg",
-      "storage_status": "repo_archived"
+      "storage_status": "repo_archived",
+      "revision_history": [
+        {
+          "source_commit": "2ca39485899e15c40ff7c337ed198087546f312f",
+          "bytes": 102435,
+          "sha256": null,
+          "git_blob_sha": "ff062c32531f9e1f7ed98db6bbcefbc25fdd868b",
+          "reason": "V0.0.6 package derivative; original runtime remains in V0.0.5"
+        }
+      ],
+      "sha256": "ebd2c287456048e05d66a101c5e2a4e3b6146ff82ae4183bdd373e77b6068e9a",
+      "transformation": "V0.0.6 JPEG quality83 optimize, longest side<=1000; navigation untouched"
     },
     {
       "approval_status": "existing_implementation_not_user_approved",
-      "bytes": 99643,
-      "git_blob_sha": "e6144387fdce78c3dc05b4e6daa883f010c5d325",
+      "bytes": 64650,
+      "git_blob_sha": "4f2da51128070892b675538aa5cda4b3f99e9d7a",
       "id": "RUN-042",
       "inspection_status": "tree_inventory_only",
       "kind": "runtime_image",
       "original_name": "industry-electronics.jpg",
       "purpose": "行业场景图（现有实现）",
       "repo_path": "assets/images/industry-electronics.jpg",
-      "storage_status": "repo_archived"
+      "storage_status": "repo_archived",
+      "revision_history": [
+        {
+          "source_commit": "2ca39485899e15c40ff7c337ed198087546f312f",
+          "bytes": 99643,
+          "sha256": null,
+          "git_blob_sha": "e6144387fdce78c3dc05b4e6daa883f010c5d325",
+          "reason": "V0.0.6 package derivative; original runtime remains in V0.0.5"
+        }
+      ],
+      "sha256": "e621dab65b28a3eef2b8cee0877da2d9417a013bbd979fa80c93156cdd48fc36",
+      "transformation": "V0.0.6 JPEG quality83 optimize, longest side<=1000; navigation untouched"
     },
     {
       "approval_status": "existing_implementation_not_user_approved",
-      "bytes": 97607,
-      "git_blob_sha": "64c49f45ef4ae40fd3acfb0ee330da37e30d4231",
+      "bytes": 61175,
+      "git_blob_sha": "2b01e7a22d238b081019ea726f06cccb63544626",
       "id": "RUN-043",
       "inspection_status": "tree_inventory_only",
       "kind": "runtime_image",
       "original_name": "industry-eyewear.jpg",
       "purpose": "行业场景图（现有实现）",
       "repo_path": "assets/images/industry-eyewear.jpg",
-      "storage_status": "repo_archived"
+      "storage_status": "repo_archived",
+      "revision_history": [
+        {
+          "source_commit": "2ca39485899e15c40ff7c337ed198087546f312f",
+          "bytes": 97607,
+          "sha256": null,
+          "git_blob_sha": "64c49f45ef4ae40fd3acfb0ee330da37e30d4231",
+          "reason": "V0.0.6 package derivative; original runtime remains in V0.0.5"
+        }
+      ],
+      "sha256": "e1073fa7ecb68cbc7f13389e62dfc12d28b866a1bd2d8779bad089c250478a3f",
+      "transformation": "V0.0.6 JPEG quality83 optimize, longest side<=1000; navigation untouched"
     },
     {
       "approval_status": "existing_implementation_not_user_approved",
-      "bytes": 117130,
-      "git_blob_sha": "4be02b3829d65b924a5a13770881c7a0b66702c2",
+      "bytes": 73729,
+      "git_blob_sha": "ae8dcc1f89cea14e66f576770662bbf7868c2ed4",
       "id": "RUN-044",
       "inspection_status": "tree_inventory_only",
       "kind": "runtime_image",
       "original_name": "industry-general.jpg",
       "purpose": "行业场景图（现有实现）",
       "repo_path": "assets/images/industry-general.jpg",
-      "storage_status": "repo_archived"
+      "storage_status": "repo_archived",
+      "revision_history": [
+        {
+          "source_commit": "2ca39485899e15c40ff7c337ed198087546f312f",
+          "bytes": 117130,
+          "sha256": null,
+          "git_blob_sha": "4be02b3829d65b924a5a13770881c7a0b66702c2",
+          "reason": "V0.0.6 package derivative; original runtime remains in V0.0.5"
+        }
+      ],
+      "sha256": "e76ba0f5f961ca1d66f240e3bc193d5606b2e3a8b2e21ca8f3f0fa3d8b5c38b2",
+      "transformation": "V0.0.6 JPEG quality83 optimize, longest side<=1000; navigation untouched"
     },
     {
       "approval_status": "existing_implementation_not_user_approved",
-      "bytes": 156949,
-      "git_blob_sha": "1b271d625e1333a5f116be4fa0bed37515e5b9ca",
+      "bytes": 98343,
+      "git_blob_sha": "dcab5fb604495dcbbf5c6019cd2a53927937b0e2",
       "id": "RUN-045",
       "inspection_status": "tree_inventory_only",
       "kind": "runtime_image",
       "original_name": "industry-powder.jpg",
       "purpose": "行业场景图（现有实现）",
       "repo_path": "assets/images/industry-powder.jpg",
-      "storage_status": "repo_archived"
+      "storage_status": "repo_archived",
+      "revision_history": [
+        {
+          "source_commit": "2ca39485899e15c40ff7c337ed198087546f312f",
+          "bytes": 156949,
+          "sha256": null,
+          "git_blob_sha": "1b271d625e1333a5f116be4fa0bed37515e5b9ca",
+          "reason": "V0.0.6 package derivative; original runtime remains in V0.0.5"
+        }
+      ],
+      "sha256": "18fc24d752fc476b238618d25c00bb00e2cd2a8cff77fb3c2bbc5f20697167b5",
+      "transformation": "V0.0.6 JPEG quality83 optimize, longest side<=1000; navigation untouched"
     },
     {
       "approval_status": "existing_implementation_not_user_approved",
-      "bytes": 134701,
-      "git_blob_sha": "13c9d5ffda2ba3bf25af9a7387fc5a74ebf3efb3",
+      "bytes": 86235,
+      "git_blob_sha": "8cb33d9efb22da8306ef0f7b771c4d76c53c1c8a",
       "id": "RUN-046",
       "inspection_status": "tree_inventory_only",
       "kind": "runtime_image",
       "original_name": "industry-toys.jpg",
       "purpose": "行业场景图（现有实现）",
       "repo_path": "assets/images/industry-toys.jpg",
-      "storage_status": "repo_archived"
+      "storage_status": "repo_archived",
+      "revision_history": [
+        {
+          "source_commit": "2ca39485899e15c40ff7c337ed198087546f312f",
+          "bytes": 134701,
+          "sha256": null,
+          "git_blob_sha": "13c9d5ffda2ba3bf25af9a7387fc5a74ebf3efb3",
+          "reason": "V0.0.6 package derivative; original runtime remains in V0.0.5"
+        }
+      ],
+      "sha256": "2baaee31c1cc64187629bddba58452cfbc5a3716efd8e984322d6d4e1b894f34",
+      "transformation": "V0.0.6 JPEG quality83 optimize, longest side<=1000; navigation untouched"
     },
     {
       "id": "FB-001",
@@ -1285,9 +1362,9 @@
       "purpose": "EA/MA系列级产品展示与确认页多角度轮播；不得描述为具体吨位型号实拍",
       "repo_path": "assets/images/company-ea-overview.jpg",
       "parent_id": "CORP-IMG-002",
-      "bytes": 70870,
-      "sha256": "dd61c05f48bcf32b5b2a3fcf0426680fa0e14b13b7dc4eff5bf5b052f2ea92a8",
-      "git_blob_sha": "0a8e9adf2347df6928e1322cddca810c9c28dc34",
+      "bytes": 55532,
+      "sha256": "a3eb0250a575b2993589f141f5cb9a163836fd25743c8ee17aa586e6d97d45d4",
+      "git_blob_sha": "bf30e981ce85adc702aea9cdc455ae52a01ab57d",
       "storage_status": "repo_archived",
       "inspection_status": "dimensions_and_mapping_verified",
       "approval_status": "company_source_derivative_pending_ui_review",
@@ -1296,7 +1373,17 @@
         "pages/products",
         "pages/configure",
         "utils/data.js"
-      ]
+      ],
+      "revision_history": [
+        {
+          "source_commit": "2ca39485899e15c40ff7c337ed198087546f312f",
+          "bytes": 70870,
+          "sha256": "dd61c05f48bcf32b5b2a3fcf0426680fa0e14b13b7dc4eff5bf5b052f2ea92a8",
+          "git_blob_sha": "0a8e9adf2347df6928e1322cddca810c9c28dc34",
+          "reason": "V0.0.6 package derivative; original runtime remains in V0.0.5"
+        }
+      ],
+      "transformation": "V0.0.6 JPEG quality83 optimize, longest side<=1000; navigation untouched"
     },
     {
       "id": "RUN-048",
@@ -1305,9 +1392,9 @@
       "purpose": "EA/MA系列级产品展示与确认页多角度轮播；不得描述为具体吨位型号实拍",
       "repo_path": "assets/images/company-ea-front.jpg",
       "parent_id": "CORP-IMG-005",
-      "bytes": 54269,
-      "sha256": "ce032bd04caca80ccb49f06ff47d2ca3bf9d81f770f9992cb78cfb43b34d095d",
-      "git_blob_sha": "db9284c3599d912cd3fe967b3741e1f61956b9c4",
+      "bytes": 43632,
+      "sha256": "f6333cc3f78f5d352cfb4512e4c8143c4c11422c94d028c0950a219941744c47",
+      "git_blob_sha": "07483898ff05c6a3136add7f4f0e9a9f4fa835db",
       "storage_status": "repo_archived",
       "inspection_status": "dimensions_and_mapping_verified",
       "approval_status": "company_source_derivative_pending_ui_review",
@@ -1316,7 +1403,17 @@
         "pages/products",
         "pages/configure",
         "utils/data.js"
-      ]
+      ],
+      "revision_history": [
+        {
+          "source_commit": "2ca39485899e15c40ff7c337ed198087546f312f",
+          "bytes": 54269,
+          "sha256": "ce032bd04caca80ccb49f06ff47d2ca3bf9d81f770f9992cb78cfb43b34d095d",
+          "git_blob_sha": "db9284c3599d912cd3fe967b3741e1f61956b9c4",
+          "reason": "V0.0.6 package derivative; original runtime remains in V0.0.5"
+        }
+      ],
+      "transformation": "V0.0.6 JPEG quality83 optimize, longest side<=1000; navigation untouched"
     },
     {
       "id": "RUN-049",
@@ -1325,9 +1422,9 @@
       "purpose": "EA/MA系列级产品展示与确认页多角度轮播；不得描述为具体吨位型号实拍",
       "repo_path": "assets/images/company-ea-left.jpg",
       "parent_id": "CORP-IMG-004",
-      "bytes": 57074,
-      "sha256": "73b56a80e5036811035549e660eb31639ae864c848b0b1c00b06b6d66963d496",
-      "git_blob_sha": "c58c59059198412361cc1669db1b1be0d9841708",
+      "bytes": 45376,
+      "sha256": "dee44079e427143f22e616f258d5eeb922592603374a704bccb471ee1a017f46",
+      "git_blob_sha": "9de10fd5ac8f7833a7dd7b6d352f0651dd8c5cfa",
       "storage_status": "repo_archived",
       "inspection_status": "dimensions_and_mapping_verified",
       "approval_status": "company_source_derivative_pending_ui_review",
@@ -1336,7 +1433,17 @@
         "pages/products",
         "pages/configure",
         "utils/data.js"
-      ]
+      ],
+      "revision_history": [
+        {
+          "source_commit": "2ca39485899e15c40ff7c337ed198087546f312f",
+          "bytes": 57074,
+          "sha256": "73b56a80e5036811035549e660eb31639ae864c848b0b1c00b06b6d66963d496",
+          "git_blob_sha": "c58c59059198412361cc1669db1b1be0d9841708",
+          "reason": "V0.0.6 package derivative; original runtime remains in V0.0.5"
+        }
+      ],
+      "transformation": "V0.0.6 JPEG quality83 optimize, longest side<=1000; navigation untouched"
     },
     {
       "id": "RUN-050",
@@ -1345,9 +1452,9 @@
       "purpose": "EA/MA系列级产品展示与确认页多角度轮播；不得描述为具体吨位型号实拍",
       "repo_path": "assets/images/company-ea-mechanism.jpg",
       "parent_id": "CORP-IMG-001",
-      "bytes": 184792,
-      "sha256": "b5f6fe1541601a99700787ffbc40498552dd2b10feda007c82a56426e4552a07",
-      "git_blob_sha": "7c8bd38b1fcd9077478538b700a59bb4bdea1d09",
+      "bytes": 141182,
+      "sha256": "0aa5e6b2429978ed446ba1db0d8302a91649f4a323048245756a37d752dae4e3",
+      "git_blob_sha": "e3cdc3cf3ad8d94a02c29507244261bdebbab2eb",
       "storage_status": "repo_archived",
       "inspection_status": "dimensions_and_mapping_verified",
       "approval_status": "company_source_derivative_pending_ui_review",
@@ -1356,7 +1463,17 @@
         "pages/products",
         "pages/configure",
         "utils/data.js"
-      ]
+      ],
+      "revision_history": [
+        {
+          "source_commit": "2ca39485899e15c40ff7c337ed198087546f312f",
+          "bytes": 184792,
+          "sha256": "b5f6fe1541601a99700787ffbc40498552dd2b10feda007c82a56426e4552a07",
+          "git_blob_sha": "7c8bd38b1fcd9077478538b700a59bb4bdea1d09",
+          "reason": "V0.0.6 package derivative; original runtime remains in V0.0.5"
+        }
+      ],
+      "transformation": "V0.0.6 JPEG quality83 optimize, longest side<=1000; navigation untouched"
     },
     {
       "id": "RUN-051",
@@ -1365,9 +1482,9 @@
       "purpose": "EA/MA系列级产品展示与确认页多角度轮播；不得描述为具体吨位型号实拍",
       "repo_path": "assets/images/company-ma-overview.jpg",
       "parent_id": "CORP-IMG-007",
-      "bytes": 66118,
-      "sha256": "40b4330bd5459893d84a6c92900db28ac5e88d465c4e908a274d2945a0589b36",
-      "git_blob_sha": "407b3a76e9846a0d40e1f66a6b33ff8c9bd6d946",
+      "bytes": 51974,
+      "sha256": "c9204ef8eb1a8bf0fa1fe572a5b1ea9fdb3414948908b5bec9304cfc444dcf80",
+      "git_blob_sha": "31fb47bff980990f23c8d5db062abb1092ccddc7",
       "storage_status": "repo_archived",
       "inspection_status": "dimensions_and_mapping_verified",
       "approval_status": "company_source_derivative_pending_ui_review",
@@ -1376,7 +1493,17 @@
         "pages/products",
         "pages/configure",
         "utils/data.js"
-      ]
+      ],
+      "revision_history": [
+        {
+          "source_commit": "2ca39485899e15c40ff7c337ed198087546f312f",
+          "bytes": 66118,
+          "sha256": "40b4330bd5459893d84a6c92900db28ac5e88d465c4e908a274d2945a0589b36",
+          "git_blob_sha": "407b3a76e9846a0d40e1f66a6b33ff8c9bd6d946",
+          "reason": "V0.0.6 package derivative; original runtime remains in V0.0.5"
+        }
+      ],
+      "transformation": "V0.0.6 JPEG quality83 optimize, longest side<=1000; navigation untouched"
     },
     {
       "id": "RUN-052",
@@ -1385,9 +1512,9 @@
       "purpose": "EA/MA系列级产品展示与确认页多角度轮播；不得描述为具体吨位型号实拍",
       "repo_path": "assets/images/company-ma-front.jpg",
       "parent_id": "CORP-IMG-010",
-      "bytes": 51702,
-      "sha256": "fac4171517c3924b90ad56d45100bb8c2903dd2b8cad1e1399ab9c24765e2b2c",
-      "git_blob_sha": "5e9b506f86fad7ad3b1ed142ed89c9b932e5ec6a",
+      "bytes": 41906,
+      "sha256": "21636703882455ebbc54d092adebae237af59232433b552d4c3849a80eac0b20",
+      "git_blob_sha": "957fc47dba47d1cb8be92b2685cf043f45f9b479",
       "storage_status": "repo_archived",
       "inspection_status": "dimensions_and_mapping_verified",
       "approval_status": "company_source_derivative_pending_ui_review",
@@ -1396,7 +1523,17 @@
         "pages/products",
         "pages/configure",
         "utils/data.js"
-      ]
+      ],
+      "revision_history": [
+        {
+          "source_commit": "2ca39485899e15c40ff7c337ed198087546f312f",
+          "bytes": 51702,
+          "sha256": "fac4171517c3924b90ad56d45100bb8c2903dd2b8cad1e1399ab9c24765e2b2c",
+          "git_blob_sha": "5e9b506f86fad7ad3b1ed142ed89c9b932e5ec6a",
+          "reason": "V0.0.6 package derivative; original runtime remains in V0.0.5"
+        }
+      ],
+      "transformation": "V0.0.6 JPEG quality83 optimize, longest side<=1000; navigation untouched"
     },
     {
       "id": "RUN-053",
@@ -1405,9 +1542,9 @@
       "purpose": "EA/MA系列级产品展示与确认页多角度轮播；不得描述为具体吨位型号实拍",
       "repo_path": "assets/images/company-ma-left.jpg",
       "parent_id": "CORP-IMG-009",
-      "bytes": 55914,
-      "sha256": "7574cbf447f9afd87bbe808fb54425b74c9a16e79fae2c5d1d807db7c66b7aab",
-      "git_blob_sha": "ab2996dcf61ae30d56be9ab61a0331e6b3a1e335",
+      "bytes": 44877,
+      "sha256": "1b6e0a24f2dc86ea7532e6b665a268e52050561e0284f8166b453967b40bba11",
+      "git_blob_sha": "adf0e04ab9986de43afcd3aba3f999d039e67ead",
       "storage_status": "repo_archived",
       "inspection_status": "dimensions_and_mapping_verified",
       "approval_status": "company_source_derivative_pending_ui_review",
@@ -1416,7 +1553,17 @@
         "pages/products",
         "pages/configure",
         "utils/data.js"
-      ]
+      ],
+      "revision_history": [
+        {
+          "source_commit": "2ca39485899e15c40ff7c337ed198087546f312f",
+          "bytes": 55914,
+          "sha256": "7574cbf447f9afd87bbe808fb54425b74c9a16e79fae2c5d1d807db7c66b7aab",
+          "git_blob_sha": "ab2996dcf61ae30d56be9ab61a0331e6b3a1e335",
+          "reason": "V0.0.6 package derivative; original runtime remains in V0.0.5"
+        }
+      ],
+      "transformation": "V0.0.6 JPEG quality83 optimize, longest side<=1000; navigation untouched"
     },
     {
       "id": "RUN-054",
@@ -1425,9 +1572,9 @@
       "purpose": "EA/MA系列级产品展示与确认页多角度轮播；不得描述为具体吨位型号实拍",
       "repo_path": "assets/images/company-ma-mechanism.jpg",
       "parent_id": "CORP-IMG-006",
-      "bytes": 186818,
-      "sha256": "87e18ba1c76a99f8c47c1bd13c06716d2d0d220673cd6a7e3763696b1b087b28",
-      "git_blob_sha": "d28ab4fb7c95a108018c009c16c6e6f22087d948",
+      "bytes": 143967,
+      "sha256": "1bee42f433f4c68b8dc6d664b5275bc4731e11d2b22897aed63337f332233c6b",
+      "git_blob_sha": "55cb83ca962ae40192c76328f339e09d3931743a",
       "storage_status": "repo_archived",
       "inspection_status": "dimensions_and_mapping_verified",
       "approval_status": "company_source_derivative_pending_ui_review",
@@ -1436,7 +1583,17 @@
         "pages/products",
         "pages/configure",
         "utils/data.js"
-      ]
+      ],
+      "revision_history": [
+        {
+          "source_commit": "2ca39485899e15c40ff7c337ed198087546f312f",
+          "bytes": 186818,
+          "sha256": "87e18ba1c76a99f8c47c1bd13c06716d2d0d220673cd6a7e3763696b1b087b28",
+          "git_blob_sha": "d28ab4fb7c95a108018c009c16c6e6f22087d948",
+          "reason": "V0.0.6 package derivative; original runtime remains in V0.0.5"
+        }
+      ],
+      "transformation": "V0.0.6 JPEG quality83 optimize, longest side<=1000; navigation untouched"
     },
     {
       "id": "REF-004",
@@ -1975,6 +2132,54 @@
       "inspection_status": "visually_inspected",
       "purpose": "用户补发正确图2：气泡肩部局部弯折文字/图标，紧贴最外沿出现虹彩分色，中央清晰单一；禁止整幅复制/放大产生鬼影",
       "approval_status": "reference_role_confirmed_not_implementation_approved"
+    },
+    {
+      "id": "R6-HERO-EA",
+      "kind": "generated_runtime_derivative",
+      "repo_path": "assets/r6/hero-ea.jpg",
+      "purpose": "R5 approved architectural EA168 homepage; illustrative product image",
+      "bytes": 103979,
+      "sha256": "a96829d1b4d2513ee38824f3aca74417454905cdb69c7743d9bc1a25792cd3e6",
+      "git_blob_sha": "867be65ff10f64939609a04f70c9439af147317b",
+      "storage_status": "repo_archived",
+      "approval_status": "approved_visual_direction_runtime_pending_review",
+      "inspection_status": "visually_inspected",
+      "source": {
+        "original_storage": "Built-in imagegen automatic persistence; original not modified",
+        "design_record": "project-memory/R6-REBUILD.md"
+      }
+    },
+    {
+      "id": "R6-BARREL",
+      "kind": "company_image_derivative",
+      "repo_path": "assets/r6/barrel.jpg",
+      "purpose": "Actual component exterior on screw step; not exposed screw diagram",
+      "bytes": 95585,
+      "sha256": "d6526652d30706c8a768a2fab0300c47d17a853a87065c3b1667bc5ed7c3cdc4",
+      "git_blob_sha": "e41b0c5563015df0190098277db44895afc5b921",
+      "storage_status": "repo_archived",
+      "approval_status": "approved_visual_direction_runtime_pending_review",
+      "inspection_status": "visually_inspected",
+      "source": {
+        "original_storage": "Company archive CORP-PACK-001",
+        "design_record": "project-memory/R6-REBUILD.md"
+      }
+    },
+    {
+      "id": "R6-PELLETS",
+      "kind": "generated_runtime_derivative",
+      "repo_path": "assets/r6/pellets.jpg",
+      "purpose": "Neutral resin pellet illustration for materials UI; not a specific grade",
+      "bytes": 42528,
+      "sha256": "42a4862675553a09da4107ed685ac2206b2caaeff06b1d1c3aff88f886b46a42",
+      "git_blob_sha": "f23b36bbfabbfd98375ae69fd73f5ed521b43d07",
+      "storage_status": "repo_archived",
+      "approval_status": "approved_visual_direction_runtime_pending_review",
+      "inspection_status": "visually_inspected",
+      "source": {
+        "original_storage": "Built-in imagegen automatic persistence; original not modified",
+        "design_record": "project-memory/R6-REBUILD.md"
+      }
     }
   ],
   "historical_candidates": [
@@ -2052,5 +2257,5 @@
   "inventory_scope": "包含当前运行资源、本轮全新首页衍生图与导航资源，以及已登记的历史参考；不声称穷尽所有旧聊天素材。",
   "repository": "X-system/ENE-Zhixuan-WeChat-MiniProgram",
   "schema_version": 1,
-  "updated_at": "2026-10-19"
+  "updated_at": "2026-10-23"
 }

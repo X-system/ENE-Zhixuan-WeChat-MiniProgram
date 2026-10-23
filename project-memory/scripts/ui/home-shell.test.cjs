@@ -55,40 +55,28 @@ test('parts filter and details select actual mapped parts, invalid keys are iner
  const part=t.page.data.visibleParts[0];t.page.openPart(event({id:part.id}));assert.equal(t.page.data.partDetail.id,part.id);t.page.closePart();assert.equal(t.page.data.partDetail,null);
  t.page.openPart(event({id:'missing'}));assert.equal(t.page.data.partDetail,null);t.page.filterParts(event({value:'全部'}));assert.equal(t.page.data.visibleParts.length,t.page.data.parts.length);
 });
-test('resizing keeps the frozen header and separated heading photo action clear of navigation',()=>{
+test('R6 image and actions leave the next chapter visible and stay clear of the accepted dock',()=>{
  const t=setup({viewport:{width:320,height:640}});t.page.selectSeries(event({value:'MA'}));
- const css=fs.readFileSync(path.join(root,'pages/home/index.wxss'),'utf8');
- const rule=selector=>css.match(new RegExp('\\.'+selector+'\\s*\\{([^}]*)}'))[1];
- const codeLineHeight=Number(rule('series-code').match(/line-height:([\d.]+)/)[1]);
- const label=rule('series-label'),labelHeight=Number(label.match(/font-size:([\d.]+)px/)[1])*Number(label.match(/line-height:([\d.]+)/)[1]);
- const labelMargin=Number(label.match(/margin-top:([\d.]+)px/)[1]);
- const px=(selector,property)=>Number(rule(selector).match(new RegExp(property+':([\\d.]+)px'))[1]);
- for(const viewport of [{width:320,height:640,font:22,gap:8},{width:320,height:740,font:22,gap:8},{width:350,height:740,font:24,gap:12},{width:393,height:852,font:25,gap:16}]){
+ for(const viewport of [{width:320,height:640},{width:320,height:740},{width:350,height:740},{width:393,height:852}]){
   Object.assign(t.viewport,viewport);t.page.onResize();const data=t.page.data;
-  assert.equal(data.layout.windowWidth,viewport.width);assert.equal(data.heroHeight,viewport.height);
-  assert.equal(data.showroomContentTop,data.layout.contentTop,'series must share the native row without adding a second header row');
-  assert.equal(data.seriesFontSize,viewport.font);assert.equal(data.seriesGap,viewport.gap);
-  assert.ok(data.seriesFontSize*codeLineHeight+labelHeight+labelMargin<=data.layout.headerHeight,'English code and Chinese label must fit inside the same capsule-height band');
-  const available=viewport.width-data.layout.headerLeft-data.layout.headerRight;
+  assert.equal(data.layout.windowWidth,viewport.width);
+  assert.equal(data.showroomContentTop,data.layout.contentTop,'series uses native header band without another row');
   assert.deepEqual(Array.from(data.seriesList,item=>item.label),['单缸注塑机','双缸注塑机','电动机']);
   assert.deepEqual(Array.from(data.seriesList,item=>item.signature),['EA','MA','EV']);
-  assert.ok((available-2*data.seriesGap)/3>=45,'each complete code and auxiliary label needs room before the capsule; actual glyphs are checked in PNGs');
-  const photoWidth=viewport.width-32,imageScale=photoWidth/750;
-  assert.ok(data.heroMediaHeight<=photoWidth*1.22+.5,'the photo frame is wide enough to crop only vertical blank space');
-  const verticalCrop=(1000*imageScale-data.heroMediaHeight)/2;
-  const machineBox={left:750*.057*imageScale,right:750*.955*imageScale,top:1000*.298*imageScale-verticalCrop,bottom:1000*.644*imageScale-verticalCrop};
-  assert.ok(verticalCrop>=0&&machineBox.left>=0&&machineBox.right<=photoWidth&&machineBox.top>=0&&machineBox.bottom<=data.heroMediaHeight,'only ceiling and floor may be cropped from the reviewed 750x1000 studio image, never the complete machine');
-  const titleFont=viewport.width<=350?Number(css.match(/@media \(max-width:350px\)\{\.showroom-home-pane \.campaign-title\{font-size:(\d+)px;/)[1]):px('campaign-title','font-size');
-  const headingHeight=px('campaign-kicker','line-height')+px('campaign-title','margin-top')+titleFont*Number(rule('campaign-title').match(/line-height:([\d.]+)/)[1])+px('campaign-heading','padding-bottom');
-  const photoTop=data.showroomContentTop+18+headingHeight;
-  const buttonHeight=px('campaign-primary \\.showroom-button','height');assert.equal(buttonHeight,44);
-  const buttonBottom=photoTop+data.heroMediaHeight+px('campaign-primary','margin')+buttonHeight;
-  assert.ok(buttonBottom<=t.page._dockNavTop-24,'the single primary CTA must remain at least 24 pixels above navigation, including 320x640');
-  assert.ok(px('campaign-kicker','font-size')>=12,'the only auxiliary first-screen label remains readable');
+  assert.ok(data.heroHeight<viewport.height-100,'first screen must reveal the following independent chapter');
+  assert.ok(data.heroMediaHeight>=viewport.height*.5&&data.heroMediaHeight<=viewport.height*.68,'product visual occupies a large part, not all of the screen');
+  assert.ok(data.heroMediaHeight+24+46<=t.page._dockNavTop-12,'both primary actions must remain above navigation on short phones');
+  assert.ok(data.heroHeadingTop>=data.layout.contentTop,'product title clears native header');
+  assert.ok(data.heroHeadingTop+65<data.heroMediaHeight-67,'product heading and specification row cannot overlap');
+  // Approved asset is 3:4, with reviewed machine bounds x=.025..985,y=.385..76.
+  // aspectFill may remove only ceiling/floor, not the actual machine body.
+  const imageHeight=viewport.width*4/3,crop=(imageHeight-data.heroMediaHeight)/2;
+  const machine={left:viewport.width*.025,right:viewport.width*.985,top:imageHeight*.385-crop,bottom:imageHeight*.76-crop};
+  assert.ok(machine.left>=0&&machine.right<=viewport.width&&machine.top>=0&&machine.bottom<data.heroMediaHeight-67,'machine stays complete above specifications');
   assert.equal(data.compactHero,viewport.height<720);assert.equal(data.seriesId,'MA');assert.equal(data.models.length,11);
  }
  assert.ok(t.navigationColors.length,'native chrome color should be set');
- assert.ok(t.navigationColors.every(color=>color.frontColor==='#000000'&&color.backgroundColor==='#ffffff'),'native chrome stays light for every series');
+ assert.ok(t.navigationColors.every(color=>color.frontColor==='#000000'&&color.backgroundColor==='#ffffff'),'native chrome stays light');
 });
 test('campaign shortcuts target sections and parameter entry opens the real model catalog',()=>{
  const t=setup();for(const [action,anchor] of [['scrollToModels','models'],['exploreDetails','engineering'],['exploreApplications','applications']]){

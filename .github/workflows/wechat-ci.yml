@@ -22,6 +22,7 @@ on:
   push:
     branches:
       - "KF"
+      - "V0.0.6"
     paths:
       - ".github/workflows/wechat-ci.yml"
       - "scripts/wechat-ci.mjs"
@@ -157,3 +158,4 @@ jobs:
         if: always()
         shell: bash
         run: rm -f "$RUNNER_TEMP/wechat-ci.key"
+

@@ -28,7 +28,7 @@ Page({
     this._epoch = (this._epoch || 0) + 1
     this._routePending = false
     const draft = wx.getStorageSync('ene-config-draft')
-    this.setData({ pageVisible: true, configTransition: false, user: wx.getStorageSync('ene-user') || null,
+    this.setData({ pageVisible: true, configTransition: false, reducedMotion: !!wx.getStorageSync('ene-reduced-motion'), user: wx.getStorageSync('ene-user') || null,
       cart: this.decorateCart(this.readCart()), draft: draft && machines.some(m => m.id === draft.machineId) ? draft : null })
     const tab = getApp().globalData.shellTab
     if (Number.isInteger(tab) && tab >= 0 && tab < 4) this.setTab(tab)
@@ -42,16 +42,17 @@ Page({
     let info = {}
     try { info = wx.getWindowInfo ? wx.getWindowInfo() : wx.getSystemInfoSync() } catch (e) {}
     const layout = getLayout()
-    const heroHeight = Math.max(640, Number(info.windowHeight) || 780)
+    const windowHeight = Number(info.windowHeight) || 780
     const available = layout.windowWidth - layout.headerLeft - layout.headerRight
     const safeBottom = info.safeArea ? Math.max(0, Math.min(44, (info.screenHeight || info.windowHeight) - info.safeArea.bottom)) : 0
-    this._dockNavTop = (Number(info.windowHeight) || heroHeight) - safeBottom - 76
-    // Separate heading, photo and action; the photo crops only empty ceiling/floor.
-    const photoWidth = layout.windowWidth - 32
-    const photoMax = this._dockNavTop - 24 - 44 - 16 - (layout.contentTop + 99)
-    const heroMediaHeight = Math.max(140, Math.min(Math.round(heroHeight * .50), Math.round(photoWidth * 1.22), Math.floor(photoMax)))
+    this._dockNavTop = windowHeight - safeBottom - 76
+    // The image occupies about three fifths of the viewport; the next chapter
+    // begins on the first screen. Keep both actions above the approved dock.
+    const heroMediaHeight = Math.max(280, Math.floor(Math.min(windowHeight * .615, layout.windowWidth * 4 / 3, this._dockNavTop - 88)))
+    const heroHeight = heroMediaHeight + 102
     this.setData({ layout, heroHeight, heroMediaHeight,
-      showroomContentTop: layout.contentTop, compactHero: heroHeight < 720,
+      heroHeadingTop: layout.contentTop + (layout.windowWidth < 350 ? 14 : 30),
+      showroomContentTop: layout.contentTop, compactHero: windowHeight < 720,
       seriesFontSize: available >= 248 ? 25 : available >= 221 ? 24 : 22,
       seriesGap: available >= 248 ? 16 : available >= 221 ? 12 : 8 }, () => this.scheduleGlassBand())
     this.updateDock()
@@ -90,7 +91,7 @@ Page({
     const src = ''
     const rect = { x: 0, y: -top, width: this.data.layout.windowWidth || 375, height: this.data.heroHeight }
     if (this.data.dockImage !== src) this.setData({ dockImage: src })
-    let dockColor = this.data.activeTab === 0 && this.data.seriesId === 'EL' && top < this.data.heroHeight - 100 ? '#e3ece7' : '#ffffff'
+    let dockColor = '#f5f7fa'
     if (this.data.dockColor !== dockColor) this.setData({ dockColor })
     if (!this._lightChrome && typeof wx.setNavigationBarColor === 'function') {
       this._lightChrome = true
@@ -121,7 +122,7 @@ Page({
           fontWeight:node.fontWeight||node['font-weight'],align:node.textAlign||node['text-align']
         }))
         const dock=this.selectComponent&&this.selectComponent('#homeDock')
-        if(dock&&dock.setPageBand)dock.setPageBand(items,tab===0?'#f1f2f2':'#ffffff')
+        if(dock&&dock.setPageBand)dock.setPageBand(items,'#f5f7fa')
       })
   },
   selectSeries(e) {
@@ -191,6 +192,8 @@ Page({
     } })
   },
   goShopping() { this.setTab(0) },
+  showWishlist() { this.setTab(2) },
+  resumeOrExplore() { if (this.data.draft) this.resumeDraft(); else this.setTab(0) },
   checkout() { tap(); wx.showModal({ title: '敬请期待', content: '在线询价功能筹备中。您的选配方案已保存在本机心愿单，可用于线下沟通。', showCancel: false }) },
   filterParts(e) {
     const value = e.currentTarget.dataset.value

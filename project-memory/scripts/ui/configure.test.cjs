@@ -149,7 +149,7 @@ check('header and dock have no transformed root ancestor or fake route-preview b
   const wxml = fs.readFileSync(path.join(root, 'pages/configure/index.wxml'), 'utf8');
   const rootTag = wxml.split('\n')[0];
   assert.ok(!rootTag.includes('route-page'));
-  assert.ok(wxml.includes('class="header-backdrop"'));
+  assert.match(wxml,/class="r6-header[ "]/, 'rebuilt fixed header must remain outside animated step content');
   assert.ok(!wxml.includes('catalog-morph'));
   assert.ok(!wxml.includes('option-arrive'));
 });
@@ -168,6 +168,25 @@ check('saving cart edits preserves unfinished draft and original quantity', () =
   assert.deepEqual(storage['ene-config-draft'], draft);
   assert.equal(storage['ene-cart'].length, 1);
   assert.equal(storage['ene-cart'][0].quantity, 2);
+});
+check('material search keeps multi-selection across collapsed and full catalog',()=>{
+ const {page}=setup();assert.equal(page.data.visibleMaterials.length,6);assert.equal(page.data.materials.length,20);
+ page.toggleAllMaterials();assert.equal(page.data.visibleMaterials.length,20);
+ const candidate=page.data.materials[10];page.toggle({currentTarget:{dataset:{code:candidate.code}}});
+ page.searchMaterials({detail:{value:candidate.code.toLowerCase()}});assert.ok(page.data.visibleMaterials.some(x=>x.code===candidate.code));
+ page.clearMaterialSearch();page.toggleAllMaterials();assert.equal(page.data.visibleMaterials.length,6);assert.equal(page.data.selected[candidate.code],true);
+ page.searchMaterials({detail:{value:'不存在材料'}});assert.equal(page.data.visibleMaterials.length,0);
+});
+check('stepper revisits only completed steps and keeps current selections',()=>{
+ const {page,advance}=setup();page.setData({step:3,screwIndex:1,selected:{PC:true}});
+ page.goStep({currentTarget:{dataset:{step:1}}});advance(500);assert.equal(page.data.step,1);assert.equal(page.data.screwIndex,1);assert.equal(page.data.selected.PC,true);
+ page.goStep({currentTarget:{dataset:{step:3}}});advance(500);assert.equal(page.data.step,1);
+});
+check('reduced motion pauses parameter demo and completion always opens wishlist',()=>{
+ const {page,storage,wx,advance}=setup();storage['ene-reduced-motion']=true;page.onShow();
+ page.openSpec({currentTarget:{dataset:{spec:'clamp'}}});assert.equal(page.data.demoPaused,true);page.closeSpec();
+ let target;wx.reLaunch=options=>{target=options.url;options.fail()};page.setData({successOpen:true});page.finishSuccess();advance(1);
+ assert.equal(target,'/pages/home/index?tab=2');assert.equal(page.data.leaving,false);assert.equal(page.data.successOpen,true);
 });
 console.log(`${passed} configure checks passed`);
 
