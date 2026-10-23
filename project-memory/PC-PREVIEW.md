@@ -1,5 +1,7 @@
 # V0.0.6 · 云端扫码与启动诊断 PC-DIAG-02
 
+云端读取后续方案已准备，见 [RUNTIME-LOGS.md](RUNTIME-LOGS.md)。需要一次安全配置 `WECHAT_LOG_APPSECRET` 并验证接口认证/日志到达；目前默认查询关闭，尚未读到手机运行记录。
+
 ## 当前构建 · preview47
 
 `390ebb99e0a36058fe8010503ebb8d8ee8c9ba0c`；CI `39928684317` 成功，17套检查通过。二维码Artifact `12489873846`，固定身份第27版，47,013B，SHA256 `acdce276dde63c734555ef39f577a2662efc711fc53a3c1e20f2e9a31a70c60d`。本版仅完成原生SDK上报桥与云端编译，日志后台到达及助手读取仍未验证；Windows问题未确认修复。用户无需本地下载/编译/上传。

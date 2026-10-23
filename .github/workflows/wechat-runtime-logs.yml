@@ -1,0 +1,41 @@
+name: 微信运行日志只读查询
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["V0.0.6"]
+    paths: ["cloud-assets/diagnostics/query.json"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wechat-runtime-logs-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  query-runtime-logs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: 检出诊断查询代码
+        uses: actions/checkout@v4
+      - name: 设置 Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: 检查查询范围与脱敏
+        run: node scripts/tests/query-wechat-runtime-logs.test.mjs
+      - name: 查询本次诊断构建的运行日志
+        env:
+          WECHAT_APPID: ${{ vars.WECHAT_APPID }}
+          WECHAT_LOG_APPSECRET: ${{ secrets.WECHAT_LOG_APPSECRET }}
+          WECHAT_LOG_QUERY_NOW: ${{ github.event_name == 'workflow_dispatch' && 'true' || 'false' }}
+        run: node scripts/query-wechat-runtime-logs.mjs "$RUNNER_TEMP/runtime-diagnostics"
+      - name: 保存允许字段的诊断报告
+        uses: actions/upload-artifact@v4
+        with:
+          name: ENE-runtime-log-report-${{ github.run_number }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/runtime-diagnostics/runtime-diagnostics.json
+          if-no-files-found: error
+          retention-days: 1
