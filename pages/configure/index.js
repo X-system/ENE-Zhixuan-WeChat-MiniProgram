@@ -7,7 +7,7 @@ const {guideStyle}=require('../../utils/screw-guide');
 const colorMap=['#7fcceb','#b8def0','#8db6cf','#d7e2e8','#a8c9dc'];
 Page({
  // R6 presentation state is separate from the preserved configuration model.
- onShow(){this._visible=true;this.setData({pageVisible:true,reducedMotion:!!wx.getStorageSync('ene-reduced-motion')});this.refreshMaterials();this.scheduleGlassBand()},
+ onShow(){this._visible=true;this.setData({pageVisible:true,reducedMotion:!!wx.getStorageSync('ene-reduced-motion')});this.refreshMaterials();this.scheduleGlassBand();this.measureScrew()},
  refreshMaterials(){const query=(this.data.materialQuery||'').trim().toLowerCase(),all=this.data.materials||[];this.setData({visibleMaterials:query?all.filter(item=>(item.code+' '+item.name).toLowerCase().includes(query)):this.data.showAllMaterials?all:all.slice(0,6)})},
  searchMaterials(e){this.setData({materialQuery:e.detail.value});this.refreshMaterials()},
  clearMaterialSearch(){this.setData({materialQuery:''});this.refreshMaterials()},
@@ -39,23 +39,32 @@ Page({
   const clamp=(value,max)=>Math.min(max,Math.max(0,Math.floor(Number(value)||0)))
   const industryIndex=editingItem?Math.max(0,industries.findIndex(item=>item[0]===editingItem.application)):clamp(draft&&draft.industryIndex,industries.length-1)
   const selected=editingItem?(editingItem.materials||[]).reduce((map,code)=>{map[code]=true;return map},{}):(draft&&draft.selected||{})
+  const layout=getLayout()
   this.setData({
    steps:['螺杆','应用','材料','确认'],visibleMaterials:[],materialQuery:'',showAllMaterials:false,technicalOpen:false,screwHelpOpen:false,pageVisible:true,reducedMotion:!!wx.getStorageSync('ene-reduced-motion'),
    machine:m,gallery:m.gallery||[imgs.front,imgs.angle,imgs.side],screws,shots,industryIndex,previousIndustryIndex:industryIndex,materials:this.materialsFor(industryIndex),
    screwIndex:editingItem?Math.max(0,screws.indexOf(editingItem.screw)):clamp(draft&&draft.screwIndex,screws.length-1),
    selected,selectedLabels:Object.keys(selected).join('、'),selectedCount:Object.keys(selected).length,
    other:editingItem?(editingItem.other||''):(draft&&draft.other||''),editingKey,fromCatalog:query.fromCatalog==='1',
-   step:clamp(draft&&draft.step,3),layout:getLayout(),glassTier:getGlassTier(wx)
+   step:clamp(draft&&draft.step,3),layout,guideStyle:this.initialScrewGuide(layout),glassTier:getGlassTier(wx)
   });this.refreshMaterials()
  },
- onReady(){this.measureScrew()},
- measureScrew(){if(!wx.createSelectorQuery||this.data.step!==0)return;wx.createSelectorQuery().in(this).select('.screw-stage').boundingClientRect(rect=>{if(this._unloaded||!rect)return;const info=wx.getWindowInfo?wx.getWindowInfo():wx.getSystemInfoSync();const unit=info.windowWidth/750;this.setData({guideStyle:guideStyle(rect.width-2*unit,rect.height-2*unit,unit)})}).exec()},
+ onReady(){this.measureScrew();this.focusScrew()},
+ initialScrewGuide(layout){const width=Number(layout&&layout.windowWidth)||375;const stageWidth=width-24;return guideStyle(stageWidth,stageWidth*9/16)},
+ measureScrew(){
+  if(!wx.createSelectorQuery||this.data.step!==0||this._unloaded||this._visible===false)return
+  const epoch=this._glassEpoch||0
+  try{wx.createSelectorQuery().in(this).select('.screw-stage').boundingClientRect(rect=>{
+   if(this._unloaded||this.data.step!==0||epoch!==(this._glassEpoch||0)||!rect)return
+   this.setData({guideStyle:guideStyle(rect.width,rect.height)})
+  }).exec()}catch(error){}
+ },
  openSpec(e){if(this._stepChanging||this.data.leaving)return;const spec=this.data.machine.specs.find(item=>item[2]===e.currentTarget.dataset.spec);const detail=detailFor(spec);if(detail){tap();this.setData({specDetail:detail,demoPaused:!!this.data.reducedMotion})}},
  closeSpec(){this.setData({specDetail:null,demoPaused:true})},
  toggleDemo(){this.setData({demoPaused:!this.data.demoPaused})},
  onPageScroll(e){const dense=(e.scrollTop||0)>12;if(dense!==this.data.bottomDense)this.setData({bottomDense:dense});this.scheduleGlassBand()},
- onResize(){const layout=getLayout();getApp().globalData.layout=layout;this.setData({layout});this.later('measure',()=>this.measureScrew(),50)},
- onHide(){this.saveDraft();this.closeSpec();this._visible=false;this._glassEpoch=(this._glassEpoch||0)+1;clearTimeout(this._glassTimer);this._glassTimer=null;this.setData({pageVisible:false})},
+ onResize(){const layout=getLayout();getApp().globalData.layout=layout;this.setData({layout,guideStyle:this.initialScrewGuide(layout)});this.later('measure',()=>this.measureScrew(),50)},
+ onHide(){this.saveDraft();this.closeSpec();this._visible=false;this._glassEpoch=(this._glassEpoch||0)+1;clearTimeout(this._glassTimer);this._glassTimer=null;clearTimeout(this._timers.screwStart);clearTimeout(this._timers.screwStop);this.setData({pageVisible:false,screwPulse:false})},
  onUnload(){this.saveDraft();this._unloaded=true;this._visible=false;this._glassEpoch=(this._glassEpoch||0)+1;clearTimeout(this._glassTimer);Object.keys(this._timers||{}).forEach(name=>clearTimeout(this._timers[name]))},
  later(name,callback,delay){clearTimeout(this._timers[name]);this._timers[name]=setTimeout(()=>{delete this._timers[name];if(!this._unloaded)callback()},delay)},
  materialsFor(i){return industries[i][2].map((code,n)=>({code,name:names[code]||code,color:colorMap[n%colorMap.length]}))},
@@ -67,11 +76,12 @@ Page({
   this.setData({stepLeaving:true,stepMotion:true})
   this.later('stepChange',()=>wx.pageScrollTo({scrollTop:0,duration:0,complete:()=>{
    if(this._unloaded)return
-   this.setData({step,direction,stepLeaving:false,bottomDense:false,technicalOpen:false});this.saveDraft();this.scheduleGlassBand();this.later('measure',()=>this.measureScrew(),30)
-   this.later('stepUnlock',()=>{this._stepChanging=false},320)
+   this.setData({step,direction,stepLeaving:false,bottomDense:false,technicalOpen:false,screwPulse:false});this.saveDraft();this.scheduleGlassBand();this.later('measure',()=>this.measureScrew(),30)
+   this.later('stepUnlock',()=>{this._stepChanging=false;if(step===0)this.focusScrew()},320)
   }}),150)
  },
- chooseScrew(e){const screwIndex=+e.currentTarget.dataset.index;if(this._stepChanging||screwIndex===this.data.screwIndex||screwIndex<0||screwIndex>=this.data.screws.length)return;tap();clearTimeout(this._timers.screwStop);this.setData({screwIndex,screwPulse:false});this.later('screwStart',()=>{this.setData({screwPulse:true});this.later('screwStop',()=>this.setData({screwPulse:false}),560)},24)},
+ chooseScrew(e){const screwIndex=Number(e.currentTarget.dataset.index);if(this._unloaded||this._visible===false||this._stepChanging||this.data.leaving||this.data.step!==0||!Number.isInteger(screwIndex)||screwIndex===this.data.screwIndex||screwIndex<0||screwIndex>=this.data.screws.length)return;tap();this.setData({screwIndex});this.focusScrew()},
+ focusScrew(){if(this._unloaded||this._visible===false||this._stepChanging||this.data.leaving||this.data.step!==0)return;clearTimeout(this._timers.screwStart);clearTimeout(this._timers.screwStop);this.setData({screwPulse:false});if(this.data.reducedMotion)return;this.later('screwStart',()=>{if(this.data.step!==0||this.data.leaving)return;this.setData({screwPulse:true});this.later('screwStop',()=>this.setData({screwPulse:false}),560)},24)},
  chooseIndustry(e){const industryIndex=+e.currentTarget.dataset.index;if(this._stepChanging||industryIndex===this.data.industryIndex||industryIndex<0||industryIndex>=industries.length)return;tap();this.setData({previousIndustryIndex:this.data.industryIndex,industryIndex,industryMotion:false,materials:this.materialsFor(industryIndex),selected:{},selectedLabels:'',selectedCount:0,materialQuery:'',showAllMaterials:false});this.refreshMaterials();this.later('industry',()=>this.setData({industryMotion:true}),32)},
  toggle(e){tap();const code=e.currentTarget.dataset.code,s={...this.data.selected};s[code]?delete s[code]:s[code]=true;const keys=Object.keys(s);this.setData({selected:s,selectedLabels:keys.join('、'),selectedCount:keys.length})},
  other(e){this.setData({other:e.detail.value})},

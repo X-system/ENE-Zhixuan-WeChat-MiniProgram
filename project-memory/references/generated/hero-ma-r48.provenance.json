@@ -1,0 +1,32 @@
+{
+  "date": "2026-10-23",
+  "tool": "built_in_image_gen",
+  "use_case": "compositing",
+  "request": "Match MA homepage hero quality to approved EA architectural showroom",
+  "subject_asset_id": "RUN-051",
+  "subject_parent_id": "CORP-IMG-007",
+  "style_asset_id": "R6-HERO-EA",
+  "prompt": "project-memory/references/generated/hero-ma-r48.prompt.txt",
+  "generated_original": {
+    "storage": "automatic_imagegen_persistence",
+    "bytes": 1716306,
+    "sha256": "2bff9b382de97395cc670c8b452e93bae50b69c3a93a017e360cdc297ba7ab4c",
+    "dimensions": [
+      1086,
+      1448
+    ]
+  },
+  "runtime": {
+    "path": "assets/r6/hero-ma.jpg",
+    "bytes": 147391,
+    "sha256": "8d955033589deb7bd9b05bcc481bb723921e7b14659feae8867383cf3f4395ef",
+    "git_blob_sha": "2cfff29618cefcd925513bc1ae3c3a3e3bf9d267",
+    "dimensions": [
+      900,
+      1200
+    ],
+    "encoding": "JPEG quality88 4:4:4"
+  },
+  "inspection": "Machine full silhouette, hopper, tower light, right vents, red connectors and MA identity retained visually; similar EA architecture/light/subject scale. Generated campaign illustration, not engineering proof.",
+  "user_acceptance": "pending"
+}

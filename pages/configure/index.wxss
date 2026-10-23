@@ -10,6 +10,30 @@ page{background:#eaf0f5;color:#152037;font-family:-apple-system,"PingFang SC","M
 .r6-back image{width:18px;height:18px;filter:grayscale(1) brightness(.4)}
 .r6-header-title{font-size:16px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:5px 12px;border-radius:24px;background:rgba(250,253,255,.8);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
 .r6-stage{position:relative;height:43vh;min-height:300px;max-height:385px;box-sizing:border-box;overflow:hidden;background:#e6edf3;transition:opacity .18s,transform .3s}
+.r6-stage.step-0{height:auto;min-height:0;max-height:none;padding-bottom:48px;background:linear-gradient(155deg,#f1f6fa,#e5eef6)}
+.r6-screw-frame{margin:8px 12px 0}
+.r6-screw-showcase{position:relative;width:100%;height:0;padding-top:56.25%;overflow:hidden;border-radius:25px;background:#24313b;box-shadow:0 12px 28px rgba(37,65,93,.13)}
+.r6-screw-photo,.r6-screw-cutout{position:absolute;left:0;top:0;width:100%;height:100%;display:block;pointer-events:none}
+.r6-screw-photo{filter:brightness(.82) saturate(.72)}
+.r6-screw-wash{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(29,45,63,.12),transparent 52%,rgba(21,39,60,.25));pointer-events:none}
+.r6-screw-cutout{z-index:2;clip-path:polygon(13% 46%,81% 46%,81% 59%,13% 59%);filter:brightness(1.12) saturate(.9);transform-origin:50% 53%;will-change:transform}
+.r6-screw-highlight{position:absolute;z-index:3;left:13%;top:46%;width:68%;height:13%;border-radius:99px;background:linear-gradient(90deg,transparent,rgba(150,221,255,.12) 18%,rgba(167,225,255,.22) 62%,transparent);border-top:1px solid rgba(176,230,255,.82);border-bottom:1px solid rgba(109,194,251,.48);box-shadow:0 0 14px rgba(70,163,239,.32);pointer-events:none}
+.r6-screw-label{position:absolute;z-index:5;left:4.700855%;top:29.376385%;width:27.920228%;height:19.753086%;box-sizing:border-box;padding:8rpx 15rpx;border-radius:13px;background:linear-gradient(135deg,rgba(249,253,255,.95),rgba(224,240,252,.89));box-shadow:inset 0 1px 1px #fff,0 5px 18px rgba(7,26,45,.18);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);pointer-events:none}
+.r6-screw-label>text{display:block;font-size:18rpx;line-height:1.25;color:#637a94;letter-spacing:.3px}
+.r6-screw-label>view{font-size:28rpx;line-height:1.25;font-weight:650;color:#096cc5;letter-spacing:-.2px}
+.r6-screw-label>view>text{font-size:18rpx;font-weight:450;margin-left:6rpx;color:#57738e}
+.r6-screw-guide{position:absolute;z-index:6;pointer-events:none}
+.r6-screw-guide-path{position:absolute;inset:0;border-top:1.5px solid #9dd8ff;border-right:1.5px solid #9dd8ff;border-radius:0 12px 0 0;filter:drop-shadow(0 1px 3px rgba(27,114,187,.55))}
+.r6-screw-guide-node{position:absolute;right:-4px;bottom:-4px;width:9px;height:9px;border:2px solid #effaff;background:#2092ed;border-radius:50%;box-shadow:0 0 0 4px rgba(124,208,255,.2),0 0 12px rgba(111,205,255,.7)}
+.r6-screw-hint{position:absolute;z-index:5;right:13px;bottom:11px;font-size:9px;line-height:1.5;letter-spacing:.4px;color:rgba(240,249,255,.84);pointer-events:none}
+.r6-screw-source-note{display:none;position:absolute;z-index:5;left:13px;bottom:11px;font-size:8px;line-height:1.5;letter-spacing:.2px;color:rgba(240,249,255,.75);pointer-events:none}
+.r6-screw-cutout.is-focusing{animation:r6ScrewLift .56s cubic-bezier(.2,.8,.2,1) both}
+.r6-screw-highlight.is-focusing{animation:r6ScrewFlash .56s ease both}
+.r6-screw-label.is-focusing,.r6-screw-guide.is-focusing{animation:r6ScrewGuide .56s ease both}
+.step-0 .r6-media-note{left:23px;bottom:31px;color:#70869a;font-size:9px}
+@keyframes r6ScrewLift{0%{transform:translateY(0) scale(1);filter:brightness(1.12) saturate(.9)}42%{transform:translateY(-2px) scale(1.025);filter:brightness(1.24) saturate(1.05) drop-shadow(0 4px 6px rgba(82,168,233,.4))}100%{transform:translateY(0) scale(1);filter:brightness(1.12) saturate(.9)}}
+@keyframes r6ScrewFlash{0%{opacity:.48}42%{opacity:1;box-shadow:0 0 21px rgba(91,191,255,.6)}100%{opacity:1}}
+@keyframes r6ScrewGuide{0%{opacity:.48}50%,100%{opacity:1}}
 .r6-stage.step-1{height:28vh;min-height:220px;max-height:270px}
 .r6-stage.step-2,.r6-stage.step-3{height:36vh;min-height:275px;max-height:330px}
 .r6-hero{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
@@ -26,8 +50,10 @@ page{background:#eaf0f5;color:#152037;font-family:-apple-system,"PingFang SC","M
 .r6-section-head{margin:17px 0 13px}.r6-title{font-size:26px;font-weight:650;line-height:1.25;letter-spacing:-.7px}.r6-subtitle{font-size:13px;color:#728096;margin-top:6px;line-height:1.45}
 .r6-screw-options{display:flex;gap:9px}.r6-config .r6-screw{position:relative;flex:1;min-width:0;padding:18px 3px 12px;border-radius:22px;background:rgba(255,255,255,.64);box-shadow:inset 0 1px 1px #fff,0 5px 16px rgba(80,111,139,.07);border:1px solid rgba(255,255,255,.85);text-align:center;transition:background .2s,transform .2s,border-color .2s}
 .r6-diameter{display:block;font-size:32px;font-weight:550;line-height:1.1;letter-spacing:-1px}.r6-unit{display:block;font-size:12px;color:#6f8096;margin-top:3px}.r6-shot{display:block;font-size:10px;color:#75869b;margin-top:9px}
+.has-four .r6-diameter{font-size:28px}.has-four .r6-shot{font-size:9px;letter-spacing:-.15px;white-space:nowrap}
 .r6-config .selected{border:1px solid #339bff;background:linear-gradient(145deg,rgba(239,251,255,.95),rgba(193,228,255,.8));box-shadow:inset 0 1px 2px #fff,0 4px 12px rgba(32,129,231,.12);color:#0874ec}
 .r6-check{position:absolute;right:8px;top:8px;display:flex;align-items:center;justify-content:center;width:18px;height:18px;color:#fff;background:#0784ff;border:1px solid rgba(255,255,255,.9);box-shadow:0 2px 5px rgba(7,132,255,.18);border-radius:50%;font-size:12px}
+.has-four .r6-check{top:54px;right:6px;width:14px;height:14px;font-size:10px}
 .r6-info-row,.r6-selection-row{display:flex;align-items:center;gap:11px;width:100%;padding:14px!important;margin-top:10px!important;border-radius:18px;background:rgba(255,255,255,.64);box-shadow:inset 0 1px 1px #fff;font-size:13px}
 .r6-info-icon{display:inline-flex;align-items:center;justify-content:center;flex:none;width:16px;height:16px;border:1.5px solid #1785fb;border-radius:50%;color:#1785fb;font-size:11px;font-weight:650}
 .r6-chevron{margin-left:auto;color:#788ba0;font-size:22px;line-height:1}
@@ -68,5 +94,7 @@ page{background:#eaf0f5;color:#152037;font-family:-apple-system,"PingFang SC","M
 @keyframes r6Rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}@keyframes r6Back{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
 .reduce-motion view,.reduce-motion text,.reduce-motion button,.reduce-motion image{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 @media(max-height:700px){.r6-stage{height:33vh;min-height:210px;max-height:230px}.r6-stage.step-1,.r6-stage.step-2,.r6-stage.step-3{height:32vh;min-height:195px;max-height:215px}}
+@media(max-height:700px){.r6-stage.step-0{padding-bottom:25px}.r6-screw-frame{max-width:296px;margin-left:auto;margin-right:auto}.r6-screw-label{padding:3px 6px;border-radius:12px}.r6-screw-label>text{font-size:9px;line-height:1.1}.r6-screw-label>view{font-size:13px;line-height:1.2}.r6-screw-label>view>text{font-size:9px;margin-left:3px}.step-0 .r6-media-note{display:none}.r6-screw-source-note{display:block}.r6-stage.step-0+.r6-panel .r6-stepper{height:43px}.r6-stage.step-0+.r6-panel .r6-section-head{margin:11px 0 10px}.r6-stage.step-0+.r6-panel .r6-title{font-size:22px}.r6-stage.step-0+.r6-panel .r6-subtitle{font-size:11px;margin-top:4px}.r6-config .r6-stage.step-0+.r6-panel .r6-screw{padding:10px 3px 8px;border-radius:19px}.r6-stage.step-0+.r6-panel .r6-diameter{font-size:28px}.r6-stage.step-0+.r6-panel .r6-unit{font-size:10px;margin-top:2px}.r6-stage.step-0+.r6-panel .r6-shot{font-size:9px;margin-top:7px}}
+@media(max-height:700px){.r6-stage.step-0+.r6-panel .has-four .r6-check{top:43px}}
 @media(max-width:350px){.r6-panel{margin-left:7px;margin-right:7px;padding-left:12px;padding-right:12px}.r6-stage{min-height:210px}.r6-stage.step-1{min-height:220px}.r6-stage.step-2,.r6-stage.step-3{min-height:245px}.r6-title{font-size:24px}.r6-step{font-size:10px}.r6-material-code{font-size:16px}.r6-material-name{font-size:9px}.r6-config .r6-material{padding-left:9px}.r6-key-specs view>view{font-size:12px}.r6-selection-row{font-size:12px}}
 

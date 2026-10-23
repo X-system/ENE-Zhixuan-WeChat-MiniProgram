@@ -9,7 +9,7 @@ Page({
     layout: getApp().globalData.layout || {}, activeTab: 0, seriesId: 'EA',
     seriesList: series, currentSeries: series[0], models: modelsFor('EA'), parts,
     partFilters: ['全部', '注射系统', '塑化部件', '锁模机构'], partFilter: '全部', visibleParts: parts,
-    applications, heroHeight: 780, heroMediaHeight: 330, showroomContentTop: 96, seriesFontSize: 23, seriesGap: 14, compactHero: false, dockColor: '#ffffff', scrollTop: 0, scrollAnchor: '', headerDense: false,
+    applications, heroHeight: 780, heroMediaHeight: 330, showroomContentTop: 96, seriesFontSize: 24, seriesGap: 16, seriesEntryWidth: 56, compactHero: false, dockColor: '#ffffff', scrollTop: 0, scrollAnchor: '', headerDense: false,
     cart: [], user: null, draft: null, loginOpen: false, phone: '', code: '',
     partDetail: null, catalogOpen: false, modelDetail: null, configTransition: false,
     dockImage: '', dockRect: { x: 0, y: 0, width: 375, height: 780 }, pageVisible: true
@@ -47,18 +47,23 @@ Page({
     try { info = wx.getWindowInfo ? wx.getWindowInfo() : wx.getSystemInfoSync() } catch (e) {}
     const layout = getLayout()
     const windowHeight = Number(info.windowHeight) || 780
-    const available = layout.windowWidth - layout.headerLeft - layout.headerRight
+    const available = Math.max(0, layout.windowWidth - layout.headerLeft - layout.headerRight)
+    // Keep the three wordmarks together at the left instead of distributing
+    // them across the whole line up to the native WeChat menu capsule.
+    const seriesEntryWidth = Math.min(56, Math.max(44, Math.floor(available / 3)))
+    const seriesGap = Math.max(0, Math.min(18, Math.floor((available - seriesEntryWidth * 3) / 2)))
     const safeBottom = info.safeArea ? Math.max(0, Math.min(44, (info.screenHeight || info.windowHeight) - info.safeArea.bottom)) : 0
     this._dockNavTop = windowHeight - safeBottom - 76
     // The image occupies about three fifths of the viewport; the next chapter
     // begins on the first screen. Keep both actions above the approved dock.
-    const heroMediaHeight = Math.max(280, Math.floor(Math.min(windowHeight * .615, layout.windowWidth * 4 / 3, this._dockNavTop - 88)))
+    const heroMediaHeight = Math.max(280, Math.floor(Math.min(windowHeight * (windowHeight < 720 ? .665 : .615), layout.windowWidth * 4 / 3, this._dockNavTop - 88)))
     const heroHeight = heroMediaHeight + 102
+    const heroHeadingCompact = windowHeight < 800 || layout.windowWidth < 350
     this.setData({ layout, heroHeight, heroMediaHeight,
-      heroHeadingTop: layout.contentTop + (layout.windowWidth < 350 ? 14 : 30),
+      heroHeadingTop: layout.contentTop + (heroHeadingCompact ? 0 : 8), heroHeadingCompact,
       showroomContentTop: layout.contentTop, compactHero: windowHeight < 720,
-      seriesFontSize: available >= 248 ? 25 : available >= 221 ? 24 : 22,
-      seriesGap: available >= 248 ? 16 : available >= 221 ? 12 : 8 }, () => this.scheduleGlassBand())
+      seriesFontSize: available >= 221 ? 25 : 23,
+      seriesEntryWidth, seriesGap }, () => this.scheduleGlassBand())
     this.updateDock()
     startup.mark('home:layout-ready')
   },

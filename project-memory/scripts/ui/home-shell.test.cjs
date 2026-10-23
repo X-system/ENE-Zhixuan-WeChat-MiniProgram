@@ -78,6 +78,24 @@ test('R6 image and actions leave the next chapter visible and stay clear of the 
  assert.ok(t.navigationColors.length,'native chrome color should be set');
  assert.ok(t.navigationColors.every(color=>color.frontColor==='#000000'&&color.backgroundColor==='#ffffff'),'native chrome stays light');
 });
+test('series choices stay grouped at the left and clear changing native menu geometry',()=>{
+ const t=setup();
+ for(const viewport of [{width:320,height:640},{width:350,height:740},{width:375,height:812},{width:393,height:852},{width:430,height:932},{width:768,height:1024}]){
+  Object.assign(t.viewport,viewport);
+  for(const capsuleWidth of [90,110]){
+   const capsule={top:50,left:viewport.width-capsuleWidth-15,width:capsuleWidth,height:32};
+   t.wx.getMenuButtonBoundingClientRect=()=>capsule;t.page.onResize();
+   const d=t.page.data,groupWidth=d.seriesEntryWidth*3+d.seriesGap*2;
+   assert.ok(d.seriesEntryWidth>=50,'each full five-character caption fits at the intended 10px size');
+   assert.ok(d.seriesEntryWidth<=56&&d.seriesGap<=18,'wide screens keep a compact group rather than stretching choices apart');
+   assert.ok(d.layout.headerLeft+groupWidth<=capsule.left-10,'EV touch slot clears the actual native capsule');
+   assert.equal(d.layout.headerTop,capsule.top,'choices remain in the same native navigation band');
+   for(const id of ['EA','MA','EL']){t.page.selectSeries(event({value:id}));assert.equal(t.page.data.seriesId,id)}
+  }
+ }
+ t.wx.getMenuButtonBoundingClientRect=()=>({left:0,top:0,width:0,height:0});t.page.onResize();
+ const d=t.page.data;assert.ok(d.layout.headerLeft+d.seriesEntryWidth*3+d.seriesGap*2<=d.layout.windowWidth-d.layout.headerRight,'missing menu geometry retains the reserved fallback area');
+});
 test('campaign shortcuts target sections and parameter entry opens the real model catalog',()=>{
  const t=setup();for(const [action,anchor] of [['scrollToModels','models'],['exploreDetails','engineering'],['exploreApplications','applications']]){
   t.page[action]();assert.equal(t.page.data.scrollAnchor,anchor);t.page[action]();

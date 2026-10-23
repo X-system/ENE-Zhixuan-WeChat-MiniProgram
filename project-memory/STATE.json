@@ -9,15 +9,15 @@
   "bootstrap_branch": "V0.0.6",
   "checkpoint_policy": "本技能执行期间新增普通项目素材与确认决策及时归档，结束时核验远端；失败如实标待同步；非后台监控",
   "code_baseline_commit": "390ebb99e0a36058fe8010503ebb8d8ee8c9ba0c",
-  "implementation_status": "preview47_client_reporter_and_server_reader_prepared_credential_validation_pending",
+  "implementation_status": "r6_mobile_feedback_header_ma_hero_screw_restore_validation_in_progress",
   "main_baseline_commit": "b2459db55ea8a5d18fb99cf15a853b387a1086f9",
-  "next_action": "User securely sets WECHAT_LOG_APPSECRET in GitHub repository Actions Secrets without sharing plaintext. Reader and workflow are prepared; initial request disabled. After configuration, explicitly enable a bounded query, verify phone startup checkpoints in the sanitized private Artifact, then test PC. Account API permissions/IP allowlist and actual payload collection remain unverified. No local compile/download/upload.",
+  "next_action": "Complete current mobile UI feedback: compact capsule-safe EA/MA/EV header, matching MA architectural hero, restore screw highlight/lift/guide; check narrow/short screens, run full regression and WeChat CI, then return actual new QR. Cloud log reader remains prepared but awaiting WECHAT_LOG_APPSECRET and API/delivery verification; no user local compile/download/upload.",
   "phase": "r6_full_ui_rebuild",
   "platform_validation": "17_UI_suites_passed_local_and_CI47;20_NAV43_files_byte_identical;CI47_browser_layout_generation_passed;native_log_bridge_fault_tests_passed;WeChat_CI47_success;runtime_log_cloud_arrival_unverified;Windows_device_review_pending",
   "product_version": "V0.0.6-dev",
   "project": "ENE智选微信小程序",
   "repository": "X-system/ENE-Zhixuan-WeChat-MiniProgram",
-  "requirements_source": "2026-10-23 user requests PC preview and agrees to continue; preserve V0.0.6 UI and all existing functions. Previously authorized full rebuild retained.",
+  "requirements_source": "2026-10-23 latest user requests fix overly separated/clipped EA/MA/EV, upgrade MA homepage to EA visual quality, and restore screw highlighted lift plus leader line. Work on authorized V0.0.6; preserve NAV43 and business. PC diagnostics remains a separate pending item.",
   "schema_version": 1,
   "storage_policy": {
     "existing_runtime_prefix": "assets",
@@ -33,6 +33,15 @@
   "user_acceptance_status": "R5 homepage and R6 detailed mockups accepted; runtime implementation pending user acceptance.",
   "working_branch": "V0.0.6",
   "current_feedback_batch": {
+    "date": "2026-10-23",
+    "base_remote_head": "d8df449d357467ea4a9d7ab2aed509ca213a91c3",
+    "feedback_requirements": ["capsule_safe_compact_series", "ma_hero_quality_parity", "screw_local_highlight_lift_and_continuous_guide"],
+    "new_asset_ids": ["FB-R6-HEADER-20261023", "FB-R6-MA-HERO-20261023", "R6-HERO-MA"],
+    "status": "implementation_and_multisize_validation_in_progress",
+    "user_acceptance_status": "pending_new_preview",
+    "source_commit": null
+  },
+  "feedback_batch_20260914": {
     "date": "2026-09-14",
     "base_remote_head": "6c29d894d93c30c4673a789e42f7528f97dbc7bb",
     "feedback_requirements": [

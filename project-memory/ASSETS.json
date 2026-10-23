@@ -2153,7 +2153,7 @@
       "id": "R6-BARREL",
       "kind": "company_image_derivative",
       "repo_path": "assets/r6/barrel.jpg",
-      "purpose": "Actual component exterior on screw step; not exposed screw diagram",
+      "purpose": "Archived actual component exterior; no longer the R6 screw-step hero after feedback restore; not exposed screw diagram",
       "bytes": 95585,
       "sha256": "d6526652d30706c8a768a2fab0300c47d17a853a87065c3b1667bc5ed7c3cdc4",
       "git_blob_sha": "e41b0c5563015df0190098277db44895afc5b921",
@@ -2180,6 +2180,71 @@
         "original_storage": "Built-in imagegen automatic persistence; original not modified",
         "design_record": "project-memory/R6-REBUILD.md"
       }
+    },
+    {
+      "id": "FB-R6-HEADER-20261023",
+      "kind": "user_feedback_screenshot",
+      "original_name": "IMG_5631.jpeg",
+      "purpose": "用户反馈：EA/MA/EV系列入口间距过大且EV受原生胶囊挤占；仅作问题证据，不是已批准布局",
+      "bytes": 188501,
+      "sha256": "e995222dc78e7572a4e64df1d27e2f222bb319baaa189d9213d9df4e69590cd4",
+      "dimensions": [
+        709,
+        1536
+      ],
+      "source": {
+        "library_file_id": "libfile_a0501e1bf7748191b199d2e3203993ed"
+      },
+      "storage_status": "library_existing",
+      "inspection_status": "visually_inspected",
+      "approval_status": "feedback_not_approved_design"
+    },
+    {
+      "id": "FB-R6-MA-HERO-20261023",
+      "kind": "user_feedback_screenshot",
+      "original_name": "IMG_5632.jpeg",
+      "purpose": "用户反馈：MA首页仍为小尺寸白底机图，缺少EA浅色建筑展厅的产品尺度与视觉质感；参考系列间一致性，不复制截图缺陷",
+      "bytes": 132882,
+      "sha256": "3f7c5fe7df2a38e827f5e057241e094c06f66058b917f508f24a32ca5ff59c23",
+      "dimensions": [
+        709,
+        1536
+      ],
+      "source": {
+        "library_file_id": "libfile_0a52b33ddf1881918704eeb293bd7425"
+      },
+      "storage_status": "library_existing",
+      "inspection_status": "visually_inspected",
+      "approval_status": "feedback_not_approved_design"
+    },
+    {
+      "id": "R6-HERO-MA",
+      "kind": "generated_runtime_derivative",
+      "repo_path": "assets/r6/hero-ma.jpg",
+      "purpose": "MA138主体、与EA一致的浅灰建筑展厅主视觉；系列氛围示意，不作型号工程结构或参数证据",
+      "bytes": 147391,
+      "sha256": "8d955033589deb7bd9b05bcc481bb723921e7b14659feae8867383cf3f4395ef",
+      "git_blob_sha": "2cfff29618cefcd925513bc1ae3c3a3e3bf9d267",
+      "dimensions": [
+        900,
+        1200
+      ],
+      "parent_id": "RUN-051",
+      "style_reference_id": "R6-HERO-EA",
+      "storage_status": "repo_archived",
+      "approval_status": "implementation_pending_user_review",
+      "inspection_status": "visually_inspected_full_machine_and_series_style",
+      "consumers": [
+        "pages/home",
+        "utils/showroom.js"
+      ],
+      "source": {
+        "original_storage": "Built-in imagegen automatic persistence; original not modified or reuploaded",
+        "original_sha256": "2bff9b382de97395cc670c8b452e93bae50b69c3a93a017e360cdc297ba7ab4c",
+        "design_record": "project-memory/R6-REBUILD.md",
+        "provenance": "project-memory/references/generated/hero-ma-r48.provenance.json"
+      },
+      "transformation": "Generated PNG1086x1448 mechanically resized900x1200 JPEG88 4:4:4; no iterative editing of EA image"
     }
   ],
   "historical_candidates": [

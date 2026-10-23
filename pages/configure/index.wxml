@@ -1,18 +1,29 @@
 <view class="r6-config {{leaving?'route-leaving':''}} {{reducedMotion?'reduce-motion':''}}" wx:if="{{machine}}">
   <view class="r6-header {{bottomDense?'is-scrolled':''}}" style="padding-top:{{layout.headerTop}}px;height:{{layout.contentTop}}px"><view class="r6-header-inner" style="height:{{layout.headerHeight}}px;left:{{layout.headerLeft}}px;right:{{layout.headerRight}}px"><button class="r6-back" bindtap="back" hover-class="r6-pressed" aria-label="返回"><image src="/assets/icons/back.png"/></button><text class="r6-header-title">选配 {{machine.name}}</text></view></view>
   <view class="r6-stage step-{{step}} {{stepLeaving?'stage-leaving':''}}" style="padding-top:{{layout.contentTop}}px">
-    <image wx:if="{{step===0}}" class="r6-hero screw-stage" src="/assets/r6/barrel.jpg" mode="aspectFill"/>
+    <view wx:if="{{step===0}}" class="r6-screw-frame">
+      <view class="r6-screw-showcase screw-stage" bindtap="focusScrew" aria-label="查看当前 {{screws[screwIndex]}} 毫米螺杆部位">
+        <image class="r6-screw-photo" src="/assets/images/config-screw.jpg" mode="aspectFill"/>
+        <view class="r6-screw-wash"></view>
+        <image class="r6-screw-cutout {{screwPulse?'is-focusing':''}}" src="/assets/images/config-screw.jpg" mode="aspectFill"/>
+        <view class="r6-screw-highlight {{screwPulse?'is-focusing':''}}"></view>
+        <view class="r6-screw-label {{screwPulse?'is-focusing':''}}"><text>当前规格</text><view>Ø {{screws[screwIndex]}}<text>mm</text></view></view>
+        <view class="r6-screw-guide {{screwPulse?'is-focusing':''}}" style="{{guideStyle}}"><view class="r6-screw-guide-path"></view><view class="r6-screw-guide-node"></view></view>
+        <text class="r6-screw-source-note">部位示意 · 非按比例</text>
+        <text class="r6-screw-hint">轻触查看螺杆</text>
+      </view>
+    </view>
     <image wx:elif="{{step===1}}" class="r6-hero application-hero" src="/assets/images/industry-{{industries[industryIndex][1]}}.jpg" mode="aspectFit"/>
     <image wx:elif="{{step===2}}" class="r6-hero" src="/assets/r6/pellets.jpg" mode="aspectFill"/>
     <image wx:else class="r6-hero machine-hero" src="{{gallery[0]}}" mode="aspectFit"/>
-    <view class="r6-stage-light"></view><text class="r6-media-note">{{step===0?'料筒组件外观示意':step===1?'应用示意':step===2?'树脂颗粒示意 · 非具体牌号':'设备外观参考'}}</text>
+    <view wx:if="{{step!==0}}" class="r6-stage-light"></view><text class="r6-media-note">{{step===0?'螺杆部位示意 · 非按比例':step===1?'应用示意':step===2?'树脂颗粒示意 · 非具体牌号':'设备外观参考'}}</text>
     <view wx:if="{{step===3}}" class="r6-machine-name"><text>{{machine.name}}</text><view>配置预览</view></view>
   </view>
   <view class="r6-panel {{stepLeaving?'panel-leaving':''}} {{stepMotion?'panel-enter-'+direction:''}}">
     <view class="r6-stepper"><view wx:for="{{steps}}" wx:key="*this" class="r6-step {{step===index?'active':''}} {{step>index?'complete':''}}" data-step="{{index}}" bindtap="goStep"><text>0{{index+1}} {{item}}</text><text wx:if="{{step>index}}" class="r6-step-check">✓</text></view></view>
     <view class="r6-section-head"><view class="r6-title">{{step===0?'螺杆直径':step===1?'选择应用':step===2?'选择材料':'确认你的配置'}}</view><view class="r6-subtitle">{{step===0?machine.name+' · '+screws.length+' 种规格可选':step===1?'选择你的产品应用方向':step===2?'应用：'+industries[industryIndex][0]+' · 支持多选':'检查完成后，保存至本机心愿单。'}}</view></view>
     <block wx:if="{{step===0}}">
-      <view class="r6-screw-options"><button wx:for="{{screws}}" wx:key="*this" class="r6-screw {{screwIndex===index?'selected':''}}" hover-class="r6-pressed" data-index="{{index}}" bindtap="chooseScrew" aria-label="螺杆直径 {{item}} 毫米"><text wx:if="{{screwIndex===index}}" class="r6-check">✓</text><text class="r6-diameter">{{item}}</text><text class="r6-unit">mm</text><text class="r6-shot">{{shots[index]}} g · PS</text></button></view>
+      <view class="r6-screw-options {{screws.length>3?'has-four':''}}"><button wx:for="{{screws}}" wx:key="*this" class="r6-screw {{screwIndex===index?'selected':''}}" hover-class="r6-pressed" data-index="{{index}}" bindtap="chooseScrew" aria-label="螺杆直径 {{item}} 毫米"><text wx:if="{{screwIndex===index}}" class="r6-check">✓</text><text class="r6-diameter">{{item}}</text><text class="r6-unit">mm</text><text class="r6-shot">{{shots[index]}} g · PS</text></button></view>
       <button class="r6-info-row" hover-class="r6-pressed" bindtap="openScrewHelp"><text class="r6-info-icon">i</text><text>如何选择螺杆规格？</text><text class="r6-chevron">›</text></button>
       <view class="r6-selection-row"><text class="r6-secondary">当前选择</text><text>{{screws[screwIndex]}} mm</text><text class="r6-selection-weight">注射重量 {{shots[screwIndex]}} g</text></view>
     </block>

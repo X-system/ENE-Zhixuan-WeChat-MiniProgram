@@ -12,7 +12,7 @@ function setup({ draft, cart = [], machine = machines[1], query = {} } = {}) {
   const storage = { 'ene-cart': JSON.parse(JSON.stringify(cart)) };
   if (draft) storage['ene-config-draft'] = JSON.parse(JSON.stringify(draft));
   const app = { globalData: { selectedMachine: machine, layout: {} } };
-  const layout = { headerTop: 58, contentTop: 114, headerHeight: 32 };
+  const layout = { headerTop: 58, contentTop: 114, headerHeight: 32, windowWidth: 375 };
   const wx = {
     getStorageSync: key => storage[key],
     setStorageSync: (key, value) => { storage[key] = JSON.parse(JSON.stringify(value)); },
@@ -44,6 +44,7 @@ function setup({ draft, cart = [], machine = machines[1], query = {} } = {}) {
 
 let passed = 0;
 function check(name, body) { body(); passed++; console.log('PASS', name); }
+function guideBox(style,width,height){return Object.fromEntries(style.split(';').map(pair=>{const [key,value]=pair.split(':');return [key,parseFloat(value)*(key==='left'||key==='width'?width:height)/100]}))}
 
 check('every model parameter opens its own current value and closing preserves the selection',()=>{
  for(const machine of machines){const {page}=setup({machine});page.setData({step:3,screwIndex:1,selected:{PC:true}});
@@ -51,29 +52,49 @@ check('every model parameter opens its own current value and closing preserves t
  }
 });
 check('invalid parameter and page hide cannot leave a running detail demo',()=>{const {page}=setup();page.openSpec({currentTarget:{dataset:{spec:'invalid'}}});assert.equal(page.data.specDetail,null);page.openSpec({currentTarget:{dataset:{spec:'clamp'}}});page.onHide();assert.equal(page.data.specDetail,null);assert.equal(page.data.demoPaused,true)});
-check('screw endpoint uses image aspectFill coordinates at phone and tablet sizes',()=>{
+check('screw endpoint follows the actual exposed-screw image crop at phone and tablet sizes',()=>{
  const {guideStyle}=require(path.join(root,'utils/screw-guide.js'));
- for(const viewport of [320,375,393,430,768,1024]){const unit=viewport/750,w=690*unit,h=562*unit;const values=Object.fromEntries(guideStyle(w,h,unit).split(';').map(pair=>{const [k,v]=pair.split(':');return [k,parseFloat(v)]}));const scale=Math.max(w/1280,h/720);assert.ok(Math.abs(values.left+values.width-((w-1280*scale)/2+800*scale))<.001);assert.ok(Math.abs(values.top+values.height-390*scale)<.001);assert.ok(values.height>0);assert.equal(values.left,229*unit)}
- assert.equal(guideStyle(0,0,0),'');
+ for(const viewport of [320,375,393,430,768,1024]){const w=viewport-24,h=w*9/16;const values=guideBox(guideStyle(w,h),w,h);const scale=Math.max(w/1000,h/563);assert.ok(Math.abs(values.left+values.width-((w-1000*scale)/2+625*scale))<.001);assert.ok(Math.abs(values.top+values.height-((h-563*scale)/2+305*scale))<.001);assert.ok(values.width>0&&values.height>0);assert.ok(Math.abs(values.left-w*229/702)<.001)}
+ assert.equal(guideStyle(0,0),'');assert.equal(guideStyle(Infinity,100),'');
 });
-check('page measurement connects the label to the screw after restoring 03 proportions',()=>{
+check('page measurement connects the visible specification label to the exposed screw',()=>{
  const {page,wx}=setup();
  for(const viewport of [320,375,393,430,768,1024]){
-  const unit=viewport/750, width=692*unit, height=564*unit;
-  wx.getWindowInfo=()=>({windowWidth:viewport});
+  const width=viewport-24, height=width*9/16;
+  page.data.layout.windowWidth=viewport;
   wx.createSelectorQuery=()=>({in(){return this},select(selector){assert.equal(selector,'.screw-stage');return this},boundingClientRect(callback){callback({width,height});return this},exec(){}});
   page.onReady();
-  const line=Object.fromEntries(page.data.guideStyle.split(';').map(pair=>{const [key,value]=pair.split(':');return [key,parseFloat(value)]}));
-  const innerWidth=width-2*unit,innerHeight=height-2*unit;
-  const scale=Math.max(innerWidth/1280,innerHeight/720);
-  assert.equal(line.left,(33+196)*unit,'line must begin at the label right edge');
-  assert.equal(line.top,(116+78/2)*unit,'line must begin at label mid-height');
-  assert.ok(Math.abs(line.left+line.width-((innerWidth-1280*scale)/2+800*scale))<.001);
-  assert.ok(Math.abs(line.top+line.height-((innerHeight-720*scale)/2+390*scale))<.001);
+  const line=guideBox(page.data.guideStyle,width,height);
+  const scale=Math.max(width/1000,height/563);
+  assert.ok(Math.abs(line.left-width*(33+196)/702)<.001,'line must begin at the label right edge');
+  assert.ok(Math.abs(line.top-height*(116+78/2)/(702*9/16))<.001,'line must begin at label mid-height');
+  assert.ok(Math.abs(line.left+line.width-((width-1000*scale)/2+625*scale))<.001);
+  assert.ok(Math.abs(line.top+line.height-((height-563*scale)/2+305*scale))<.001);
   assert.ok(line.width>0&&line.height>0);
  }
  const oldStyle=page.data.guideStyle;
  page.setData({step:1});page.measureScrew();assert.equal(page.data.guideStyle,oldStyle);
+});
+check('the first-paint guide also aligns when a wide short screen caps the complete photograph',()=>{
+ const {page}=setup();const width=296,height=width*9/16,line=guideBox(page.data.guideStyle,width,height),scale=Math.max(width/1000,height/563);
+ assert.ok(Math.abs(line.left+line.width-625*scale)<.001);
+ assert.ok(Math.abs(line.top+line.height-((height-563*scale)/2+305*scale))<.001);
+ assert.ok(Math.abs(line.left-width*(.04700855+.27920228))<.001);
+});
+check('first paint has a guide and the template binds real cutaway layers to the live selection',()=>{
+ const {page}=setup();assert.ok(page.data.guideStyle.includes('width:'));
+ const wxml=fs.readFileSync(path.join(root,'pages/configure/index.wxml'),'utf8');
+ assert.match(wxml,/<view class="r6-screw-showcase screw-stage" bindtap="focusScrew"/);
+ assert.match(wxml,/class="r6-screw-cutout {{screwPulse\?'is-focusing':''}}" src="\/assets\/images\/config-screw.jpg"/);
+ assert.match(wxml,/class="r6-screw-guide {{screwPulse\?'is-focusing':''}}" style="{{guideStyle}}"/);
+ assert.match(wxml,/class="r6-screw-label[\s\S]*?Ø {{screws\[screwIndex\]}}/);
+ assert.ok(!wxml.includes('/assets/r6/barrel.jpg'),'barrel exterior must not replace the exposed-screw focus image');
+});
+check('stale or unavailable geometry cannot overwrite a visible guide after the page hides',()=>{
+ const {page,wx}=setup();let measured;
+ wx.createSelectorQuery=()=>({in(){return this},select(){return this},boundingClientRect(callback){measured=callback;return this},exec(){}});
+ const original=page.data.guideStyle;page.measureScrew();page.onHide();measured({width:300,height:200});assert.equal(page.data.guideStyle,original);
+ wx.createSelectorQuery=()=>{throw Error('unavailable')};page.measureScrew();assert.equal(page.data.guideStyle,original);
 });
 
 check('all sixteen machines expose eleven specification cards', () => {
@@ -136,6 +157,12 @@ check('latest screw highlight is not cancelled by an older selection timer', () 
   assert.equal(page.data.screwIndex, 2);
   advance(260); assert.equal(page.data.screwPulse, true);
   page.onUnload(); assert.equal(jobs.size, 0);
+});
+check('screw focus can replay without changing selection and hidden/reduced-motion pages keep it static',()=>{
+ const {page,advance,jobs}=setup();page.focusScrew();advance(24);assert.equal(page.data.screwPulse,true);assert.equal(page.data.screwIndex,0);
+ page.onHide();page.chooseScrew({currentTarget:{dataset:{index:1}}});advance(1000);assert.equal(page.data.screwIndex,0);assert.equal(page.data.screwPulse,false);assert.equal(jobs.size,0);
+ page.onShow();page.setData({reducedMotion:true});page.chooseScrew({currentTarget:{dataset:{index:1}}});assert.equal(page.data.screwIndex,1);advance(1000);assert.equal(page.data.screwPulse,false);assert.equal(jobs.size,0);
+ for(const index of ['bad',1.5,-1,100]){page.chooseScrew({currentTarget:{dataset:{index}}});assert.equal(page.data.screwIndex,1)}
 });
 check('material validation blocks empty selection but permits other material', () => {
   const { page, events, advance } = setup();
