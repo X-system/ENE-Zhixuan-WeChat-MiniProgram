@@ -1,4 +1,5 @@
 name: 微信小程序 CI
+# Preview renewal requested on 2026-10-25; application sources remain unchanged.
 
 on:
   workflow_dispatch:
