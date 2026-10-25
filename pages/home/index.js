@@ -3,17 +3,18 @@ const { machines } = require('../../utils/data')
 const { series, parts, modelsFor, applications } = require('../../utils/showroom')
 const { tap } = require('../../utils/haptic')
 const { getLayout } = require('../../utils/layout')
+const { detailFor } = require('../../utils/spec-details')
 
 Page({
   data: {
     layout: getApp().globalData.layout || {}, activeTab: 0, seriesId: 'EA',
-    seriesList: series.map(item => Object.assign({}, item, { wordmark: '/assets/r6/series/' + item.signature.toLowerCase() + '.png' })),
+    seriesList: series,
     seriesPages: series.map(item => Object.assign({}, item, { models: modelsFor(item.id), scrollTop: 0, scrollAnchor: '' })),
     seriesIndex: 0, seriesInputLocked: false, currentSeries: series[0], models: modelsFor('EA'), parts,
     partFilters: ['全部', '注射系统', '塑化部件', '锁模机构'], partFilter: '全部', visibleParts: parts,
-    applications, heroHeight: 780, heroMediaHeight: 330, showroomContentTop: 96, seriesGap: 16, seriesEntryWidth: 56, compactHero: false, dockColor: '#ffffff', scrollTop: 0, scrollAnchor: '', headerDense: false,
+    applications, heroHeight: 780, heroMediaHeight: 330, showroomContentTop: 96, seriesGap: 12, seriesEntryWidth: 64, seriesLabelFontSize: 12, seriesSignatureFontSize: 26, compactHero: false, dockColor: '#ffffff', scrollTop: 0, scrollAnchor: '', headerDense: false,
     cart: [], user: null, draft: null, loginOpen: false, phone: '', code: '',
-    partDetail: null, catalogOpen: false, modelDetail: null, configTransition: false,
+    partDetail: null, catalogOpen: false, modelDetail: null, specDetail: null, demoPaused: true, configTransition: false,
     dockImage: '', dockRect: { x: 0, y: 0, width: 375, height: 780 }, pageVisible: true
   },
   onLoad(query = {}) {
@@ -41,7 +42,7 @@ Page({
     getApp().globalData.shellTab = null
     this.refreshLayout()
   },
-  onHide() { this._visible = false; this._epoch++; clearTimeout(this._glassTimer); this._glassTimer=null; this.cancelSeriesMotion(); this.setData({ pageVisible: false }) },
+  onHide() { this._visible = false; this._epoch++; clearTimeout(this._glassTimer); this._glassTimer=null; this.cancelSeriesMotion(); this.setData({ pageVisible: false, specDetail:null, demoPaused:true }) },
   onUnload() { this._visible = false; this._epoch++; clearTimeout(this._glassTimer); this._glassTimer=null; this.cancelSeriesMotion() },
   onResize() { this.cancelSeriesMotion(); this.refreshLayout() },
   onReady() { startup.mark('home:ready') },
@@ -53,8 +54,12 @@ Page({
     const available = Math.max(0, layout.windowWidth - layout.headerLeft - layout.headerRight)
     // Keep the three wordmarks together at the left instead of distributing
     // them across the whole line up to the native WeChat menu capsule.
-    const seriesEntryWidth = Math.min(56, Math.max(44, Math.floor(available / 3)))
-    const seriesGap = Math.max(0, Math.min(18, Math.floor((available - seriesEntryWidth * 3) / 2)))
+    const seriesEntryWidth = Math.min(68, Math.max(44, Math.floor(available / 3)))
+    const seriesGap = Math.max(0, Math.min(12, Math.floor((available - seriesEntryWidth * 3) / 2)))
+    // Normal letterforms stay legible; the complete Chinese name scales only
+    // with the capsule-safe slot, never by hiding words or clipping a glyph.
+    const seriesLabelFontSize = seriesEntryWidth >= 65 ? 13 : seriesEntryWidth >= 59 ? 12 : 11
+    const seriesSignatureFontSize = seriesEntryWidth >= 65 ? 28 : 26
     const safeBottom = info.safeArea ? Math.max(0, Math.min(44, (info.screenHeight || info.windowHeight) - info.safeArea.bottom)) : 0
     this._dockNavTop = windowHeight - safeBottom - 76
     // The image occupies about three fifths of the viewport; the next chapter
@@ -65,7 +70,7 @@ Page({
     this.setData({ layout, heroHeight, heroMediaHeight,
       heroHeadingTop: layout.contentTop + (heroHeadingCompact ? 0 : 8), heroHeadingCompact,
       showroomContentTop: layout.contentTop, compactHero: windowHeight < 720,
-      seriesEntryWidth, seriesGap }, () => this.scheduleGlassBand())
+      seriesEntryWidth, seriesGap, seriesLabelFontSize, seriesSignatureFontSize }, () => this.scheduleGlassBand())
     this.updateDock()
     startup.mark('home:layout-ready')
   },
@@ -84,7 +89,7 @@ Page({
     if (index !== this.data.activeTab) tap()
     this.cancelSeriesMotion()
     const top = index === 0 ? (this._seriesScroll || {})[this.data.seriesId] || 0 : (this._tabScroll || [])[index] || 0
-    this.setData({ activeTab: index, headerDense: top > 28, loginOpen: false, partDetail: null, catalogOpen: false, modelDetail: null }, () => this.scheduleGlassBand())
+    this.setData({ activeTab: index, headerDense: top > 28, loginOpen: false, partDetail: null, catalogOpen: false, modelDetail: null, specDetail:null, demoPaused:true }, () => this.scheduleGlassBand())
     this.updateDock(top)
     this.scheduleGlassBand()
   },
@@ -214,7 +219,14 @@ Page({
     const model = modelsFor(this.data.seriesId).find(m => m.id === e.currentTarget.dataset.id)
     if (model) { tap(); this.setData({ modelDetail: model, catalogOpen: false }) }
   },
-  closeModelDetail() { this.setData({ modelDetail: null }) },
+  closeModelDetail() { this.setData({ modelDetail: null, specDetail: null, demoPaused: true }) },
+  openTechnicalSpec(e) {
+    if (!this._visible || !this.data.modelDetail) return
+    const detail=detailFor(this.data.modelDetail.specs.find(spec=>spec[2]===e.detail.id))
+    if(detail){tap();this.setData({specDetail:detail,demoPaused:!!this.data.reducedMotion})}
+  },
+  closeTechnicalSpec() { this.setData({specDetail:null,demoPaused:true}) },
+  toggleTechnicalDemo() { this.setData({demoPaused:this.data.reducedMotion?true:!this.data.demoPaused}) },
   openMachine(e) {
     const model = machines.find(m => m.id === e.currentTarget.dataset.id)
     if (model) { tap(); this.openRoute('/pages/configure/index?fromCatalog=1', model) }

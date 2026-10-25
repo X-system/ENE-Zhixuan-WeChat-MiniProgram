@@ -2,9 +2,10 @@ const { machines } = require('../../utils/data')
 const { tap } = require('../../utils/haptic')
 const { getLayout } = require('../../utils/layout')
 const { getGlassTier } = require('../../utils/glass')
+const { detailFor } = require('../../utils/spec-details')
 
 Page({
-  data: { glassTier: 'lite', series: 'ALL', list: machines, layout: getApp().globalData.layout, navIndex: 1, arrivalKey: 0, catalogAnimated: false, pageVisible: true, reducedMotion: false },
+  data: { glassTier: 'lite', series: 'ALL', list: machines, layout: getApp().globalData.layout, navIndex: 1, arrivalKey: 0, catalogAnimated: false, pageVisible: true, reducedMotion: false, specDetail:null, demoPaused:true },
   onLoad(q = {}) {
     this._visible = true
     this._routeToken = 0
@@ -16,7 +17,7 @@ Page({
     })
   },
   onShow() { this._visible = true; this._cancelNavigation(); this._refreshLayout(); this.setData({ navIndex: 1, pageVisible: true, reducedMotion: !!(wx.getStorageSync && wx.getStorageSync('ene-reduced-motion')) }) },
-  onHide() { this._visible = false; this._cancelNavigation(); clearTimeout(this._dockTimer); this.setData({pageVisible:false}) },
+  onHide() { this._visible = false; this._cancelNavigation(); clearTimeout(this._dockTimer); this.setData({pageVisible:false,specDetail:null,demoPaused:true}) },
   onUnload() { this._visible = false; this._cancelNavigation(); clearTimeout(this._dockTimer) },
   onResize() { this._refreshLayout() },
   _refreshLayout() {
@@ -30,7 +31,15 @@ Page({
     this._routeToken = (this._routeToken || 0) + 1
     this._leaving = false
   },
-  back() { this._navigate({ back: true }) },
+  back() { if(this.data.specDetail){this.closeSpec();return}this._navigate({ back: true }) },
+  openParameter(e){
+    if(!this._visible||this._leaving)return
+    const machine=machines.find(m=>m.id===e.currentTarget.dataset.id)
+    const detail=machine&&detailFor(machine.specs.find(s=>s[2]===e.currentTarget.dataset.spec))
+    if(detail){tap();this.setData({specDetail:detail,demoPaused:!!this.data.reducedMotion})}
+  },
+  closeSpec(){this.setData({specDetail:null,demoPaused:true})},
+  toggleDemo(){this.setData({demoPaused:this.data.reducedMotion?true:!this.data.demoPaused})},
   settings() { this._navigate({ url: '/pages/settings/index' }) },
   onDockChange(e) {
     const index = Number(e.detail.index)

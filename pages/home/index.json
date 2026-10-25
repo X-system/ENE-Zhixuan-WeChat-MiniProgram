@@ -1,1 +1,1 @@
-{"usingComponents":{"liquid-dock":"/components/liquid-dock/index"},"disableScroll":true,"navigationBarTextStyle":"black","backgroundColor":"#ffffff"}
+{"usingComponents":{"liquid-dock":"/components/liquid-dock/index","technical-grid":"/components/technical-grid/index","spec-detail":"/components/spec-detail/index"},"disableScroll":true,"navigationBarTextStyle":"black","backgroundColor":"#ffffff"}

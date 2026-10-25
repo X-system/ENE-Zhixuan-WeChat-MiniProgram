@@ -86,8 +86,11 @@ test('series choices stay grouped at the left and clear changing native menu geo
    const capsule={top:50,left:viewport.width-capsuleWidth-15,width:capsuleWidth,height:32};
    t.wx.getMenuButtonBoundingClientRect=()=>capsule;t.page.onResize();
    const d=t.page.data,groupWidth=d.seriesEntryWidth*3+d.seriesGap*2;
-   assert.ok(d.seriesEntryWidth>=50,'each full five-character caption fits at the intended 10px size');
-   assert.ok(d.seriesEntryWidth<=56&&d.seriesGap<=18,'wide screens keep a compact group rather than stretching choices apart');
+   assert.ok(d.seriesEntryWidth>=50,'each complete caption keeps a bounded native touch slot');
+   assert.ok(d.seriesEntryWidth<=68&&d.seriesGap<=12,'wide screens keep a compact group rather than stretching choices apart');
+   assert.ok(d.seriesLabelFontSize>=11&&d.seriesLabelFontSize<=13,'Chinese labels are enlarged within the real native-safe width');
+   assert.ok(d.seriesLabelFontSize*5<=d.seriesEntryWidth,'all five Chinese characters fit without clipping');
+   assert.ok(d.seriesSignatureFontSize>=26,'ordinary English signatures stay prominent and readable');
    assert.ok(d.layout.headerLeft+groupWidth<=capsule.left-10,'EV touch slot clears the actual native capsule');
    assert.equal(d.layout.headerTop,capsule.top,'choices remain in the same native navigation band');
    for(const id of ['EA','MA','EL']){t.page.selectSeries(event({value:id}));assert.equal(t.page.data.seriesId,id)}
@@ -156,5 +159,17 @@ test('a series change invalidates old dock measurements and queries only the sel
  assert.equal(painted.length,1);assert.equal(painted[0][0].text,'MA current');
  assert.ok(selectors.every(selector=>selector==='.pane-active .series-page-current .glass-refract-source'));
  t.page.setTab(1);t.page.syncGlassBand();assert.equal(selectors.at(-1),'.pane-active .glass-refract-source');
+});
+test('ordinary readable series names remain real text and all labels survive narrow capsule geometry',()=>{
+ const t=setup({viewport:{width:320,height:640}});
+ assert.deepEqual(Array.from(t.page.data.seriesList,item=>item.signature),['EA','MA','EV']);
+ assert.ok(t.page.data.seriesList.every(item=>!item.wordmark),'series names must not be replaced by abstract image glyphs');
+ const narrowFont=t.page.data.seriesLabelFontSize;
+ Object.assign(t.viewport,{width:430,height:932});t.page.onResize();
+ assert.ok(t.page.data.seriesLabelFontSize>=narrowFont,'available header width improves caption size instead of adding decoration');
+ const markup=fs.readFileSync(path.join(root,'pages/home/index.wxml'),'utf8');
+ assert.match(markup,/<button wx:for="{{seriesList}}"[^>]*hover-class="series-pressed"/);
+ assert.match(markup,/<text class="series-signature"[^>]*>{{item.signature}}<\/text>/);
+ assert.ok(!markup.includes('item.wordmark'),'normal English letters must remain available without image loading');
 });
 console.log(`${passed} rebuilt home shell behavior scenarios passed.`);

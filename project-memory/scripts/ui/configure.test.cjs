@@ -216,7 +216,7 @@ check('reduced motion pauses parameter demo and completion always opens wishlist
  let target;wx.reLaunch=options=>{target=options.url;options.fail()};page.setData({successOpen:true});page.finishSuccess();advance(1);
  assert.equal(target,'/pages/home/index?tab=2');assert.equal(page.data.leaving,false);assert.equal(page.data.successOpen,true);
 });
-check('application viewport preserves a complete photo and at least two visible option rows at short phone sizes',()=>{
+check('application viewport keeps the whole photo and a readable complete card row above the action area',()=>{
  const wxml=fs.readFileSync(path.join(root,'pages/configure/index.wxml'),'utf8');
  assert.match(wxml,/class="r6-application-image current[^"]*"[^>]*mode="aspectFit"/);
  assert.ok(!wxml.includes('application-hero'),'application must not inherit the overlapping generic hero stage');
@@ -225,12 +225,16 @@ check('application viewport preserves a complete photo and at least two visible 
    const {page}=setup({viewport:{width,height,safeBottom,contentTop:96}}),d=page.data;
    const available=height-96-d.applicationBottom;
    assert.equal(d.applicationBottom,158+safeBottom);
-   assert.ok(d.applicationPhotoHeight>=84);
-   assert.ok(d.applicationPhotoHeight<=(width-28)*9/16,'photo frame must fit the complete landscape image without vertical crop');
-   assert.ok(d.applicationChoicesHeight>=112,'two 52px rows and 8px gap must remain visible');
-   assert.ok(Math.abs(d.applicationPhotoHeight+d.applicationChoicesHeight+112-available)<=1,'photo, fixed labels and choices must fit before the action area');
+   assert.equal(d.applicationWorkspaceHeight,Math.max(334,available));
+   assert.ok(d.applicationPhotoHeight>=92);
+   assert.ok(d.applicationPhotoHeight<=(width-28)*9/16,'photo frame uses aspectFit to keep the entire landscape source');
+   assert.ok(d.applicationChoicesHeight>=100,'one full 100px card row must remain readable on short screens');
+   assert.equal(d.applicationPhotoHeight+d.applicationChoicesHeight+142,d.applicationWorkspaceHeight);
   }
  }
+ const css=fs.readFileSync(path.join(root,'pages/configure/index.wxss'),'utf8');
+ assert.match(css,/\.r6-application-scroll \.r6-industry-name\{[^}]*font-size:16px/,'industry labels are readable text, not compressed captions');
+ assert.match(css,/\.r6-config \.r6-application-scroll \.r6-industry\{height:100px;min-height:100px/,'the choice target is substantially larger than the retired 52px row');
 });
 check('application photo budget adapts on resize without discarding the chosen screw or industry',()=>{
  const viewport={width:393,height:852,safeBottom:22,contentTop:96},{page}=setup({viewport});
@@ -238,20 +242,27 @@ check('application photo budget adapts on resize without discarding the chosen s
  const largePhoto=page.data.applicationPhotoHeight;
  viewport.width=320;viewport.height=640;page.onResize();
  assert.ok(page.data.applicationPhotoHeight<largePhoto);
- assert.equal(page.data.applicationPhotoHeight+page.data.applicationChoicesHeight+112,640-96-page.data.applicationBottom);
+ assert.equal(page.data.applicationPhotoHeight+page.data.applicationChoicesHeight+142,page.data.applicationWorkspaceHeight);
  assert.equal(page.data.screwIndex,1);assert.equal(page.data.industryIndex,3);assert.equal(page.data.selected.PC,true);
 });
-check('scrolling choices and opening application technical details never scroll or replace the fixed photo',()=>{
+check('industry-only scrolling preserves the photo and technical cards stay in their own page section',()=>{
  const {page,events,advance}=setup();page.setData({step:1});const h=page.data.applicationPhotoHeight;
- page.onIndustryScroll({detail:{scrollTop:290}});page.toggleTechnical();
- assert.equal(page.data.applicationPhotoHeight,h);assert.equal(page._industryScrollTop,290);assert.equal(page.data.technicalOpen,true);
+ page.onIndustryScroll({detail:{scrollTop:290}});
+ assert.equal(page.data.applicationPhotoHeight,h);assert.equal(page._industryScrollTop,290);
  assert.equal(events.filter(event=>event[0]==='scroll').length,0);
  page.changeStep(2);advance(500);page.changeStep(1);advance(500);
  assert.equal(page.data.industryScrollTop,290);assert.equal(page.data.applicationPhotoHeight,h);
  const wxml=fs.readFileSync(path.join(root,'pages/configure/index.wxml'),'utf8');
  const scroller=wxml.match(/<scroll-view class="r6-application-scroll"[\s\S]*?<\/scroll-view>/)[0];
  assert.ok(scroller.includes('wx:for="{{industries}}"'));
- assert.ok(scroller.includes('wx:for="{{machine.specs}}"'),'all 11 technical entries must stay reachable in the independent scroller');
+ assert.ok(!scroller.includes('machine.specs')&&!scroller.includes('technical-grid'),'technical cards cannot be hidden in the industry choice scroller');
+ assert.match(wxml,/<view id="technical-parameters" class="r6-parameters-section">[\s\S]*?<technical-grid specs="{{machine.specs}}"/);
+ assert.ok(!wxml.includes('technicalOpen')&&!wxml.includes('toggleTechnical'),'all steps must expose their parameter grid without a disclosure control');
+ assert.equal(page.toggleTechnical,undefined);
+ page.onTechnicalSpec({detail:{id:'spacing'}});
+ assert.equal(page.data.specDetail.id,'spacing');assert.equal(page.data.specDetail.value,page.data.machine.specs.find(s=>s[2]==='spacing')[1]);
+ page.onTechnicalSpec({detail:{id:'invalid'}});assert.equal(page.data.specDetail.id,'spacing');
+ page.closeSpec();assert.equal(page.data.industryIndex,0);assert.equal(page.data.screwIndex,0);
 });
 check('industry switching retains the viewport and rejects invalid selection while updating real material candidates',()=>{
  const {page,advance}=setup();page.setData({step:1,screwIndex:1,selected:{PC:true}});page.onIndustryScroll({detail:{scrollTop:90}});
@@ -287,11 +298,15 @@ check('native success scroll lock follows visibility, survives a failed return a
  page.onUnload();assert.equal(pageStyle(page.data),'');
  assert.match(wxml,/class="r6-success-mask" catchtouchmove="stop"/,'gestures over the card must bubble into the outer modal touch guard');
 });
-check('application native page lock leaves the independent options scroller enabled',()=>{
+check('application body remains scrollable to its always-open parameters and real modal locks release correctly',()=>{
  const {page}=setup();const wxml=fs.readFileSync(path.join(root,'pages/configure/index.wxml'),'utf8');
  const expression=wxml.match(/^<page-meta page-style="{{([\s\S]*?)}}"\/>/)[1];
- page.setData({step:1});assert.equal(vm.runInNewContext(expression,page.data),'overflow:hidden;');
+ page.setData({step:1});assert.equal(vm.runInNewContext(expression,page.data),'','normal page scrolling must reach the independent technical chapter');
  assert.match(wxml,/<scroll-view class="r6-application-scroll"[^>]*scroll-y="{{!successOpen && !specDetail}}"/);
+ page.openSpec({currentTarget:{dataset:{spec:'clamp'}}});assert.equal(vm.runInNewContext(expression,page.data),'overflow:hidden;');
+ page.closeSpec();assert.equal(vm.runInNewContext(expression,page.data),'');
+ page.openScrewHelp();assert.equal(vm.runInNewContext(expression,page.data),'overflow:hidden;');
+ page.closeScrewHelp();assert.equal(vm.runInNewContext(expression,page.data),'');
  page.onHide();assert.equal(vm.runInNewContext(expression,page.data),'');
 });
 check('success icon uses two sequential drawing strokes with a complete static/reduced-motion fallback',()=>{

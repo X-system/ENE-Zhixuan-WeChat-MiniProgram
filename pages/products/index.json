@@ -1,2 +1,2 @@
-{"usingComponents":{"liquid-dock":"/components/liquid-dock/index"},"navigationBarTextStyle":"black","backgroundColor":"#f2f5f8"}
+{"usingComponents":{"liquid-dock":"/components/liquid-dock/index","spec-detail":"/components/spec-detail/index"},"navigationBarTextStyle":"black","backgroundColor":"#f2f5f8"}
 

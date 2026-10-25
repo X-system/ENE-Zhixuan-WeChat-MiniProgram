@@ -12,14 +12,13 @@ Page({
  searchMaterials(e){this.setData({materialQuery:e.detail.value});this.refreshMaterials()},
  clearMaterialSearch(){this.setData({materialQuery:''});this.refreshMaterials()},
  toggleAllMaterials(){tap();this.setData({showAllMaterials:!this.data.showAllMaterials});this.refreshMaterials();this.scheduleGlassBand()},
- toggleTechnical(){tap();this.setData({technicalOpen:!this.data.technicalOpen});this.scheduleGlassBand()},
  openScrewHelp(){tap();this.setData({screwHelpOpen:true})},
  closeScrewHelp(){this.setData({screwHelpOpen:false})},
  goStep(e){const target=Number(e.currentTarget.dataset.step);if(!Number.isInteger(target)||target<0||target>=this.data.step||this._stepChanging||this.data.leaving)return;tap();this.changeStep(target)},
  onDockChange(e){const index=Number(e.detail.index);if(!Number.isInteger(index)||index<0||index>3||this.data.leaving)return;this.saveDraft();getApp().globalData.shellTab=index;this.setData({leaving:true});wx.reLaunch({url:'/pages/home/index?tab='+index,fail:()=>{this.setData({leaving:false});wx.showToast({title:'暂时无法返回，请重试',icon:'none'})}})},
  scheduleGlassBand(){if(!this._visible||this._glassTimer)return;this._glassTimer=setTimeout(()=>{this._glassTimer=null;this.syncGlassBand()},65)},
  syncGlassBand(){if(!this._visible||!wx.createSelectorQuery)return;const epoch=this._glassEpoch||0;wx.createSelectorQuery().in(this).selectAll('.r6-glass-source').fields({rect:true,dataset:true,computedStyle:['color','font-size','font-weight']}).exec(results=>{if(!this._visible||epoch!==(this._glassEpoch||0))return;const items=(results&&results[0]||[]).map(node=>({left:node.left,top:node.top,width:node.width,height:node.height,text:node.dataset&&node.dataset.glassText,color:node.color||node['color'],fontSize:node.fontSize||node['font-size'],fontWeight:node.fontWeight||node['font-weight']}));const dock=this.selectComponent&&this.selectComponent('#configDock');if(dock&&dock.setPageBand)dock.setPageBand(items,'#eaf0f5')})},
- data:{glassTier:'lite',specDetail:null,demoPaused:true,guideStyle:'',step:0,direction:'forward',stepMotion:false,stepLeaving:false,leaving:false,machine:null,screws:[],shots:[],screwIndex:0,industryIndex:0,previousIndustryIndex:0,industryMotion:true,industryScrollTop:0,applicationPhotoHeight:180,applicationChoicesHeight:150,applicationBottom:180,industries,materials:[],selected:{},selectedLabels:'',selectedCount:0,other:'',gallery:[imgs.front,imgs.angle,imgs.side],screwPulse:false,editingKey:'',successOpen:false,layout:getApp().globalData.layout,bottomDense:false,fromCatalog:false},
+ data:{glassTier:'lite',specDetail:null,demoPaused:true,guideStyle:'',step:0,direction:'forward',stepMotion:false,stepLeaving:false,leaving:false,machine:null,screws:[],shots:[],screwIndex:0,industryIndex:0,previousIndustryIndex:0,industryMotion:true,industryScrollTop:0,applicationPhotoHeight:180,applicationChoicesHeight:200,applicationWorkspaceHeight:576,applicationBottom:180,industries,materials:[],selected:{},selectedLabels:'',selectedCount:0,other:'',gallery:[imgs.front,imgs.angle,imgs.side],screwPulse:false,editingKey:'',successOpen:false,layout:getApp().globalData.layout,bottomDense:false,fromCatalog:false},
  onLoad(query={}){
   this._timers={}
   this._unloaded=false
@@ -43,7 +42,7 @@ Page({
   const selected=editingItem?(editingItem.materials||[]).reduce((map,code)=>{map[code]=true;return map},{}):(draft&&draft.selected||{})
   const layout=getLayout()
   this.setData({
-   steps:['螺杆','应用','材料','确认'],visibleMaterials:[],materialQuery:'',showAllMaterials:false,technicalOpen:false,screwHelpOpen:false,pageVisible:true,reducedMotion:!!wx.getStorageSync('ene-reduced-motion'),
+   steps:['螺杆','应用','材料','确认'],visibleMaterials:[],materialQuery:'',showAllMaterials:false,screwHelpOpen:false,pageVisible:true,reducedMotion:!!wx.getStorageSync('ene-reduced-motion'),
    machine:m,gallery:m.gallery||[imgs.front,imgs.angle,imgs.side],screws,shots,industryIndex,previousIndustryIndex:industryIndex,materials:this.materialsFor(industryIndex),
    screwIndex:editingItem?Math.max(0,screws.indexOf(editingItem.screw)):clamp(draft&&draft.screwIndex,screws.length-1),
    selected,selectedLabels:Object.keys(selected).join('、'),selectedCount:Object.keys(selected).length,
@@ -56,12 +55,14 @@ Page({
   let info={};try{info=wx.getWindowInfo?wx.getWindowInfo():wx.getSystemInfoSync?wx.getSystemInfoSync():{}}catch(error){}
   const width=Number(info.windowWidth)||Number(layout&&layout.windowWidth)||375,height=Number(info.windowHeight)||Number(layout&&layout.windowHeight)||780
   const safeBottom=info.safeArea?Math.max(0,Math.min(44,(Number(info.screenHeight)||height)-Number(info.safeArea.bottom))):22
-  // Match the unchanged action area: 86px above the dock + 68px action height,
-  // with a 4px breathing gap. Only the choices below the photograph can scroll.
-  const applicationBottom=158+safeBottom,available=height-(Number(layout&&layout.contentTop)||96)-applicationBottom
-  const applicationPhotoHeight=Math.floor(Math.max(84,Math.min((width-28)*9/16,available-226)))
-  const applicationChoicesHeight=Math.floor(Math.max(70,available-112-applicationPhotoHeight))
-  return {applicationBottom,applicationPhotoHeight,applicationChoicesHeight}
+  // Industry selection owns this viewport-sized chapter. The complete image
+  // stays above a large-card local scroller; all parameters live below it on
+  // the normal page, so reading specifications never competes for this space.
+  const applicationBottom=158+safeBottom
+  const applicationWorkspaceHeight=Math.max(334,Math.floor(height-(Number(layout&&layout.contentTop)||96)-applicationBottom))
+  const applicationPhotoHeight=Math.floor(Math.max(92,Math.min((width-28)*9/16,applicationWorkspaceHeight-242)))
+  const applicationChoicesHeight=applicationWorkspaceHeight-142-applicationPhotoHeight
+  return {applicationBottom,applicationWorkspaceHeight,applicationPhotoHeight,applicationChoicesHeight}
  },
  initialScrewGuide(layout){const width=Number(layout&&layout.windowWidth)||375;const stageWidth=width-24;return guideStyle(stageWidth,stageWidth*9/16)},
  measureScrew(){
@@ -72,10 +73,11 @@ Page({
    this.setData({guideStyle:guideStyle(rect.width,rect.height)})
   }).exec()}catch(error){}
  },
+ onTechnicalSpec(e){const id=e.detail&&e.detail.id;if(id)this.openSpec({currentTarget:{dataset:{spec:id}}})},
  openSpec(e){if(this._stepChanging||this.data.leaving)return;const spec=this.data.machine.specs.find(item=>item[2]===e.currentTarget.dataset.spec);const detail=detailFor(spec);if(detail){tap();this.setData({specDetail:detail,demoPaused:!!this.data.reducedMotion})}},
  closeSpec(){this.setData({specDetail:null,demoPaused:true})},
  toggleDemo(){this.setData({demoPaused:!this.data.demoPaused})},
- onPageScroll(e){if(this.data.successOpen)return;this._pageScrollTop=Math.max(0,Number(e.scrollTop)||0);const dense=this._pageScrollTop>12;if(dense!==this.data.bottomDense)this.setData({bottomDense:dense});this.scheduleGlassBand()},
+ onPageScroll(e){if(this.data.successOpen||this.data.specDetail||this.data.screwHelpOpen)return;this._pageScrollTop=Math.max(0,Number(e.scrollTop)||0);const dense=this._pageScrollTop>12;if(dense!==this.data.bottomDense)this.setData({bottomDense:dense});this.scheduleGlassBand()},
  onIndustryScroll(e){this._industryScrollTop=Math.max(0,Number(e.detail&&e.detail.scrollTop)||0);this.scheduleGlassBand()},
  onResize(){const layout=getLayout();getApp().globalData.layout=layout;this.setData({layout,...this.applicationViewport(layout),guideStyle:this.initialScrewGuide(layout)});this.later('measure',()=>this.measureScrew(),50)},
  onHide(){this.saveDraft();this.closeSpec();this._visible=false;this._glassEpoch=(this._glassEpoch||0)+1;clearTimeout(this._glassTimer);this._glassTimer=null;clearTimeout(this._timers.screwStart);clearTimeout(this._timers.screwStop);clearTimeout(this._timers.industry);this.setData({pageVisible:false,screwPulse:false,industryMotion:true})},
@@ -91,7 +93,7 @@ Page({
   this.later('stepChange',()=>wx.pageScrollTo({scrollTop:0,duration:0,complete:()=>{
    if(this._unloaded)return
    this._pageScrollTop=0
-   this.setData({step,direction,stepLeaving:false,bottomDense:false,technicalOpen:false,screwPulse:false,industryScrollTop:step===1?(this._industryScrollTop||0):0});this.saveDraft();this.scheduleGlassBand();this.later('measure',()=>this.measureScrew(),30)
+   this.setData({step,direction,stepLeaving:false,bottomDense:false,screwPulse:false,industryScrollTop:step===1?(this._industryScrollTop||0):0});this.saveDraft();this.scheduleGlassBand();this.later('measure',()=>this.measureScrew(),30)
    this.later('stepUnlock',()=>{this._stepChanging=false;if(step===0)this.focusScrew()},320)
   }}),150)
  },

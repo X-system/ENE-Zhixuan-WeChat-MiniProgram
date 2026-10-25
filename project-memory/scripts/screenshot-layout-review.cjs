@@ -10,7 +10,7 @@ if(!dir||!process.env.CHROME_BIN)throw Error('OUT_DIR and CHROME_BIN required');
   const page=await browser.newPage({viewport:{width:Number(width),height:Number(height)},deviceScaleFactor:1});
   for(const file of fs.readdirSync(dir).filter(x=>x.endsWith('.html'))){
    await page.goto('file://'+path.resolve(dir,file));
-   if(font)await page.addStyleTag({content:'@font-face{font-family:ReviewCJK;src:url(file://'+path.resolve(font)+')}@font-face{font-family:"PingFang SC";src:url(file://'+path.resolve(font)+')}body{font-family:ReviewCJK,sans-serif!important}'});
+   if(font){const fontCss=font.endsWith('.css')?fs.readFileSync(font,'utf8'):'';await page.addStyleTag({content:fontCss?fontCss+fontCss.replaceAll("'Noto Sans SC'","'PingFang SC'")+'body{font-family:"Noto Sans SC",sans-serif!important}': '@font-face{font-family:ReviewCJK;src:url(file://'+path.resolve(font)+')}@font-face{font-family:"PingFang SC";src:url(file://'+path.resolve(font)+')}body{font-family:ReviewCJK,sans-serif!important}'});}
    await page.evaluate(()=>document.fonts.ready);
    await page.screenshot({path:path.join(dir,file.replace('.html','.png'))});
    const overflow=await page.evaluate(()=>({body:document.body.scrollWidth,viewport:innerWidth}));

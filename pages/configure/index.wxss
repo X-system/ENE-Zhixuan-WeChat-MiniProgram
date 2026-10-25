@@ -1,4 +1,3 @@
-@import "./details.wxss";
 page{background:#eaf0f5;color:#152037;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
 .r6-config{min-height:100vh;background:linear-gradient(160deg,#f2f6f9,#eaf0f5 70%);color:#152037;padding-bottom:calc(180px + env(safe-area-inset-bottom));overflow-x:hidden}
 .r6-config button{padding:0;margin:0;font-family:inherit;line-height:1.4;font-weight:400;color:inherit}
@@ -59,37 +58,37 @@ page{background:#eaf0f5;color:#152037;font-family:-apple-system,"PingFang SC","M
 .r6-industry-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .r6-config .r6-industry{position:relative;border:1px solid rgba(255,255,255,.95);border-radius:19px;overflow:hidden;background:rgba(255,255,255,.7);text-align:left;box-shadow:0 4px 12px rgba(73,105,135,.05);transition:transform .2s,background .2s}
 .r6-industry image{width:100%;height:69px;display:block}.r6-industry-name{display:block;padding:6px 9px;font-size:12px;font-weight:550;color:#17263c;line-height:1.4}
-/* Application is a two-part viewport: the complete photo stays above a local
-   choice scroller. It never inherits the overlapping generic stage/panel. */
-.r6-config.is-application{height:100vh;min-height:0;padding-bottom:0;overflow:hidden}
-.r6-application-workspace{position:fixed;left:0;right:0;z-index:3;display:flex;flex-direction:column;min-height:0;transition:opacity .15s,transform .15s}
+/* One industry-only chapter; the always-open parameter chapter follows in
+   normal document flow. Local option scrolling never moves the photograph. */
+.r6-application-workspace{position:relative;display:flex;flex-direction:column;min-height:0;transition:opacity .15s,transform .15s}
 .r6-application-workspace>.r6-stepper{height:32px;min-height:32px;flex:none;margin:0 22px}
-.r6-application-head{height:42px;min-height:42px;padding:5px 22px 8px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex:none}
-.r6-application-head .r6-title{font-size:23px;line-height:29px;letter-spacing:-.5px;white-space:nowrap}
-.r6-application-head>text{font-size:10px;line-height:15px;color:#7b8b9d;white-space:nowrap}
-.r6-application-photo{position:relative;flex:none;margin:0 14px;overflow:hidden;border-radius:23px;background:linear-gradient(135deg,#e2eaf1,#f4f8fb);box-shadow:inset 0 1px 1px rgba(255,255,255,.9),0 8px 24px rgba(50,79,108,.09)}
+.r6-application-head{height:44px;min-height:44px;padding:4px 22px 8px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex:none}
+.r6-application-head .r6-title{font-size:24px;line-height:30px;letter-spacing:-.5px;white-space:nowrap}
+.r6-application-head>text{font-size:14px;line-height:20px;color:#526b83;white-space:nowrap}
+.r6-application-photo{position:relative;flex:none;margin:0 14px;overflow:hidden;border-radius:23px;background:linear-gradient(135deg,#dfe8f0,#f4f8fb);box-shadow:inset 0 1px 1px rgba(255,255,255,.9),0 8px 24px rgba(50,79,108,.09)}
 .r6-application-image{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}
 .r6-application-image.previous{opacity:1;transition:opacity .28s ease}
 .r6-application-image.previous.is-hidden{opacity:0}
 .r6-application-image.current{opacity:0;transform:translateX(8px);transition:opacity .28s ease,transform .4s cubic-bezier(.2,.8,.2,1)}
 .r6-application-image.current.is-visible{opacity:1;transform:translateX(0)}
-.r6-application-caption{height:24px;min-height:24px;flex:none;display:flex;align-items:center;justify-content:space-between;margin:0 22px;color:#60788e}
-.r6-application-caption>text:first-child{font-size:11px;font-weight:600;color:#3d5872}
-.r6-application-caption>text:last-child{font-size:9px;letter-spacing:.25px;color:#8393a3}
-.r6-application-options{flex:1;min-height:0;margin:0 10px;padding:7px 12px;border-radius:25px;background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(239,247,253,.76));box-shadow:inset 0 2px 2px #fff,0 8px 25px rgba(58,90,119,.07);overflow:hidden}
-.r6-application-scroll{display:block;height:100%;min-height:0;overscroll-behavior:contain}
-.r6-application-scroll .r6-industry-grid{gap:8px}
-.r6-config .r6-application-scroll .r6-industry{height:52px;min-height:52px;padding:7px;display:flex;align-items:center;gap:6px;border-radius:16px;border:1px solid rgba(255,255,255,.96);background:rgba(255,255,255,.73);box-shadow:inset 0 1px 1px #fff,0 3px 10px rgba(73,105,135,.04)}
-.r6-application-scroll .r6-industry image{width:34px;height:28px;flex:none;border-radius:6px;background:#e8eef4}
-.r6-application-scroll .r6-industry-name{flex:1;min-width:0;padding:0;font-size:11px;line-height:15px;white-space:nowrap;color:#30465d}
-.r6-industry-indicator{display:flex;align-items:center;justify-content:center;flex:none;width:10px;height:10px;border-radius:50%;border:1px solid #b9c9d8;background:rgba(255,255,255,.8)}
-.r6-industry-indicator>view{width:4px;height:4px;border-radius:50%;background:#fff}
-.r6-config .r6-application-scroll .r6-industry.selected{border-color:#5aaaff;background:linear-gradient(135deg,#edf9ff,#d9ecfc);box-shadow:inset 0 1px 1px #fff,0 3px 10px rgba(48,136,217,.12)}
-.r6-application-scroll .selected .r6-industry-name{color:#0875d6;font-weight:600}
+.r6-application-caption{height:28px;min-height:28px;flex:none;display:flex;align-items:center;justify-content:space-between;margin:0 22px;color:#526a81}
+.r6-application-caption>text:first-child{font-size:15px;font-weight:600;color:#304b65}
+.r6-application-caption>text:last-child{font-size:13px;letter-spacing:.1px;color:#667d92}
+.r6-application-options{flex:none;margin:0 12px;padding:7px 10px;border-radius:25px;background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(239,247,253,.8));box-shadow:inset 0 2px 2px #fff,0 8px 25px rgba(58,90,119,.07);overflow:hidden}
+.r6-application-scroll{display:block;min-height:0;overscroll-behavior:contain}
+.r6-application-scroll .r6-industry-grid{gap:10px}
+.r6-config .r6-application-scroll .r6-industry{height:100px;min-height:100px;padding:7px;display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:4px;border-radius:18px;border:1px solid #dde7f0;background:rgba(255,255,255,.9);box-shadow:inset 0 1px 1px #fff,0 3px 10px rgba(73,105,135,.05)}
+.r6-application-scroll .r6-industry image{width:100%;height:53px;flex:none;border-radius:9px;background:#e8eef4}
+.r6-application-scroll .r6-industry-name{display:block;min-width:0;padding:0;font-size:16px;line-height:24px;text-align:center;white-space:nowrap;color:#263d56}
+.r6-industry-indicator{position:absolute;right:8px;top:8px;display:flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;border:1.5px solid #b7c9da;background:rgba(255,255,255,.94);color:#fff;font-size:13px;font-weight:600}
+.r6-config .r6-application-scroll .r6-industry.selected{border-color:#3095ef;background:linear-gradient(135deg,#f0faff,#dceefe);box-shadow:inset 0 1px 1px #fff,0 4px 14px rgba(48,136,217,.14)}
+.r6-application-scroll .selected .r6-industry-name{color:#086bbd;font-weight:600}
 .r6-application-scroll .selected .r6-industry-indicator{border-color:#1388ef;background:#1388ef;box-shadow:0 0 0 2px rgba(19,136,239,.1)}
-.r6-application-scroll-note{text-align:center;font-size:9px;color:#7b8ea2;line-height:15px;padding:10px 0 1px}
-.r6-config .r6-application-scroll .r6-technical-toggle{margin-top:7px;padding:10px 2px}
-.r6-application-scroll .r6-technical-list{padding-bottom:12px}
+.r6-application-scroll-note{height:24px;min-height:24px;flex:none;text-align:center;font-size:13px;color:#566f86;line-height:24px}
+.r6-parameters-section{position:relative;margin:28px 14px 0;padding:21px 0 0;border-top:1px solid rgba(101,129,156,.16)}
+.r6-parameters-heading{padding:0 7px 18px}
+.r6-parameters-heading>view{font-size:24px;line-height:1.35;font-weight:650;letter-spacing:-.4px}
+.r6-parameters-heading>text{display:block;font-size:15px;line-height:1.6;color:#526b83;margin-top:7px}
 .application-leaving{opacity:0;transform:translateY(7px)}
 .application-enter-forward{animation:r6Rise .3s cubic-bezier(.2,.8,.2,1) both}
 .application-enter-back{animation:r6Back .28s ease both}
@@ -108,9 +107,6 @@ page{background:#eaf0f5;color:#152037;font-family:-apple-system,"PingFang SC","M
 .r6-key-specs{display:flex;gap:12px;padding:13px 14px;margin-top:11px;border-radius:19px;background:rgba(255,255,255,.6);box-shadow:inset 0 1px 1px #fff}
 .r6-key-specs>view{flex:1;min-width:0}.r6-key-specs>view+view{padding-left:12px;border-left:1px solid rgba(94,124,157,.16)}.r6-key-specs text{font-size:10px;color:#72849a}.r6-key-specs view>view{font-size:14px;font-weight:550;margin-top:4px}
 .r6-local-note{display:flex;gap:6px;align-items:center;font-size:10px;line-height:1.4;color:#7b8c9f;margin:12px 0}.r6-local-note .r6-info-icon{width:13px;height:13px;font-size:9px;border-width:1px}
-.r6-config .r6-technical-toggle{display:flex;justify-content:space-between;align-items:center;width:100%;background:transparent;font-size:12px;margin-top:14px;padding:13px 2px 6px;border-top:1px solid rgba(94,124,157,.12)}
-.r6-technical-toggle .r6-secondary{font-size:10px}.r6-technical-list{padding:8px 0}.r6-config .r6-technical-item{display:flex;align-items:center;justify-content:space-between;width:100%;padding:12px 4px;text-align:left;background:transparent;border-bottom:1px solid rgba(94,124,157,.12)}
-.r6-technical-item>view>text{font-size:11px;color:#74849a}.r6-technical-item>view>view{font-size:14px;margin-top:4px}.r6-technical-note{font-size:10px;color:#8190a1;text-align:center;padding-top:12px}
 .r6-action-area{position:fixed;z-index:65;left:0;right:0;bottom:calc(86px + env(safe-area-inset-bottom));padding:12px 21px 10px;background:linear-gradient(0deg,rgba(234,240,245,.97),rgba(234,240,245,.94) 65%,rgba(234,240,245,0))}
 .r6-config .r6-primary{display:flex;align-items:center;justify-content:center;width:100%;height:46px;border-radius:26px;border:1px solid rgba(255,255,255,.93);background:linear-gradient(125deg,#24b6ff,#087df0 55%,#58bafe);color:#fff;font-size:15px;font-weight:550;letter-spacing:.5px;box-shadow:inset 0 2px 3px rgba(255,255,255,.75),inset 0 -2px 4px rgba(35,108,223,.25),0 4px 11px rgba(35,145,237,.2);transition:transform .2s,filter .2s}
 .r6-config .r6-pressed,.r6-config .glass-pressed{transform:scale(.98);filter:brightness(.98)}
@@ -132,13 +128,12 @@ page{background:#eaf0f5;color:#152037;font-family:-apple-system,"PingFang SC","M
 @keyframes r6CheckHalo{0%{transform:scale(.9);opacity:.65}100%{transform:scale(1.4);opacity:0}}
 .reduce-motion .r6-check-stroke>view{transform:scaleX(1)}
 @media(prefers-reduced-motion:reduce){.r6-success-card,.r6-success-check view,.r6-application-workspace,.r6-application-image{animation:none!important;transition:none!important}.r6-check-stroke>view{transform:scaleX(1)}}
-.r6-config .spec-sheet{background:linear-gradient(145deg,#f9fcff,#e6f0f8);border-radius:30px 30px 0 0;border:0;box-shadow:inset 0 2px 2px #fff,0 -18px 60px rgba(30,71,112,.15)}
-.r6-config .spec-eyebrow{display:none}.r6-config .spec-title{font-size:23px;color:#152037}.r6-config .spec-value{font-size:14px;color:#718298}
 .stage-leaving,.panel-leaving{opacity:0;transform:translateY(7px)}.panel-enter-forward{animation:r6Rise .3s cubic-bezier(.2,.8,.2,1) both}.panel-enter-back{animation:r6Back .28s ease both}.route-leaving{opacity:0;transition:opacity .16s}
 @keyframes r6Rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}@keyframes r6Back{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
 .reduce-motion view,.reduce-motion text,.reduce-motion button,.reduce-motion image{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 @media(max-height:700px){.r6-stage{height:33vh;min-height:210px;max-height:230px}.r6-stage.step-2,.r6-stage.step-3{height:32vh;min-height:195px;max-height:215px}}
 @media(max-height:700px){.r6-stage.step-0{padding-bottom:25px}.r6-screw-frame{max-width:296px;margin-left:auto;margin-right:auto}.r6-screw-label{padding:3px 6px;border-radius:12px}.r6-screw-label>text{font-size:9px;line-height:1.1}.r6-screw-label>view{font-size:13px;line-height:1.2}.r6-screw-label>view>text{font-size:9px;margin-left:3px}.step-0 .r6-media-note{display:none}.r6-screw-source-note{display:block}.r6-stage.step-0+.r6-panel .r6-stepper{height:43px}.r6-stage.step-0+.r6-panel .r6-section-head{margin:11px 0 10px}.r6-stage.step-0+.r6-panel .r6-title{font-size:22px}.r6-stage.step-0+.r6-panel .r6-subtitle{font-size:11px;margin-top:4px}.r6-config .r6-stage.step-0+.r6-panel .r6-screw{padding:10px 3px 8px;border-radius:19px}.r6-stage.step-0+.r6-panel .r6-diameter{font-size:28px}.r6-stage.step-0+.r6-panel .r6-unit{font-size:10px;margin-top:2px}.r6-stage.step-0+.r6-panel .r6-shot{font-size:9px;margin-top:7px}}
 @media(max-height:700px){.r6-stage.step-0+.r6-panel .has-four .r6-check{top:43px}}
-@media(max-width:350px){.r6-panel{margin-left:7px;margin-right:7px;padding-left:12px;padding-right:12px}.r6-stage{min-height:210px}.r6-stage.step-2,.r6-stage.step-3{min-height:245px}.r6-title{font-size:24px}.r6-step{font-size:10px}.r6-material-code{font-size:16px}.r6-material-name{font-size:9px}.r6-config .r6-material{padding-left:9px}.r6-key-specs view>view{font-size:12px}.r6-selection-row{font-size:12px}.r6-application-head .r6-title{font-size:21px}.r6-application-head>text{font-size:9px}}
+@media(max-width:350px){.r6-panel{margin-left:7px;margin-right:7px;padding-left:12px;padding-right:12px}.r6-stage{min-height:210px}.r6-stage.step-2,.r6-stage.step-3{min-height:245px}.r6-title{font-size:24px}.r6-step{font-size:10px}.r6-material-code{font-size:16px}.r6-material-name{font-size:9px}.r6-config .r6-material{padding-left:9px}.r6-key-specs view>view{font-size:12px}.r6-selection-row{font-size:12px}.r6-application-head .r6-title{font-size:22px}.r6-application-head>text{font-size:13px}}
 
+.is-application .r6-parameters-section{margin-top:calc(154px + env(safe-area-inset-bottom))}

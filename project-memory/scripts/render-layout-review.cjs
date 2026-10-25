@@ -79,7 +79,7 @@ function render(n,d){
  for(const[k,v]of Object.entries(n.attrs)){if(/^(wx:|bind|catch|hover|scroll|enhanced|indicator)/.test(k))continue;const actual=value(v,d);if(k==='hidden'){isHidden=!!actual;continue}attrs[k]=actual}
  if(isHidden)attrs.style=(attrs.style||'')+';display:none';
  if(n.tag==='page-meta')return `<style data-review-page-meta>body{${attrs['page-style']||''}}</style>`;
- if(n.tag==='liquid-dock')return component('liquid-dock',attrs);
+ if(['liquid-dock','technical-grid','spec-detail'].includes(n.tag))return component(n.tag,Object.fromEntries(Object.entries(attrs).map(([key,val])=>[key.replace(/-([a-z])/g,(_,c)=>c.toUpperCase()),val])));
  if(n.tag==='image'&&/^\/(?:assets|components)\//.test(attrs.src)){const asset=root+attrs.src;if(!fs.existsSync(asset))throw Error('Missing layout asset '+attrs.src);attrs.src='file://'+asset}
  if(n.tag==='image')attrs.style=(attrs.style||'')+';object-fit:'+(attrs.mode==='aspectFill'?'cover':'contain');
  if(n.tag==='scroll-view'){attrs.style=(attrs.style||'')+('scroll-y'in n.attrs?';overflow-y:auto':';overflow-x:auto');attrs['data-review-scroll']='true';}
@@ -113,17 +113,18 @@ const scenes=[
  {name:'19-wishlist-empty',page:'home',data:{activeTab:2,cart:[]}},
  {name:'20-config-saved',page:'configure',data:{step:3,successOpen:true,selected:{PC:true},selectedCount:1,selectedLabels:'PC'}},
  {name:'21-industry-last',page:'configure',data:{step:1,industryIndex:5},scroll:{selector:'.r6-application-scroll',bottom:true}},
- {name:'22-industry-specs',page:'configure',data:{step:1,technicalOpen:true},scroll:{selector:'.r6-application-scroll',bottom:true}}
+ {name:'22-industry-specs',page:'configure',data:{step:1},scroll:{page:true,anchor:'.r6-parameters-section'}}
 ];
+for(const [index,spec] of reviewMachine.specs.entries())scenes.push({name:String(index+23)+'-spec-'+spec[2],page:'configure',data:{step:3},invoke:page=>page.openSpec({currentTarget:{dataset:{spec:spec[2]}}})});
 const requestedScenes=process.env.REVIEW_SCENES?.split(',').map(name=>name.trim()).filter(Boolean);
 if(requestedScenes?.some(name=>!scenes.some(scene=>scene.name===name)))throw Error('Unknown REVIEW_SCENES scene');
 const selectedScenes=requestedScenes?scenes.filter(scene=>requestedScenes.includes(scene.name)):scenes;
 for(const scene of selectedScenes){
  const {name,page}=scene,data=state(page,scene.data,scene.invoke),html=children(parse(fs.readFileSync(path.join(root,`pages/${page}/index.wxml`),'utf8')),data);
  const usesDock=JSON.parse(fs.readFileSync(path.join(root,`pages/${page}/index.json`),'utf8')).usingComponents?.['liquid-dock'];
- const dockCss=usesDock?css(path.join(root,'components/liquid-dock/index.wxss')):'';
+ const dockCss=(usesDock?css(path.join(root,'components/liquid-dock/index.wxss')):'')+['technical-grid','spec-detail'].filter(name=>JSON.parse(fs.readFileSync(path.join(root,'pages',page,'index.json'),'utf8')).usingComponents?.[name]).map(name=>css(path.join(root,'components',name,'index.wxss'))).join('');
  const style=css(path.join(root,'app.wxss'))+css(path.join(root,`pages/${page}/index.wxss`))+dockCss,target=path.join(out,name+'.html');
- const scrollScript=scene.scroll?`<script>const scroller=document.querySelector(${JSON.stringify(scene.scroll.selector)});${scene.scroll.bottom?'if(scroller)scroller.scrollTop=scroller.scrollHeight;':`const anchor=document.querySelector(${JSON.stringify(scene.scroll.anchor)});if(scroller&&anchor)scroller.scrollTop=anchor.getBoundingClientRect().top-scroller.getBoundingClientRect().top+scroller.scrollTop;`}</script>`:'';
+ const scrollScript=scene.scroll?scene.scroll.page?`<script>const anchor=document.querySelector(${JSON.stringify(scene.scroll.anchor)});if(anchor)window.scrollTo(0,anchor.getBoundingClientRect().top+scrollY-100);</script>`:`<script>const scroller=document.querySelector(${JSON.stringify(scene.scroll.selector)});${scene.scroll.bottom?'if(scroller)scroller.scrollTop=scroller.scrollHeight;':`const anchor=document.querySelector(${JSON.stringify(scene.scroll.anchor)});if(scroller&&anchor)scroller.scrollTop=anchor.getBoundingClientRect().top-scroller.getBoundingClientRect().top+scroller.scrollTop;`}</script>`:'';
  const swiperScript='<script>document.querySelectorAll(".review-swiper").forEach(el=>Array.from(el.children).forEach((child,index)=>child.style.display=index===Number(el.dataset.reviewCurrent)?"":"none"));</script>';
  const lightHeader=false; // The native capsule stays light over every backdrop.
  const capsule=page==='home'?`<aside id="review-native-capsule" aria-label="Simulated native WeChat capsule" style="position:fixed;left:${nativeCapsule.left}px;top:${nativeCapsule.top}px;width:${nativeCapsule.width}px;height:${nativeCapsule.height}px;z-index:200;border:1px solid ${lightHeader?'rgba(255,255,255,.28)':'rgba(20,30,25,.16)'};background:${lightHeader?'rgba(0,0,0,.1)':'rgba(255,255,255,.45)'};color:${lightHeader?'#fff':'#17221e'};border-radius:18px;display:flex;justify-content:space-evenly;align-items:center;font:700 15px sans-serif;pointer-events:none"><span>···</span><span style="width:1px;height:15px;background:currentColor;opacity:.2"></span><span style="font-size:18px">⊙</span></aside>`:'';

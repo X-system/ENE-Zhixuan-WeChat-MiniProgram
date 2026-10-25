@@ -1,3 +1,4 @@
+<page-meta page-style="{{pageVisible && specDetail?'overflow:hidden;':''}}"/>
 <view class="catalog-page {{reducedMotion?'reduce-motion':''}}" style="padding-top:{{layout.contentTop}}px">
   <view class="chrome" style="height:{{layout.contentTop}}px"></view>
   <view class="page-header" style="top:{{layout.headerTop}}px;height:{{layout.headerHeight}}px;left:{{layout.headerLeft}}px;right:{{layout.headerRight}}px"><button class="round-back" bindtap="back" aria-label="返回">‹</button><text>选择机型</text></view>
@@ -8,11 +9,12 @@
     <view wx:for="{{list}}" wx:key="id" class="product-card" style="animation-delay:{{index*20}}ms">
       <view class="product-topline"><view><text class="product-series">{{item.series}} SERIES</text><view class="product-name glass-refract-source" data-glass-text="{{item.name}}">{{item.name}}</view></view><text class="product-sub">{{item.series==='EA'?'单缸注塑机':'双缸注塑机'}}</text></view>
       <view class="product-image"><image class="glass-refract-source" data-glass-image="{{item.image}}" data-glass-mode="aspectFit" src="{{item.image}}" mode="aspectFit"/><text>系列设备实拍</text></view>
-      <view class="product-specs"><view><text>锁模力</text><view class="product-force-value glass-refract-source" data-glass-text="{{item.force}}">{{item.force}}</view></view><view><text>拉杆间距</text><view class="glass-refract-source" data-glass-text="{{item.space}}">{{item.space}}</view></view></view>
+      <view class="product-specs"><button class="product-parameter" data-id="{{item.id}}" data-spec="clamp" bindtap="openParameter" hover-class="button-pressed"><image src="/assets/icons/spec-clamp.png"/><text>锁模力</text><view class="product-force-value glass-refract-source" data-glass-text="{{item.force}}">{{item.force}}</view><text class="product-parameter-hint">查看说明 ↗</text></button><button class="product-parameter" data-id="{{item.id}}" data-spec="spacing" bindtap="openParameter" hover-class="button-pressed"><image src="/assets/icons/spec-spacing.png"/><text>拉杆间距</text><view class="glass-refract-source" data-glass-text="{{item.space}}">{{item.space}}</view><text class="product-parameter-hint">查看说明 ↗</text></button></view>
       <button class="configure-button" hover-class="button-pressed" data-id="{{item.id}}" bindtap="open">开始选配<text>›</text></button>
     </view>
   </view>
   <view class="catalog-footnote">EV 电动系列正在筹备中</view>
-  <liquid-dock id="pageDock" active="{{0}}" visible="{{pageVisible}}" background-color="#f2f5f8" bind:change="onDockChange" bind:ready="syncDock"/>
+  <liquid-dock id="pageDock" active="{{0}}" visible="{{pageVisible && !specDetail}}" background-color="#f2f5f8" bind:change="onDockChange" bind:ready="syncDock"/>
+  <spec-detail detail="{{specDetail}}" paused="{{demoPaused}}" reduced-motion="{{reducedMotion}}" bind:close="closeSpec" bind:toggle="toggleDemo"/>
 </view>
 
