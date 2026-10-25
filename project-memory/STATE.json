@@ -8,16 +8,16 @@
   ],
   "bootstrap_branch": "V0.0.6",
   "checkpoint_policy": "本技能执行期间新增普通项目素材与确认决策及时归档，结束时核验远端；失败如实标待同步；非后台监控",
-  "code_baseline_commit": "88a4b94c5d05468da02a4dbecae7388535d0b36e",
-  "implementation_status": "preview51_QR_renewed_same_preview50_UI_pending_user_review",
+  "code_baseline_commit": "ef7b69ee25f74e75ca20b8a15c1c5dad6bce4dda",
+  "implementation_status": "preview52_readable_series_and_parameter_redesign_compiled_QR_saved_pending_user_review",
   "main_baseline_commit": "b2459db55ea8a5d18fb99cf15a853b387a1086f9",
-  "next_action": "User scans renewed preview51 for the existing V0.0.6 UI50 implementation. No application changes in this renewal. Keep NAV43; phone acceptance, PC startup diagnosis and cloud log delivery remain separate pending items.",
+  "next_action": "User scans actual preview52 to review normal readable EA/MA/EV, large industry selection separate from parameters, always-open two-column icon cards, and larger replayable technical detail; preserve NAV43 and business. PC diagnostics/log delivery remain separate pending work.",
   "phase": "r6_full_ui_rebuild",
-  "platform_validation": "17_UI_suites_home15_configure29_and20_frozen_NAV43_passed_local_and_CI50;34_local_browser_screenshots_four_viewports_and_interaction_geometry_staged_check_reduced_motion_passed;CI50_WeChat_preview_success;47_cloud_PNGs_produced_selected_app_modal_inspected;WeChat_device_acceptance_pending;runtime_log_cloud_arrival_unverified;Windows_root_cause_unconfirmed",
+  "platform_validation": "18_UI_suites_configure29_home16_technical8_products10_NAV20_passed_local_and_CI52;59_local_three_size_screenshots_plus_product_page_and_exact_layout_motion_checks;CI52_69_cloud_scenes_generated;actual_WeChat_preview_success;device_and_user_acceptance_pending;18_archived_originals_not_locally_materialized",
   "product_version": "V0.0.6-dev",
   "project": "ENE智选微信小程序",
   "repository": "X-system/ENE-Zhixuan-WeChat-MiniProgram",
-  "requirements_source": "2026-10-23 latest user requests designed EA/MA/EV with smooth page transitions, whole application photo remaining visible during option scrolling, and saved-modal background scroll lock plus a drawn check. Work on V0.0.6; preserve NAV43/business and prior screw interaction. PC diagnostics remains separate.",
+  "requirements_source": "2026-10-25 user: ordinary readable EA/MA/EV for middle-aged/older owners, designed controls/animations, large industry cards, separate technical section, all parameters always open/no collapse/two columns/odd full span/icons/clickable, larger detail text and improved demos.",
   "schema_version": 1,
   "storage_policy": {
     "existing_runtime_prefix": "assets",
@@ -30,56 +30,47 @@
     "sensitive_data": "do_not_auto_upload"
   },
   "updated_at": "2026-10-25",
-  "user_acceptance_status": "R5/R6 direction and NAV43 previously accepted; UI50 implementation pending current preview/device review, not approved by automated checks.",
+  "user_acceptance_status": "User rejected abstract E and small application choices in preview51; preview52 implementation pending device/user review. NAV43 remains accepted/frozen.",
   "working_branch": "V0.0.6",
   "current_feedback_batch": {
-    "date": "2026-10-23",
-    "base_remote_head": "fb3798681dfba794086c2ff3b1e315eb0b34dccf",
+    "date": "2026-10-25",
+    "base_remote_head": "10cafb626487a97a2c88b7c898e06de2ec222e08",
+    "source_commit": "ef7b69ee25f74e75ca20b8a15c1c5dad6bce4dda",
     "feedback_requirements": [
-      "R6-50-SERIES",
-      "R6-50-APPLICATION",
-      "R6-50-SAVED"
+      "readable_normal_series_for_older_buyers",
+      "larger_industry_cards",
+      "separate_industry_and_parameters",
+      "always_open_two_column_icon_parameters",
+      "large_detail_text_and_improved_principle_animation"
     ],
-    "new_asset_ids": [
-      "R6-SERIES-WORDMARKS-SOURCE",
-      "R6-SERIES-EA",
-      "R6-SERIES-MA",
-      "R6-SERIES-EV"
-    ],
-    "status": "preview50_compiled_original_QR_saved_v29_pending_user",
-    "user_acceptance_status": "pending_current_preview_device_review",
+    "status": "preview52_compiled_original_QR_saved_pending_user",
+    "user_acceptance_status": "pending_current_device_review",
     "validation": {
-      "ui_suites": 17,
-      "home_scenarios": 15,
+      "ui_suites": 18,
+      "home_scenarios": 16,
       "configure_checks": 29,
+      "shared_component_checks": 8,
+      "products_scenarios": 10,
       "frozen_NAV43_files": 20,
       "viewport_review": [
         "393x852",
         "320x640",
-        "430x932",
-        "393x640"
+        "430x932"
       ],
-      "browser_approximation_screenshots": 34,
-      "runtime_source_files": 119,
-      "runtime_source_bytes": 1994498,
+      "browser_screenshots": 59,
+      "runtime_source_files": 127,
+      "runtime_source_bytes": 2000668,
+      "full_local_originals_available": false,
       "browser_is_WeChat_device_proof": false,
-      "interaction_checks": [
-        "independent_choices_scroll_photo_stationary",
-        "whole_photo_contain",
-        "last_choice_and_spec_reachable",
-        "browser_modal_wheel_lock",
-        "production_check_strokes_0_260_520_760ms",
-        "system_reduced_motion_full_static_check"
-      ],
-      "cloud_layout": "47_PNGs_3_notes_produced;selected393application_and320saved_modal_inspected;not_device_proof",
-      "upload_zip_bytes": 1818499
+      "upload_zip_bytes": 1822654,
+      "cloud_generated_scenes": 69,
+      "supplemental_artifact_id": 12589055165
     },
-    "source_commit": "88a4b94c5d05468da02a4dbecae7388535d0b36e",
-    "build_commit": "88a4b94c5d05468da02a4dbecae7388535d0b36e",
-    "ci_run_id": 40003082954,
-    "preview_number": 50,
-    "qr_artifact_id": 12522748029,
-    "qr_library_version": 29
+    "preview_number": 52,
+    "ci_run_id": 40167605305,
+    "build_commit": "ef7b69ee25f74e75ca20b8a15c1c5dad6bce4dda",
+    "qr_artifact_id": 12589250067,
+    "qr_library_version": 31
   },
   "feedback_batch_preview49": {
     "date": "2026-10-23",
@@ -283,10 +274,10 @@
     "security": "private_key_temp_file_only_cleanup_verified",
     "node_version": "22",
     "miniprogram_ci_version": "2.1.31",
-    "verified_run_id": 40164842097,
-    "verified_commit": "fae8555fb30b47e20dfaa244c424ae63f8d18535",
-    "verified_artifact_id": 12587866760,
-    "verified_artifact_name": "ENE微信预览二维码-51",
+    "verified_run_id": 40167605305,
+    "verified_commit": "ef7b69ee25f74e75ca20b8a15c1c5dad6bce4dda",
+    "verified_artifact_id": 12589250067,
+    "verified_artifact_name": "ENE微信预览二维码-52",
     "verified_at": "2026-10-25",
     "artifact_policy": "keep_latest_preview_only_max_7_days",
     "chat_delivery": "automatic_after_runtime_change_same_work_turn; also_on_request",
@@ -296,22 +287,22 @@
     "audit_and_release": "manual_explicit_user_authorization_required",
     "compile_settings_source": "project.config.json",
     "minify": false,
-    "upload_zip_bytes": 1818494,
-    "preflight": "CI51_17_UI_suites_passed_home15_configure29_NAV20;application_blobs_identical_to_preview50;no_new_device_visual_acceptance",
+    "upload_zip_bytes": 1822654,
+    "preflight": "18_suites_configure29_home16_shared8_products10_NAV20_passed;local_3_size_layout_motion_readability_checks;CI52_69_cloud_scenes_generated_not_all_visually_inspected",
     "latest_qr_library_file_id": "libfile_73a7607277108191b8aea013d23248ee",
-    "latest_qr_library_version": 30,
+    "latest_qr_library_version": 31,
     "latest_qr_file_name": "ENE-latest-preview.png",
-    "latest_qr_library_runtime_commit": "fae8555fb30b47e20dfaa244c424ae63f8d18535",
-    "latest_qr_library_update_status": "preview51_saved_v30_original_JPEG_bytes_verified_and_xattrs_applied;in_chat_inline",
-    "latest_qr_sha256": "07e557acb02fcbf9e9ab6c7ce2350085fc83d4725171e23d4452dc42c501fe10",
-    "pc_preview_project_artifact_id": 12587389607,
+    "latest_qr_library_runtime_commit": "ef7b69ee25f74e75ca20b8a15c1c5dad6bce4dda",
+    "latest_qr_library_update_status": "preview52_saved_v31_original_JPEG_bytes_verified_xattrs_applied_in_chat_inline",
+    "latest_qr_sha256": "ed945d9aa26b9c9b8b7fcb3e88a937002300e4d8a50c661af9e8ed473d5eedba",
+    "pc_preview_project_artifact_id": 12589270023,
     "supplemental_layout": {
       "timeout_minutes": 3,
       "continue_on_error": true,
-      "latest_result": "CI51_browser_scenes_generated;no_new_visual_inspection_in_QR_only_renewal",
-      "mandatory_checks": "functional17_suites_and_WeChat_compilation_still_required",
-      "local_review": "34 screenshots four sizes;exact-viewport photo/option geometry,modal wheel lock,staged check,reduced motion",
-      "artifact_id": 12588400048
+      "latest_result": "CI52_69_browser_scenes_generated;local59_screenshots_plus_products_checked;not_native_device_proof",
+      "mandatory_checks": "functional18_suites_and_WeChat_compilation_required",
+      "local_review": "three viewport sizes;whole application photo;large industry options;separate11parametergrid;odd fullspan;detail readable text;CSS injection motion and reduced fallback",
+      "artifact_id": 12589055165
     }
   },
   "branch_model": "explicit_user_authorized_V0.0.6_rebuild",
@@ -1003,5 +994,54 @@
     "qr_library_version": 30,
     "application_sources_unchanged": true,
     "validation": "CI17_suites_home15_configure29_NAV20_passed;remote83_asset_blobs_sizes_match;19_reference_originals_not_materialized;no_new_visual_device_review"
+  },
+  "feedback_batch_preview50": {
+    "date": "2026-10-23",
+    "base_remote_head": "fb3798681dfba794086c2ff3b1e315eb0b34dccf",
+    "feedback_requirements": [
+      "R6-50-SERIES",
+      "R6-50-APPLICATION",
+      "R6-50-SAVED"
+    ],
+    "new_asset_ids": [
+      "R6-SERIES-WORDMARKS-SOURCE",
+      "R6-SERIES-EA",
+      "R6-SERIES-MA",
+      "R6-SERIES-EV"
+    ],
+    "status": "preview50_compiled_original_QR_saved_v29_pending_user",
+    "user_acceptance_status": "pending_current_preview_device_review",
+    "validation": {
+      "ui_suites": 17,
+      "home_scenarios": 15,
+      "configure_checks": 29,
+      "frozen_NAV43_files": 20,
+      "viewport_review": [
+        "393x852",
+        "320x640",
+        "430x932",
+        "393x640"
+      ],
+      "browser_approximation_screenshots": 34,
+      "runtime_source_files": 119,
+      "runtime_source_bytes": 1994498,
+      "browser_is_WeChat_device_proof": false,
+      "interaction_checks": [
+        "independent_choices_scroll_photo_stationary",
+        "whole_photo_contain",
+        "last_choice_and_spec_reachable",
+        "browser_modal_wheel_lock",
+        "production_check_strokes_0_260_520_760ms",
+        "system_reduced_motion_full_static_check"
+      ],
+      "cloud_layout": "47_PNGs_3_notes_produced;selected393application_and320saved_modal_inspected;not_device_proof",
+      "upload_zip_bytes": 1818499
+    },
+    "source_commit": "88a4b94c5d05468da02a4dbecae7388535d0b36e",
+    "build_commit": "88a4b94c5d05468da02a4dbecae7388535d0b36e",
+    "ci_run_id": 40003082954,
+    "preview_number": 50,
+    "qr_artifact_id": 12522748029,
+    "qr_library_version": 29
   }
 }

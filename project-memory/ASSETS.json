@@ -13,17 +13,14 @@
       "source": {
         "creation_method": "original_code_authored_vector_and_3x_transparent_rasterization"
       },
-      "consumers": [
-        "assets/r6/series/ea.png",
-        "assets/r6/series/ma.png",
-        "assets/r6/series/ev.png"
-      ],
+      "consumers": [],
       "requirements": [
         "R6-50-SERIES"
       ],
       "inspection_status": "visually_inspected_393_and_320_browser_approximation",
       "storage_status": "repo_archived",
-      "approval_status": "implemented_pending_user_device_review"
+      "approval_status": "user_rejected_abstract_E_replaced_by_readable_text_20261025",
+      "current_usage": "historical_only_not_displayed"
     },
     {
       "repo_path": "assets/r6/series/ea.png",
@@ -43,16 +40,14 @@
       "source": {
         "creation_method": "original_code_authored_vector_and_3x_transparent_rasterization"
       },
-      "consumers": [
-        "pages/home/index.js",
-        "pages/home/index.wxml"
-      ],
+      "consumers": [],
       "requirements": [
         "R6-50-SERIES"
       ],
       "inspection_status": "visually_inspected_393_and_320_browser_approximation",
       "storage_status": "repo_archived",
-      "approval_status": "implemented_pending_user_device_review"
+      "approval_status": "user_rejected_abstract_E_replaced_by_readable_text_20261025",
+      "current_usage": "historical_only_not_displayed"
     },
     {
       "repo_path": "assets/r6/series/ma.png",
@@ -72,16 +67,14 @@
       "source": {
         "creation_method": "original_code_authored_vector_and_3x_transparent_rasterization"
       },
-      "consumers": [
-        "pages/home/index.js",
-        "pages/home/index.wxml"
-      ],
+      "consumers": [],
       "requirements": [
         "R6-50-SERIES"
       ],
       "inspection_status": "visually_inspected_393_and_320_browser_approximation",
       "storage_status": "repo_archived",
-      "approval_status": "implemented_pending_user_device_review"
+      "approval_status": "user_rejected_abstract_E_replaced_by_readable_text_20261025",
+      "current_usage": "historical_only_not_displayed"
     },
     {
       "repo_path": "assets/r6/series/ev.png",
@@ -101,16 +94,14 @@
       "source": {
         "creation_method": "original_code_authored_vector_and_3x_transparent_rasterization"
       },
-      "consumers": [
-        "pages/home/index.js",
-        "pages/home/index.wxml"
-      ],
+      "consumers": [],
       "requirements": [
         "R6-50-SERIES"
       ],
       "inspection_status": "visually_inspected_393_and_320_browser_approximation",
       "storage_status": "repo_archived",
-      "approval_status": "implemented_pending_user_device_review"
+      "approval_status": "user_rejected_abstract_E_replaced_by_readable_text_20261025",
+      "current_usage": "historical_only_not_displayed"
     },
     {
       "approval_status": "reference_role_confirmed_not_implementation_approved",
@@ -445,7 +436,11 @@
       "original_name": "spec-clamp-stroke.png",
       "purpose": "配置参数图标（现有实现，待视觉验收）",
       "repo_path": "assets/icons/spec-clamp-stroke.png",
-      "storage_status": "repo_archived"
+      "storage_status": "repo_archived",
+      "consumers": [
+        "components/technical-grid/index.wxml",
+        "pages/products/index.wxml"
+      ]
     },
     {
       "approval_status": "existing_implementation_not_user_approved",
@@ -457,7 +452,11 @@
       "original_name": "spec-clamp.png",
       "purpose": "配置参数图标（现有实现，待视觉验收）",
       "repo_path": "assets/icons/spec-clamp.png",
-      "storage_status": "repo_archived"
+      "storage_status": "repo_archived",
+      "consumers": [
+        "components/technical-grid/index.wxml",
+        "pages/products/index.wxml"
+      ]
     },
     {
       "approval_status": "existing_implementation_not_user_approved",
@@ -469,7 +468,11 @@
       "original_name": "spec-dimension.png",
       "purpose": "配置参数图标（现有实现，待视觉验收）",
       "repo_path": "assets/icons/spec-dimension.png",
-      "storage_status": "repo_archived"
+      "storage_status": "repo_archived",
+      "consumers": [
+        "components/technical-grid/index.wxml",
+        "pages/products/index.wxml"
+      ]
     },
     {
       "approval_status": "existing_implementation_not_user_approved",
@@ -481,7 +484,11 @@
       "original_name": "spec-ejector.png",
       "purpose": "配置参数图标（现有实现，待视觉验收）",
       "repo_path": "assets/icons/spec-ejector.png",
-      "storage_status": "repo_archived"
+      "storage_status": "repo_archived",
+      "consumers": [
+        "components/technical-grid/index.wxml",
+        "pages/products/index.wxml"
+      ]
     },
     {
       "approval_status": "existing_implementation_not_user_approved",
@@ -493,7 +500,11 @@
       "original_name": "spec-heat.png",
       "purpose": "配置参数图标（现有实现，待视觉验收）",
       "repo_path": "assets/icons/spec-heat.png",
-      "storage_status": "repo_archived"
+      "storage_status": "repo_archived",
+      "consumers": [
+        "components/technical-grid/index.wxml",
+        "pages/products/index.wxml"
+      ]
     },
     {
       "approval_status": "existing_implementation_not_user_approved",
@@ -505,7 +516,11 @@
       "original_name": "spec-mold.png",
       "purpose": "配置参数图标（现有实现，待视觉验收）",
       "repo_path": "assets/icons/spec-mold.png",
-      "storage_status": "repo_archived"
+      "storage_status": "repo_archived",
+      "consumers": [
+        "components/technical-grid/index.wxml",
+        "pages/products/index.wxml"
+      ]
     },
     {
       "approval_status": "existing_implementation_not_user_approved",
@@ -517,7 +532,11 @@
       "original_name": "spec-power.png",
       "purpose": "配置参数图标（现有实现，待视觉验收）",
       "repo_path": "assets/icons/spec-power.png",
-      "storage_status": "repo_archived"
+      "storage_status": "repo_archived",
+      "consumers": [
+        "components/technical-grid/index.wxml",
+        "pages/products/index.wxml"
+      ]
     },
     {
       "approval_status": "existing_implementation_not_user_approved",
@@ -529,7 +548,11 @@
       "original_name": "spec-spacing.png",
       "purpose": "配置参数图标（现有实现，待视觉验收）",
       "repo_path": "assets/icons/spec-spacing.png",
-      "storage_status": "repo_archived"
+      "storage_status": "repo_archived",
+      "consumers": [
+        "components/technical-grid/index.wxml",
+        "pages/products/index.wxml"
+      ]
     },
     {
       "approval_status": "existing_implementation_not_user_approved",
@@ -541,7 +564,11 @@
       "original_name": "spec-speed.png",
       "purpose": "配置参数图标（现有实现，待视觉验收）",
       "repo_path": "assets/icons/spec-speed.png",
-      "storage_status": "repo_archived"
+      "storage_status": "repo_archived",
+      "consumers": [
+        "components/technical-grid/index.wxml",
+        "pages/products/index.wxml"
+      ]
     },
     {
       "approval_status": "existing_implementation_not_user_approved",
@@ -553,7 +580,11 @@
       "original_name": "spec-stroke.png",
       "purpose": "配置参数图标（现有实现，待视觉验收）",
       "repo_path": "assets/icons/spec-stroke.png",
-      "storage_status": "repo_archived"
+      "storage_status": "repo_archived",
+      "consumers": [
+        "components/technical-grid/index.wxml",
+        "pages/products/index.wxml"
+      ]
     },
     {
       "approval_status": "existing_implementation_not_user_approved",
@@ -565,7 +596,11 @@
       "original_name": "spec-weight.png",
       "purpose": "配置参数图标（现有实现，待视觉验收）",
       "repo_path": "assets/icons/spec-weight.png",
-      "storage_status": "repo_archived"
+      "storage_status": "repo_archived",
+      "consumers": [
+        "components/technical-grid/index.wxml",
+        "pages/products/index.wxml"
+      ]
     },
     {
       "approval_status": "existing_implementation_not_user_approved",
