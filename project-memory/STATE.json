@@ -8,12 +8,12 @@
   ],
   "bootstrap_branch": "KF",
   "checkpoint_policy": "本技能执行期间新增普通项目素材与确认决策及时归档，结束时核验远端；失败如实标待同步；非后台监控",
-  "code_baseline_commit": "db5c36aa19f5dbade90ccc49405ccab9baebe8ca",
-  "implementation_status": "KF_dedicated_parameter_models_R63_local_QA_passed_awaiting_new_CI_preview",
+  "code_baseline_commit": "64cf52f5de0648a16abd845d2738c7100ec81f08",
+  "implementation_status": "KF_dedicated_parameter_models_R63_preview63_compiled_QR_v39_saved_pending_native_user",
   "main_baseline_commit": "b2459db55ea8a5d18fb99cf15a853b387a1086f9",
-  "next_action": "Finish new KF WeChat preview, download/save/display its actual QR; then user checks nine visual parameters on phone. Continue KF only.",
+  "next_action": "User scans preview63 and checks accurate rulers, rapid injection, dedicated strokes/rear adjustment, eject/drop, full-system power, heat spots, ENE dimensions and gravity. Native performance and user visual acceptance pending; continue KF only.",
   "phase": "r6_full_ui_rebuild",
-  "platform_validation": "local19_suites;78_WebGL_frames;72_modal_time_checks+48_page_checks_at320_393_430;NAV43_20_unchanged;native_pending",
+  "platform_validation": "CI19_suites_passed;local19_suites;78_WebGL_frames;72_modal_time_checks+48_page_layout_checks;NAV43_20_unchanged;native_pending;16_historical_originals_not_materialized",
   "product_version": "V0.0.6-dev",
   "project": "ENE智选微信小程序",
   "repository": "X-system/ENE-Zhixuan-WeChat-MiniProgram",
@@ -30,7 +30,7 @@
     "sensitive_data": "do_not_auto_upload"
   },
   "updated_at": "2026-10-26",
-  "user_acceptance_status": "preview62_parameter_semantics_and_product_accuracy_rejected;R63_pending_native_user_review",
+  "user_acceptance_status": "preview62_parameter_models_rejected;new_R63_preview_pending_native_user_review;NAV43_unchanged",
   "working_branch": "KF",
   "current_feedback_batch": {
     "date": "2026-10-26",
@@ -47,7 +47,7 @@
       "dedicated_gravity_base_support_load_scene",
       "distinct_scene_graphs_and_readable_phone_labels"
     ],
-    "status": "local_implementation_and_QA_complete_pending_CI",
+    "status": "new_preview_compiled_actual_QR_saved_pending_native_user",
     "user_acceptance_status": "pending_new_preview",
     "preserved_V006": "ef243c9648b1e3136fa01e645406a01a392365e1",
     "validation": {
@@ -59,7 +59,10 @@
       "native_WeChat": "pending",
       "runtime_source_files": 156,
       "runtime_source_bytes": 2028416,
-      "frozen_NAV43_files": 20
+      "frozen_NAV43_files": 20,
+      "upload_zip_bytes": 1593969,
+      "remote_blob_count": 297,
+      "supplemental_layout": "completed_79_browser_approximation_PNGs;Artifact12653439490;4_representative_cloud_fallback_views_inspected;not_native"
     },
     "source_evidence": {
       "existing_SRC_001_SRC_002_original_bytes_reopened": true,
@@ -71,7 +74,14 @@
       "Photo-calibrated visible panels and illustrative internal geometry, no factory CAD",
       "Catalog values unchanged; no inferred dimensions or power sum",
       "Native GPU composition/performance and user aesthetic acceptance unverified"
-    ]
+    ],
+    "source_commit": "64cf52f5de0648a16abd845d2738c7100ec81f08",
+    "preview_number": 63,
+    "ci_run_id": 40331326751,
+    "ci_job_id": 121601192816,
+    "qr_artifact_id": 12654813285,
+    "qr_library_version": 39,
+    "qr_sha256": "94ed635045c7d93f11df9bda8864c94fbcdd35b94a3e8876bec73a0815e82676"
   },
   "feedback_batch_preview49": {
     "date": "2026-10-23",
@@ -1135,13 +1145,13 @@
     }
   },
   "latest_preview_renewal": {
-    "preview_number": 58,
-    "run_id": 40282455294,
-    "job_id": 121438733337,
-    "build_commit": "1632b2999cb6c90356b38898472463f2a7b75db1",
-    "application_unchanged": true,
-    "qr_artifact_id": 12633226771,
-    "qr_library_version": 36
+    "preview_number": 63,
+    "run_id": 40331326751,
+    "job_id": 121601192816,
+    "build_commit": "64cf52f5de0648a16abd845d2738c7100ec81f08",
+    "application_unchanged": false,
+    "qr_artifact_id": 12654813285,
+    "qr_library_version": 39
   },
   "current_asset_source": {
     "library_path": "/ENE软件项目/设备效果图",
