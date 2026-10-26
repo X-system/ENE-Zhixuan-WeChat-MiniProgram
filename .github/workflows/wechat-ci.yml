@@ -1,5 +1,5 @@
 name: 微信小程序 CI
-# Preview renewal requested on 2026-10-26; keep KF preview57 application sources unchanged.
+# Preview renewal requested on 2026-10-26 after preview63 expired; rebuild current KF application unchanged.
 
 on:
   workflow_dispatch:
