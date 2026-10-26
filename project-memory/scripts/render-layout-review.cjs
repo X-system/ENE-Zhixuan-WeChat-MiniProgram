@@ -65,7 +65,7 @@ function component(name,props){
  const{def,nodes}=componentCache.get(name),data={...structuredClone(def.data)};
  for(const[k,v]of Object.entries(def.properties||{}))data[k]=props[k]??v.value;
  Object.assign(data,props);
- if(name==='machine-demo'){const info=require(path.join(root,'utils/machine-3d')).sceneInfo[data.kind];data.phaseLabel=info.phases[0];data.parts=info.parts;const src=fs.readFileSync(path.join(root,'components/machine-demo/index.js'),'utf8');data.posterKind=({clamp:'clamp','clamp-stroke':'clamp',mold:'clamp',application:'clamp',screw:'screw',speed:'screw',stroke:'screw',heat:'screw',power:'power',material:'screw',dimension:'dimension',weight:'dimension',spacing:'spacing',ejector:'ejector'})[data.kind];}
+ if(name==='machine-demo'){def.observers['kind,series,diameter,industryIndex'].call({properties:data,setData:patch=>Object.assign(data,patch)});}
  if(name==='technical-grid')def.observers.specs.call({setData:patch=>Object.assign(data,patch)},data.specs);
  if(name==='liquid-dock'){
   data.ready=false;data.selected=props.active||0;data.canvasBottom=2;
@@ -73,7 +73,7 @@ function component(name,props){
   // This converter does not execute the production canvas lifecycle.
   data.dark=false;
  }
- return children(nodes,data);
+ const html=children(nodes,data);return name==='machine-demo'?html.replace('class="machine-demo"','class="machine-demo" data-review-kind="'+data.kind+'" data-review-series="'+data.series+'" data-review-diameter="'+data.diameter+'" data-review-industry="'+data.industryIndex+'"'):html;
 }
 function render(n,d){
  const tags={view:'div',text:'span',image:'img','scroll-view':'div',swiper:'div','swiper-item':'div',block:'div',switch:'input','direction-arrow':'span',canvas:'div'};
@@ -100,6 +100,7 @@ const scenes=[
  {name:'04-mine',page:'home',data:{activeTab:3}},
  {name:'00-device-overview',page:'configure',data:{step:0}},
  {name:'05-screw',page:'configure',data:{step:1}},
+ {name:'05-screw-four',page:'configure',data:{step:1,machine:machines.at(-1),screws:machines.at(-1).screws.map(x=>x[0]),shots:machines.at(-1).screws.map(x=>x[1])},invoke:page=>page.setData({screwCardSize:page.screwCardSize(layout,4)})},
  {name:'06-industry',page:'configure',data:{step:2,completed:[true,false,false]}},
  {name:'07-material',page:'configure',data:{step:3,completed:[true,true,false],selected:{PC:true},selectedCount:1,selectedLabels:'PC'}},
  {name:'08-result',page:'configure',data:{step:4,completed:[true,true,true],selected:{PC:true},selectedCount:1,selectedLabels:'PC'}},
@@ -137,4 +138,5 @@ for(const scene of selectedScenes){
  console.log('Layout approximation:',name);
 }
 fs.writeFileSync(path.join(out,'REVIEW-NOTES.txt'),`Real WXML/WXSS converted for browser layout review at ${width} × ${height}. Scenes: ${selectedScenes.map(scene=>scene.name).join(', ')}. Real utils/layout.js with simulated light native capsule fixture ${JSON.stringify(nativeCapsule)} drawn only for browser review. Not WeChat renderer. NAV-test01 uses its light static fallback in these images, matching the current light interface requirement. No production canvas lifecycle is simulated. See independent GLSL/component tests for glass material and forced-light decisions. Chinese font: Noto Sans CJK SC. No real-device motion/performance claim.\nNo DOM geometry is reported: Chrome's load-time viewport can differ from screenshot capture on narrow windows. Review the actual PNGs for overlap, clipping and anchor visibility.\n`);
+
 

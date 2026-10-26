@@ -83,6 +83,12 @@ check('completed choices show read-only details before explicit bottom reconfigu
  const t=setup();jump(t,4);t.page.setData({selected:{PC:true},selectedLabels:'PC',selectedCount:1,selectedCodes:['PC']});
  for(const [kind,target] of [['screw',1],['industry',2],['material',3]]){jump(t,4);const before=t.page.data.screwIndex;t.page.openChoice({currentTarget:{dataset:{kind}}});assert.equal(t.page.data.step,4);assert.equal(t.page.data.specDetail.configurable,true);assert.equal(t.page.data.specDetail.editStep,target);t.page.reconfigure({detail:{step:99}});assert.equal(t.page.data.step,4);t.page.reconfigure({detail:{step:target}});t.advance(500);assert.equal(t.page.data.step,target);assert.equal(t.page.data.screwIndex,before)}
 });
+check('selected screw and industry are passed to their own 3D scene for every model',()=>{
+ for(const machine of machines){const t=setup({machine});for(let i=0;i<machine.screws.length;i++){t.page.setData({screwIndex:i});t.page.openChoice({currentTarget:{dataset:{kind:'screw'}}});assert.equal(t.page.data.specDetail.diameter,machine.screws[i][0]);assert.equal(t.page.data.specDetail.id,'screw')}
+ for(let i=0;i<6;i++){t.page.setData({industryIndex:i});t.page.openChoice({currentTarget:{dataset:{kind:'industry'}}});assert.equal(t.page.data.specDetail.industryIndex,i);assert.equal(t.page.data.specDetail.value,industries[i][0])}
+ for(const width of [320,393,430,900]){const cols=machine.screws.length>3?2:3,inset=width<=350?48:64,expected=(Math.min(760,width)-inset-8*(cols-1))/cols;assert.ok(Math.abs(t.page.screwCardSize({windowWidth:width},machine.screws.length)-expected)<.01)}
+ }
+});
 check('returning to screw retains industry/materials, changing industry clears only materials',()=>{
  const t=setup();jump(t,3);const code=t.page.data.materials[0].code;t.page.toggle({currentTarget:{dataset:{code}}});t.page.setData({completed:[true,true,true]});jump(t,1);t.page.chooseScrew(ev(1));assert.equal(t.page.data.selected[code],true);t.page.confirmCurrent();jump(t,2);t.page.chooseIndustry(ev(1));assert.equal(t.page.data.selectedCount,0);assert.equal(t.page.data.completed[0],true);assert.equal(t.page.data.completed[2],false);assert.equal(t.page.data.materials[0].code,industries[1][2][0]);
 });
@@ -118,3 +124,4 @@ check('page layout has no full-width action background, nested industry scroll o
  const w=fs.readFileSync(path.join(root,'pages/configure/index.wxml'),'utf8'),css=fs.readFileSync(path.join(root,'pages/configure/index.wxss'),'utf8');assert.ok(!w.includes('liquid-dock'));assert.equal((w.match(/<technical-grid\b/g)||[]).length,1);assert.ok(!w.includes('applicationWorkspaceHeight'));assert.ok(w.includes('mode="aspectFit"'));assert.ok(w.includes('重新选配')||fs.readFileSync(path.join(root,'components/spec-detail/index.wxml'),'utf8').includes('重新选配'));assert.match(css,/\.r6-action-area\{[^}]*background:transparent/);assert.match(css,/\.selection-label\{[^}]*font-size:15px/);assert.match(css,/\.selection-value\{[^}]*25px/);
 });
 console.log(passed+' five-page configuration flow, migration, detail and persistence scenarios passed.');
+

@@ -9,11 +9,11 @@
   "bootstrap_branch": "KF",
   "checkpoint_policy": "本技能执行期间新增普通项目素材与确认决策及时归档，结束时核验远端；失败如实标待同步；非后台监控",
   "code_baseline_commit": "b3186ef3103e78140436eab90766307cb66f6f89",
-  "implementation_status": "KF_five_page_configuration_real_3D_preview60_compiled_QR_saved_pending_native_review",
+  "implementation_status": "KF_3D_direction_geometry_semantics_and_square_choices_revised_pending_CI",
   "main_baseline_commit": "b2459db55ea8a5d18fb99cf15a853b387a1086f9",
-  "next_action": "User scans KF preview60 to verify five-page flow, readable copy, hidden configuration dock and actual 3D gestures on phone. Continue only KF; preserved V0.0.6 unchanged.",
+  "next_action": "Wait for current KF WeChat CI, deliver its real fresh QR, then native/user review. Preserve V0.0.6, no formal upload.",
   "phase": "r6_full_ui_rebuild",
-  "platform_validation": "19_UI_suites_CI60_passed;42_production_WebGL_frames_rendered;45_local_page_approximation_checks_in3_viewports;1152_parameter_values_and1152_names_single_line_checked;20_NAV43_files_unchanged;native_review_pending;18_historical_originals_not_materialized",
+  "platform_validation": "19_local_UI_suites;69_real_WebGL_frames;left_right_projected_direction_passed;48_page_approximations;no_native_WeChat_proof",
   "product_version": "V0.0.6-dev",
   "project": "ENE智选微信小程序",
   "repository": "X-system/ENE-Zhixuan-WeChat-MiniProgram",
@@ -30,37 +30,27 @@
     "sensitive_data": "do_not_auto_upload"
   },
   "updated_at": "2026-10-26",
-  "user_acceptance_status": "New five-page flow and 3D scenes are implementation, not native/user approval. NAV43 remains accepted unchanged.",
+  "user_acceptance_status": "preview60_3D_precision_rejected;current_revision_pending_native_user_review;NAV43_unchanged",
   "working_branch": "KF",
   "current_feedback_batch": {
     "date": "2026-10-26",
-    "base_remote_head": "68aa225f51fac80e94c0c88a044b65ac769e4b92",
+    "base_remote_head": "186e45376e081744cd923fb800307d3334813f7c",
     "requirements": [
-      "five_page_configuration",
-      "readable_ordinary_copy",
-      "configuration_dock_hidden",
-      "transparent_step_controls",
-      "actual_3D_parameter_scenes",
-      "completed_readonly_cards_and_explicit_reconfigure",
-      "equipment_folder_individual_sources"
+      "follow_finger_horizontal_orbit",
+      "reference_based_structural_rebuild",
+      "square_screw_options",
+      "correct_heating_screw_diameter_and_selected_industry_semantics"
     ],
-    "status": "preview60_compiled_QR_saved_pending_native_user_review",
-    "user_acceptance_status": "not_approved_new_preview_pending",
+    "status": "implemented_local_QA_passed_pending_CI",
+    "user_acceptance_status": "preview60_3D_rejected;new_revision_pending",
     "preserved_V006": "ef243c9648b1e3136fa01e645406a01a392365e1",
-    "source_commit": "b3186ef3103e78140436eab90766307cb66f6f89",
-    "implementation_commit": "f106d4aca0b0848165fcbdf66d99cb576b10d7f5",
-    "preview_number": 60,
-    "ci_run_id": 40289497560,
-    "qr_artifact_id": 12635685769,
-    "qr_library_version": 37,
     "validation": {
       "UI_suites": 19,
-      "configuration_scenarios": 18,
-      "production_3D_scenes": 14,
-      "actual_3D_frames": 42,
-      "local_layout_scenes": 45,
-      "single_line_parameter_value_checks": 1152,
-      "native_validation": "pending"
+      "configuration_scenarios": 19,
+      "render_cases": 23,
+      "actual_WebGL_frames": 69,
+      "local_layout_checks": 48,
+      "native_WeChat": "pending"
     }
   },
   "feedback_batch_preview49": {
@@ -1137,7 +1127,38 @@
     "library_path": "/ENE软件项目/设备效果图",
     "file_count": 20,
     "individual_file_map": "project-memory/references/DEVICE_SOURCES.json",
-    "verified_original_count": 9,
+    "verified_original_count": 12,
     "obsolete_archive_removed": true
+  },
+  "feedback_batch_preview60": {
+    "date": "2026-10-26",
+    "base_remote_head": "68aa225f51fac80e94c0c88a044b65ac769e4b92",
+    "requirements": [
+      "five_page_configuration",
+      "readable_ordinary_copy",
+      "configuration_dock_hidden",
+      "transparent_step_controls",
+      "actual_3D_parameter_scenes",
+      "completed_readonly_cards_and_explicit_reconfigure",
+      "equipment_folder_individual_sources"
+    ],
+    "status": "preview60_compiled_QR_saved_pending_native_user_review",
+    "user_acceptance_status": "not_approved_new_preview_pending",
+    "preserved_V006": "ef243c9648b1e3136fa01e645406a01a392365e1",
+    "source_commit": "b3186ef3103e78140436eab90766307cb66f6f89",
+    "implementation_commit": "f106d4aca0b0848165fcbdf66d99cb576b10d7f5",
+    "preview_number": 60,
+    "ci_run_id": 40289497560,
+    "qr_artifact_id": 12635685769,
+    "qr_library_version": 37,
+    "validation": {
+      "UI_suites": 19,
+      "configuration_scenarios": 18,
+      "production_3D_scenes": 14,
+      "actual_3D_frames": 42,
+      "local_layout_scenes": 45,
+      "single_line_parameter_value_checks": 1152,
+      "native_validation": "pending"
+    }
   }
 }

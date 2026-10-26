@@ -22,8 +22,8 @@ Page({
   if(this._stepChanging||this.data.leaving)return;
   const kind=e.currentTarget.dataset.kind,m=this.data.machine;
   const details={
-   screw:{id:'screw',title:'螺杆直径',value:this.data.screws[this.data.screwIndex]+' mm',meaning:'所选螺杆直径决定注射单元的一个重要规格。当前对应注射重量 '+this.data.shots[this.data.screwIndex]+' g（PS）。',selection:'结合制品单次注射量、材料及工艺核对，不能只凭直径判断适用性。',caution:'PS注射重量是参考口径，换用其他材料时需校核实际注射量。',demoLabel:'剖开料筒，观察螺杆旋转与轴向推进',editStep:1},
-   industry:{id:'application',title:'应用行业',value:industries[this.data.industryIndex][0],meaning:'已选择的应用方向用于整理制品需求，并关联本页可选材料。',selection:'设备与模具是否适配，仍需结合制品尺寸、模腔数量及材料确认。',caution:'重新选择其他行业后，将清空原材料勾选，避免沿用不匹配的清单。',demoLabel:'模具开合与制品成型的结构示意',editStep:2},
+   screw:{id:'screw',title:'螺杆直径',value:this.data.screws[this.data.screwIndex]+' mm',meaning:'螺杆直径指螺纹棱外缘的名义直径，不是料筒外径。当前对应注射重量 '+this.data.shots[this.data.screwIndex]+' g（PS）。',selection:'结合制品单次注射量、材料及工艺核对，不能只凭直径判断适用性。',caution:'PS注射重量是参考口径，换用其他材料时需校核实际注射量。',diameter:Number(this.data.screws[this.data.screwIndex]),demoLabel:'蓝色标尺测量螺纹外缘之间的直径，显示当前所选规格',editStep:1},
+   industry:{id:'application',title:'应用行业',value:industries[this.data.industryIndex][0],meaning:'已选择的应用方向用于整理制品需求，并关联本页可选材料。',selection:'设备与模具是否适配，仍需结合制品尺寸、模腔数量及材料确认。',caution:'重新选择其他行业后，将清空原材料勾选，避免沿用不匹配的清单。',industryIndex:this.data.industryIndex,demoLabel:'展示当前所选行业的典型制品外形与成型特征，具体制品仍需核对模具',editStep:2},
    material:{id:'material',title:'原材料',value:this.data.selectedLabels+(this.data.other?((this.data.selectedLabels?'、':'')+this.data.other):''),meaning:'本方案已选择的材料意向，可多选并填写其他材料。',selection:'结合具体牌号、含水率和加工窗口与技术人员核对工艺。',caution:'材料示意不是具体牌号认证；实际工艺以设备及材料技术文件为准。',demoLabel:'颗粒经料斗进入料筒，螺杆塑化输送',editStep:3}
   };
   const detail=details[kind];if(!detail)return;
@@ -31,7 +31,7 @@ Page({
  },
  reconfigure(e){const step=Number(e.detail&&e.detail.step);if(!this.data.specDetail||step!==this.data.specDetail.editStep)return;this.closeSpec();this.changeStep(step)},
  goStep(e){const target=Number(e.currentTarget.dataset.step);if(!Number.isInteger(target)||target<0||target>=this.data.step||this._stepChanging||this.data.leaving)return;tap();this.changeStep(target)},
- data:{specDetail:null,demoPaused:true,guideStyle:'',step:0,direction:'forward',stepMotion:false,stepLeaving:false,leaving:false,machine:null,screws:[],shots:[],screwIndex:0,industryIndex:0,previousIndustryIndex:0,industryMotion:true,applicationPhotoHeight:180,applicationChoicesHeight:132,applicationWorkspaceHeight:576,applicationBottom:180,industries,materials:[],selected:{},selectedLabels:'',selectedCount:0,selectedCodes:[],other:'',gallery:[imgs.front,imgs.angle,imgs.side],screwPulse:false,editingKey:'',successOpen:false,layout:getApp().globalData.layout,bottomDense:false,fromCatalog:false},
+ data:{specDetail:null,demoPaused:true,guideStyle:'',step:0,direction:'forward',stepMotion:false,stepLeaving:false,leaving:false,machine:null,screws:[],screwCardSize:100,shots:[],screwIndex:0,industryIndex:0,previousIndustryIndex:0,industryMotion:true,applicationPhotoHeight:180,applicationChoicesHeight:132,applicationWorkspaceHeight:576,applicationBottom:180,industries,materials:[],selected:{},selectedLabels:'',selectedCount:0,selectedCodes:[],other:'',gallery:[imgs.front,imgs.angle,imgs.side],screwPulse:false,editingKey:'',successOpen:false,layout:getApp().globalData.layout,bottomDense:false,fromCatalog:false},
  onLoad(query={}){
   this._timers={}
   this._unloaded=false
@@ -57,7 +57,7 @@ Page({
   const layout=getLayout()
   this.setData({
    steps:['设备参数','螺杆','行业','材料','确认'],progress:[],completed:[false,false,false],visibleMaterials:[],materialQuery:'',showAllMaterials:false,screwHelpOpen:false,pageVisible:true,reducedMotion:!!wx.getStorageSync('ene-reduced-motion'),
-   machine:m,gallery:m.gallery||[imgs.front,imgs.angle,imgs.side],screws,shots,industryIndex,previousIndustryIndex:industryIndex,materials:this.materialsFor(industryIndex),
+   machine:m,screwCardSize:this.screwCardSize(layout,screws.length),gallery:m.gallery||[imgs.front,imgs.angle,imgs.side],screws,shots,industryIndex,previousIndustryIndex:industryIndex,materials:this.materialsFor(industryIndex),
    screwIndex:editingItem?Math.max(0,screws.indexOf(editingItem.screw)):clamp(draft&&draft.screwIndex,screws.length-1),
    selected,selectedLabels:Object.keys(selected).join('、'),selectedCount:Object.keys(selected).length,selectedCodes:Object.keys(selected),
    other:editingItem?(editingItem.other||''):String(draft&&draft.other||'').slice(0,120),editingKey,fromCatalog:query.fromCatalog==='1',
@@ -65,6 +65,7 @@ Page({
   });this.refreshMaterials();this.syncProgress()
  },
  onReady(){this.measureScrew();this.focusScrew()},
+ screwCardSize(layout,count){const width=Math.min(760,Number(layout&&layout.windowWidth)||375),columns=count>3?2:3,inset=width<=350?48:64;return Math.round((width-inset-8*(columns-1))/columns*100)/100},
  initialScrewGuide(layout){const width=Number(layout&&layout.windowWidth)||375;const stageWidth=width-24;return guideStyle(stageWidth,stageWidth*9/16)},
  measureScrew(){
   if(!wx.createSelectorQuery||this.data.step!==1||this._unloaded||this._visible===false)return
@@ -79,7 +80,7 @@ Page({
  closeSpec(){this.setData({specDetail:null,demoPaused:true})},
  toggleDemo(){if(!this.data.reducedMotion)this.setData({demoPaused:!this.data.demoPaused})},
  onPageScroll(e){if(this.data.successOpen||this.data.specDetail||this.data.screwHelpOpen)return;this._pageScrollTop=Math.max(0,Number(e.scrollTop)||0);const dense=this._pageScrollTop>12;if(dense!==this.data.bottomDense)this.setData({bottomDense:dense});},
- onResize(){const layout=getLayout();getApp().globalData.layout=layout;this.setData({layout,applicationPhotoHeight:Math.round(Math.min(220,Math.max(140,(layout.windowWidth-64)*.56))),guideStyle:this.initialScrewGuide(layout)});this.later('measure',()=>this.measureScrew(),50)},
+ onResize(){const layout=getLayout();getApp().globalData.layout=layout;this.setData({layout,screwCardSize:this.screwCardSize(layout,this.data.screws.length),applicationPhotoHeight:Math.round(Math.min(220,Math.max(140,(layout.windowWidth-64)*.56))),guideStyle:this.initialScrewGuide(layout)});this.later('measure',()=>this.measureScrew(),50)},
  onHide(){this.saveDraft();this.closeSpec();this._visible=false;this._glassEpoch=(this._glassEpoch||0)+1;clearTimeout(this._timers.screwStart);clearTimeout(this._timers.screwStop);clearTimeout(this._timers.industry);Object.keys(this._timers||{}).forEach(name=>clearTimeout(this._timers[name]));this._stepChanging=false;this.setData({stepLeaving:false,pageVisible:false,screwPulse:false,industryMotion:true})},
  onUnload(){this.saveDraft();this._unloaded=true;this._visible=false;this.setData({pageVisible:false});this._glassEpoch=(this._glassEpoch||0)+1;clearTimeout(this._glassTimer);Object.keys(this._timers||{}).forEach(name=>clearTimeout(this._timers[name]))},
  later(name,callback,delay){clearTimeout(this._timers[name]);this._timers[name]=setTimeout(()=>{delete this._timers[name];if(!this._unloaded&&this._visible!==false)callback()},delay)},

@@ -70,6 +70,38 @@
       {
         "type": "file",
         "value": "pages/configure/showroom.wxss"
+      },
+      {
+        "type": "file",
+        "value": "assets/technical-3d/clamp.jpg"
+      },
+      {
+        "type": "file",
+        "value": "assets/technical-3d/dimension.jpg"
+      },
+      {
+        "type": "file",
+        "value": "assets/technical-3d/ejector.jpg"
+      },
+      {
+        "type": "file",
+        "value": "assets/technical-3d/machine-ea.jpg"
+      },
+      {
+        "type": "file",
+        "value": "assets/technical-3d/machine-ma.jpg"
+      },
+      {
+        "type": "file",
+        "value": "assets/technical-3d/power.jpg"
+      },
+      {
+        "type": "file",
+        "value": "assets/technical-3d/screw.jpg"
+      },
+      {
+        "type": "file",
+        "value": "assets/technical-3d/spacing.jpg"
       }
     ]
   }

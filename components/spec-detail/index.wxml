@@ -5,7 +5,7 @@
     <view class="detail-header"><view class="detail-heading-copy"><text class="detail-title">{{detail.title}}</text><text class="detail-value">{{detail.value}}</text></view><button class="detail-close" bindtap="close" aria-label="关闭参数详情" hover-class="detail-pressed">×</button></view>
     <scroll-view class="detail-scroll" scroll-y enhanced bounces="{{false}}" scroll-top="{{scrollTop}}">
       <view class="principle-heading">3D 结构与动作示意</view>
-      <machine-demo id="technicalDemo" kind="{{detail.id}}" series="{{detail.series || 'EA'}}" paused="{{paused}}" reduced-motion="{{reducedMotion}}"/>
+      <machine-demo id="technicalDemo" kind="{{detail.id}}" series="{{detail.series || 'EA'}}" diameter="{{detail.diameter || 0}}" industry-index="{{detail.industryIndex || 0}}" paused="{{paused}}" reduced-motion="{{reducedMotion}}"/>
       <view class="demo-description">{{detail.demoLabel}}</view>
       <view class="demo-actions"><button bindtap="toggle" disabled="{{reducedMotion}}" hover-class="detail-pressed">{{reducedMotion?'静态示意':paused?'继续播放':'暂停动画'}}</button><button bindtap="replay" disabled="{{reducedMotion}}" hover-class="detail-pressed">重播</button><button bindtap="resetView" hover-class="detail-pressed">复位视角</button></view>
       <text class="demo-note">结构示意 · 非精确工程模型 · 不按比例</text>

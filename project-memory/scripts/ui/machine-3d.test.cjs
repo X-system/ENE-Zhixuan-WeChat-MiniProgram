@@ -2,20 +2,29 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
 const root=path.resolve(__dirname,'../../..'),{sceneAt,sceneInfo,ids,meshFactories}=require(path.join(root,'utils/machine-3d'));
 for(const make of Object.values(meshFactories)){const a=make();assert.ok(a.length>0&&a.length%18===0);assert.ok(a.every(Number.isFinite));for(let i=3;i<a.length;i+=6)assert.ok(Math.hypot(a[i],a[i+1],a[i+2])>.98,'mesh normal cannot be missing')}
 for(const id of ids){const before=sceneAt(id,0),after=sceneAt(id,3);assert.ok(before.nodes.length>10);assert.equal(before.info.parts.length,3);assert.notEqual(before.phase,after.phase);assert.notEqual(JSON.stringify(before.nodes),JSON.stringify(after.nodes),id+' must have visible motion or measurement highlight');for(const n of after.nodes){assert.ok(meshFactories[n.mesh]);assert.ok(n.pos.every(Number.isFinite));assert.ok(n.scale.every(v=>v>0));assert.ok(n.color.every(v=>v>=0&&v<=1))}}
-assert.ok(sceneAt('power',0,'MA').nodes.length>sceneAt('power',0,'EA').nodes.length,'dual injection references must change the actual mesh assembly');
+assert.notDeepEqual(sceneAt('power',0,'MA').nodes,sceneAt('power',0,'EA').nodes,'EA and MA must use their own reference assembly');
+// Semantic checks catch the previous wrong reuse, rather than checking for motion only.
+for(const diameter of [22,38,120]){const a=sceneAt('screw',0,'EA',{diameter}),b=sceneAt('screw',3,'EA',{diameter});assert.equal(a.annotation,'Ø '+diameter+' mm');assert.deepEqual(a.nodes.filter(n=>n.tag==='screw-flight'),b.nodes.filter(n=>n.tag==='screw-flight'),'diameter must not animate injection or rotation');assert.ok(a.nodes.some(n=>n.tag==='measure'))}
+for(const time of [0,2.7,5.3]){const heat=sceneAt('heat',time);assert.equal(heat.nodes.filter(n=>n.mesh==='helix').length,0,'heater explanation must not reuse moving screw');const bands=heat.nodes.filter(n=>n.mesh==='band'&&n.scale[0]<1);assert.equal(bands.length,3);assert.ok(bands.every(n=>n.color[0]>.7),'all heater bands are visible, not an arbitrary alternating zone');}
+const applications=Array.from({length:6},(_,industryIndex)=>sceneAt('application',0,'EA',{industryIndex}));assert.equal(new Set(applications.map(a=>JSON.stringify(a.nodes))).size,6,'all selected industries need distinct products');assert.ok(applications.every(a=>a.nodes.every(n=>n.mesh!=='platen')),'industry must not reuse clamping');
+for(const t of [0,.7,1.5,2.7,4.1,6.5]){const links=sceneAt('clamp',t).nodes.filter(n=>n.tag==='toggle-link');assert.equal(links.length,12);assert.ok(links.every(n=>Math.abs(n.scale[0]-1)<1e-6||Math.abs(n.scale[0]-.8)<1e-6),'toggle links keep their manufactured length')}
+assert.ok(sceneAt('power',0,'EA').nodes.some(n=>n.tag==='ea-servo'));assert.equal(sceneAt('power',0,'EA').nodes.filter(n=>n.tag==='ma-cylinder').length,0);assert.equal(sceneAt('power',0,'MA').nodes.filter(n=>n.tag==='ma-cylinder').length,2);
 const injection0=sceneAt('speed',0).nodes.find(n=>n.mesh==='helix'),injection1=sceneAt('speed',3).nodes.find(n=>n.mesh==='helix');assert.ok(injection1.pos[0]<injection0.pos[0],'screw advances toward the nozzle, not away');
+for(const t of [0,1,3,5.9,7.4]){const tip=sceneAt('speed',t).nodes.find(n=>n.tag==='screw-tip');assert.ok(tip.pos[0]-tip.scale[0]/2> -2.2,'screw tip stays in barrel and cannot pass through the nozzle')}
 function component({fail=false,paused=false,reducedMotion=false}={}){
- let def,calls=0,disposed=0,frame=0,queryDone;
+ let def,calls=0,disposed=0,frame=0,queryDone;const orbitMoves=[];
  const raf=new Map(),canvas={requestAnimationFrame(fn){raf.set(++frame,fn);return frame},cancelAnimationFrame(id){raf.delete(id)}};
- const stub={draw(){calls++;return {phase:0,progress:.3}},resetView(){},orbit(){},dispose(){disposed++}};
- vm.runInNewContext(fs.readFileSync(path.join(root,'components/machine-demo/index.js'),'utf8'),{Component:d=>def=d,Date,wx:{getWindowInfo:()=>({pixelRatio:2})},require:()=>({sceneInfo,createMachineRenderer(){if(fail)throw Error('GPU unavailable');return stub}})});
+ const stub={draw(){calls++;return {phase:0,progress:.3}},resetView(){},orbit(dx,dy){orbitMoves.push([dx,dy])},dispose(){disposed++}};
+ vm.runInNewContext(fs.readFileSync(path.join(root,'components/machine-demo/index.js'),'utf8'),{Component:d=>def=d,Date,wx:{getWindowInfo:()=>({pixelRatio:2})},require:()=>({sceneInfo,applicationInfo:require(path.join(root,'utils/machine-3d')).applicationInfo,createMachineRenderer(){if(fail)throw Error('GPU unavailable');return stub}})});
  const c={...def.methods,properties:{kind:'screw',series:'EA',paused,reducedMotion},data:structuredClone(def.data),setData(d){Object.assign(this.data,d)},createSelectorQuery:()=>({select(){return this},fields(){return this},exec(cb){queryDone=()=>cb([{node:canvas,width:320,height:250}]);}})};
  def.lifetimes.attached.call(c);def.lifetimes.ready.call(c);
- return {c,def,raf,ready(){queryDone()},get calls(){return calls},get disposed(){return disposed}};
+ return {c,def,raf,orbitMoves,ready(){queryDone()},get calls(){return calls},get disposed(){return disposed}};
 }
 const t=component();t.ready();assert.equal(t.c.data.ready,true);assert.equal(t.raf.size,1);const calls=t.calls;t.def.pageLifetimes.hide.call(t.c);assert.equal(t.raf.size,0);t.c.draw();assert.equal(t.calls,calls);t.def.pageLifetimes.show.call(t.c);assert.equal(t.raf.size,1);t.c.properties.paused=true;t.def.observers['paused,reducedMotion'].call(t.c);assert.equal(t.raf.size,0);t.c.replay();assert.equal(t.raf.size,0);t.def.lifetimes.detached.call(t.c);assert.equal(t.disposed,1);const count=t.calls;t.c.draw();assert.equal(t.calls,count);
+const touch=component({paused:true});touch.ready();touch.c.touchStart({touches:[{x:100,y:80}]});touch.c.touchMove({touches:[{x:135,y:80}]});touch.c.touchMove({touches:[{clientX:100,clientY:80}]});assert.deepEqual(touch.orbitMoves,[[35,0],[-35,0]]);touch.c.touchEnd();touch.def.lifetimes.detached.call(touch.c);
 const late=component();late.def.lifetimes.detached.call(late.c);late.ready();assert.equal(late.c.data.ready,false);assert.equal(late.raf.size,0);
 for(const options of [{paused:true},{reducedMotion:true}]){const reduced=component(options);reduced.ready();assert.equal(reduced.raf.size,0);assert.equal(reduced.c.data.ready,true)}
 const bad=component({fail:true});bad.ready();assert.equal(bad.c.data.failed,true);assert.equal(bad.raf.size,0);
 const files=fs.readdirSync(path.join(root,'assets/technical-3d'));assert.ok(files.includes('screw.jpg')&&files.includes('clamp.jpg'));assert.ok(!fs.readFileSync(path.join(root,'utils/machine-3d.js'),'utf8').match(/https?:|fetch\(|wx\.request/));
-console.log('PASS 14 real-mesh scenes; finite geometry, correct screw direction, EA/MA distinction, pause, replay, hide, detach, late initialization, GPU fallback, reduced motion');
+console.log('PASS 14 mesh scenes and six industry products; fixed-length links, correct diameter/heating semantics, EA/MA distinction, pause, replay, hide, detach, late initialization, GPU fallback, reduced motion');
+

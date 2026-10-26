@@ -9,7 +9,7 @@
       "git_blob_sha": "576be666026f2f95bfd1ea6593934929357129a5",
       "storage_status": "repo_archived",
       "inspection_status": "locally_rendered_and_visually_inspected",
-      "approval_status": "pending_user_native_review",
+      "approval_status": "preview60_not_accepted_for_3D_precision",
       "purpose": "deterministic render of production utils/machine-3d.js at t=0; shared initial/fallback pose",
       "source": {
         "parent_ids": [
@@ -26,10 +26,8 @@
         "model_source": "utils/machine-3d.js",
         "visual_reference_folder": "/ENE软件项目/设备效果图"
       },
-      "consumers": [
-        "components/machine-demo",
-        "pages/configure"
-      ]
+      "consumers": [],
+      "runtime_status": "historical_preview60_asset;retained_original_bytes;excluded_from_new_package"
     },
     {
       "id": "TECH3D-MACHINE-MA",
@@ -40,7 +38,7 @@
       "git_blob_sha": "51b68786940c163d530547f9a237a6de87906776",
       "storage_status": "repo_archived",
       "inspection_status": "locally_rendered_and_visually_inspected",
-      "approval_status": "pending_user_native_review",
+      "approval_status": "preview60_not_accepted_for_3D_precision",
       "purpose": "company image automatic white-margin crop only",
       "source": {
         "parent_ids": [
@@ -57,10 +55,8 @@
         "model_source": "utils/machine-3d.js",
         "visual_reference_folder": "/ENE软件项目/设备效果图"
       },
-      "consumers": [
-        "components/machine-demo",
-        "pages/configure"
-      ]
+      "consumers": [],
+      "runtime_status": "historical_preview60_asset;retained_original_bytes;excluded_from_new_package"
     },
     {
       "id": "TECH3D-MACHINE-EA",
@@ -71,7 +67,7 @@
       "git_blob_sha": "c406dbb0a5b8c26cf4f4f34177c73d829ccf72e8",
       "storage_status": "repo_archived",
       "inspection_status": "locally_rendered_and_visually_inspected",
-      "approval_status": "pending_user_native_review",
+      "approval_status": "preview60_not_accepted_for_3D_precision",
       "purpose": "company image automatic white-margin crop only",
       "source": {
         "parent_ids": [
@@ -88,10 +84,8 @@
         "model_source": "utils/machine-3d.js",
         "visual_reference_folder": "/ENE软件项目/设备效果图"
       },
-      "consumers": [
-        "components/machine-demo",
-        "pages/configure"
-      ]
+      "consumers": [],
+      "runtime_status": "historical_preview60_asset;retained_original_bytes;excluded_from_new_package"
     },
     {
       "id": "TECH3D-CLAMP",
@@ -102,7 +96,7 @@
       "git_blob_sha": "acb61980159e5214899323333c96995741ab6d25",
       "storage_status": "repo_archived",
       "inspection_status": "locally_rendered_and_visually_inspected",
-      "approval_status": "pending_user_native_review",
+      "approval_status": "preview60_not_accepted_for_3D_precision",
       "purpose": "deterministic render of production utils/machine-3d.js at t=0; shared initial/fallback pose",
       "source": {
         "parent_ids": [
@@ -119,10 +113,8 @@
         "model_source": "utils/machine-3d.js",
         "visual_reference_folder": "/ENE软件项目/设备效果图"
       },
-      "consumers": [
-        "components/machine-demo",
-        "pages/configure"
-      ]
+      "consumers": [],
+      "runtime_status": "historical_preview60_asset;retained_original_bytes;excluded_from_new_package"
     },
     {
       "id": "TECH3D-SPACING",
@@ -133,7 +125,7 @@
       "git_blob_sha": "1bcca8308d82cf626529a021d2137b4c5e6cffbc",
       "storage_status": "repo_archived",
       "inspection_status": "locally_rendered_and_visually_inspected",
-      "approval_status": "pending_user_native_review",
+      "approval_status": "preview60_not_accepted_for_3D_precision",
       "purpose": "deterministic render of production utils/machine-3d.js at t=0; shared initial/fallback pose",
       "source": {
         "parent_ids": [
@@ -150,10 +142,8 @@
         "model_source": "utils/machine-3d.js",
         "visual_reference_folder": "/ENE软件项目/设备效果图"
       },
-      "consumers": [
-        "components/machine-demo",
-        "pages/configure"
-      ]
+      "consumers": [],
+      "runtime_status": "historical_preview60_asset;retained_original_bytes;excluded_from_new_package"
     },
     {
       "id": "TECH3D-EJECTOR",
@@ -164,7 +154,7 @@
       "git_blob_sha": "d0e1b67cc9685b3a76b4e2b4d8b0c151244a702b",
       "storage_status": "repo_archived",
       "inspection_status": "locally_rendered_and_visually_inspected",
-      "approval_status": "pending_user_native_review",
+      "approval_status": "preview60_not_accepted_for_3D_precision",
       "purpose": "deterministic render of production utils/machine-3d.js at t=0; shared initial/fallback pose",
       "source": {
         "parent_ids": [
@@ -181,10 +171,8 @@
         "model_source": "utils/machine-3d.js",
         "visual_reference_folder": "/ENE软件项目/设备效果图"
       },
-      "consumers": [
-        "components/machine-demo",
-        "pages/configure"
-      ]
+      "consumers": [],
+      "runtime_status": "historical_preview60_asset;retained_original_bytes;excluded_from_new_package"
     },
     {
       "id": "TECH3D-DIMENSION",
@@ -195,7 +183,7 @@
       "git_blob_sha": "936466648479558686a87113e8d0d19703335434",
       "storage_status": "repo_archived",
       "inspection_status": "locally_rendered_and_visually_inspected",
-      "approval_status": "pending_user_native_review",
+      "approval_status": "preview60_not_accepted_for_3D_precision",
       "purpose": "deterministic render of production utils/machine-3d.js at t=0; shared initial/fallback pose",
       "source": {
         "parent_ids": [
@@ -212,10 +200,8 @@
         "model_source": "utils/machine-3d.js",
         "visual_reference_folder": "/ENE软件项目/设备效果图"
       },
-      "consumers": [
-        "components/machine-demo",
-        "pages/configure"
-      ]
+      "consumers": [],
+      "runtime_status": "historical_preview60_asset;retained_original_bytes;excluded_from_new_package"
     },
     {
       "id": "TECH3D-SCREW",
@@ -226,7 +212,7 @@
       "git_blob_sha": "dede428aacda97cfd58bf0b885b6aef0dd9593ac",
       "storage_status": "repo_archived",
       "inspection_status": "locally_rendered_and_visually_inspected",
-      "approval_status": "pending_user_native_review",
+      "approval_status": "preview60_not_accepted_for_3D_precision",
       "purpose": "deterministic render of production utils/machine-3d.js at t=0; shared initial/fallback pose",
       "source": {
         "parent_ids": [
@@ -243,16 +229,14 @@
         "model_source": "utils/machine-3d.js",
         "visual_reference_folder": "/ENE软件项目/设备效果图"
       },
-      "consumers": [
-        "components/machine-demo",
-        "pages/configure"
-      ]
+      "consumers": [],
+      "runtime_status": "historical_preview60_asset;retained_original_bytes;excluded_from_new_package"
     },
     {
       "id": "CORP-FOLDER-20261026",
       "kind": "source_folder",
       "original_name": "设备效果图",
-      "purpose": "当前ENE设备/模板/射台/机铰/螺杆原图入口；用户2026-10-26纠正，不再使用旧ZIP",
+      "purpose": "Current 20 individual source files under ENE软件项目/设备效果图, 12 originals read this revision; old ZIP deleted",
       "source": {
         "library_path": "/ENE软件项目/设备效果图"
       },
@@ -261,8 +245,9 @@
       "inspection_status": "20_file_metadata_listed;9_original_hashes_verified_and_visually_inspected",
       "approval_status": "company_supplied_reference_not_CAD_or_model_specific",
       "repo_path": "project-memory/references/DEVICE_SOURCES.json",
-      "bytes": 4750,
-      "sha256": "986881c090812d052b5477812c2cd9faf57f963e0488cc7928a058fd338d450d"
+      "bytes": 6668,
+      "sha256": "c0e2356e06e89ad427e01d103edc9893ab011cd2a1cff305e37bdb50de523710",
+      "git_blob_sha": "68c3973312572015f3716ea6bfe05210f8690371"
     },
     {
       "repo_path": "project-memory/references/series-wordmarks-r50.svg",
@@ -2819,6 +2804,884 @@
       "storage_status": "library_existing",
       "inspection_status": "visually_inspected",
       "approval_status": "feedback_not_approved_design"
+    },
+    {
+      "id": "TECH3D-R61-APPLICATION-0",
+      "kind": "procedural_3d_render",
+      "repo_path": "assets/technical-3d/application-0.webp",
+      "bytes": 1746,
+      "sha256": "7f5db823fcf31533bcdbdb68adef17c4ce1f0e7867ebc718cec6c3e68e3b960f",
+      "git_blob_sha": "a97926153f486017a64c9a4dd4ca6f58332de7b9",
+      "dimensions": [
+        360,
+        240
+      ],
+      "storage_status": "repo_archived",
+      "inspection_status": "representative_poses_visually_reviewed;all_rendered_without_GL_errors",
+      "approval_status": "pending_user_native_review",
+      "purpose": "Current production geometry at t=2.7 for initial/GPU fallback; correct scene semantics",
+      "source": {
+        "parent_ids": [
+          "CORP-IMG-001",
+          "CORP-IMG-002",
+          "CORP-IMG-003",
+          "CORP-IMG-004",
+          "CORP-IMG-005",
+          "CORP-IMG-006",
+          "CORP-IMG-007",
+          "CORP-IMG-008",
+          "CORP-IMG-009",
+          "CORP-IMG-010",
+          "CORP-IMG-011",
+          "CORP-IMG-012",
+          "CORP-IMG-013",
+          "CORP-IMG-014",
+          "CORP-IMG-015",
+          "CORP-IMG-016",
+          "CORP-IMG-017",
+          "CORP-IMG-018",
+          "CORP-IMG-019",
+          "CORP-IMG-020"
+        ],
+        "model_source": "utils/machine-3d.js",
+        "visual_reference_folder": "/ENE软件项目/设备效果图"
+      },
+      "consumers": [
+        "components/machine-demo"
+      ]
+    },
+    {
+      "id": "TECH3D-R61-APPLICATION-1",
+      "kind": "procedural_3d_render",
+      "repo_path": "assets/technical-3d/application-1.webp",
+      "bytes": 2674,
+      "sha256": "c289840666c0118f1e0a801b9d2504736348e9299da27f05895b82c23b92e29f",
+      "git_blob_sha": "5d40b97f9a48f9fd96f8e1592738ecfb59a8a088",
+      "dimensions": [
+        360,
+        240
+      ],
+      "storage_status": "repo_archived",
+      "inspection_status": "representative_poses_visually_reviewed;all_rendered_without_GL_errors",
+      "approval_status": "pending_user_native_review",
+      "purpose": "Current production geometry at t=2.7 for initial/GPU fallback; correct scene semantics",
+      "source": {
+        "parent_ids": [
+          "CORP-IMG-001",
+          "CORP-IMG-002",
+          "CORP-IMG-003",
+          "CORP-IMG-004",
+          "CORP-IMG-005",
+          "CORP-IMG-006",
+          "CORP-IMG-007",
+          "CORP-IMG-008",
+          "CORP-IMG-009",
+          "CORP-IMG-010",
+          "CORP-IMG-011",
+          "CORP-IMG-012",
+          "CORP-IMG-013",
+          "CORP-IMG-014",
+          "CORP-IMG-015",
+          "CORP-IMG-016",
+          "CORP-IMG-017",
+          "CORP-IMG-018",
+          "CORP-IMG-019",
+          "CORP-IMG-020"
+        ],
+        "model_source": "utils/machine-3d.js",
+        "visual_reference_folder": "/ENE软件项目/设备效果图"
+      },
+      "consumers": [
+        "components/machine-demo"
+      ]
+    },
+    {
+      "id": "TECH3D-R61-APPLICATION-2",
+      "kind": "procedural_3d_render",
+      "repo_path": "assets/technical-3d/application-2.webp",
+      "bytes": 1802,
+      "sha256": "8fb5d82473b61372504715fd1be1e7be6b8d262a9d33f0d8dc44a1432e4fb1cf",
+      "git_blob_sha": "28bf971d19a7ac7b356f68462680d5b17855a6a7",
+      "dimensions": [
+        360,
+        240
+      ],
+      "storage_status": "repo_archived",
+      "inspection_status": "representative_poses_visually_reviewed;all_rendered_without_GL_errors",
+      "approval_status": "pending_user_native_review",
+      "purpose": "Current production geometry at t=2.7 for initial/GPU fallback; correct scene semantics",
+      "source": {
+        "parent_ids": [
+          "CORP-IMG-001",
+          "CORP-IMG-002",
+          "CORP-IMG-003",
+          "CORP-IMG-004",
+          "CORP-IMG-005",
+          "CORP-IMG-006",
+          "CORP-IMG-007",
+          "CORP-IMG-008",
+          "CORP-IMG-009",
+          "CORP-IMG-010",
+          "CORP-IMG-011",
+          "CORP-IMG-012",
+          "CORP-IMG-013",
+          "CORP-IMG-014",
+          "CORP-IMG-015",
+          "CORP-IMG-016",
+          "CORP-IMG-017",
+          "CORP-IMG-018",
+          "CORP-IMG-019",
+          "CORP-IMG-020"
+        ],
+        "model_source": "utils/machine-3d.js",
+        "visual_reference_folder": "/ENE软件项目/设备效果图"
+      },
+      "consumers": [
+        "components/machine-demo"
+      ]
+    },
+    {
+      "id": "TECH3D-R61-APPLICATION-3",
+      "kind": "procedural_3d_render",
+      "repo_path": "assets/technical-3d/application-3.webp",
+      "bytes": 2022,
+      "sha256": "e5763b26aa69ddf40c628f09d7fcf3bbd128f89f262f12f9eafc0272a7da7b14",
+      "git_blob_sha": "bfc5e1b9be1486396cb29276d428a963e1c72c17",
+      "dimensions": [
+        360,
+        240
+      ],
+      "storage_status": "repo_archived",
+      "inspection_status": "representative_poses_visually_reviewed;all_rendered_without_GL_errors",
+      "approval_status": "pending_user_native_review",
+      "purpose": "Current production geometry at t=2.7 for initial/GPU fallback; correct scene semantics",
+      "source": {
+        "parent_ids": [
+          "CORP-IMG-001",
+          "CORP-IMG-002",
+          "CORP-IMG-003",
+          "CORP-IMG-004",
+          "CORP-IMG-005",
+          "CORP-IMG-006",
+          "CORP-IMG-007",
+          "CORP-IMG-008",
+          "CORP-IMG-009",
+          "CORP-IMG-010",
+          "CORP-IMG-011",
+          "CORP-IMG-012",
+          "CORP-IMG-013",
+          "CORP-IMG-014",
+          "CORP-IMG-015",
+          "CORP-IMG-016",
+          "CORP-IMG-017",
+          "CORP-IMG-018",
+          "CORP-IMG-019",
+          "CORP-IMG-020"
+        ],
+        "model_source": "utils/machine-3d.js",
+        "visual_reference_folder": "/ENE软件项目/设备效果图"
+      },
+      "consumers": [
+        "components/machine-demo"
+      ]
+    },
+    {
+      "id": "TECH3D-R61-APPLICATION-4",
+      "kind": "procedural_3d_render",
+      "repo_path": "assets/technical-3d/application-4.webp",
+      "bytes": 2432,
+      "sha256": "d9314a7557dd4d7284229c942a029dda47cb05ce2476ea8ff9c1c0a3f40d16a3",
+      "git_blob_sha": "a53d14a8b2be0ffe7cf3fb5da5724e490d11817f",
+      "dimensions": [
+        360,
+        240
+      ],
+      "storage_status": "repo_archived",
+      "inspection_status": "representative_poses_visually_reviewed;all_rendered_without_GL_errors",
+      "approval_status": "pending_user_native_review",
+      "purpose": "Current production geometry at t=2.7 for initial/GPU fallback; correct scene semantics",
+      "source": {
+        "parent_ids": [
+          "CORP-IMG-001",
+          "CORP-IMG-002",
+          "CORP-IMG-003",
+          "CORP-IMG-004",
+          "CORP-IMG-005",
+          "CORP-IMG-006",
+          "CORP-IMG-007",
+          "CORP-IMG-008",
+          "CORP-IMG-009",
+          "CORP-IMG-010",
+          "CORP-IMG-011",
+          "CORP-IMG-012",
+          "CORP-IMG-013",
+          "CORP-IMG-014",
+          "CORP-IMG-015",
+          "CORP-IMG-016",
+          "CORP-IMG-017",
+          "CORP-IMG-018",
+          "CORP-IMG-019",
+          "CORP-IMG-020"
+        ],
+        "model_source": "utils/machine-3d.js",
+        "visual_reference_folder": "/ENE软件项目/设备效果图"
+      },
+      "consumers": [
+        "components/machine-demo"
+      ]
+    },
+    {
+      "id": "TECH3D-R61-APPLICATION-5",
+      "kind": "procedural_3d_render",
+      "repo_path": "assets/technical-3d/application-5.webp",
+      "bytes": 1636,
+      "sha256": "4d534b406732a61231f27fa3494ac83bb0fe553bc2d04a3870fda6181ec877fe",
+      "git_blob_sha": "09b6d0ca8faae80e2eeecf82d9033a83db100088",
+      "dimensions": [
+        360,
+        240
+      ],
+      "storage_status": "repo_archived",
+      "inspection_status": "representative_poses_visually_reviewed;all_rendered_without_GL_errors",
+      "approval_status": "pending_user_native_review",
+      "purpose": "Current production geometry at t=2.7 for initial/GPU fallback; correct scene semantics",
+      "source": {
+        "parent_ids": [
+          "CORP-IMG-001",
+          "CORP-IMG-002",
+          "CORP-IMG-003",
+          "CORP-IMG-004",
+          "CORP-IMG-005",
+          "CORP-IMG-006",
+          "CORP-IMG-007",
+          "CORP-IMG-008",
+          "CORP-IMG-009",
+          "CORP-IMG-010",
+          "CORP-IMG-011",
+          "CORP-IMG-012",
+          "CORP-IMG-013",
+          "CORP-IMG-014",
+          "CORP-IMG-015",
+          "CORP-IMG-016",
+          "CORP-IMG-017",
+          "CORP-IMG-018",
+          "CORP-IMG-019",
+          "CORP-IMG-020"
+        ],
+        "model_source": "utils/machine-3d.js",
+        "visual_reference_folder": "/ENE软件项目/设备效果图"
+      },
+      "consumers": [
+        "components/machine-demo"
+      ]
+    },
+    {
+      "id": "TECH3D-R61-CLAMP",
+      "kind": "procedural_3d_render",
+      "repo_path": "assets/technical-3d/clamp.webp",
+      "bytes": 5356,
+      "sha256": "3770740662eeb62714319291a2be6eaa196f8d2879c1d279d81e0bbfe0ec5070",
+      "git_blob_sha": "af05b80016ce9e8d50ef8777c45737194366ba4c",
+      "dimensions": [
+        360,
+        240
+      ],
+      "storage_status": "repo_archived",
+      "inspection_status": "representative_poses_visually_reviewed;all_rendered_without_GL_errors",
+      "approval_status": "pending_user_native_review",
+      "purpose": "Current production geometry at t=2.7 for initial/GPU fallback; correct scene semantics",
+      "source": {
+        "parent_ids": [
+          "CORP-IMG-001",
+          "CORP-IMG-002",
+          "CORP-IMG-003",
+          "CORP-IMG-004",
+          "CORP-IMG-005",
+          "CORP-IMG-006",
+          "CORP-IMG-007",
+          "CORP-IMG-008",
+          "CORP-IMG-009",
+          "CORP-IMG-010",
+          "CORP-IMG-011",
+          "CORP-IMG-012",
+          "CORP-IMG-013",
+          "CORP-IMG-014",
+          "CORP-IMG-015",
+          "CORP-IMG-016",
+          "CORP-IMG-017",
+          "CORP-IMG-018",
+          "CORP-IMG-019",
+          "CORP-IMG-020"
+        ],
+        "model_source": "utils/machine-3d.js",
+        "visual_reference_folder": "/ENE软件项目/设备效果图"
+      },
+      "consumers": [
+        "components/machine-demo"
+      ]
+    },
+    {
+      "id": "TECH3D-R61-DIAMETER",
+      "kind": "procedural_3d_render",
+      "repo_path": "assets/technical-3d/diameter.webp",
+      "bytes": 2328,
+      "sha256": "e7acb4b5136ca08ea42b54349c0f89acea0194e3de29c15e599aa4dce6d8319f",
+      "git_blob_sha": "9988aa4e8442a018603197bad848c9f02a1d538f",
+      "dimensions": [
+        360,
+        240
+      ],
+      "storage_status": "repo_archived",
+      "inspection_status": "representative_poses_visually_reviewed;all_rendered_without_GL_errors",
+      "approval_status": "pending_user_native_review",
+      "purpose": "Current production geometry at t=2.7 for initial/GPU fallback; correct scene semantics",
+      "source": {
+        "parent_ids": [
+          "CORP-IMG-001",
+          "CORP-IMG-002",
+          "CORP-IMG-003",
+          "CORP-IMG-004",
+          "CORP-IMG-005",
+          "CORP-IMG-006",
+          "CORP-IMG-007",
+          "CORP-IMG-008",
+          "CORP-IMG-009",
+          "CORP-IMG-010",
+          "CORP-IMG-011",
+          "CORP-IMG-012",
+          "CORP-IMG-013",
+          "CORP-IMG-014",
+          "CORP-IMG-015",
+          "CORP-IMG-016",
+          "CORP-IMG-017",
+          "CORP-IMG-018",
+          "CORP-IMG-019",
+          "CORP-IMG-020"
+        ],
+        "model_source": "utils/machine-3d.js",
+        "visual_reference_folder": "/ENE软件项目/设备效果图"
+      },
+      "consumers": [
+        "components/machine-demo"
+      ]
+    },
+    {
+      "id": "TECH3D-R61-DIMENSION",
+      "kind": "procedural_3d_render",
+      "repo_path": "assets/technical-3d/dimension.webp",
+      "bytes": 3478,
+      "sha256": "51c130c43a0a01416940898b8941bfd4fad92c2d3d57833d233b1f632c1bf443",
+      "git_blob_sha": "b3951c26b87295c71bf941c50e3ff49c9274b141",
+      "dimensions": [
+        360,
+        240
+      ],
+      "storage_status": "repo_archived",
+      "inspection_status": "representative_poses_visually_reviewed;all_rendered_without_GL_errors",
+      "approval_status": "pending_user_native_review",
+      "purpose": "Current production geometry at t=2.7 for initial/GPU fallback; correct scene semantics",
+      "source": {
+        "parent_ids": [
+          "CORP-IMG-001",
+          "CORP-IMG-002",
+          "CORP-IMG-003",
+          "CORP-IMG-004",
+          "CORP-IMG-005",
+          "CORP-IMG-006",
+          "CORP-IMG-007",
+          "CORP-IMG-008",
+          "CORP-IMG-009",
+          "CORP-IMG-010",
+          "CORP-IMG-011",
+          "CORP-IMG-012",
+          "CORP-IMG-013",
+          "CORP-IMG-014",
+          "CORP-IMG-015",
+          "CORP-IMG-016",
+          "CORP-IMG-017",
+          "CORP-IMG-018",
+          "CORP-IMG-019",
+          "CORP-IMG-020"
+        ],
+        "model_source": "utils/machine-3d.js",
+        "visual_reference_folder": "/ENE软件项目/设备效果图"
+      },
+      "consumers": [
+        "components/machine-demo"
+      ]
+    },
+    {
+      "id": "TECH3D-R61-EJECTOR",
+      "kind": "procedural_3d_render",
+      "repo_path": "assets/technical-3d/ejector.webp",
+      "bytes": 2088,
+      "sha256": "e3c636597788b3a41258b19f0c11e2029af796199739d65e5165f2586fdf6131",
+      "git_blob_sha": "b617fba69114489a0e2f166da5e72f8bd87abfe8",
+      "dimensions": [
+        360,
+        240
+      ],
+      "storage_status": "repo_archived",
+      "inspection_status": "representative_poses_visually_reviewed;all_rendered_without_GL_errors",
+      "approval_status": "pending_user_native_review",
+      "purpose": "Current production geometry at t=2.7 for initial/GPU fallback; correct scene semantics",
+      "source": {
+        "parent_ids": [
+          "CORP-IMG-001",
+          "CORP-IMG-002",
+          "CORP-IMG-003",
+          "CORP-IMG-004",
+          "CORP-IMG-005",
+          "CORP-IMG-006",
+          "CORP-IMG-007",
+          "CORP-IMG-008",
+          "CORP-IMG-009",
+          "CORP-IMG-010",
+          "CORP-IMG-011",
+          "CORP-IMG-012",
+          "CORP-IMG-013",
+          "CORP-IMG-014",
+          "CORP-IMG-015",
+          "CORP-IMG-016",
+          "CORP-IMG-017",
+          "CORP-IMG-018",
+          "CORP-IMG-019",
+          "CORP-IMG-020"
+        ],
+        "model_source": "utils/machine-3d.js",
+        "visual_reference_folder": "/ENE软件项目/设备效果图"
+      },
+      "consumers": [
+        "components/machine-demo"
+      ]
+    },
+    {
+      "id": "TECH3D-R61-HEAT",
+      "kind": "procedural_3d_render",
+      "repo_path": "assets/technical-3d/heat.webp",
+      "bytes": 4024,
+      "sha256": "7c10b83555f82fc9d6f220e492ef82b8b361000c1b5fe21a352d3c6ce0840fce",
+      "git_blob_sha": "aa0103a11339bee70a37e214950b5687aa43de4d",
+      "dimensions": [
+        360,
+        240
+      ],
+      "storage_status": "repo_archived",
+      "inspection_status": "representative_poses_visually_reviewed;all_rendered_without_GL_errors",
+      "approval_status": "pending_user_native_review",
+      "purpose": "Current production geometry at t=2.7 for initial/GPU fallback; correct scene semantics",
+      "source": {
+        "parent_ids": [
+          "CORP-IMG-001",
+          "CORP-IMG-002",
+          "CORP-IMG-003",
+          "CORP-IMG-004",
+          "CORP-IMG-005",
+          "CORP-IMG-006",
+          "CORP-IMG-007",
+          "CORP-IMG-008",
+          "CORP-IMG-009",
+          "CORP-IMG-010",
+          "CORP-IMG-011",
+          "CORP-IMG-012",
+          "CORP-IMG-013",
+          "CORP-IMG-014",
+          "CORP-IMG-015",
+          "CORP-IMG-016",
+          "CORP-IMG-017",
+          "CORP-IMG-018",
+          "CORP-IMG-019",
+          "CORP-IMG-020"
+        ],
+        "model_source": "utils/machine-3d.js",
+        "visual_reference_folder": "/ENE软件项目/设备效果图"
+      },
+      "consumers": [
+        "components/machine-demo"
+      ]
+    },
+    {
+      "id": "TECH3D-R61-MACHINE-EA",
+      "kind": "derived_company_photo",
+      "repo_path": "assets/technical-3d/machine-ea.webp",
+      "bytes": 12146,
+      "sha256": "526299ca9ccb871ccb723d07843049357d73e1b4282bd59a83bc6fa422724340",
+      "git_blob_sha": "61b93e60a4dafedaa51a1d58e185563ff47510bf",
+      "dimensions": [
+        532,
+        310
+      ],
+      "storage_status": "repo_archived",
+      "inspection_status": "representative_poses_visually_reviewed;all_rendered_without_GL_errors",
+      "approval_status": "pending_user_native_review",
+      "purpose": "Same company crop re-encoded as WebP for package budget",
+      "source": {
+        "parent_ids": [
+          "CORP-IMG-001",
+          "CORP-IMG-002",
+          "CORP-IMG-003",
+          "CORP-IMG-004",
+          "CORP-IMG-005",
+          "CORP-IMG-006",
+          "CORP-IMG-007",
+          "CORP-IMG-008",
+          "CORP-IMG-009",
+          "CORP-IMG-010",
+          "CORP-IMG-011",
+          "CORP-IMG-012",
+          "CORP-IMG-013",
+          "CORP-IMG-014",
+          "CORP-IMG-015",
+          "CORP-IMG-016",
+          "CORP-IMG-017",
+          "CORP-IMG-018",
+          "CORP-IMG-019",
+          "CORP-IMG-020"
+        ],
+        "model_source": "assets/technical-3d/machine-ea.jpg",
+        "visual_reference_folder": "/ENE软件项目/设备效果图"
+      },
+      "consumers": [
+        "pages/configure"
+      ]
+    },
+    {
+      "id": "TECH3D-R61-MACHINE-MA",
+      "kind": "derived_company_photo",
+      "repo_path": "assets/technical-3d/machine-ma.webp",
+      "bytes": 10838,
+      "sha256": "5bf7861bc350f9610c9a19e93c698fb805002641765f1f347632104bca1ba2e0",
+      "git_blob_sha": "ec2be55c07f0293ee66ac446d5bf95a0813ff780",
+      "dimensions": [
+        518,
+        310
+      ],
+      "storage_status": "repo_archived",
+      "inspection_status": "representative_poses_visually_reviewed;all_rendered_without_GL_errors",
+      "approval_status": "pending_user_native_review",
+      "purpose": "Same company crop re-encoded as WebP for package budget",
+      "source": {
+        "parent_ids": [
+          "CORP-IMG-001",
+          "CORP-IMG-002",
+          "CORP-IMG-003",
+          "CORP-IMG-004",
+          "CORP-IMG-005",
+          "CORP-IMG-006",
+          "CORP-IMG-007",
+          "CORP-IMG-008",
+          "CORP-IMG-009",
+          "CORP-IMG-010",
+          "CORP-IMG-011",
+          "CORP-IMG-012",
+          "CORP-IMG-013",
+          "CORP-IMG-014",
+          "CORP-IMG-015",
+          "CORP-IMG-016",
+          "CORP-IMG-017",
+          "CORP-IMG-018",
+          "CORP-IMG-019",
+          "CORP-IMG-020"
+        ],
+        "model_source": "assets/technical-3d/machine-ma.jpg",
+        "visual_reference_folder": "/ENE软件项目/设备效果图"
+      },
+      "consumers": [
+        "pages/configure"
+      ]
+    },
+    {
+      "id": "TECH3D-R61-MOLD",
+      "kind": "procedural_3d_render",
+      "repo_path": "assets/technical-3d/mold.webp",
+      "bytes": 2952,
+      "sha256": "c72ae6628cddf130dde9af07ccaa9c6011261439359c093db689daf7f620990b",
+      "git_blob_sha": "e59161070f2358cfb528dcaffdfc4268d2d5eefd",
+      "dimensions": [
+        360,
+        240
+      ],
+      "storage_status": "repo_archived",
+      "inspection_status": "representative_poses_visually_reviewed;all_rendered_without_GL_errors",
+      "approval_status": "pending_user_native_review",
+      "purpose": "Current production geometry at t=2.7 for initial/GPU fallback; correct scene semantics",
+      "source": {
+        "parent_ids": [
+          "CORP-IMG-001",
+          "CORP-IMG-002",
+          "CORP-IMG-003",
+          "CORP-IMG-004",
+          "CORP-IMG-005",
+          "CORP-IMG-006",
+          "CORP-IMG-007",
+          "CORP-IMG-008",
+          "CORP-IMG-009",
+          "CORP-IMG-010",
+          "CORP-IMG-011",
+          "CORP-IMG-012",
+          "CORP-IMG-013",
+          "CORP-IMG-014",
+          "CORP-IMG-015",
+          "CORP-IMG-016",
+          "CORP-IMG-017",
+          "CORP-IMG-018",
+          "CORP-IMG-019",
+          "CORP-IMG-020"
+        ],
+        "model_source": "utils/machine-3d.js",
+        "visual_reference_folder": "/ENE软件项目/设备效果图"
+      },
+      "consumers": [
+        "components/machine-demo"
+      ]
+    },
+    {
+      "id": "TECH3D-R61-POWER-MA",
+      "kind": "procedural_3d_render",
+      "repo_path": "assets/technical-3d/power-ma.webp",
+      "bytes": 2952,
+      "sha256": "c71d8b8cc2c0b8653e803f3de5fa86f1681f8374fecca67bcb1738bf08264c4a",
+      "git_blob_sha": "9a4fcb2a5de895214ca806af4fb9caad2a14d596",
+      "dimensions": [
+        360,
+        240
+      ],
+      "storage_status": "repo_archived",
+      "inspection_status": "representative_poses_visually_reviewed;all_rendered_without_GL_errors",
+      "approval_status": "pending_user_native_review",
+      "purpose": "Current production geometry at t=2.7 for initial/GPU fallback; correct scene semantics",
+      "source": {
+        "parent_ids": [
+          "CORP-IMG-001",
+          "CORP-IMG-002",
+          "CORP-IMG-003",
+          "CORP-IMG-004",
+          "CORP-IMG-005",
+          "CORP-IMG-006",
+          "CORP-IMG-007",
+          "CORP-IMG-008",
+          "CORP-IMG-009",
+          "CORP-IMG-010",
+          "CORP-IMG-011",
+          "CORP-IMG-012",
+          "CORP-IMG-013",
+          "CORP-IMG-014",
+          "CORP-IMG-015",
+          "CORP-IMG-016",
+          "CORP-IMG-017",
+          "CORP-IMG-018",
+          "CORP-IMG-019",
+          "CORP-IMG-020"
+        ],
+        "model_source": "utils/machine-3d.js",
+        "visual_reference_folder": "/ENE软件项目/设备效果图"
+      },
+      "consumers": [
+        "components/machine-demo"
+      ]
+    },
+    {
+      "id": "TECH3D-R61-POWER",
+      "kind": "procedural_3d_render",
+      "repo_path": "assets/technical-3d/power.webp",
+      "bytes": 3516,
+      "sha256": "66c161077e784a984fc2e2387b8660f7e00ccda250247ad8959ff71f1bc4b1d3",
+      "git_blob_sha": "92b99814c2cf3f3863e1bbadbfda1028140af088",
+      "dimensions": [
+        360,
+        240
+      ],
+      "storage_status": "repo_archived",
+      "inspection_status": "representative_poses_visually_reviewed;all_rendered_without_GL_errors",
+      "approval_status": "pending_user_native_review",
+      "purpose": "Current production geometry at t=2.7 for initial/GPU fallback; correct scene semantics",
+      "source": {
+        "parent_ids": [
+          "CORP-IMG-001",
+          "CORP-IMG-002",
+          "CORP-IMG-003",
+          "CORP-IMG-004",
+          "CORP-IMG-005",
+          "CORP-IMG-006",
+          "CORP-IMG-007",
+          "CORP-IMG-008",
+          "CORP-IMG-009",
+          "CORP-IMG-010",
+          "CORP-IMG-011",
+          "CORP-IMG-012",
+          "CORP-IMG-013",
+          "CORP-IMG-014",
+          "CORP-IMG-015",
+          "CORP-IMG-016",
+          "CORP-IMG-017",
+          "CORP-IMG-018",
+          "CORP-IMG-019",
+          "CORP-IMG-020"
+        ],
+        "model_source": "utils/machine-3d.js",
+        "visual_reference_folder": "/ENE软件项目/设备效果图"
+      },
+      "consumers": [
+        "components/machine-demo"
+      ]
+    },
+    {
+      "id": "TECH3D-R61-SCREW-MA",
+      "kind": "procedural_3d_render",
+      "repo_path": "assets/technical-3d/screw-ma.webp",
+      "bytes": 3176,
+      "sha256": "495cb53b1267bfd308a6f6ea353bd1d29e9139169a78819b72a244114f2416d6",
+      "git_blob_sha": "bc0300f2f31514860fa5f981eac354d9afb662cc",
+      "dimensions": [
+        360,
+        240
+      ],
+      "storage_status": "repo_archived",
+      "inspection_status": "representative_poses_visually_reviewed;all_rendered_without_GL_errors",
+      "approval_status": "pending_user_native_review",
+      "purpose": "Current production geometry at t=2.7 for initial/GPU fallback; correct scene semantics",
+      "source": {
+        "parent_ids": [
+          "CORP-IMG-001",
+          "CORP-IMG-002",
+          "CORP-IMG-003",
+          "CORP-IMG-004",
+          "CORP-IMG-005",
+          "CORP-IMG-006",
+          "CORP-IMG-007",
+          "CORP-IMG-008",
+          "CORP-IMG-009",
+          "CORP-IMG-010",
+          "CORP-IMG-011",
+          "CORP-IMG-012",
+          "CORP-IMG-013",
+          "CORP-IMG-014",
+          "CORP-IMG-015",
+          "CORP-IMG-016",
+          "CORP-IMG-017",
+          "CORP-IMG-018",
+          "CORP-IMG-019",
+          "CORP-IMG-020"
+        ],
+        "model_source": "utils/machine-3d.js",
+        "visual_reference_folder": "/ENE软件项目/设备效果图"
+      },
+      "consumers": [
+        "components/machine-demo"
+      ]
+    },
+    {
+      "id": "TECH3D-R61-SCREW",
+      "kind": "procedural_3d_render",
+      "repo_path": "assets/technical-3d/screw.webp",
+      "bytes": 3660,
+      "sha256": "ba8b4ccc2aab57be2f3cad388f85f64ece0f3a64c32c42cd1e364af3e1c1c892",
+      "git_blob_sha": "a1ea407e7628d5353276a104f4ea6f40af9a0e70",
+      "dimensions": [
+        360,
+        240
+      ],
+      "storage_status": "repo_archived",
+      "inspection_status": "representative_poses_visually_reviewed;all_rendered_without_GL_errors",
+      "approval_status": "pending_user_native_review",
+      "purpose": "Current production geometry at t=2.7 for initial/GPU fallback; correct scene semantics",
+      "source": {
+        "parent_ids": [
+          "CORP-IMG-001",
+          "CORP-IMG-002",
+          "CORP-IMG-003",
+          "CORP-IMG-004",
+          "CORP-IMG-005",
+          "CORP-IMG-006",
+          "CORP-IMG-007",
+          "CORP-IMG-008",
+          "CORP-IMG-009",
+          "CORP-IMG-010",
+          "CORP-IMG-011",
+          "CORP-IMG-012",
+          "CORP-IMG-013",
+          "CORP-IMG-014",
+          "CORP-IMG-015",
+          "CORP-IMG-016",
+          "CORP-IMG-017",
+          "CORP-IMG-018",
+          "CORP-IMG-019",
+          "CORP-IMG-020"
+        ],
+        "model_source": "utils/machine-3d.js",
+        "visual_reference_folder": "/ENE软件项目/设备效果图"
+      },
+      "consumers": [
+        "components/machine-demo"
+      ]
+    },
+    {
+      "id": "TECH3D-R61-SPACING",
+      "kind": "procedural_3d_render",
+      "repo_path": "assets/technical-3d/spacing.webp",
+      "bytes": 3628,
+      "sha256": "639730ef4bdbad58d32dd7a68c22dc9b62c53bb98712993e1a6ed5470905e651",
+      "git_blob_sha": "4d1a170fbaf2fb76efe61bf99fd2944f733f8e27",
+      "dimensions": [
+        360,
+        240
+      ],
+      "storage_status": "repo_archived",
+      "inspection_status": "representative_poses_visually_reviewed;all_rendered_without_GL_errors",
+      "approval_status": "pending_user_native_review",
+      "purpose": "Current production geometry at t=2.7 for initial/GPU fallback; correct scene semantics",
+      "source": {
+        "parent_ids": [
+          "CORP-IMG-001",
+          "CORP-IMG-002",
+          "CORP-IMG-003",
+          "CORP-IMG-004",
+          "CORP-IMG-005",
+          "CORP-IMG-006",
+          "CORP-IMG-007",
+          "CORP-IMG-008",
+          "CORP-IMG-009",
+          "CORP-IMG-010",
+          "CORP-IMG-011",
+          "CORP-IMG-012",
+          "CORP-IMG-013",
+          "CORP-IMG-014",
+          "CORP-IMG-015",
+          "CORP-IMG-016",
+          "CORP-IMG-017",
+          "CORP-IMG-018",
+          "CORP-IMG-019",
+          "CORP-IMG-020"
+        ],
+        "model_source": "utils/machine-3d.js",
+        "visual_reference_folder": "/ENE软件项目/设备效果图"
+      },
+      "consumers": [
+        "components/machine-demo"
+      ]
+    },
+    {
+      "id": "TECH3D-R61-REVIEW",
+      "kind": "render_review_contact_sheet",
+      "repo_path": "project-memory/references/TECH3D-R61-SCENES.jpg",
+      "bytes": 84753,
+      "sha256": "15d2a3543cdaaddae4611427e7254f2f196f3eda0df7aabe456793f40ddcfb4f",
+      "git_blob_sha": "5e967bb967805a20aea560656281da856ed1f201",
+      "dimensions": [
+        1200,
+        850
+      ],
+      "storage_status": "repo_archived",
+      "inspection_status": "visually_inspected",
+      "approval_status": "pending_user_native_review",
+      "purpose": "Six representative production WebGL poses for handoff; browser output, not WeChat screenshots",
+      "source": {
+        "model_source": "utils/machine-3d.js",
+        "visual_reference_folder": "/ENE软件项目/设备效果图"
+      },
+      "consumers": [
+        "project-memory"
+      ]
     }
   ],
   "historical_candidates": [

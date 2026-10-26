@@ -13,7 +13,10 @@
       "original_name": "双缸尾板 拷贝.jpg",
       "library_file_id": "libfile_9677d5284400819184743ad0892a86fa",
       "library_path": "/ENE软件项目/设备效果图/双缸尾板 拷贝.jpg",
-      "bytes": 1638825
+      "bytes": 1638825,
+      "verified_sha256": "ae46c799ac9a82c07fa7707928dcb69ad533e1a26f170a2c4c44c2823241ba68",
+      "verified_bytes": 1638825,
+      "read_this_revision": true
     },
     {
       "original_name": "系统油路 拷贝.jpg",
@@ -31,25 +34,37 @@
       "original_name": "机铰 拷贝.jpg",
       "library_file_id": "libfile_59894b9d2f288191a6f67c7fbc341812",
       "library_path": "/ENE软件项目/设备效果图/机铰 拷贝.jpg",
-      "bytes": 2139949
+      "bytes": 2139949,
+      "verified_sha256": "670a06a2de3f6ce40bf777999825a5e8931498e599d61111ca136f13b5632700",
+      "verified_bytes": 2139949,
+      "read_this_revision": true
     },
     {
       "original_name": "齿轮 拷贝.jpg",
       "library_file_id": "libfile_ae216f0b2eb48191aaafacb25f0cd2ac",
       "library_path": "/ENE软件项目/设备效果图/齿轮 拷贝.jpg",
-      "bytes": 2256194
+      "bytes": 2256194,
+      "verified_sha256": "ddb9677d1b2e9a0ee161d25ce23dc075f46102c0bf4c9f0be7e9aa80f65478f2",
+      "verified_bytes": 2256194,
+      "read_this_revision": true
     },
     {
       "original_name": "螺杆 拷贝.jpg",
       "library_file_id": "libfile_27bfb2f7fbf88191bbcb795cc9df9eca",
       "library_path": "/ENE软件项目/设备效果图/螺杆 拷贝.jpg",
-      "bytes": 1893044
+      "bytes": 1893044,
+      "verified_sha256": "35fc3ed2e0c34ad4d3c4fdb6b78eaded8b6c3539aea553c9902b5d4d2d5a0c45",
+      "verified_bytes": 1893044,
+      "read_this_revision": true
     },
     {
       "original_name": "前模板 拷贝.jpg",
       "library_file_id": "libfile_eeaa602e29688191bfcd823c77cf08de",
       "library_path": "/ENE软件项目/设备效果图/前模板 拷贝.jpg",
-      "bytes": 1904815
+      "bytes": 1904815,
+      "verified_sha256": "7825a7d4bbdbdf253ebfb20c8e9ffaaef4a6733b00a8db71b4388e838f88e285",
+      "verified_bytes": 1904815,
+      "read_this_revision": true
     },
     {
       "original_name": "公司logo.png",
@@ -67,13 +82,19 @@
       "original_name": "MA双缸 拷贝.jpg",
       "library_file_id": "libfile_41c712978cb48191b5212b978e754e15",
       "library_path": "/ENE软件项目/设备效果图/MA双缸 拷贝.jpg",
-      "bytes": 1671753
+      "bytes": 1671753,
+      "verified_sha256": "0807df66f769508e9c354f5fec91664b67e739367e87cdeca8bed0a586e3fe8e",
+      "verified_bytes": 1671753,
+      "read_this_revision": true
     },
     {
       "original_name": "MA射台 拷贝.jpg",
       "library_file_id": "libfile_7feb96b7e2688191a78b905f3e99c2af",
       "library_path": "/ENE软件项目/设备效果图/MA射台 拷贝.jpg",
-      "bytes": 1740610
+      "bytes": 1740610,
+      "verified_sha256": "4f0bf1fe85722504d4eac1278fc9323cff2d89168f452d9ca429d92c29ab02e9",
+      "verified_bytes": 1740610,
+      "read_this_revision": true
     },
     {
       "original_name": "MA正 拷贝.jpg",
@@ -97,31 +118,46 @@
       "original_name": "EA射台 拷贝.jpg",
       "library_file_id": "libfile_6134a4f1024881918d34fa09174bacb3",
       "library_path": "/ENE软件项目/设备效果图/EA射台 拷贝.jpg",
-      "bytes": 1781642
+      "bytes": 1781642,
+      "verified_sha256": "3ba7d8dda50bbb2cbf2270c111517cfb748c2048c49749ff7f23a5acc0d3056f",
+      "verified_bytes": 1781642,
+      "read_this_revision": true
     },
     {
       "original_name": "中模板 拷贝.jpg",
       "library_file_id": "libfile_ea681b130330819181e06a5d3527ae95",
       "library_path": "/ENE软件项目/设备效果图/中模板 拷贝.jpg",
-      "bytes": 1368678
+      "bytes": 1368678,
+      "verified_sha256": "772d6ef7c7b0c934f87a79020e4287395770a3daa98a2edee94421886ab45019",
+      "verified_bytes": 1368678,
+      "read_this_revision": true
     },
     {
       "original_name": "EA单缸.1 拷贝.jpg",
       "library_file_id": "libfile_835e21deed7c81918f9f41cc2f737001",
       "library_path": "/ENE软件项目/设备效果图/EA单缸.1 拷贝.jpg",
-      "bytes": 1551516
+      "bytes": 1551516,
+      "verified_sha256": "ec82587754de1fe796063a44f733ad621d0f70ac2ceef4f9799683cb6601d289",
+      "verified_bytes": 1551516,
+      "read_this_revision": true
     },
     {
       "original_name": "EA右侧.1 拷贝.jpg",
       "library_file_id": "libfile_cf4c17dd2df88191bc718e926b93cbb0",
       "library_path": "/ENE软件项目/设备效果图/EA右侧.1 拷贝.jpg",
-      "bytes": 795336
+      "bytes": 795336,
+      "verified_sha256": "3347886b9a36006e5a36f3c0956da92b92ca5d4ddae7d6341e688976ee0c1b1f",
+      "verified_bytes": 795336,
+      "read_this_revision": true
     },
     {
       "original_name": "EA正 拷贝.jpg",
       "library_file_id": "libfile_4d30851eba0c8191aa4686bbe5401a63",
       "library_path": "/ENE软件项目/设备效果图/EA正 拷贝.jpg",
-      "bytes": 664390
+      "bytes": 664390,
+      "verified_sha256": "3631e2acd0a141df9ee769b8c4f870d24b6a243d74b90213d1820a158347b10a",
+      "verified_bytes": 664390,
+      "read_this_revision": true
     }
   ]
 }
