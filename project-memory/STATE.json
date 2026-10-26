@@ -276,10 +276,10 @@
     "security": "private_key_temp_file_only_cleanup_verified",
     "node_version": "22",
     "miniprogram_ci_version": "2.1.31",
-    "verified_run_id": 40268795366,
-    "verified_commit": "dcc029804b12401c1a85a185015c0413dd22b2d7",
-    "verified_artifact_id": 12627058386,
-    "verified_artifact_name": "ENE微信预览二维码-57",
+    "verified_run_id": 40282455294,
+    "verified_commit": "1632b2999cb6c90356b38898472463f2a7b75db1",
+    "verified_artifact_id": 12633226771,
+    "verified_artifact_name": "ENE微信预览二维码-58",
     "verified_at": "2026-10-26",
     "artifact_policy": "keep_latest_preview_only_max_7_days",
     "chat_delivery": "automatic_after_runtime_change_same_work_turn; also_on_request",
@@ -292,11 +292,11 @@
     "upload_zip_bytes": 1823432,
     "preflight": "18suites_passed;1152_actual_value_and_name_single_line_checks_in3containers;18local_images_selected_review;cloud_partial48_timeout_not_full",
     "latest_qr_library_file_id": "libfile_73a7607277108191b8aea013d23248ee",
-    "latest_qr_library_version": 35,
+    "latest_qr_library_version": 36,
     "latest_qr_file_name": "ENE-latest-preview.png",
-    "latest_qr_library_runtime_commit": "dcc029804b12401c1a85a185015c0413dd22b2d7",
-    "latest_qr_library_update_status": "KF_preview57_saved_v35_original_JPEG_bytes_verified_xattrs_applied_inline",
-    "latest_qr_sha256": "113bce616d2ffb13c8c1753284b385c86752934c8900b4e63b5678898df0914d",
+    "latest_qr_library_runtime_commit": "1632b2999cb6c90356b38898472463f2a7b75db1",
+    "latest_qr_library_update_status": "KF_preview58_renewed_original_JPEG_saved_v36",
+    "latest_qr_sha256": "1c1c1045d897d3d39584008d35b2dd2a61c7055bb56d72c18298e0c9c5d5ee22",
     "pc_preview_project_artifact_id": 12626963717,
     "supplemental_layout": {
       "timeout_minutes": 3,
@@ -1171,5 +1171,14 @@
       "cloud_generated_scenes": 69,
       "cloud_anchor_scene22": "blank_CLI_capture_not_accepted;local_exact_viewport_passed"
     }
+  },
+  "latest_preview_renewal": {
+    "preview_number": 58,
+    "run_id": 40282455294,
+    "job_id": 121438733337,
+    "build_commit": "1632b2999cb6c90356b38898472463f2a7b75db1",
+    "application_unchanged": true,
+    "qr_artifact_id": 12633226771,
+    "qr_library_version": 36
   }
 }
