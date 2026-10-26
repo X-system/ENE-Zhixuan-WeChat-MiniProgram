@@ -9,9 +9,9 @@
   "bootstrap_branch": "KF",
   "checkpoint_policy": "本技能执行期间新增普通项目素材与确认决策及时归档，结束时核验远端；失败如实标待同步；非后台监控",
   "code_baseline_commit": "64cf52f5de0648a16abd845d2738c7100ec81f08",
-  "implementation_status": "KF_dedicated_parameter_models_R63_preview63_compiled_QR_v39_saved_pending_native_user",
+  "implementation_status": "KF_R63_application_unchanged_preview64_renewed_QR_v40_saved_pending_user",
   "main_baseline_commit": "b2459db55ea8a5d18fb99cf15a853b387a1086f9",
-  "next_action": "User scans preview63 and checks accurate rulers, rapid injection, dedicated strokes/rear adjustment, eject/drop, full-system power, heat spots, ENE dimensions and gravity. Native performance and user visual acceptance pending; continue KF only.",
+  "next_action": "User scans renewed KF preview64; application is unchanged from R63 source64cf52f5. Native/user visual acceptance and independent PC/log tasks remain pending.",
   "phase": "r6_full_ui_rebuild",
   "platform_validation": "CI19_suites_passed;local19_suites;78_WebGL_frames;72_modal_time_checks+48_page_layout_checks;NAV43_20_unchanged;native_pending;16_historical_originals_not_materialized",
   "product_version": "V0.0.6-dev",
@@ -47,7 +47,7 @@
       "dedicated_gravity_base_support_load_scene",
       "distinct_scene_graphs_and_readable_phone_labels"
     ],
-    "status": "new_preview_compiled_actual_QR_saved_pending_native_user",
+    "status": "preview64_renewed_original_QR_saved_pending_native_user",
     "user_acceptance_status": "pending_new_preview",
     "preserved_V006": "ef243c9648b1e3136fa01e645406a01a392365e1",
     "validation": {
@@ -62,7 +62,7 @@
       "frozen_NAV43_files": 20,
       "upload_zip_bytes": 1593969,
       "remote_blob_count": 297,
-      "supplemental_layout": "completed_79_browser_approximation_PNGs;Artifact12653439490;4_representative_cloud_fallback_views_inspected;not_native"
+      "supplemental_layout": "timeout_3min_no_layout_artifact;not_visual_validation"
     },
     "source_evidence": {
       "existing_SRC_001_SRC_002_original_bytes_reopened": true,
@@ -76,12 +76,13 @@
       "Native GPU composition/performance and user aesthetic acceptance unverified"
     ],
     "source_commit": "64cf52f5de0648a16abd845d2738c7100ec81f08",
-    "preview_number": 63,
-    "ci_run_id": 40331326751,
-    "ci_job_id": 121601192816,
-    "qr_artifact_id": 12654813285,
-    "qr_library_version": 39,
-    "qr_sha256": "94ed635045c7d93f11df9bda8864c94fbcdd35b94a3e8876bec73a0815e82676"
+    "preview_number": 64,
+    "ci_run_id": 40351750549,
+    "ci_job_id": 121673364789,
+    "qr_artifact_id": 12665260090,
+    "qr_library_version": 40,
+    "qr_sha256": "3aaa030510cbe6b109ccdd57b5e4b6fad4031f32a6d1c6b37f5da95336950639",
+    "build_commit": "05f93137b559f7fbee5007a03d8aca45c835e6ec"
   },
   "feedback_batch_preview49": {
     "date": "2026-10-23",
@@ -1145,13 +1146,29 @@
     }
   },
   "latest_preview_renewal": {
-    "preview_number": 63,
-    "run_id": 40331326751,
-    "job_id": 121601192816,
-    "build_commit": "64cf52f5de0648a16abd845d2738c7100ec81f08",
-    "application_unchanged": false,
-    "qr_artifact_id": 12654813285,
-    "qr_library_version": 39
+    "base_head": "526a3ee5107dda4caa96247386c979bf3841f36a",
+    "ui_source_commit": "64cf52f5de0648a16abd845d2738c7100ec81f08",
+    "build_commit": "05f93137b559f7fbee5007a03d8aca45c835e6ec",
+    "preview_number": 64,
+    "run_id": 40351750549,
+    "job_id": 121673364789,
+    "qr_artifact_id": 12665260090,
+    "qr_library_version": 40,
+    "qr_library_file_id": "libfile_73a7607277108191b8aea013d23248ee",
+    "qr_file_id": "file_00000000c384820eb5b39e300fa65758",
+    "qr_library_path": "/ENE软件项目/ENE-latest-preview.png",
+    "upload_zip_bytes": 1593969,
+    "supplemental_layout": "timeout_3min_no_layout_artifact;not_visual_validation",
+    "CI_conclusion": "success",
+    "CI_UI_suites": 19,
+    "minify": false,
+    "postcss": true,
+    "temporary_key_cleanup": "success",
+    "application_unchanged": true,
+    "remote_unchanged_blobs": 297,
+    "formal_upload_or_release": false,
+    "qr_bytes": 47960,
+    "qr_sha256": "3aaa030510cbe6b109ccdd57b5e4b6fad4031f32a6d1c6b37f5da95336950639"
   },
   "current_asset_source": {
     "library_path": "/ENE软件项目/设备效果图",
