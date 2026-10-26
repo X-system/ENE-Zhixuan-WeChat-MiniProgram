@@ -38,7 +38,7 @@
       "git_blob_sha": "51b68786940c163d530547f9a237a6de87906776",
       "storage_status": "repo_archived",
       "inspection_status": "locally_rendered_and_visually_inspected",
-      "approval_status": "preview60_not_accepted_for_3D_precision",
+      "approval_status": "photo_reference_not_UI_approval",
       "purpose": "company image automatic white-margin crop only",
       "source": {
         "parent_ids": [
@@ -67,7 +67,7 @@
       "git_blob_sha": "c406dbb0a5b8c26cf4f4f34177c73d829ccf72e8",
       "storage_status": "repo_archived",
       "inspection_status": "locally_rendered_and_visually_inspected",
-      "approval_status": "preview60_not_accepted_for_3D_precision",
+      "approval_status": "photo_reference_not_UI_approval",
       "purpose": "company image automatic white-margin crop only",
       "source": {
         "parent_ids": [
@@ -2825,26 +2825,20 @@
           "CORP-IMG-001",
           "CORP-IMG-002",
           "CORP-IMG-003",
-          "CORP-IMG-004",
           "CORP-IMG-005",
           "CORP-IMG-006",
-          "CORP-IMG-007",
           "CORP-IMG-008",
-          "CORP-IMG-009",
-          "CORP-IMG-010",
           "CORP-IMG-011",
-          "CORP-IMG-012",
           "CORP-IMG-013",
           "CORP-IMG-014",
-          "CORP-IMG-015",
           "CORP-IMG-016",
-          "CORP-IMG-017",
-          "CORP-IMG-018",
           "CORP-IMG-019",
-          "CORP-IMG-020"
+          "CORP-IMG-020",
+          "RUN-032"
         ],
         "model_source": "utils/machine-3d.js",
-        "visual_reference_folder": "/ENE软件项目/设备效果图"
+        "visual_reference_folder": "/ENE软件项目/设备效果图",
+        "reference_count_this_revision": 12
       },
       "consumers": [
         "components/machine-demo"
@@ -2870,26 +2864,20 @@
           "CORP-IMG-001",
           "CORP-IMG-002",
           "CORP-IMG-003",
-          "CORP-IMG-004",
           "CORP-IMG-005",
           "CORP-IMG-006",
-          "CORP-IMG-007",
           "CORP-IMG-008",
-          "CORP-IMG-009",
-          "CORP-IMG-010",
           "CORP-IMG-011",
-          "CORP-IMG-012",
           "CORP-IMG-013",
           "CORP-IMG-014",
-          "CORP-IMG-015",
           "CORP-IMG-016",
-          "CORP-IMG-017",
-          "CORP-IMG-018",
           "CORP-IMG-019",
-          "CORP-IMG-020"
+          "CORP-IMG-020",
+          "RUN-032"
         ],
         "model_source": "utils/machine-3d.js",
-        "visual_reference_folder": "/ENE软件项目/设备效果图"
+        "visual_reference_folder": "/ENE软件项目/设备效果图",
+        "reference_count_this_revision": 12
       },
       "consumers": [
         "components/machine-demo"
@@ -2915,26 +2903,20 @@
           "CORP-IMG-001",
           "CORP-IMG-002",
           "CORP-IMG-003",
-          "CORP-IMG-004",
           "CORP-IMG-005",
           "CORP-IMG-006",
-          "CORP-IMG-007",
           "CORP-IMG-008",
-          "CORP-IMG-009",
-          "CORP-IMG-010",
           "CORP-IMG-011",
-          "CORP-IMG-012",
           "CORP-IMG-013",
           "CORP-IMG-014",
-          "CORP-IMG-015",
           "CORP-IMG-016",
-          "CORP-IMG-017",
-          "CORP-IMG-018",
           "CORP-IMG-019",
-          "CORP-IMG-020"
+          "CORP-IMG-020",
+          "RUN-032"
         ],
         "model_source": "utils/machine-3d.js",
-        "visual_reference_folder": "/ENE软件项目/设备效果图"
+        "visual_reference_folder": "/ENE软件项目/设备效果图",
+        "reference_count_this_revision": 12
       },
       "consumers": [
         "components/machine-demo"
@@ -2960,26 +2942,20 @@
           "CORP-IMG-001",
           "CORP-IMG-002",
           "CORP-IMG-003",
-          "CORP-IMG-004",
           "CORP-IMG-005",
           "CORP-IMG-006",
-          "CORP-IMG-007",
           "CORP-IMG-008",
-          "CORP-IMG-009",
-          "CORP-IMG-010",
           "CORP-IMG-011",
-          "CORP-IMG-012",
           "CORP-IMG-013",
           "CORP-IMG-014",
-          "CORP-IMG-015",
           "CORP-IMG-016",
-          "CORP-IMG-017",
-          "CORP-IMG-018",
           "CORP-IMG-019",
-          "CORP-IMG-020"
+          "CORP-IMG-020",
+          "RUN-032"
         ],
         "model_source": "utils/machine-3d.js",
-        "visual_reference_folder": "/ENE软件项目/设备效果图"
+        "visual_reference_folder": "/ENE软件项目/设备效果图",
+        "reference_count_this_revision": 12
       },
       "consumers": [
         "components/machine-demo"
@@ -3005,26 +2981,20 @@
           "CORP-IMG-001",
           "CORP-IMG-002",
           "CORP-IMG-003",
-          "CORP-IMG-004",
           "CORP-IMG-005",
           "CORP-IMG-006",
-          "CORP-IMG-007",
           "CORP-IMG-008",
-          "CORP-IMG-009",
-          "CORP-IMG-010",
           "CORP-IMG-011",
-          "CORP-IMG-012",
           "CORP-IMG-013",
           "CORP-IMG-014",
-          "CORP-IMG-015",
           "CORP-IMG-016",
-          "CORP-IMG-017",
-          "CORP-IMG-018",
           "CORP-IMG-019",
-          "CORP-IMG-020"
+          "CORP-IMG-020",
+          "RUN-032"
         ],
         "model_source": "utils/machine-3d.js",
-        "visual_reference_folder": "/ENE软件项目/设备效果图"
+        "visual_reference_folder": "/ENE软件项目/设备效果图",
+        "reference_count_this_revision": 12
       },
       "consumers": [
         "components/machine-demo"
@@ -3050,26 +3020,20 @@
           "CORP-IMG-001",
           "CORP-IMG-002",
           "CORP-IMG-003",
-          "CORP-IMG-004",
           "CORP-IMG-005",
           "CORP-IMG-006",
-          "CORP-IMG-007",
           "CORP-IMG-008",
-          "CORP-IMG-009",
-          "CORP-IMG-010",
           "CORP-IMG-011",
-          "CORP-IMG-012",
           "CORP-IMG-013",
           "CORP-IMG-014",
-          "CORP-IMG-015",
           "CORP-IMG-016",
-          "CORP-IMG-017",
-          "CORP-IMG-018",
           "CORP-IMG-019",
-          "CORP-IMG-020"
+          "CORP-IMG-020",
+          "RUN-032"
         ],
         "model_source": "utils/machine-3d.js",
-        "visual_reference_folder": "/ENE软件项目/设备效果图"
+        "visual_reference_folder": "/ENE软件项目/设备效果图",
+        "reference_count_this_revision": 12
       },
       "consumers": [
         "components/machine-demo"
@@ -3095,26 +3059,20 @@
           "CORP-IMG-001",
           "CORP-IMG-002",
           "CORP-IMG-003",
-          "CORP-IMG-004",
           "CORP-IMG-005",
           "CORP-IMG-006",
-          "CORP-IMG-007",
           "CORP-IMG-008",
-          "CORP-IMG-009",
-          "CORP-IMG-010",
           "CORP-IMG-011",
-          "CORP-IMG-012",
           "CORP-IMG-013",
           "CORP-IMG-014",
-          "CORP-IMG-015",
           "CORP-IMG-016",
-          "CORP-IMG-017",
-          "CORP-IMG-018",
           "CORP-IMG-019",
-          "CORP-IMG-020"
+          "CORP-IMG-020",
+          "RUN-032"
         ],
         "model_source": "utils/machine-3d.js",
-        "visual_reference_folder": "/ENE软件项目/设备效果图"
+        "visual_reference_folder": "/ENE软件项目/设备效果图",
+        "reference_count_this_revision": 12
       },
       "consumers": [
         "components/machine-demo"
@@ -3140,26 +3098,20 @@
           "CORP-IMG-001",
           "CORP-IMG-002",
           "CORP-IMG-003",
-          "CORP-IMG-004",
           "CORP-IMG-005",
           "CORP-IMG-006",
-          "CORP-IMG-007",
           "CORP-IMG-008",
-          "CORP-IMG-009",
-          "CORP-IMG-010",
           "CORP-IMG-011",
-          "CORP-IMG-012",
           "CORP-IMG-013",
           "CORP-IMG-014",
-          "CORP-IMG-015",
           "CORP-IMG-016",
-          "CORP-IMG-017",
-          "CORP-IMG-018",
           "CORP-IMG-019",
-          "CORP-IMG-020"
+          "CORP-IMG-020",
+          "RUN-032"
         ],
         "model_source": "utils/machine-3d.js",
-        "visual_reference_folder": "/ENE软件项目/设备效果图"
+        "visual_reference_folder": "/ENE软件项目/设备效果图",
+        "reference_count_this_revision": 12
       },
       "consumers": [
         "components/machine-demo"
@@ -3185,26 +3137,20 @@
           "CORP-IMG-001",
           "CORP-IMG-002",
           "CORP-IMG-003",
-          "CORP-IMG-004",
           "CORP-IMG-005",
           "CORP-IMG-006",
-          "CORP-IMG-007",
           "CORP-IMG-008",
-          "CORP-IMG-009",
-          "CORP-IMG-010",
           "CORP-IMG-011",
-          "CORP-IMG-012",
           "CORP-IMG-013",
           "CORP-IMG-014",
-          "CORP-IMG-015",
           "CORP-IMG-016",
-          "CORP-IMG-017",
-          "CORP-IMG-018",
           "CORP-IMG-019",
-          "CORP-IMG-020"
+          "CORP-IMG-020",
+          "RUN-032"
         ],
         "model_source": "utils/machine-3d.js",
-        "visual_reference_folder": "/ENE软件项目/设备效果图"
+        "visual_reference_folder": "/ENE软件项目/设备效果图",
+        "reference_count_this_revision": 12
       },
       "consumers": [
         "components/machine-demo"
@@ -3230,26 +3176,20 @@
           "CORP-IMG-001",
           "CORP-IMG-002",
           "CORP-IMG-003",
-          "CORP-IMG-004",
           "CORP-IMG-005",
           "CORP-IMG-006",
-          "CORP-IMG-007",
           "CORP-IMG-008",
-          "CORP-IMG-009",
-          "CORP-IMG-010",
           "CORP-IMG-011",
-          "CORP-IMG-012",
           "CORP-IMG-013",
           "CORP-IMG-014",
-          "CORP-IMG-015",
           "CORP-IMG-016",
-          "CORP-IMG-017",
-          "CORP-IMG-018",
           "CORP-IMG-019",
-          "CORP-IMG-020"
+          "CORP-IMG-020",
+          "RUN-032"
         ],
         "model_source": "utils/machine-3d.js",
-        "visual_reference_folder": "/ENE软件项目/设备效果图"
+        "visual_reference_folder": "/ENE软件项目/设备效果图",
+        "reference_count_this_revision": 12
       },
       "consumers": [
         "components/machine-demo"
@@ -3275,26 +3215,20 @@
           "CORP-IMG-001",
           "CORP-IMG-002",
           "CORP-IMG-003",
-          "CORP-IMG-004",
           "CORP-IMG-005",
           "CORP-IMG-006",
-          "CORP-IMG-007",
           "CORP-IMG-008",
-          "CORP-IMG-009",
-          "CORP-IMG-010",
           "CORP-IMG-011",
-          "CORP-IMG-012",
           "CORP-IMG-013",
           "CORP-IMG-014",
-          "CORP-IMG-015",
           "CORP-IMG-016",
-          "CORP-IMG-017",
-          "CORP-IMG-018",
           "CORP-IMG-019",
-          "CORP-IMG-020"
+          "CORP-IMG-020",
+          "RUN-032"
         ],
         "model_source": "utils/machine-3d.js",
-        "visual_reference_folder": "/ENE软件项目/设备效果图"
+        "visual_reference_folder": "/ENE软件项目/设备效果图",
+        "reference_count_this_revision": 12
       },
       "consumers": [
         "components/machine-demo"
@@ -3317,26 +3251,7 @@
       "purpose": "Same company crop re-encoded as WebP for package budget",
       "source": {
         "parent_ids": [
-          "CORP-IMG-001",
-          "CORP-IMG-002",
-          "CORP-IMG-003",
-          "CORP-IMG-004",
-          "CORP-IMG-005",
-          "CORP-IMG-006",
-          "CORP-IMG-007",
-          "CORP-IMG-008",
-          "CORP-IMG-009",
-          "CORP-IMG-010",
-          "CORP-IMG-011",
-          "CORP-IMG-012",
-          "CORP-IMG-013",
-          "CORP-IMG-014",
-          "CORP-IMG-015",
-          "CORP-IMG-016",
-          "CORP-IMG-017",
-          "CORP-IMG-018",
-          "CORP-IMG-019",
-          "CORP-IMG-020"
+          "TECH3D-MACHINE-EA"
         ],
         "model_source": "assets/technical-3d/machine-ea.jpg",
         "visual_reference_folder": "/ENE软件项目/设备效果图"
@@ -3362,26 +3277,7 @@
       "purpose": "Same company crop re-encoded as WebP for package budget",
       "source": {
         "parent_ids": [
-          "CORP-IMG-001",
-          "CORP-IMG-002",
-          "CORP-IMG-003",
-          "CORP-IMG-004",
-          "CORP-IMG-005",
-          "CORP-IMG-006",
-          "CORP-IMG-007",
-          "CORP-IMG-008",
-          "CORP-IMG-009",
-          "CORP-IMG-010",
-          "CORP-IMG-011",
-          "CORP-IMG-012",
-          "CORP-IMG-013",
-          "CORP-IMG-014",
-          "CORP-IMG-015",
-          "CORP-IMG-016",
-          "CORP-IMG-017",
-          "CORP-IMG-018",
-          "CORP-IMG-019",
-          "CORP-IMG-020"
+          "TECH3D-MACHINE-MA"
         ],
         "model_source": "assets/technical-3d/machine-ma.jpg",
         "visual_reference_folder": "/ENE软件项目/设备效果图"
@@ -3410,26 +3306,20 @@
           "CORP-IMG-001",
           "CORP-IMG-002",
           "CORP-IMG-003",
-          "CORP-IMG-004",
           "CORP-IMG-005",
           "CORP-IMG-006",
-          "CORP-IMG-007",
           "CORP-IMG-008",
-          "CORP-IMG-009",
-          "CORP-IMG-010",
           "CORP-IMG-011",
-          "CORP-IMG-012",
           "CORP-IMG-013",
           "CORP-IMG-014",
-          "CORP-IMG-015",
           "CORP-IMG-016",
-          "CORP-IMG-017",
-          "CORP-IMG-018",
           "CORP-IMG-019",
-          "CORP-IMG-020"
+          "CORP-IMG-020",
+          "RUN-032"
         ],
         "model_source": "utils/machine-3d.js",
-        "visual_reference_folder": "/ENE软件项目/设备效果图"
+        "visual_reference_folder": "/ENE软件项目/设备效果图",
+        "reference_count_this_revision": 12
       },
       "consumers": [
         "components/machine-demo"
@@ -3455,26 +3345,20 @@
           "CORP-IMG-001",
           "CORP-IMG-002",
           "CORP-IMG-003",
-          "CORP-IMG-004",
           "CORP-IMG-005",
           "CORP-IMG-006",
-          "CORP-IMG-007",
           "CORP-IMG-008",
-          "CORP-IMG-009",
-          "CORP-IMG-010",
           "CORP-IMG-011",
-          "CORP-IMG-012",
           "CORP-IMG-013",
           "CORP-IMG-014",
-          "CORP-IMG-015",
           "CORP-IMG-016",
-          "CORP-IMG-017",
-          "CORP-IMG-018",
           "CORP-IMG-019",
-          "CORP-IMG-020"
+          "CORP-IMG-020",
+          "RUN-032"
         ],
         "model_source": "utils/machine-3d.js",
-        "visual_reference_folder": "/ENE软件项目/设备效果图"
+        "visual_reference_folder": "/ENE软件项目/设备效果图",
+        "reference_count_this_revision": 12
       },
       "consumers": [
         "components/machine-demo"
@@ -3500,26 +3384,20 @@
           "CORP-IMG-001",
           "CORP-IMG-002",
           "CORP-IMG-003",
-          "CORP-IMG-004",
           "CORP-IMG-005",
           "CORP-IMG-006",
-          "CORP-IMG-007",
           "CORP-IMG-008",
-          "CORP-IMG-009",
-          "CORP-IMG-010",
           "CORP-IMG-011",
-          "CORP-IMG-012",
           "CORP-IMG-013",
           "CORP-IMG-014",
-          "CORP-IMG-015",
           "CORP-IMG-016",
-          "CORP-IMG-017",
-          "CORP-IMG-018",
           "CORP-IMG-019",
-          "CORP-IMG-020"
+          "CORP-IMG-020",
+          "RUN-032"
         ],
         "model_source": "utils/machine-3d.js",
-        "visual_reference_folder": "/ENE软件项目/设备效果图"
+        "visual_reference_folder": "/ENE软件项目/设备效果图",
+        "reference_count_this_revision": 12
       },
       "consumers": [
         "components/machine-demo"
@@ -3545,26 +3423,20 @@
           "CORP-IMG-001",
           "CORP-IMG-002",
           "CORP-IMG-003",
-          "CORP-IMG-004",
           "CORP-IMG-005",
           "CORP-IMG-006",
-          "CORP-IMG-007",
           "CORP-IMG-008",
-          "CORP-IMG-009",
-          "CORP-IMG-010",
           "CORP-IMG-011",
-          "CORP-IMG-012",
           "CORP-IMG-013",
           "CORP-IMG-014",
-          "CORP-IMG-015",
           "CORP-IMG-016",
-          "CORP-IMG-017",
-          "CORP-IMG-018",
           "CORP-IMG-019",
-          "CORP-IMG-020"
+          "CORP-IMG-020",
+          "RUN-032"
         ],
         "model_source": "utils/machine-3d.js",
-        "visual_reference_folder": "/ENE软件项目/设备效果图"
+        "visual_reference_folder": "/ENE软件项目/设备效果图",
+        "reference_count_this_revision": 12
       },
       "consumers": [
         "components/machine-demo"
@@ -3590,26 +3462,20 @@
           "CORP-IMG-001",
           "CORP-IMG-002",
           "CORP-IMG-003",
-          "CORP-IMG-004",
           "CORP-IMG-005",
           "CORP-IMG-006",
-          "CORP-IMG-007",
           "CORP-IMG-008",
-          "CORP-IMG-009",
-          "CORP-IMG-010",
           "CORP-IMG-011",
-          "CORP-IMG-012",
           "CORP-IMG-013",
           "CORP-IMG-014",
-          "CORP-IMG-015",
           "CORP-IMG-016",
-          "CORP-IMG-017",
-          "CORP-IMG-018",
           "CORP-IMG-019",
-          "CORP-IMG-020"
+          "CORP-IMG-020",
+          "RUN-032"
         ],
         "model_source": "utils/machine-3d.js",
-        "visual_reference_folder": "/ENE软件项目/设备效果图"
+        "visual_reference_folder": "/ENE软件项目/设备效果图",
+        "reference_count_this_revision": 12
       },
       "consumers": [
         "components/machine-demo"
@@ -3635,26 +3501,20 @@
           "CORP-IMG-001",
           "CORP-IMG-002",
           "CORP-IMG-003",
-          "CORP-IMG-004",
           "CORP-IMG-005",
           "CORP-IMG-006",
-          "CORP-IMG-007",
           "CORP-IMG-008",
-          "CORP-IMG-009",
-          "CORP-IMG-010",
           "CORP-IMG-011",
-          "CORP-IMG-012",
           "CORP-IMG-013",
           "CORP-IMG-014",
-          "CORP-IMG-015",
           "CORP-IMG-016",
-          "CORP-IMG-017",
-          "CORP-IMG-018",
           "CORP-IMG-019",
-          "CORP-IMG-020"
+          "CORP-IMG-020",
+          "RUN-032"
         ],
         "model_source": "utils/machine-3d.js",
-        "visual_reference_folder": "/ENE软件项目/设备效果图"
+        "visual_reference_folder": "/ENE软件项目/设备效果图",
+        "reference_count_this_revision": 12
       },
       "consumers": [
         "components/machine-demo"
@@ -3677,7 +3537,15 @@
       "purpose": "Six representative production WebGL poses for handoff; browser output, not WeChat screenshots",
       "source": {
         "model_source": "utils/machine-3d.js",
-        "visual_reference_folder": "/ENE软件项目/设备效果图"
+        "visual_reference_folder": "/ENE软件项目/设备效果图",
+        "parent_ids": [
+          "TECH3D-R61-CLAMP",
+          "TECH3D-R61-SCREW",
+          "TECH3D-R61-SCREW-MA",
+          "TECH3D-R61-HEAT",
+          "TECH3D-R61-DIAMETER",
+          "TECH3D-R61-APPLICATION-1"
+        ]
       },
       "consumers": [
         "project-memory"
