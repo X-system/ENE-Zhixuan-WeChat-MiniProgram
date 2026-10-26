@@ -1,5 +1,5 @@
 page{background:#f0f4f8;color:#172a3f;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
-.r6-config{min-height:100vh;padding-bottom:calc(110px + env(safe-area-inset-bottom));background:#f0f4f8;color:#172a3f;overflow-x:hidden}
+.r6-config{min-height:100vh;padding-bottom:calc(110px + env(safe-area-inset-bottom));background:#f0f4f8;color:#172a3f;overflow:visible}
 .r6-config view,.r6-config text,.r6-config button,.r6-config image,.r6-config input{box-sizing:border-box}
 .r6-back,.r6-screw,.r6-industry,.r6-material,.r6-info-row,.r6-search-clear,.r6-show-all,.choice-card,.step-back,.r6-primary,.r6-help-close{margin:0;padding:0;line-height:1.5;color:inherit;font-family:inherit;text-align:left;font-weight:400}
 .r6-header{position:fixed;top:0;left:0;right:0;z-index:50;background:#f0f4f8;transition:box-shadow .2s}
@@ -71,6 +71,6 @@ page{background:#f0f4f8;color:#172a3f;font-family:-apple-system,"PingFang SC","M
 
 .overview-section .machine-showcase image{height:125px}.overview-section .machine-showcase .media-note{padding-bottom:4px}.overview-statement{padding-top:12px}.overview-statement>text{display:none}.overview-statement>view{margin-top:0}.overview-section .section-heading{margin-bottom:12px}.confirmation-gallery{height:170px}.r6-success-card>text{font-size:16px}
 
-.r6-parameters-section{background:transparent;padding-left:0;padding-right:0;box-shadow:none}.r6-parameters-section>.section-heading{padding-left:6px;padding-right:6px}.config-nav-host{position:fixed;inset:0;pointer-events:none}
+.r6-parameters-section{background:transparent;padding-left:0;padding-right:0;box-shadow:none}.r6-parameters-section>.section-heading{padding-left:6px;padding-right:6px}
 
 .confirmation-section{position:relative;padding-top:22px;padding-bottom:22px}.confirmation-section>.section-heading{margin-bottom:0;padding-right:105px}.confirmation-section .r6-subtitle{font-size:14px}.confirmation-thumbnail{position:absolute;right:12px;top:34px;width:108px;height:85px;mix-blend-mode:multiply}.exterior-section .confirmation-gallery{height:180px}.exterior-section{margin-top:14px}@media(max-width:350px){.confirmation-section>.section-heading{padding-right:91px}.confirmation-thumbnail{width:94px;right:8px}.confirmation-model{font-size:32px}.confirmation-eyebrow{font-size:13px}}
