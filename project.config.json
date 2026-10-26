@@ -102,6 +102,22 @@
       {
         "type": "file",
         "value": "assets/technical-3d/spacing.jpg"
+      },
+      {
+        "type": "file",
+        "value": "assets/r6/hero-ma.jpg"
+      },
+      {
+        "type": "file",
+        "value": "assets/r6/hero-ea.jpg"
+      },
+      {
+        "type": "file",
+        "value": "assets/technical-3d/screw.webp"
+      },
+      {
+        "type": "file",
+        "value": "assets/technical-3d/screw-ma.webp"
       }
     ]
   }

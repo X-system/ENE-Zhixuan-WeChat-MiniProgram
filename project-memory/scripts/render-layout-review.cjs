@@ -65,7 +65,7 @@ function component(name,props){
  const{def,nodes}=componentCache.get(name),data={...structuredClone(def.data)};
  for(const[k,v]of Object.entries(def.properties||{}))data[k]=props[k]??v.value;
  Object.assign(data,props);
- if(name==='machine-demo'){def.observers['kind,series,diameter,industryIndex'].call({properties:data,setData:patch=>Object.assign(data,patch)});}
+ if(name==='machine-demo'){def.observers['kind,series,diameter,industryIndex,specValue,machineName'].call({properties:data,setData:patch=>Object.assign(data,patch)});}
  if(name==='technical-grid')def.observers.specs.call({setData:patch=>Object.assign(data,patch)},data.specs);
  if(name==='liquid-dock'){
   data.ready=false;data.selected=props.active||0;data.canvasBottom=2;
@@ -73,7 +73,7 @@ function component(name,props){
   // This converter does not execute the production canvas lifecycle.
   data.dark=false;
  }
- const html=children(nodes,data);return name==='machine-demo'?html.replace('class="machine-demo"','class="machine-demo" data-review-kind="'+data.kind+'" data-review-series="'+data.series+'" data-review-diameter="'+data.diameter+'" data-review-industry="'+data.industryIndex+'"'):html;
+ const html=children(nodes,data);return name==='machine-demo'?html.replace('<div','<div data-review-kind="'+data.kind+'" data-review-series="'+data.series+'" data-review-diameter="'+data.diameter+'" data-review-industry="'+data.industryIndex+'" data-review-spec-value="'+escape(data.specValue||'')+'" data-review-machine-name="'+escape(data.machineName||'')+'"'):html;
 }
 function render(n,d){
  const tags={view:'div',text:'span',image:'img','scroll-view':'div',swiper:'div','swiper-item':'div',block:'div',switch:'input','direction-arrow':'span',canvas:'div'};

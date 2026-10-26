@@ -1,0 +1,2940 @@
+{
+  "date": "2026-10-26",
+  "base_commit": "0c624d44c129a5f2f918d354c94a9c4c1a4cf8fd",
+  "revision": "R63",
+  "UI_suites": 19,
+  "frames": {
+    "frames": [
+      {
+        "name": "clamp",
+        "frame": 0,
+        "phase": 0,
+        "progress": 0,
+        "annotation": "F · 保持两半模具闭合",
+        "elapsed": 109.29999999888241,
+        "nonbackground": 110090,
+        "glError": 0,
+        "stats": {
+          "meshCount": 6,
+          "triangles": 1278,
+          "textureCount": 0,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "clamp",
+        "frame": 1,
+        "phase": 1,
+        "progress": 0.375,
+        "annotation": "F · 保持两半模具闭合",
+        "elapsed": 30.200000001117587,
+        "nonbackground": 110092,
+        "glError": 0,
+        "stats": {
+          "meshCount": 6,
+          "triangles": 1278,
+          "textureCount": 0,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "clamp",
+        "frame": 2,
+        "phase": 2,
+        "progress": 0.736111111111111,
+        "annotation": "F · 保持两半模具闭合",
+        "elapsed": 24.200000001117587,
+        "nonbackground": 110092,
+        "glError": 0,
+        "stats": {
+          "meshCount": 6,
+          "triangles": 1278,
+          "textureCount": 0,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "spacing",
+        "frame": 0,
+        "phase": 0,
+        "progress": 0,
+        "annotation": "四根拉杆 · 正视测量",
+        "elapsed": 21.40000000037253,
+        "nonbackground": 69091,
+        "glError": 0,
+        "stats": {
+          "meshCount": 6,
+          "triangles": 1278,
+          "textureCount": 0,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "spacing",
+        "frame": 1,
+        "phase": 1,
+        "progress": 0.375,
+        "annotation": "四根拉杆 · 正视测量",
+        "elapsed": 13,
+        "nonbackground": 69091,
+        "glError": 0,
+        "stats": {
+          "meshCount": 6,
+          "triangles": 1278,
+          "textureCount": 0,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "spacing",
+        "frame": 2,
+        "phase": 2,
+        "progress": 0.736111111111111,
+        "annotation": "四根拉杆 · 正视测量",
+        "elapsed": 8.899999998509884,
+        "nonbackground": 69091,
+        "glError": 0,
+        "stats": {
+          "meshCount": 6,
+          "triangles": 1278,
+          "textureCount": 0,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "speed",
+        "frame": 0,
+        "phase": 0,
+        "progress": 0.2058823529411764,
+        "annotation": "准备 → 快速注射 → 排料",
+        "elapsed": 13.699999999254942,
+        "nonbackground": 28724,
+        "glError": 0,
+        "stats": {
+          "meshCount": 10,
+          "triangles": 4290,
+          "textureCount": 0,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "speed",
+        "frame": 1,
+        "phase": 1,
+        "progress": 0.3558823529411763,
+        "annotation": "快速注射",
+        "elapsed": 18,
+        "nonbackground": 30143,
+        "glError": 0,
+        "stats": {
+          "meshCount": 11,
+          "triangles": 5010,
+          "textureCount": 0,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "speed",
+        "frame": 2,
+        "phase": 2,
+        "progress": 0.46470588235294136,
+        "annotation": "准备 → 快速注射 → 排料",
+        "elapsed": 21.59999999962747,
+        "nonbackground": 30208,
+        "glError": 0,
+        "stats": {
+          "meshCount": 11,
+          "triangles": 5010,
+          "textureCount": 0,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "stroke",
+        "frame": 0,
+        "phase": 0,
+        "progress": 0,
+        "annotation": "看螺杆同一基准点，从 A 移到 B",
+        "elapsed": 11.900000000372529,
+        "nonbackground": 31298,
+        "glError": 0,
+        "stats": {
+          "meshCount": 11,
+          "triangles": 5010,
+          "textureCount": 0,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "stroke",
+        "frame": 1,
+        "phase": 1,
+        "progress": 0.375,
+        "annotation": "看螺杆同一基准点，从 A 移到 B",
+        "elapsed": 13.199999999254942,
+        "nonbackground": 31104,
+        "glError": 0,
+        "stats": {
+          "meshCount": 11,
+          "triangles": 5010,
+          "textureCount": 0,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "stroke",
+        "frame": 2,
+        "phase": 2,
+        "progress": 0.736111111111111,
+        "annotation": "看螺杆同一基准点，从 A 移到 B",
+        "elapsed": 10.900000000372529,
+        "nonbackground": 30202,
+        "glError": 0,
+        "stats": {
+          "meshCount": 11,
+          "triangles": 5010,
+          "textureCount": 0,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "clamp-stroke",
+        "frame": 0,
+        "phase": 0,
+        "progress": 0,
+        "annotation": "动作 1 · 活动模板开合模",
+        "elapsed": 32.5,
+        "nonbackground": 83144,
+        "glError": 0,
+        "stats": {
+          "meshCount": 13,
+          "triangles": 5074,
+          "textureCount": 0,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "clamp-stroke",
+        "frame": 1,
+        "phase": 0,
+        "progress": 0.39583333333333326,
+        "annotation": "动作 1 · 活动模板开合模",
+        "elapsed": 29.200000001117587,
+        "nonbackground": 83299,
+        "glError": 0,
+        "stats": {
+          "meshCount": 13,
+          "triangles": 5074,
+          "textureCount": 0,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "clamp-stroke",
+        "frame": 2,
+        "phase": 1,
+        "progress": 0.8958333333333334,
+        "annotation": "动作 2 · 后板后移，调模空间增加",
+        "elapsed": 25.59999999962747,
+        "nonbackground": 78095,
+        "glError": 0,
+        "stats": {
+          "meshCount": 13,
+          "triangles": 5074,
+          "textureCount": 0,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "mold",
+        "frame": 0,
+        "phase": 0,
+        "progress": 0,
+        "annotation": "两副模具对比 · 沿轴向量总厚度",
+        "elapsed": 7.399999998509884,
+        "nonbackground": 62011,
+        "glError": 0,
+        "stats": {
+          "meshCount": 13,
+          "triangles": 5074,
+          "textureCount": 0,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "mold",
+        "frame": 1,
+        "phase": 1,
+        "progress": 0.375,
+        "annotation": "两副模具对比 · 沿轴向量总厚度",
+        "elapsed": 7.599999999627471,
+        "nonbackground": 62040,
+        "glError": 0,
+        "stats": {
+          "meshCount": 13,
+          "triangles": 5074,
+          "textureCount": 0,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "mold",
+        "frame": 2,
+        "phase": 2,
+        "progress": 0.736111111111111,
+        "annotation": "两副模具对比 · 沿轴向量总厚度",
+        "elapsed": 10.299999998882413,
+        "nonbackground": 62011,
+        "glError": 0,
+        "stats": {
+          "meshCount": 13,
+          "triangles": 5074,
+          "textureCount": 0,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "ejector",
+        "frame": 0,
+        "phase": 0,
+        "progress": 0.051724137931034454,
+        "annotation": "顶出板带动顶针推出板状制品",
+        "elapsed": 12.900000000372529,
+        "nonbackground": 69878,
+        "glError": 0,
+        "stats": {
+          "meshCount": 13,
+          "triangles": 5074,
+          "textureCount": 0,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "ejector",
+        "frame": 1,
+        "phase": 1,
+        "progress": 0.1931034482758621,
+        "annotation": "顶出板带动顶针推出板状制品",
+        "elapsed": 17.5,
+        "nonbackground": 76060,
+        "glError": 0,
+        "stats": {
+          "meshCount": 13,
+          "triangles": 5074,
+          "textureCount": 0,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "ejector",
+        "frame": 2,
+        "phase": 2,
+        "progress": 0.4655172413793104,
+        "annotation": "脱模 → 下落 → 落地",
+        "elapsed": 12,
+        "nonbackground": 70338,
+        "glError": 0,
+        "stats": {
+          "meshCount": 13,
+          "triangles": 5074,
+          "textureCount": 0,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "power",
+        "frame": 0,
+        "phase": 0,
+        "progress": 0,
+        "annotation": "整机视角 · 电气 / 驱动 / 电热",
+        "elapsed": 23.199999999254942,
+        "nonbackground": 39014,
+        "glError": 0,
+        "stats": {
+          "meshCount": 18,
+          "triangles": 5496,
+          "textureCount": 2,
+          "texturesReady": false,
+          "disposed": false
+        }
+      },
+      {
+        "name": "power",
+        "frame": 1,
+        "phase": 1,
+        "progress": 0.375,
+        "annotation": "整机视角 · 电气 / 驱动 / 电热",
+        "elapsed": 26.300000000745058,
+        "nonbackground": 71787,
+        "glError": 0,
+        "stats": {
+          "meshCount": 18,
+          "triangles": 5496,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "power",
+        "frame": 2,
+        "phase": 2,
+        "progress": 0.736111111111111,
+        "annotation": "整机视角 · 电气 / 驱动 / 电热",
+        "elapsed": 24.800000000745058,
+        "nonbackground": 71592,
+        "glError": 0,
+        "stats": {
+          "meshCount": 18,
+          "triangles": 5496,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "heat",
+        "frame": 0,
+        "phase": 0,
+        "progress": 0,
+        "annotation": "通电发热 · 亮点与热浪",
+        "elapsed": 29.699999999254942,
+        "nonbackground": 52787,
+        "glError": 0,
+        "stats": {
+          "meshCount": 18,
+          "triangles": 5496,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "heat",
+        "frame": 1,
+        "phase": 1,
+        "progress": 0.375,
+        "annotation": "通电发热 · 亮点与热浪",
+        "elapsed": 22.59999999962747,
+        "nonbackground": 52034,
+        "glError": 0,
+        "stats": {
+          "meshCount": 18,
+          "triangles": 5496,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "heat",
+        "frame": 2,
+        "phase": 2,
+        "progress": 0.736111111111111,
+        "annotation": "通电发热 · 亮点与热浪",
+        "elapsed": 20,
+        "nonbackground": 52609,
+        "glError": 0,
+        "stats": {
+          "meshCount": 18,
+          "triangles": 5496,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "dimension",
+        "frame": 0,
+        "phase": 0,
+        "progress": 0,
+        "annotation": "按产品正视图校准的 ENE 外形",
+        "elapsed": 19.90000000037253,
+        "nonbackground": 68541,
+        "glError": 0,
+        "stats": {
+          "meshCount": 18,
+          "triangles": 5496,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "dimension",
+        "frame": 1,
+        "phase": 1,
+        "progress": 0.375,
+        "annotation": "按产品正视图校准的 ENE 外形",
+        "elapsed": 23.5,
+        "nonbackground": 68541,
+        "glError": 0,
+        "stats": {
+          "meshCount": 18,
+          "triangles": 5496,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "dimension",
+        "frame": 2,
+        "phase": 2,
+        "progress": 0.736111111111111,
+        "annotation": "按产品正视图校准的 ENE 外形",
+        "elapsed": 21.100000001490116,
+        "nonbackground": 67819,
+        "glError": 0,
+        "stats": {
+          "meshCount": 18,
+          "triangles": 5496,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "weight",
+        "frame": 0,
+        "phase": 0,
+        "progress": 0,
+        "annotation": "向下的重力 → 机座 → 支脚 → 基础",
+        "elapsed": 23.799999998882413,
+        "nonbackground": 91769,
+        "glError": 0,
+        "stats": {
+          "meshCount": 18,
+          "triangles": 5496,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "weight",
+        "frame": 1,
+        "phase": 1,
+        "progress": 0.375,
+        "annotation": "向下的重力 → 机座 → 支脚 → 基础",
+        "elapsed": 20.90000000037253,
+        "nonbackground": 91767,
+        "glError": 0,
+        "stats": {
+          "meshCount": 18,
+          "triangles": 5496,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "weight",
+        "frame": 2,
+        "phase": 2,
+        "progress": 0.736111111111111,
+        "annotation": "向下的重力 → 机座 → 支脚 → 基础",
+        "elapsed": 23.700000001117587,
+        "nonbackground": 91772,
+        "glError": 0,
+        "stats": {
+          "meshCount": 18,
+          "triangles": 5496,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "screw",
+        "frame": 0,
+        "phase": 0,
+        "progress": 0,
+        "annotation": "Ø 38 mm",
+        "elapsed": 12.599999999627471,
+        "nonbackground": 47641,
+        "glError": 0,
+        "stats": {
+          "meshCount": 18,
+          "triangles": 5496,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "screw",
+        "frame": 1,
+        "phase": 1,
+        "progress": 0.35999999999999993,
+        "annotation": "Ø 38 mm",
+        "elapsed": 13.099999999627471,
+        "nonbackground": 47610,
+        "glError": 0,
+        "stats": {
+          "meshCount": 18,
+          "triangles": 5496,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "screw",
+        "frame": 2,
+        "phase": 2,
+        "progress": 0.7066666666666668,
+        "annotation": "Ø 38 mm",
+        "elapsed": 13.5,
+        "nonbackground": 47626,
+        "glError": 0,
+        "stats": {
+          "meshCount": 18,
+          "triangles": 5496,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "application",
+        "frame": 0,
+        "phase": 0,
+        "progress": 0,
+        "annotation": "电子连接器",
+        "elapsed": 10.300000000745058,
+        "nonbackground": 101811,
+        "glError": 0,
+        "stats": {
+          "meshCount": 18,
+          "triangles": 5496,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "application",
+        "frame": 1,
+        "phase": 1,
+        "progress": 0.35999999999999993,
+        "annotation": "电子连接器",
+        "elapsed": 9.199999999254942,
+        "nonbackground": 101319,
+        "glError": 0,
+        "stats": {
+          "meshCount": 18,
+          "triangles": 5496,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "application",
+        "frame": 2,
+        "phase": 2,
+        "progress": 0.7066666666666668,
+        "annotation": "电子连接器",
+        "elapsed": 10.199999999254942,
+        "nonbackground": 101201,
+        "glError": 0,
+        "stats": {
+          "meshCount": 18,
+          "triangles": 5496,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "material",
+        "frame": 0,
+        "phase": 0,
+        "progress": 0,
+        "annotation": "料斗进料 → 螺杆塑化 → 前端汇料",
+        "elapsed": 23,
+        "nonbackground": 69828,
+        "glError": 0,
+        "stats": {
+          "meshCount": 18,
+          "triangles": 5496,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "material",
+        "frame": 1,
+        "phase": 1,
+        "progress": 0.375,
+        "annotation": "料斗进料 → 螺杆塑化 → 前端汇料",
+        "elapsed": 22.59999999962747,
+        "nonbackground": 69724,
+        "glError": 0,
+        "stats": {
+          "meshCount": 18,
+          "triangles": 5496,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "material",
+        "frame": 2,
+        "phase": 2,
+        "progress": 0.736111111111111,
+        "annotation": "料斗进料 → 螺杆塑化 → 前端汇料",
+        "elapsed": 22.299999998882413,
+        "nonbackground": 69869,
+        "glError": 0,
+        "stats": {
+          "meshCount": 18,
+          "triangles": 5496,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "application-1",
+        "frame": 0,
+        "phase": 0,
+        "progress": 0,
+        "annotation": "眼镜/光学",
+        "elapsed": 8.699999999254942,
+        "nonbackground": 77717,
+        "glError": 0,
+        "stats": {
+          "meshCount": 18,
+          "triangles": 5496,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "application-1",
+        "frame": 1,
+        "phase": 1,
+        "progress": 0.35999999999999993,
+        "annotation": "眼镜/光学",
+        "elapsed": 7.900000000372529,
+        "nonbackground": 77289,
+        "glError": 0,
+        "stats": {
+          "meshCount": 18,
+          "triangles": 5496,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "application-1",
+        "frame": 2,
+        "phase": 2,
+        "progress": 0.7066666666666668,
+        "annotation": "眼镜/光学",
+        "elapsed": 8.099999999627471,
+        "nonbackground": 78276,
+        "glError": 0,
+        "stats": {
+          "meshCount": 18,
+          "triangles": 5496,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "application-2",
+        "frame": 0,
+        "phase": 0,
+        "progress": 0,
+        "annotation": "3C 数码",
+        "elapsed": 11.900000000372529,
+        "nonbackground": 93391,
+        "glError": 0,
+        "stats": {
+          "meshCount": 18,
+          "triangles": 5496,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "application-2",
+        "frame": 1,
+        "phase": 1,
+        "progress": 0.35999999999999993,
+        "annotation": "3C 数码",
+        "elapsed": 9.699999999254942,
+        "nonbackground": 92805,
+        "glError": 0,
+        "stats": {
+          "meshCount": 18,
+          "triangles": 5496,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "application-2",
+        "frame": 2,
+        "phase": 2,
+        "progress": 0.7066666666666668,
+        "annotation": "3C 数码",
+        "elapsed": 10.800000000745058,
+        "nonbackground": 93399,
+        "glError": 0,
+        "stats": {
+          "meshCount": 18,
+          "triangles": 5496,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "application-3",
+        "frame": 0,
+        "phase": 0,
+        "progress": 0,
+        "annotation": "玩具制品",
+        "elapsed": 10.599999999627471,
+        "nonbackground": 97214,
+        "glError": 0,
+        "stats": {
+          "meshCount": 18,
+          "triangles": 5496,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "application-3",
+        "frame": 1,
+        "phase": 1,
+        "progress": 0.35999999999999993,
+        "annotation": "玩具制品",
+        "elapsed": 10.399999998509884,
+        "nonbackground": 96715,
+        "glError": 0,
+        "stats": {
+          "meshCount": 18,
+          "triangles": 5496,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "application-3",
+        "frame": 2,
+        "phase": 2,
+        "progress": 0.7066666666666668,
+        "annotation": "玩具制品",
+        "elapsed": 14.400000000372529,
+        "nonbackground": 97565,
+        "glError": 0,
+        "stats": {
+          "meshCount": 18,
+          "triangles": 5496,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "application-4",
+        "frame": 0,
+        "phase": 0,
+        "progress": 0,
+        "annotation": "粉末冶金",
+        "elapsed": 10.800000000745058,
+        "nonbackground": 89956,
+        "glError": 0,
+        "stats": {
+          "meshCount": 18,
+          "triangles": 5496,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "application-4",
+        "frame": 1,
+        "phase": 1,
+        "progress": 0.35999999999999993,
+        "annotation": "粉末冶金",
+        "elapsed": 9.099999999627471,
+        "nonbackground": 89315,
+        "glError": 0,
+        "stats": {
+          "meshCount": 18,
+          "triangles": 5496,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "application-4",
+        "frame": 2,
+        "phase": 2,
+        "progress": 0.7066666666666668,
+        "annotation": "粉末冶金",
+        "elapsed": 15.299999998882413,
+        "nonbackground": 90097,
+        "glError": 0,
+        "stats": {
+          "meshCount": 18,
+          "triangles": 5496,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "application-5",
+        "frame": 0,
+        "phase": 0,
+        "progress": 0,
+        "annotation": "通用制品",
+        "elapsed": 9.200000001117587,
+        "nonbackground": 97023,
+        "glError": 0,
+        "stats": {
+          "meshCount": 18,
+          "triangles": 5496,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "application-5",
+        "frame": 1,
+        "phase": 1,
+        "progress": 0.35999999999999993,
+        "annotation": "通用制品",
+        "elapsed": 10.400000000372529,
+        "nonbackground": 96427,
+        "glError": 0,
+        "stats": {
+          "meshCount": 18,
+          "triangles": 5496,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "application-5",
+        "frame": 2,
+        "phase": 2,
+        "progress": 0.7066666666666668,
+        "annotation": "通用制品",
+        "elapsed": 7.399999998509884,
+        "nonbackground": 97592,
+        "glError": 0,
+        "stats": {
+          "meshCount": 18,
+          "triangles": 5496,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "speed-ma",
+        "frame": 0,
+        "phase": 0,
+        "progress": 0.2058823529411764,
+        "annotation": "准备 → 快速注射 → 排料",
+        "elapsed": 12.800000000745058,
+        "nonbackground": 28246,
+        "glError": 0,
+        "stats": {
+          "meshCount": 18,
+          "triangles": 5496,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "speed-ma",
+        "frame": 1,
+        "phase": 1,
+        "progress": 0.3558823529411763,
+        "annotation": "快速注射",
+        "elapsed": 19.799999998882413,
+        "nonbackground": 29536,
+        "glError": 0,
+        "stats": {
+          "meshCount": 18,
+          "triangles": 5496,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "speed-ma",
+        "frame": 2,
+        "phase": 2,
+        "progress": 0.46470588235294136,
+        "annotation": "准备 → 快速注射 → 排料",
+        "elapsed": 15.599999999627471,
+        "nonbackground": 29601,
+        "glError": 0,
+        "stats": {
+          "meshCount": 18,
+          "triangles": 5496,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "power-ma",
+        "frame": 0,
+        "phase": 0,
+        "progress": 0,
+        "annotation": "整机视角 · 电气 / 驱动 / 电热",
+        "elapsed": 20.09999999962747,
+        "nonbackground": 41024,
+        "glError": 0,
+        "stats": {
+          "meshCount": 20,
+          "triangles": 5515,
+          "textureCount": 3,
+          "texturesReady": false,
+          "disposed": false
+        }
+      },
+      {
+        "name": "power-ma",
+        "frame": 1,
+        "phase": 1,
+        "progress": 0.375,
+        "annotation": "整机视角 · 电气 / 驱动 / 电热",
+        "elapsed": 22.899999998509884,
+        "nonbackground": 73179,
+        "glError": 0,
+        "stats": {
+          "meshCount": 20,
+          "triangles": 5515,
+          "textureCount": 3,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "power-ma",
+        "frame": 2,
+        "phase": 2,
+        "progress": 0.736111111111111,
+        "annotation": "整机视角 · 电气 / 驱动 / 电热",
+        "elapsed": 23.300000000745058,
+        "nonbackground": 72903,
+        "glError": 0,
+        "stats": {
+          "meshCount": 20,
+          "triangles": 5515,
+          "textureCount": 3,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "dimension-ma",
+        "frame": 0,
+        "phase": 0,
+        "progress": 0,
+        "annotation": "按产品正视图校准的 ENE 外形",
+        "elapsed": 19.09999999962747,
+        "nonbackground": 69595,
+        "glError": 0,
+        "stats": {
+          "meshCount": 20,
+          "triangles": 5515,
+          "textureCount": 3,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "dimension-ma",
+        "frame": 1,
+        "phase": 1,
+        "progress": 0.375,
+        "annotation": "按产品正视图校准的 ENE 外形",
+        "elapsed": 25.5,
+        "nonbackground": 69595,
+        "glError": 0,
+        "stats": {
+          "meshCount": 20,
+          "triangles": 5515,
+          "textureCount": 3,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "dimension-ma",
+        "frame": 2,
+        "phase": 2,
+        "progress": 0.736111111111111,
+        "annotation": "按产品正视图校准的 ENE 外形",
+        "elapsed": 27.799999998882413,
+        "nonbackground": 68855,
+        "glError": 0,
+        "stats": {
+          "meshCount": 20,
+          "triangles": 5515,
+          "textureCount": 3,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "weight-ma",
+        "frame": 0,
+        "phase": 0,
+        "progress": 0,
+        "annotation": "向下的重力 → 机座 → 支脚 → 基础",
+        "elapsed": 21.799999998882413,
+        "nonbackground": 92318,
+        "glError": 0,
+        "stats": {
+          "meshCount": 20,
+          "triangles": 5515,
+          "textureCount": 3,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "weight-ma",
+        "frame": 1,
+        "phase": 1,
+        "progress": 0.375,
+        "annotation": "向下的重力 → 机座 → 支脚 → 基础",
+        "elapsed": 26,
+        "nonbackground": 92316,
+        "glError": 0,
+        "stats": {
+          "meshCount": 20,
+          "triangles": 5515,
+          "textureCount": 3,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "weight-ma",
+        "frame": 2,
+        "phase": 2,
+        "progress": 0.736111111111111,
+        "annotation": "向下的重力 → 机座 → 支脚 → 基础",
+        "elapsed": 20.299999998882413,
+        "nonbackground": 92321,
+        "glError": 0,
+        "stats": {
+          "meshCount": 20,
+          "triangles": 5515,
+          "textureCount": 3,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "material-ma",
+        "frame": 0,
+        "phase": 0,
+        "progress": 0,
+        "annotation": "料斗进料 → 螺杆塑化 → 前端汇料",
+        "elapsed": 21.299999998882413,
+        "nonbackground": 69828,
+        "glError": 0,
+        "stats": {
+          "meshCount": 20,
+          "triangles": 5515,
+          "textureCount": 3,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "material-ma",
+        "frame": 1,
+        "phase": 1,
+        "progress": 0.375,
+        "annotation": "料斗进料 → 螺杆塑化 → 前端汇料",
+        "elapsed": 20.90000000037253,
+        "nonbackground": 69724,
+        "glError": 0,
+        "stats": {
+          "meshCount": 20,
+          "triangles": 5515,
+          "textureCount": 3,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "material-ma",
+        "frame": 2,
+        "phase": 2,
+        "progress": 0.736111111111111,
+        "annotation": "料斗进料 → 螺杆塑化 → 前端汇料",
+        "elapsed": 18.699999999254942,
+        "nonbackground": 69869,
+        "glError": 0,
+        "stats": {
+          "meshCount": 20,
+          "triangles": 5515,
+          "textureCount": 3,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "diameter-22",
+        "frame": 0,
+        "phase": 0,
+        "progress": 0,
+        "annotation": "Ø 22 mm",
+        "elapsed": 14.200000001117587,
+        "nonbackground": 47641,
+        "glError": 0,
+        "stats": {
+          "meshCount": 20,
+          "triangles": 5515,
+          "textureCount": 3,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "diameter-22",
+        "frame": 1,
+        "phase": 1,
+        "progress": 0.35999999999999993,
+        "annotation": "Ø 22 mm",
+        "elapsed": 13.300000000745058,
+        "nonbackground": 47610,
+        "glError": 0,
+        "stats": {
+          "meshCount": 20,
+          "triangles": 5515,
+          "textureCount": 3,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "diameter-22",
+        "frame": 2,
+        "phase": 2,
+        "progress": 0.7066666666666668,
+        "annotation": "Ø 22 mm",
+        "elapsed": 17.200000001117587,
+        "nonbackground": 47626,
+        "glError": 0,
+        "stats": {
+          "meshCount": 20,
+          "triangles": 5515,
+          "textureCount": 3,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "diameter-120",
+        "frame": 0,
+        "phase": 0,
+        "progress": 0,
+        "annotation": "Ø 120 mm",
+        "elapsed": 13.699999999254942,
+        "nonbackground": 47641,
+        "glError": 0,
+        "stats": {
+          "meshCount": 20,
+          "triangles": 5515,
+          "textureCount": 3,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "diameter-120",
+        "frame": 1,
+        "phase": 1,
+        "progress": 0.35999999999999993,
+        "annotation": "Ø 120 mm",
+        "elapsed": 16.100000001490116,
+        "nonbackground": 47610,
+        "glError": 0,
+        "stats": {
+          "meshCount": 20,
+          "triangles": 5515,
+          "textureCount": 3,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "diameter-120",
+        "frame": 2,
+        "phase": 2,
+        "progress": 0.7066666666666668,
+        "annotation": "Ø 120 mm",
+        "elapsed": 18.799999998882413,
+        "nonbackground": 47626,
+        "glError": 0,
+        "stats": {
+          "meshCount": 20,
+          "triangles": 5515,
+          "textureCount": 3,
+          "texturesReady": true,
+          "disposed": false
+        }
+      }
+    ],
+    "drag": {
+      "before": {
+        "x": 46.16297706961631,
+        "y": 51.072002500295646
+      },
+      "right": {
+        "x": 50.820481684058905,
+        "y": 51.16657905280591
+      },
+      "left": {
+        "x": 41.883062571287155,
+        "y": 50.69721445441247
+      }
+    },
+    "note": "Production meshes in browser, not native WeChat"
+  },
+  "viewport_checks": [
+    {
+      "modal": {
+        "width": 320,
+        "height": 640,
+        "report": [
+          {
+            "name": "23-spec-clamp",
+            "time": 2.7,
+            "kind": "clamp",
+            "stage": {
+              "width": 278,
+              "height": 270
+            },
+            "bad": [],
+            "glError": 0,
+            "metrics": [
+              "锁模力1680 kN"
+            ]
+          },
+          {
+            "name": "24-spec-spacing",
+            "time": 2.7,
+            "kind": "spacing",
+            "stage": {
+              "width": 278,
+              "height": 270
+            },
+            "bad": [],
+            "glError": 0,
+            "metrics": [
+              "水平净距 W470 mm",
+              "垂直净距 H470 mm"
+            ]
+          },
+          {
+            "name": "25-spec-speed",
+            "time": 1.21,
+            "kind": "speed",
+            "stage": {
+              "width": 278,
+              "height": 270
+            },
+            "bad": [],
+            "glError": 0,
+            "metrics": [
+              "注射速度150 / 240 mm/s"
+            ]
+          },
+          {
+            "name": "26-spec-stroke",
+            "time": 4.6,
+            "kind": "stroke",
+            "stage": {
+              "width": 278,
+              "height": 270
+            },
+            "bad": [],
+            "glError": 0,
+            "metrics": [
+              "注射行程 S225 mm",
+              "当前位移222 mm"
+            ]
+          },
+          {
+            "name": "27-spec-clamp-stroke",
+            "time": 8.6,
+            "kind": "clamp-stroke",
+            "stage": {
+              "width": 278,
+              "height": 270
+            },
+            "bad": [],
+            "glError": 0,
+            "metrics": [
+              "后板调模扩大安装空间"
+            ]
+          },
+          {
+            "name": "28-spec-mold",
+            "time": 2.7,
+            "kind": "mold",
+            "stage": {
+              "width": 278,
+              "height": 270
+            },
+            "bad": [],
+            "glError": 0,
+            "metrics": [
+              "最小容模180 mm",
+              "最大容模560 mm"
+            ]
+          },
+          {
+            "name": "29-spec-ejector",
+            "time": 2.7,
+            "kind": "ejector",
+            "stage": {
+              "width": 278,
+              "height": 270
+            },
+            "bad": [],
+            "glError": 0,
+            "metrics": [
+              "顶出行程130 mm",
+              "顶出力45 kN"
+            ]
+          },
+          {
+            "name": "30-spec-power",
+            "time": 2.7,
+            "kind": "power",
+            "stage": {
+              "width": 278,
+              "height": 270
+            },
+            "bad": [],
+            "glError": 0,
+            "metrics": [
+              "表列系统功率35 kW"
+            ]
+          },
+          {
+            "name": "31-spec-heat",
+            "time": 2.7,
+            "kind": "heat",
+            "stage": {
+              "width": 278,
+              "height": 270
+            },
+            "bad": [],
+            "glError": 0,
+            "metrics": [
+              "电热功率13 kW"
+            ]
+          },
+          {
+            "name": "32-spec-dimension",
+            "time": 2.7,
+            "kind": "dimension",
+            "stage": {
+              "width": 278,
+              "height": 270
+            },
+            "bad": [],
+            "glError": 0,
+            "metrics": [
+              "长度 L4.9 m",
+              "宽度 W1.3 m",
+              "高度 H1.8 m"
+            ]
+          },
+          {
+            "name": "33-spec-weight",
+            "time": 2.7,
+            "kind": "weight",
+            "stage": {
+              "width": 278,
+              "height": 270
+            },
+            "bad": [],
+            "glError": 0,
+            "metrics": [
+              "机器重量5.5 t"
+            ]
+          },
+          {
+            "name": "choice-screw",
+            "time": 2.7,
+            "kind": "screw",
+            "stage": {
+              "width": 278,
+              "height": 270
+            },
+            "bad": [],
+            "glError": 0,
+            "metrics": []
+          },
+          {
+            "name": "choice-industry",
+            "time": 2.7,
+            "kind": "application",
+            "stage": {
+              "width": 278,
+              "height": 270
+            },
+            "bad": [],
+            "glError": 0,
+            "metrics": []
+          },
+          {
+            "name": "choice-material",
+            "time": 2.7,
+            "kind": "material",
+            "stage": {
+              "width": 278,
+              "height": 270
+            },
+            "bad": [],
+            "glError": 0,
+            "metrics": []
+          },
+          {
+            "name": "25-spec-speed",
+            "time": 0.7,
+            "kind": "speed",
+            "stage": {
+              "width": 278,
+              "height": 270
+            },
+            "bad": [],
+            "glError": 0,
+            "metrics": [
+              "注射速度150 / 240 mm/s"
+            ]
+          },
+          {
+            "name": "25-spec-speed",
+            "time": 1.58,
+            "kind": "speed",
+            "stage": {
+              "width": 278,
+              "height": 270
+            },
+            "bad": [],
+            "glError": 0,
+            "metrics": [
+              "注射速度150 / 240 mm/s"
+            ]
+          },
+          {
+            "name": "26-spec-stroke",
+            "time": 0,
+            "kind": "stroke",
+            "stage": {
+              "width": 278,
+              "height": 270
+            },
+            "bad": [],
+            "glError": 0,
+            "metrics": [
+              "注射行程 S225 mm",
+              "当前位移0 mm"
+            ]
+          },
+          {
+            "name": "26-spec-stroke",
+            "time": 2.7,
+            "kind": "stroke",
+            "stage": {
+              "width": 278,
+              "height": 270
+            },
+            "bad": [],
+            "glError": 0,
+            "metrics": [
+              "注射行程 S225 mm",
+              "当前位移104 mm"
+            ]
+          },
+          {
+            "name": "26-spec-stroke",
+            "time": 5.3,
+            "kind": "stroke",
+            "stage": {
+              "width": 278,
+              "height": 270
+            },
+            "bad": [],
+            "glError": 0,
+            "metrics": [
+              "注射行程 S225 mm",
+              "当前位移225 mm"
+            ]
+          },
+          {
+            "name": "27-spec-clamp-stroke",
+            "time": 0,
+            "kind": "clamp-stroke",
+            "stage": {
+              "width": 278,
+              "height": 270
+            },
+            "bad": [],
+            "glError": 0,
+            "metrics": [
+              "开合模行程450 mm"
+            ]
+          },
+          {
+            "name": "27-spec-clamp-stroke",
+            "time": 3.8,
+            "kind": "clamp-stroke",
+            "stage": {
+              "width": 278,
+              "height": 270
+            },
+            "bad": [],
+            "glError": 0,
+            "metrics": [
+              "开合模行程450 mm"
+            ]
+          },
+          {
+            "name": "29-spec-ejector",
+            "time": 0.3,
+            "kind": "ejector",
+            "stage": {
+              "width": 278,
+              "height": 270
+            },
+            "bad": [],
+            "glError": 0,
+            "metrics": [
+              "顶出行程130 mm",
+              "顶出力45 kN"
+            ]
+          },
+          {
+            "name": "29-spec-ejector",
+            "time": 1.12,
+            "kind": "ejector",
+            "stage": {
+              "width": 278,
+              "height": 270
+            },
+            "bad": [],
+            "glError": 0,
+            "metrics": [
+              "顶出行程130 mm",
+              "顶出力45 kN"
+            ]
+          },
+          {
+            "name": "29-spec-ejector",
+            "time": 1.6,
+            "kind": "ejector",
+            "stage": {
+              "width": 278,
+              "height": 270
+            },
+            "bad": [],
+            "glError": 0,
+            "metrics": [
+              "顶出行程130 mm",
+              "顶出力45 kN"
+            ]
+          }
+        ],
+        "native": false
+      },
+      "pages": {
+        "width": 320,
+        "height": 640,
+        "report": [
+          {
+            "scene": "00-device-overview",
+            "bodyWidth": 320,
+            "textItems": 49,
+            "action": {
+              "x": 14,
+              "y": 541.5,
+              "right": 306,
+              "bottom": 602,
+              "width": 292,
+              "height": 60.5,
+              "background": "rgba(0, 0, 0, 0)"
+            }
+          },
+          {
+            "scene": "05-screw",
+            "bodyWidth": 320,
+            "textItems": 68,
+            "action": {
+              "x": 14,
+              "y": 541.5,
+              "right": 306,
+              "bottom": 602,
+              "width": 292,
+              "height": 60.5,
+              "background": "rgba(0, 0, 0, 0)"
+            }
+          },
+          {
+            "scene": "05-screw-four",
+            "bodyWidth": 320,
+            "textItems": 71,
+            "action": {
+              "x": 14,
+              "y": 541.5,
+              "right": 306,
+              "bottom": 602,
+              "width": 292,
+              "height": 60.5,
+              "background": "rgba(0, 0, 0, 0)"
+            }
+          },
+          {
+            "scene": "06-industry",
+            "bodyWidth": 320,
+            "textItems": 64,
+            "action": {
+              "x": 14,
+              "y": 541.5,
+              "right": 306,
+              "bottom": 602,
+              "width": 292,
+              "height": 60.5,
+              "background": "rgba(0, 0, 0, 0)"
+            }
+          },
+          {
+            "scene": "07-material",
+            "bodyWidth": 320,
+            "textItems": 81,
+            "action": {
+              "x": 14,
+              "y": 541.5,
+              "right": 306,
+              "bottom": 602,
+              "width": 292,
+              "height": 60.5,
+              "background": "rgba(0, 0, 0, 0)"
+            }
+          },
+          {
+            "scene": "08-result",
+            "bodyWidth": 320,
+            "textItems": 65,
+            "action": {
+              "x": 14,
+              "y": 541.5,
+              "right": 306,
+              "bottom": 602,
+              "width": 292,
+              "height": 60.5,
+              "background": "rgba(0, 0, 0, 0)"
+            }
+          },
+          {
+            "scene": "20-config-saved",
+            "bodyWidth": 320,
+            "textItems": 67,
+            "action": {
+              "x": 14,
+              "y": 541.5,
+              "right": 306,
+              "bottom": 602,
+              "width": 292,
+              "height": 60.5,
+              "background": "rgba(0, 0, 0, 0)"
+            }
+          },
+          {
+            "scene": "choice-screw",
+            "bodyWidth": 320,
+            "textItems": 85,
+            "action": {
+              "x": 14,
+              "y": 541.5,
+              "right": 306,
+              "bottom": 602,
+              "width": 292,
+              "height": 60.5,
+              "background": "rgba(0, 0, 0, 0)"
+            }
+          },
+          {
+            "scene": "25-spec-speed",
+            "bodyWidth": 320,
+            "textItems": 85,
+            "action": {
+              "x": 14,
+              "y": 541.5,
+              "right": 306,
+              "bottom": 602,
+              "width": 292,
+              "height": 60.5,
+              "background": "rgba(0, 0, 0, 0)"
+            }
+          },
+          {
+            "scene": "01-home",
+            "bodyWidth": 320,
+            "textItems": 73,
+            "action": null
+          },
+          {
+            "scene": "02-accessories",
+            "bodyWidth": 320,
+            "textItems": 23,
+            "action": null
+          },
+          {
+            "scene": "03-wishlist",
+            "bodyWidth": 320,
+            "textItems": 13,
+            "action": null
+          },
+          {
+            "scene": "04-mine",
+            "bodyWidth": 320,
+            "textItems": 18,
+            "action": null
+          },
+          {
+            "scene": "09-settings",
+            "bodyWidth": 320,
+            "textItems": 24,
+            "action": null
+          },
+          {
+            "scene": "10-cart-route",
+            "bodyWidth": 320,
+            "textItems": 21,
+            "action": null
+          },
+          {
+            "scene": "11-products-route",
+            "bodyWidth": 320,
+            "textItems": 140,
+            "action": null
+          }
+        ],
+        "note": "Production meshes and WXML approximation, not native WeChat"
+      }
+    },
+    {
+      "modal": {
+        "width": 393,
+        "height": 852,
+        "report": [
+          {
+            "name": "23-spec-clamp",
+            "time": 2.7,
+            "kind": "clamp",
+            "stage": {
+              "width": 351,
+              "height": 290
+            },
+            "bad": [],
+            "glError": 0,
+            "metrics": [
+              "锁模力1680 kN"
+            ]
+          },
+          {
+            "name": "24-spec-spacing",
+            "time": 2.7,
+            "kind": "spacing",
+            "stage": {
+              "width": 351,
+              "height": 290
+            },
+            "bad": [],
+            "glError": 0,
+            "metrics": [
+              "水平净距 W470 mm",
+              "垂直净距 H470 mm"
+            ]
+          },
+          {
+            "name": "25-spec-speed",
+            "time": 1.21,
+            "kind": "speed",
+            "stage": {
+              "width": 351,
+              "height": 290
+            },
+            "bad": [],
+            "glError": 0,
+            "metrics": [
+              "注射速度150 / 240 mm/s"
+            ]
+          },
+          {
+            "name": "26-spec-stroke",
+            "time": 4.6,
+            "kind": "stroke",
+            "stage": {
+              "width": 351,
+              "height": 290
+            },
+            "bad": [],
+            "glError": 0,
+            "metrics": [
+              "注射行程 S225 mm",
+              "当前位移222 mm"
+            ]
+          },
+          {
+            "name": "27-spec-clamp-stroke",
+            "time": 8.6,
+            "kind": "clamp-stroke",
+            "stage": {
+              "width": 351,
+              "height": 290
+            },
+            "bad": [],
+            "glError": 0,
+            "metrics": [
+              "后板调模扩大安装空间"
+            ]
+          },
+          {
+            "name": "28-spec-mold",
+            "time": 2.7,
+            "kind": "mold",
+            "stage": {
+              "width": 351,
+              "height": 290
+            },
+            "bad": [],
+            "glError": 0,
+            "metrics": [
+              "最小容模180 mm",
+              "最大容模560 mm"
+            ]
+          },
+          {
+            "name": "29-spec-ejector",
+            "time": 2.7,
+            "kind": "ejector",
+            "stage": {
+              "width": 351,
+              "height": 290
+            },
+            "bad": [],
+            "glError": 0,
+            "metrics": [
+              "顶出行程130 mm",
+              "顶出力45 kN"
+            ]
+          },
+          {
+            "name": "30-spec-power",
+            "time": 2.7,
+            "kind": "power",
+            "stage": {
+              "width": 351,
+              "height": 270
+            },
+            "bad": [],
+            "glError": 0,
+            "metrics": [
+              "表列系统功率35 kW"
+            ]
+          },
+          {
+            "name": "31-spec-heat",
+            "time": 2.7,
+            "kind": "heat",
+            "stage": {
+              "width": 351,
+              "height": 290
+            },
+            "bad": [],
+            "glError": 0,
+            "metrics": [
+              "电热功率13 kW"
+            ]
+          },
+          {
+            "name": "32-spec-dimension",
+            "time": 2.7,
+            "kind": "dimension",
+            "stage": {
+              "width": 351,
+              "height": 270
+            },
+            "bad": [],
+            "glError": 0,
+            "metrics": [
+              "长度 L4.9 m",
+              "宽度 W1.3 m",
+              "高度 H1.8 m"
+            ]
+          },
+          {
+            "name": "33-spec-weight",
+            "time": 2.7,
+            "kind": "weight",
+            "stage": {
+              "width": 351,
+              "height": 270
+            },
+            "bad": [],
+            "glError": 0,
+            "metrics": [
+              "机器重量5.5 t"
+            ]
+          },
+          {
+            "name": "choice-screw",
+            "time": 2.7,
+            "kind": "screw",
+            "stage": {
+              "width": 351,
+              "height": 290
+            },
+            "bad": [],
+            "glError": 0,
+            "metrics": []
+          },
+          {
+            "name": "choice-industry",
+            "time": 2.7,
+            "kind": "application",
+            "stage": {
+              "width": 351,
+              "height": 290
+            },
+            "bad": [],
+            "glError": 0,
+            "metrics": []
+          },
+          {
+            "name": "choice-material",
+            "time": 2.7,
+            "kind": "material",
+            "stage": {
+              "width": 351,
+              "height": 290
+            },
+            "bad": [],
+            "glError": 0,
+            "metrics": []
+          },
+          {
+            "name": "25-spec-speed",
+            "time": 0.7,
+            "kind": "speed",
+            "stage": {
+              "width": 351,
+              "height": 290
+            },
+            "bad": [],
+            "glError": 0,
+            "metrics": [
+              "注射速度150 / 240 mm/s"
+            ]
+          },
+          {
+            "name": "25-spec-speed",
+            "time": 1.58,
+            "kind": "speed",
+            "stage": {
+              "width": 351,
+              "height": 290
+            },
+            "bad": [],
+            "glError": 0,
+            "metrics": [
+              "注射速度150 / 240 mm/s"
+            ]
+          },
+          {
+            "name": "26-spec-stroke",
+            "time": 0,
+            "kind": "stroke",
+            "stage": {
+              "width": 351,
+              "height": 290
+            },
+            "bad": [],
+            "glError": 0,
+            "metrics": [
+              "注射行程 S225 mm",
+              "当前位移0 mm"
+            ]
+          },
+          {
+            "name": "26-spec-stroke",
+            "time": 2.7,
+            "kind": "stroke",
+            "stage": {
+              "width": 351,
+              "height": 290
+            },
+            "bad": [],
+            "glError": 0,
+            "metrics": [
+              "注射行程 S225 mm",
+              "当前位移104 mm"
+            ]
+          },
+          {
+            "name": "26-spec-stroke",
+            "time": 5.3,
+            "kind": "stroke",
+            "stage": {
+              "width": 351,
+              "height": 290
+            },
+            "bad": [],
+            "glError": 0,
+            "metrics": [
+              "注射行程 S225 mm",
+              "当前位移225 mm"
+            ]
+          },
+          {
+            "name": "27-spec-clamp-stroke",
+            "time": 0,
+            "kind": "clamp-stroke",
+            "stage": {
+              "width": 351,
+              "height": 290
+            },
+            "bad": [],
+            "glError": 0,
+            "metrics": [
+              "开合模行程450 mm"
+            ]
+          },
+          {
+            "name": "27-spec-clamp-stroke",
+            "time": 3.8,
+            "kind": "clamp-stroke",
+            "stage": {
+              "width": 351,
+              "height": 290
+            },
+            "bad": [],
+            "glError": 0,
+            "metrics": [
+              "开合模行程450 mm"
+            ]
+          },
+          {
+            "name": "29-spec-ejector",
+            "time": 0.3,
+            "kind": "ejector",
+            "stage": {
+              "width": 351,
+              "height": 290
+            },
+            "bad": [],
+            "glError": 0,
+            "metrics": [
+              "顶出行程130 mm",
+              "顶出力45 kN"
+            ]
+          },
+          {
+            "name": "29-spec-ejector",
+            "time": 1.12,
+            "kind": "ejector",
+            "stage": {
+              "width": 351,
+              "height": 290
+            },
+            "bad": [],
+            "glError": 0,
+            "metrics": [
+              "顶出行程130 mm",
+              "顶出力45 kN"
+            ]
+          },
+          {
+            "name": "29-spec-ejector",
+            "time": 1.6,
+            "kind": "ejector",
+            "stage": {
+              "width": 351,
+              "height": 290
+            },
+            "bad": [],
+            "glError": 0,
+            "metrics": [
+              "顶出行程130 mm",
+              "顶出力45 kN"
+            ]
+          }
+        ],
+        "native": false
+      },
+      "pages": {
+        "width": 393,
+        "height": 852,
+        "report": [
+          {
+            "scene": "00-device-overview",
+            "bodyWidth": 393,
+            "textItems": 49,
+            "action": {
+              "x": 20,
+              "y": 753.5,
+              "right": 373,
+              "bottom": 814,
+              "width": 353,
+              "height": 60.5,
+              "background": "rgba(0, 0, 0, 0)"
+            }
+          },
+          {
+            "scene": "05-screw",
+            "bodyWidth": 393,
+            "textItems": 68,
+            "action": {
+              "x": 20,
+              "y": 753.5,
+              "right": 373,
+              "bottom": 814,
+              "width": 353,
+              "height": 60.5,
+              "background": "rgba(0, 0, 0, 0)"
+            }
+          },
+          {
+            "scene": "05-screw-four",
+            "bodyWidth": 393,
+            "textItems": 71,
+            "action": {
+              "x": 20,
+              "y": 753.5,
+              "right": 373,
+              "bottom": 814,
+              "width": 353,
+              "height": 60.5,
+              "background": "rgba(0, 0, 0, 0)"
+            }
+          },
+          {
+            "scene": "06-industry",
+            "bodyWidth": 393,
+            "textItems": 64,
+            "action": {
+              "x": 20,
+              "y": 753.5,
+              "right": 373,
+              "bottom": 814,
+              "width": 353,
+              "height": 60.5,
+              "background": "rgba(0, 0, 0, 0)"
+            }
+          },
+          {
+            "scene": "07-material",
+            "bodyWidth": 393,
+            "textItems": 81,
+            "action": {
+              "x": 20,
+              "y": 753.5,
+              "right": 373,
+              "bottom": 814,
+              "width": 353,
+              "height": 60.5,
+              "background": "rgba(0, 0, 0, 0)"
+            }
+          },
+          {
+            "scene": "08-result",
+            "bodyWidth": 393,
+            "textItems": 65,
+            "action": {
+              "x": 20,
+              "y": 753.5,
+              "right": 373,
+              "bottom": 814,
+              "width": 353,
+              "height": 60.5,
+              "background": "rgba(0, 0, 0, 0)"
+            }
+          },
+          {
+            "scene": "20-config-saved",
+            "bodyWidth": 393,
+            "textItems": 67,
+            "action": {
+              "x": 20,
+              "y": 753.5,
+              "right": 373,
+              "bottom": 814,
+              "width": 353,
+              "height": 60.5,
+              "background": "rgba(0, 0, 0, 0)"
+            }
+          },
+          {
+            "scene": "choice-screw",
+            "bodyWidth": 393,
+            "textItems": 85,
+            "action": {
+              "x": 20,
+              "y": 753.5,
+              "right": 373,
+              "bottom": 814,
+              "width": 353,
+              "height": 60.5,
+              "background": "rgba(0, 0, 0, 0)"
+            }
+          },
+          {
+            "scene": "25-spec-speed",
+            "bodyWidth": 393,
+            "textItems": 85,
+            "action": {
+              "x": 20,
+              "y": 753.5,
+              "right": 373,
+              "bottom": 814,
+              "width": 353,
+              "height": 60.5,
+              "background": "rgba(0, 0, 0, 0)"
+            }
+          },
+          {
+            "scene": "01-home",
+            "bodyWidth": 393,
+            "textItems": 73,
+            "action": null
+          },
+          {
+            "scene": "02-accessories",
+            "bodyWidth": 393,
+            "textItems": 23,
+            "action": null
+          },
+          {
+            "scene": "03-wishlist",
+            "bodyWidth": 393,
+            "textItems": 13,
+            "action": null
+          },
+          {
+            "scene": "04-mine",
+            "bodyWidth": 393,
+            "textItems": 18,
+            "action": null
+          },
+          {
+            "scene": "09-settings",
+            "bodyWidth": 393,
+            "textItems": 24,
+            "action": null
+          },
+          {
+            "scene": "10-cart-route",
+            "bodyWidth": 393,
+            "textItems": 21,
+            "action": null
+          },
+          {
+            "scene": "11-products-route",
+            "bodyWidth": 393,
+            "textItems": 140,
+            "action": null
+          }
+        ],
+        "note": "Production meshes and WXML approximation, not native WeChat"
+      }
+    },
+    {
+      "modal": {
+        "width": 430,
+        "height": 932,
+        "report": [
+          {
+            "name": "23-spec-clamp",
+            "time": 2.7,
+            "kind": "clamp",
+            "stage": {
+              "width": 388,
+              "height": 290
+            },
+            "bad": [],
+            "glError": 0,
+            "metrics": [
+              "锁模力1680 kN"
+            ]
+          },
+          {
+            "name": "24-spec-spacing",
+            "time": 2.7,
+            "kind": "spacing",
+            "stage": {
+              "width": 388,
+              "height": 290
+            },
+            "bad": [],
+            "glError": 0,
+            "metrics": [
+              "水平净距 W470 mm",
+              "垂直净距 H470 mm"
+            ]
+          },
+          {
+            "name": "25-spec-speed",
+            "time": 1.21,
+            "kind": "speed",
+            "stage": {
+              "width": 388,
+              "height": 290
+            },
+            "bad": [],
+            "glError": 0,
+            "metrics": [
+              "注射速度150 / 240 mm/s"
+            ]
+          },
+          {
+            "name": "26-spec-stroke",
+            "time": 4.6,
+            "kind": "stroke",
+            "stage": {
+              "width": 388,
+              "height": 290
+            },
+            "bad": [],
+            "glError": 0,
+            "metrics": [
+              "注射行程 S225 mm",
+              "当前位移222 mm"
+            ]
+          },
+          {
+            "name": "27-spec-clamp-stroke",
+            "time": 8.6,
+            "kind": "clamp-stroke",
+            "stage": {
+              "width": 388,
+              "height": 290
+            },
+            "bad": [],
+            "glError": 0,
+            "metrics": [
+              "后板调模扩大安装空间"
+            ]
+          },
+          {
+            "name": "28-spec-mold",
+            "time": 2.7,
+            "kind": "mold",
+            "stage": {
+              "width": 388,
+              "height": 290
+            },
+            "bad": [],
+            "glError": 0,
+            "metrics": [
+              "最小容模180 mm",
+              "最大容模560 mm"
+            ]
+          },
+          {
+            "name": "29-spec-ejector",
+            "time": 2.7,
+            "kind": "ejector",
+            "stage": {
+              "width": 388,
+              "height": 290
+            },
+            "bad": [],
+            "glError": 0,
+            "metrics": [
+              "顶出行程130 mm",
+              "顶出力45 kN"
+            ]
+          },
+          {
+            "name": "30-spec-power",
+            "time": 2.7,
+            "kind": "power",
+            "stage": {
+              "width": 388,
+              "height": 270
+            },
+            "bad": [],
+            "glError": 0,
+            "metrics": [
+              "表列系统功率35 kW"
+            ]
+          },
+          {
+            "name": "31-spec-heat",
+            "time": 2.7,
+            "kind": "heat",
+            "stage": {
+              "width": 388,
+              "height": 290
+            },
+            "bad": [],
+            "glError": 0,
+            "metrics": [
+              "电热功率13 kW"
+            ]
+          },
+          {
+            "name": "32-spec-dimension",
+            "time": 2.7,
+            "kind": "dimension",
+            "stage": {
+              "width": 388,
+              "height": 270
+            },
+            "bad": [],
+            "glError": 0,
+            "metrics": [
+              "长度 L4.9 m",
+              "宽度 W1.3 m",
+              "高度 H1.8 m"
+            ]
+          },
+          {
+            "name": "33-spec-weight",
+            "time": 2.7,
+            "kind": "weight",
+            "stage": {
+              "width": 388,
+              "height": 270
+            },
+            "bad": [],
+            "glError": 0,
+            "metrics": [
+              "机器重量5.5 t"
+            ]
+          },
+          {
+            "name": "choice-screw",
+            "time": 2.7,
+            "kind": "screw",
+            "stage": {
+              "width": 388,
+              "height": 290
+            },
+            "bad": [],
+            "glError": 0,
+            "metrics": []
+          },
+          {
+            "name": "choice-industry",
+            "time": 2.7,
+            "kind": "application",
+            "stage": {
+              "width": 388,
+              "height": 290
+            },
+            "bad": [],
+            "glError": 0,
+            "metrics": []
+          },
+          {
+            "name": "choice-material",
+            "time": 2.7,
+            "kind": "material",
+            "stage": {
+              "width": 388,
+              "height": 290
+            },
+            "bad": [],
+            "glError": 0,
+            "metrics": []
+          },
+          {
+            "name": "25-spec-speed",
+            "time": 0.7,
+            "kind": "speed",
+            "stage": {
+              "width": 388,
+              "height": 290
+            },
+            "bad": [],
+            "glError": 0,
+            "metrics": [
+              "注射速度150 / 240 mm/s"
+            ]
+          },
+          {
+            "name": "25-spec-speed",
+            "time": 1.58,
+            "kind": "speed",
+            "stage": {
+              "width": 388,
+              "height": 290
+            },
+            "bad": [],
+            "glError": 0,
+            "metrics": [
+              "注射速度150 / 240 mm/s"
+            ]
+          },
+          {
+            "name": "26-spec-stroke",
+            "time": 0,
+            "kind": "stroke",
+            "stage": {
+              "width": 388,
+              "height": 290
+            },
+            "bad": [],
+            "glError": 0,
+            "metrics": [
+              "注射行程 S225 mm",
+              "当前位移0 mm"
+            ]
+          },
+          {
+            "name": "26-spec-stroke",
+            "time": 2.7,
+            "kind": "stroke",
+            "stage": {
+              "width": 388,
+              "height": 290
+            },
+            "bad": [],
+            "glError": 0,
+            "metrics": [
+              "注射行程 S225 mm",
+              "当前位移104 mm"
+            ]
+          },
+          {
+            "name": "26-spec-stroke",
+            "time": 5.3,
+            "kind": "stroke",
+            "stage": {
+              "width": 388,
+              "height": 290
+            },
+            "bad": [],
+            "glError": 0,
+            "metrics": [
+              "注射行程 S225 mm",
+              "当前位移225 mm"
+            ]
+          },
+          {
+            "name": "27-spec-clamp-stroke",
+            "time": 0,
+            "kind": "clamp-stroke",
+            "stage": {
+              "width": 388,
+              "height": 290
+            },
+            "bad": [],
+            "glError": 0,
+            "metrics": [
+              "开合模行程450 mm"
+            ]
+          },
+          {
+            "name": "27-spec-clamp-stroke",
+            "time": 3.8,
+            "kind": "clamp-stroke",
+            "stage": {
+              "width": 388,
+              "height": 290
+            },
+            "bad": [],
+            "glError": 0,
+            "metrics": [
+              "开合模行程450 mm"
+            ]
+          },
+          {
+            "name": "29-spec-ejector",
+            "time": 0.3,
+            "kind": "ejector",
+            "stage": {
+              "width": 388,
+              "height": 290
+            },
+            "bad": [],
+            "glError": 0,
+            "metrics": [
+              "顶出行程130 mm",
+              "顶出力45 kN"
+            ]
+          },
+          {
+            "name": "29-spec-ejector",
+            "time": 1.12,
+            "kind": "ejector",
+            "stage": {
+              "width": 388,
+              "height": 290
+            },
+            "bad": [],
+            "glError": 0,
+            "metrics": [
+              "顶出行程130 mm",
+              "顶出力45 kN"
+            ]
+          },
+          {
+            "name": "29-spec-ejector",
+            "time": 1.6,
+            "kind": "ejector",
+            "stage": {
+              "width": 388,
+              "height": 290
+            },
+            "bad": [],
+            "glError": 0,
+            "metrics": [
+              "顶出行程130 mm",
+              "顶出力45 kN"
+            ]
+          }
+        ],
+        "native": false
+      },
+      "pages": {
+        "width": 430,
+        "height": 932,
+        "report": [
+          {
+            "scene": "00-device-overview",
+            "bodyWidth": 430,
+            "textItems": 49,
+            "action": {
+              "x": 20,
+              "y": 833.5,
+              "right": 410,
+              "bottom": 894,
+              "width": 390,
+              "height": 60.5,
+              "background": "rgba(0, 0, 0, 0)"
+            }
+          },
+          {
+            "scene": "05-screw",
+            "bodyWidth": 430,
+            "textItems": 68,
+            "action": {
+              "x": 20,
+              "y": 833.5,
+              "right": 410,
+              "bottom": 894,
+              "width": 390,
+              "height": 60.5,
+              "background": "rgba(0, 0, 0, 0)"
+            }
+          },
+          {
+            "scene": "05-screw-four",
+            "bodyWidth": 430,
+            "textItems": 71,
+            "action": {
+              "x": 20,
+              "y": 833.5,
+              "right": 410,
+              "bottom": 894,
+              "width": 390,
+              "height": 60.5,
+              "background": "rgba(0, 0, 0, 0)"
+            }
+          },
+          {
+            "scene": "06-industry",
+            "bodyWidth": 430,
+            "textItems": 64,
+            "action": {
+              "x": 20,
+              "y": 833.5,
+              "right": 410,
+              "bottom": 894,
+              "width": 390,
+              "height": 60.5,
+              "background": "rgba(0, 0, 0, 0)"
+            }
+          },
+          {
+            "scene": "07-material",
+            "bodyWidth": 430,
+            "textItems": 81,
+            "action": {
+              "x": 20,
+              "y": 833.5,
+              "right": 410,
+              "bottom": 894,
+              "width": 390,
+              "height": 60.5,
+              "background": "rgba(0, 0, 0, 0)"
+            }
+          },
+          {
+            "scene": "08-result",
+            "bodyWidth": 430,
+            "textItems": 65,
+            "action": {
+              "x": 20,
+              "y": 833.5,
+              "right": 410,
+              "bottom": 894,
+              "width": 390,
+              "height": 60.5,
+              "background": "rgba(0, 0, 0, 0)"
+            }
+          },
+          {
+            "scene": "20-config-saved",
+            "bodyWidth": 430,
+            "textItems": 67,
+            "action": {
+              "x": 20,
+              "y": 833.5,
+              "right": 410,
+              "bottom": 894,
+              "width": 390,
+              "height": 60.5,
+              "background": "rgba(0, 0, 0, 0)"
+            }
+          },
+          {
+            "scene": "choice-screw",
+            "bodyWidth": 430,
+            "textItems": 85,
+            "action": {
+              "x": 20,
+              "y": 833.5,
+              "right": 410,
+              "bottom": 894,
+              "width": 390,
+              "height": 60.5,
+              "background": "rgba(0, 0, 0, 0)"
+            }
+          },
+          {
+            "scene": "25-spec-speed",
+            "bodyWidth": 430,
+            "textItems": 85,
+            "action": {
+              "x": 20,
+              "y": 833.5,
+              "right": 410,
+              "bottom": 894,
+              "width": 390,
+              "height": 60.5,
+              "background": "rgba(0, 0, 0, 0)"
+            }
+          },
+          {
+            "scene": "01-home",
+            "bodyWidth": 430,
+            "textItems": 73,
+            "action": null
+          },
+          {
+            "scene": "02-accessories",
+            "bodyWidth": 430,
+            "textItems": 23,
+            "action": null
+          },
+          {
+            "scene": "03-wishlist",
+            "bodyWidth": 430,
+            "textItems": 13,
+            "action": null
+          },
+          {
+            "scene": "04-mine",
+            "bodyWidth": 430,
+            "textItems": 18,
+            "action": null
+          },
+          {
+            "scene": "09-settings",
+            "bodyWidth": 430,
+            "textItems": 24,
+            "action": null
+          },
+          {
+            "scene": "10-cart-route",
+            "bodyWidth": 430,
+            "textItems": 21,
+            "action": null
+          },
+          {
+            "scene": "11-products-route",
+            "bodyWidth": 430,
+            "textItems": 140,
+            "action": null
+          }
+        ],
+        "note": "Production meshes and WXML approximation, not native WeChat"
+      }
+    }
+  ],
+  "runtime_source_files": 156,
+  "runtime_source_bytes": 2028416,
+  "native_WeChat": "not_run;new_preview_required",
+  "evidence_limits": [
+    "Browser SwiftShader is not native frame rate or Canvas composition proof",
+    "Photo-calibrated visible exterior and conceptual cutaways; no factory CAD",
+    "Final W caption shortened to match H; geometry/rulers unchanged from 78-frame render",
+    "Bare Chrome CLI timed out; final 120 phone checks use exact Playwright viewport and generated WXML approximation"
+  ]
+}

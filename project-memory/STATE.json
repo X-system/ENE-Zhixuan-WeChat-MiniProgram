@@ -9,15 +9,15 @@
   "bootstrap_branch": "KF",
   "checkpoint_policy": "本技能执行期间新增普通项目素材与确认决策及时归档，结束时核验远端；失败如实标待同步；非后台监控",
   "code_baseline_commit": "db5c36aa19f5dbade90ccc49405ccab9baebe8ca",
-  "implementation_status": "KF_3D_geometry_semantics_follow_finger_and_square_choices_preview62_compiled_QR_v38_saved_pending_user",
+  "implementation_status": "KF_dedicated_parameter_models_R63_local_QA_passed_awaiting_new_CI_preview",
   "main_baseline_commit": "b2459db55ea8a5d18fb99cf15a853b387a1086f9",
-  "next_action": "User scans KF preview62 and checks follow-finger rotation, visible structure fidelity, square screw cards and heating/diameter/selected-industry explanations. Native Canvas and performance remain unverified; continue KF only.",
+  "next_action": "Finish new KF WeChat preview, download/save/display its actual QR; then user checks nine visual parameters on phone. Continue KF only.",
   "phase": "r6_full_ui_rebuild",
-  "platform_validation": "CI62_19_suites_passed;local19_suites;69_actual_WebGL_frames;48_page_approximations;20_NAV43_unchanged;native_pending;18_historical_originals_not_materialized",
+  "platform_validation": "local19_suites;78_WebGL_frames;72_modal_time_checks+48_page_checks_at320_393_430;NAV43_20_unchanged;native_pending",
   "product_version": "V0.0.6-dev",
   "project": "ENE智选微信小程序",
   "repository": "X-system/ENE-Zhixuan-WeChat-MiniProgram",
-  "requirements_source": "2026-10-26 user: readable ordinary text, hide navigation in configure, transparent step control wrapper, rebuild all technical demos with actual 3D parts from current individual equipment images, five-page flow and read-only prior selections with bottom reconfigure; source folder correction replaces deleted ZIP.",
+  "requirements_source": "2026-10-26 current10-point user feedback: accurate rod rulers; abrupt injection and visible melt; dedicated injection stroke; opening and rear adjustment; eject/drop; full-system power; hot spots; exact visible ENE exterior with L/W/H; independent gravity/load scene; realistic clear distinct models. Existing five-page workflow/readable type/square cards/follow-finger remain.",
   "schema_version": 1,
   "storage_policy": {
     "existing_runtime_prefix": "assets",
@@ -30,42 +30,48 @@
     "sensitive_data": "do_not_auto_upload"
   },
   "updated_at": "2026-10-26",
-  "user_acceptance_status": "preview60_3D_precision_rejected;current_revision_pending_native_user_review;NAV43_unchanged",
+  "user_acceptance_status": "preview62_parameter_semantics_and_product_accuracy_rejected;R63_pending_native_user_review",
   "working_branch": "KF",
   "current_feedback_batch": {
     "date": "2026-10-26",
-    "base_remote_head": "186e45376e081744cd923fb800307d3334813f7c",
+    "base_remote_head": "0c624d44c129a5f2f918d354c94a9c4c1a4cf8fd",
     "requirements": [
-      "follow_finger_horizontal_orbit",
-      "reference_based_structural_rebuild",
-      "square_screw_options",
-      "correct_heating_screw_diameter_and_selected_industry_semantics"
+      "accurate_tiebar_tangent_rulers",
+      "160ms_fast_injection_and_visible_melt",
+      "dedicated_enlarged_injection_stroke_A_B_S",
+      "opening_and_rear_mold_height_adjustment",
+      "ejector_detach_drop_land",
+      "whole_machine_electrical_drive_heat_power",
+      "heater_hotspots_and_heat_haze",
+      "supplied_ENE_photo_calibrated_exterior_L_W_H",
+      "dedicated_gravity_base_support_load_scene",
+      "distinct_scene_graphs_and_readable_phone_labels"
     ],
-    "status": "preview62_compiled_original_QR_saved_v38_pending_native_review",
-    "user_acceptance_status": "preview60_3D_rejected;new_revision_pending",
+    "status": "local_implementation_and_QA_complete_pending_CI",
+    "user_acceptance_status": "pending_new_preview",
     "preserved_V006": "ef243c9648b1e3136fa01e645406a01a392365e1",
     "validation": {
       "UI_suites": 19,
-      "configuration_scenarios": 19,
-      "render_cases": 23,
-      "actual_WebGL_frames": 69,
-      "local_layout_checks": 48,
+      "render_cases": 26,
+      "actual_WebGL_frames": 78,
+      "modal_time_checks": 72,
+      "page_layout_checks": 48,
       "native_WeChat": "pending",
-      "runtime_source_files": 145,
-      "runtime_source_bytes": 2022700,
-      "upload_zip_bytes": 1809261,
-      "remote_blob_count": 275,
-      "prior_CI61": "cancelled_superseded_by62",
-      "supplemental_layout": "timeout_3min_no_artifact_not_validation"
+      "runtime_source_files": 156,
+      "runtime_source_bytes": 2028416,
+      "frozen_NAV43_files": 20
     },
-    "source_commit": "db5c36aa19f5dbade90ccc49405ccab9baebe8ca",
-    "implementation_commit": "69d878282c84d6ef0a0f87ba3d53471398cd0ead",
-    "preview_number": 62,
-    "ci_run_id": 40312709451,
-    "ci_job_id": 121537694143,
-    "qr_artifact_id": 12645726866,
-    "qr_library_version": 38,
-    "qr_sha256": "af62b13b1916fe940e7de43a8cd1c14154f5e32936eccf1743650d4c072ecfe0"
+    "source_evidence": {
+      "existing_SRC_001_SRC_002_original_bytes_reopened": true,
+      "equipment_folder_individuals": 20,
+      "individuals_actually_read_across_revisions": 15,
+      "deleted_ZIP_used": false
+    },
+    "evidence_limits": [
+      "Photo-calibrated visible panels and illustrative internal geometry, no factory CAD",
+      "Catalog values unchanged; no inferred dimensions or power sum",
+      "Native GPU composition/performance and user aesthetic acceptance unverified"
+    ]
   },
   "feedback_batch_preview49": {
     "date": "2026-10-23",
@@ -1174,5 +1180,40 @@
       "single_line_parameter_value_checks": 1152,
       "native_validation": "pending"
     }
+  },
+  "feedback_batch_preview62": {
+    "date": "2026-10-26",
+    "base_remote_head": "186e45376e081744cd923fb800307d3334813f7c",
+    "requirements": [
+      "follow_finger_horizontal_orbit",
+      "reference_based_structural_rebuild",
+      "square_screw_options",
+      "correct_heating_screw_diameter_and_selected_industry_semantics"
+    ],
+    "status": "preview62_compiled_original_QR_saved_v38_pending_native_review",
+    "user_acceptance_status": "rejected_by_10_item_user_feedback;superseded_by_R63",
+    "preserved_V006": "ef243c9648b1e3136fa01e645406a01a392365e1",
+    "validation": {
+      "UI_suites": 19,
+      "configuration_scenarios": 19,
+      "render_cases": 23,
+      "actual_WebGL_frames": 69,
+      "local_layout_checks": 48,
+      "native_WeChat": "pending",
+      "runtime_source_files": 145,
+      "runtime_source_bytes": 2022700,
+      "upload_zip_bytes": 1809261,
+      "remote_blob_count": 275,
+      "prior_CI61": "cancelled_superseded_by62",
+      "supplemental_layout": "timeout_3min_no_artifact_not_validation"
+    },
+    "source_commit": "db5c36aa19f5dbade90ccc49405ccab9baebe8ca",
+    "implementation_commit": "69d878282c84d6ef0a0f87ba3d53471398cd0ead",
+    "preview_number": 62,
+    "ci_run_id": 40312709451,
+    "ci_job_id": 121537694143,
+    "qr_artifact_id": 12645726866,
+    "qr_library_version": 38,
+    "qr_sha256": "af62b13b1916fe940e7de43a8cd1c14154f5e32936eccf1743650d4c072ecfe0"
   }
 }

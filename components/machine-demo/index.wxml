@@ -1,12 +1,13 @@
-<view class="machine-demo">
+<view class="machine-demo kind-{{kind}}">
   <view class="demo-stage">
     <image wx:if="{{!ready}}" class="demo-poster" src="/assets/technical-3d/{{posterKind}}.webp" mode="aspectFit"/>
     <canvas type="webgl" id="machineCanvas" class="machine-canvas {{ready?'is-ready':''}}" bindtouchstart="touchStart" catchtouchmove="touchMove" bindtouchend="touchEnd" bindtouchcancel="touchEnd" binderror="contextLost" bindwebglcontextlost="contextLost" bindwebglcontextrestored="contextRestored" aria-label="可拖动查看的注塑机部件3D模型"/>
     <text wx:if="{{annotation}}" class="demo-annotation">{{annotation}}</text>
-    <text wx:for="{{labels}}" wx:key="text" class="demo-pin" style="left:{{item.x}}%;top:{{item.y}}%">{{item.text}}</text>
-    <text class="demo-view-note">{{failed?'3D 静态示意':'拖动旋转视角'}}</text>
+    <text wx:for="{{labels}}" wx:key="text" class="demo-pin {{item.kind}} tone-{{item.tone}}" style="left:{{item.x}}%;top:{{item.y}}%">{{item.text}}</text>
+    <text class="demo-view-note">{{failed?'3D 静态示意':'单指旋转 · 双指缩放'}}</text>
     <button wx:if="{{failed}}" class="demo-retry" bindtap="retry">重新加载 3D</button>
   </view>
+  <view wx:if="{{metrics.length}}" class="demo-metrics"><view wx:for="{{metrics}}" wx:key="label" wx:if="{{ready || item.label!=='当前位移'}}" class="metric-item tone-{{item.tone}}"><text>{{item.label}}</text><text class="metric-value">{{item.value}}</text></view></view>
   <view wx:if="{{sceneNote}}" class="demo-scene-note">{{sceneNote}}</view>
   <view class="demo-phase"><text class="phase-dot"></text><text>{{ready?phaseLabel:'静态结构示意'}}</text></view>
   <view class="demo-timeline"><view style="width:{{progress}}%"></view></view>

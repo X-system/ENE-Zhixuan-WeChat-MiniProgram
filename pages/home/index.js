@@ -223,7 +223,7 @@ Page({
   openTechnicalSpec(e) {
     if (!this._visible || !this.data.modelDetail) return
     const detail=detailFor(this.data.modelDetail.specs.find(spec=>spec[2]===e.detail.id))
-    if(detail){detail.series=this.data.modelDetail.series;tap();this.setData({specDetail:detail,demoPaused:!!this.data.reducedMotion})}
+    if(detail){detail.series=this.data.modelDetail.series;detail.machineName=this.data.modelDetail.name;tap();this.setData({specDetail:detail,demoPaused:!!this.data.reducedMotion})}
   },
   closeTechnicalSpec() { this.setData({specDetail:null,demoPaused:true}) },
   toggleTechnicalDemo() { this.setData({demoPaused:this.data.reducedMotion?true:!this.data.demoPaused}) },

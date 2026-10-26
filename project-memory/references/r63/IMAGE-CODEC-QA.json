@@ -1,0 +1,22 @@
+[
+  {
+    "name": "hero-ma",
+    "original_bytes": 147391,
+    "webp_bytes": 72778,
+    "original_dimensions": [
+      900,
+      1200
+    ],
+    "phone_393px_PSNR_dB": 45.00685312479435
+  },
+  {
+    "name": "hero-ea",
+    "original_bytes": 103979,
+    "webp_bytes": 68838,
+    "original_dimensions": [
+      900,
+      1200
+    ],
+    "phone_393px_PSNR_dB": 46.8257770318441
+  }
+]

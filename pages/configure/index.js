@@ -27,7 +27,7 @@ Page({
    material:{id:'material',title:'原材料',value:this.data.selectedLabels+(this.data.other?((this.data.selectedLabels?'、':'')+this.data.other):''),meaning:'本方案已选择的材料意向，可多选并填写其他材料。',selection:'结合具体牌号、含水率和加工窗口与技术人员核对工艺。',caution:'材料示意不是具体牌号认证；实际工艺以设备及材料技术文件为准。',demoLabel:'颗粒经料斗进入料筒，螺杆塑化输送',editStep:3}
   };
   const detail=details[kind];if(!detail)return;
-  detail.series=m.series;detail.configurable=true;tap();this.setData({specDetail:detail,demoPaused:!!this.data.reducedMotion})
+  detail.series=m.series;detail.machineName=m.name;detail.configurable=true;tap();this.setData({specDetail:detail,demoPaused:!!this.data.reducedMotion})
  },
  reconfigure(e){const step=Number(e.detail&&e.detail.step);if(!this.data.specDetail||step!==this.data.specDetail.editStep)return;this.closeSpec();this.changeStep(step)},
  goStep(e){const target=Number(e.currentTarget.dataset.step);if(!Number.isInteger(target)||target<0||target>=this.data.step||this._stepChanging||this.data.leaving)return;tap();this.changeStep(target)},
@@ -76,7 +76,7 @@ Page({
   }).exec()}catch(error){}
  },
  onTechnicalSpec(e){const id=e.detail&&e.detail.id;if(id)this.openSpec({currentTarget:{dataset:{spec:id}}})},
- openSpec(e){if(this._stepChanging||this.data.leaving)return;const spec=this.data.machine.specs.find(item=>item[2]===e.currentTarget.dataset.spec);const detail=detailFor(spec);if(detail)detail.series=this.data.machine.series;if(detail){tap();this.setData({specDetail:detail,demoPaused:!!this.data.reducedMotion})}},
+ openSpec(e){if(this._stepChanging||this.data.leaving)return;const spec=this.data.machine.specs.find(item=>item[2]===e.currentTarget.dataset.spec);const detail=detailFor(spec);if(detail){detail.series=this.data.machine.series;detail.machineName=this.data.machine.name}if(detail){tap();this.setData({specDetail:detail,demoPaused:!!this.data.reducedMotion})}},
  closeSpec(){this.setData({specDetail:null,demoPaused:true})},
  toggleDemo(){if(!this.data.reducedMotion)this.setData({demoPaused:!this.data.demoPaused})},
  onPageScroll(e){if(this.data.successOpen||this.data.specDetail||this.data.screwHelpOpen)return;this._pageScrollTop=Math.max(0,Number(e.scrollTop)||0);const dense=this._pageScrollTop>12;if(dense!==this.data.bottomDense)this.setData({bottomDense:dense});},
