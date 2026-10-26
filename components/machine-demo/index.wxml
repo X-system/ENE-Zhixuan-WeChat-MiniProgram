@@ -8,7 +8,7 @@
     <button wx:if="{{failed}}" class="demo-retry" bindtap="retry">重新加载 3D</button>
   </view>
   <view wx:if="{{sceneNote}}" class="demo-scene-note">{{sceneNote}}</view>
-  <view class="demo-phase"><text class="phase-dot"></text><text>{{phaseLabel}}</text></view>
+  <view class="demo-phase"><text class="phase-dot"></text><text>{{ready?phaseLabel:'静态结构示意'}}</text></view>
   <view class="demo-timeline"><view style="width:{{progress}}%"></view></view>
   <view class="demo-parts"><text wx:for="{{parts}}" wx:key="*this">{{index+1}} · {{item}}</text></view>
 </view>
