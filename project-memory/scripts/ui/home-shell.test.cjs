@@ -91,7 +91,7 @@ test('series choices stay grouped at the left and clear changing native menu geo
    assert.ok(d.seriesLabelFontSize>=11&&d.seriesLabelFontSize<=13,'Chinese labels are enlarged within the real native-safe width');
    assert.ok(d.seriesLabelFontSize*5+d.seriesTextInset*2<=d.seriesWidths[0],'complete Chinese label includes true left/right insets');
    assert.equal(d.seriesOffsets[2],d.seriesWidths[0]+d.seriesWidths[1]+d.seriesGap*2,'cursor uses the unequal slots');
-   assert.ok(d.seriesSignatureFontSize>=26,'ordinary English signatures stay prominent and readable');
+   assert.ok(d.seriesSignatureFontSize>=20&&d.seriesSignatureFontSize<=22,'ordinary English signatures are refined without shrinking their touch targets');
    assert.ok(d.layout.headerLeft+groupWidth<=capsule.left-10,'EV touch slot clears the actual native capsule');
    assert.equal(d.layout.headerTop,capsule.top,'choices remain in the same native navigation band');
    for(const id of ['EA','MA','EL']){t.page.selectSeries(event({value:id}));assert.equal(t.page.data.seriesId,id)}

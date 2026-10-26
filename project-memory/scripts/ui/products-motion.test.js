@@ -6,6 +6,7 @@ const root = path.resolve(__dirname, '../../..')
 const machines = require(root + '/utils/data.js').machines
 const glass = require(root + '/utils/glass.js')
 const specDetails = require(root + '/utils/spec-details.js')
+const parameterType = require(root + '/utils/parameter-type.js')
 const source = fs.readFileSync(root + '/pages/products/index.js', 'utf8')
 function setup(query = {}, seed = {}) {
   let definition, timerId = 0
@@ -15,7 +16,7 @@ function setup(query = {}, seed = {}) {
   const storage = structuredClone(seed)
   const wx = { getStorageSync: key => storage[key], navigateTo: args => routes.push(args), navigateBack: args => routes.push(args), reLaunch: args => routes.push(args), showToast: args => messages.push(args), pageScrollTo() {} }
   vm.runInNewContext(source, {
-    require: name => name.endsWith('/data') ? { machines } : name.endsWith('/layout') ? { getLayout: () => layout } : name.endsWith('/glass') ? glass : name.endsWith('/spec-details') ? specDetails : { tap() {} },
+    require: name => name.endsWith('/data') ? { machines } : name.endsWith('/layout') ? { getLayout: () => layout } : name.endsWith('/glass') ? glass : name.endsWith('/spec-details') ? specDetails : name.endsWith('/parameter-type') ? parameterType : { tap() {} },
     Page: obj => { definition = obj }, getApp: () => app, wx,
     setTimeout: fn => { timers.set(++timerId, fn); return timerId }, clearTimeout: id => timers.delete(id)
   })
@@ -100,6 +101,6 @@ test('manual reduced motion keeps catalog parameter animation paused and locks t
   assert.match(markup, /<spec-detail[^>]*bind:close="closeSpec"[^>]*bind:toggle="toggleDemo"/)
   for (const id of ['clamp', 'spacing']) assert.match(markup, new RegExp('data-spec="' + id + '" bindtap="openParameter"'))
   const css = fs.readFileSync(root + '/pages/products/index.wxss', 'utf8')
-  assert.match(css, /\.product-specs \.product-parameter>text\{[^}]*font-size:16px/)
+  assert.match(css, /\.product-specs \.product-parameter>text\{[^}]*font-size:14px/)
 })
 process.stdout.write(`${passed} standalone product route scenarios passed.\n`)

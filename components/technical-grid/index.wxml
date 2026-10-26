@@ -3,7 +3,7 @@
     <view class="parameter-content">
     <view class="parameter-top"><view class="parameter-icon"><image src="/assets/icons/spec-{{item[2]}}.png" mode="aspectFit"/></view><text class="parameter-more">↗</text></view>
     <text class="parameter-name">{{item[0]}}</text>
-    <text class="parameter-value">{{item[1]}}</text>
+    <text class="parameter-value value-{{item[2]}}">{{valueLabels[index] || item[1]}}</text>
     </view>
   </button>
 </view>

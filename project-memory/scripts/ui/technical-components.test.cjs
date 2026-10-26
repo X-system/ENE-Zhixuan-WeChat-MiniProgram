@@ -7,7 +7,7 @@ const {createHome,event}=require('./showroom-harness.cjs');
 function component(name,properties={},withNextTick=true){
  let def;const pending=[],events=[],updates=[];
  const wx=withNextTick?{nextTick:fn=>pending.push(fn)}:{};
- vm.runInNewContext(read('components/'+name+'/index.js'),{Component:d=>{def=d},wx});
+ vm.runInNewContext(read('components/'+name+'/index.js'),{Component:d=>{def=d},wx,require:p=>require(path.resolve(root,'components',name,p))});
  const defaults=Object.fromEntries(Object.entries(def.properties).map(([key,value])=>[key,structuredClone(value.value)]));
  const instance={...def.methods,properties:{...defaults,...properties},data:structuredClone(def.data||{}),
   setData(patch){updates.push(structuredClone(patch));Object.assign(this.data,patch)},
@@ -16,6 +16,22 @@ function component(name,properties={},withNextTick=true){
  return {instance,def,events,updates,pending,flush(){while(pending.length)pending.shift()()},detach(){def.lifetimes?.detached?.call(instance)}};
 }
 let passed=0;function test(name,body){body();passed++;console.log('PASS',name)}
+
+test('reused parameter component refreshes display spacing without changing values, units or detail data',()=>{
+ const c=component('technical-grid',{specs:machines[0].specs});
+ for(const machine of machines){
+  const before=JSON.stringify(machine.specs);
+  c.instance.properties.specs=machine.specs;c.def.observers.specs.call(c.instance,machine.specs);
+  assert.equal(c.instance.data.valueLabels.length,machine.specs.length);
+  machine.specs.forEach((spec,index)=>{
+   assert.equal(c.instance.data.valueLabels[index].replace(/\s/g,''),spec[1].replace(/\s/g,''),'display cannot lose a numeral, separator or unit');
+   c.instance.select(event({id:spec[2]}));
+   assert.equal(detailFor(spec).value,spec[1],'detail keeps the original engineering string');
+  });
+  assert.equal(JSON.stringify(machine.specs),before);
+ }
+ c.def.observers.specs.call(c.instance,[]);assert.equal(c.instance.data.valueLabels.length,0,'empty/replaced data cannot retain the previous model labels');
+});
 
 test('every displayed machine parameter emits its own stable id and has an existing semantic icon',()=>{
  assert.equal(machines.length,16);
@@ -44,7 +60,7 @@ test('the full grid is persistent with a final odd card spanning both columns an
  assert.match(wxml,/index===specs.length-1 && specs.length%2===1\?'parameter-wide'/);
  assert.match(css,/\.technical-grid\{[^}]*grid-template-columns:minmax\(0,1fr\) minmax\(0,1fr\)/);
  assert.match(css,/\.parameter-wide\{grid-column:1 \/ -1/);
- assert.match(css,/\.parameter-name\{[^}]*font-size:16px/);
+ assert.match(css,/\.parameter-name\{[^}]*font-size:14px/);
  assert.match(wxml,/aria-label="{{item\[0\]}}，{{item\[1\]}}，查看参数详情"/);
  const page=read('pages/configure/index.wxml');
  assert.ok(!page.includes('technicalOpen')&&!page.includes('toggleTechnical'),'parameter disclosure cannot return');

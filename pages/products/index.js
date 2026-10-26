@@ -3,9 +3,11 @@ const { tap } = require('../../utils/haptic')
 const { getLayout } = require('../../utils/layout')
 const { getGlassTier } = require('../../utils/glass')
 const { detailFor } = require('../../utils/spec-details')
+const { compactValue } = require('../../utils/parameter-type')
+const displayMetrics = machines.reduce((all,machine)=>{all[machine.id]={force:compactValue(machine.force),space:compactValue(machine.space)};return all},{})
 
 Page({
-  data: { glassTier: 'lite', series: 'ALL', list: machines, layout: getApp().globalData.layout, navIndex: 1, arrivalKey: 0, catalogAnimated: false, pageVisible: true, reducedMotion: false, specDetail:null, demoPaused:true },
+  data: { glassTier: 'lite', series: 'ALL', list: machines, displayMetrics, layout: getApp().globalData.layout, navIndex: 1, arrivalKey: 0, catalogAnimated: false, pageVisible: true, reducedMotion: false, specDetail:null, demoPaused:true },
   onLoad(q = {}) {
     this._visible = true
     this._routeToken = 0

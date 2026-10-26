@@ -84,8 +84,8 @@ page{background:#eaf0f5;color:#152037;font-family:-apple-system,"PingFang SC","M
 .selected .r6-industry-indicator{background:#1388ef;color:#fff}
 .r6-parameters-section{position:relative;margin:28px 14px 0;padding:21px 0 0;border-top:1px solid rgba(101,129,156,.16)}
 .r6-parameters-heading{padding:0 7px 18px}
-.r6-parameters-heading>view{font-size:24px;line-height:1.35;font-weight:650;letter-spacing:-.4px}
-.r6-parameters-heading>text{display:block;font-size:15px;line-height:1.6;color:#526b83;margin-top:7px}
+.r6-parameters-heading>view{font-size:21px;line-height:1.35;font-weight:650;letter-spacing:-.4px}
+.r6-parameters-heading>text{display:block;font-size:14px;line-height:1.6;color:#526b83;margin-top:7px}
 .application-leaving{opacity:0;transform:translateY(7px)}
 .application-enter-forward{animation:r6Rise .3s cubic-bezier(.2,.8,.2,1) both}
 .application-enter-back{animation:r6Back .28s ease both}

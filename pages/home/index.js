@@ -12,7 +12,7 @@ Page({
     seriesPages: series.map(item => Object.assign({}, item, { models: modelsFor(item.id), scrollTop: 0, scrollAnchor: '' })),
     seriesIndex: 0, seriesInputLocked: false, currentSeries: series[0], models: modelsFor('EA'), parts,
     partFilters: ['全部', '注射系统', '塑化部件', '锁模机构'], partFilter: '全部', visibleParts: parts,
-    applications, heroHeight: 780, heroMediaHeight: 330, showroomContentTop: 96, seriesGap: 12, seriesWidths: [74,74,52], seriesOffsets: [0,80,160], seriesTextInset: 6, seriesLabelFontSize: 12, seriesSignatureFontSize: 26, compactHero: false, dockColor: '#ffffff', scrollTop: 0, scrollAnchor: '', headerDense: false,
+    applications, heroHeight: 780, heroMediaHeight: 330, showroomContentTop: 96, seriesGap: 12, seriesWidths: [74,74,52], seriesOffsets: [0,80,160], seriesTextInset: 6, seriesLabelFontSize: 12, seriesSignatureFontSize: 22, compactHero: false, dockColor: '#ffffff', scrollTop: 0, scrollAnchor: '', headerDense: false,
     cart: [], user: null, draft: null, loginOpen: false, phone: '', code: '',
     partDetail: null, catalogOpen: false, modelDetail: null, specDetail: null, demoPaused: true, configTransition: false,
     dockImage: '', dockRect: { x: 0, y: 0, width: 375, height: 780 }, pageVisible: true
@@ -59,7 +59,7 @@ Page({
     const seriesOffsets = [0, seriesWidths[0] + seriesGap, seriesWidths[0] + seriesWidths[1] + seriesGap * 2]
     const seriesTextInset = large ? 8 : medium ? 6 : 3
     const seriesLabelFontSize = large ? 13 : medium ? 12 : 11
-    const seriesSignatureFontSize = large ? 28 : 26
+    const seriesSignatureFontSize = large ? 22 : 20
     const safeBottom = info.safeArea ? Math.max(0, Math.min(44, (info.screenHeight || info.windowHeight) - info.safeArea.bottom)) : 0
     this._dockNavTop = windowHeight - safeBottom - 76
     // The image occupies about three fifths of the viewport; the next chapter

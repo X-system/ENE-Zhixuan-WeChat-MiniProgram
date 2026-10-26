@@ -87,7 +87,8 @@ if(!directory||!process.env.CHROME_BIN)throw Error('DIR and CHROME_BIN required'
   for(const [index,c] of parameters.rows.entries()){
    check(c.hasInnerContent,'parameter '+index+' lacks a dedicated content layout');
    check(c.padding.every(p=>p>=12),'parameter '+index+' computed padding was overridden or is too small: '+c.padding.join('/'));
-   check(c.labelFont>=16&&c.valueFont>=19,'parameter '+index+' essential text became too small');
+   check(c.labelFont>=14&&c.valueFont>=13&&c.valueFont<=16,'parameter '+index+' typography is outside the requested compact readable scale');
+   check(c.nameRows.length===1&&c.valueRows.length===1,'parameter '+index+' label or full value wraps onto more than one line');
    check(c.iconLoaded,'parameter '+index+' icon did not load');
    check(c.inner.left>=c.outer.left-.5&&c.inner.right<=c.outer.right+.5&&c.inner.top>=c.outer.top-.5&&c.inner.bottom<=c.outer.bottom+.5,'parameter '+index+' content escapes its card');
    const limits={left:c.inner.left+c.padding[3],right:c.inner.right-c.padding[1],top:c.inner.top+c.padding[0],bottom:c.inner.bottom-c.padding[2]};

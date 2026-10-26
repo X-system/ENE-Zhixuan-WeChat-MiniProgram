@@ -9,15 +9,15 @@
   "bootstrap_branch": "KF",
   "checkpoint_policy": "本技能执行期间新增普通项目素材与确认决策及时归档，结束时核验远端；失败如实标待同步；非后台监控",
   "code_baseline_commit": "b15a5cea5639bbbac5b057b0df123cedbc8eab5e",
-  "implementation_status": "KF_exact_parallel_copy_of_V006_verified_typography_adjustment_pending",
+  "implementation_status": "KF_compact_parameter_and_series_typography_implemented_preparing_CI",
   "main_baseline_commit": "b2459db55ea8a5d18fb99cf15a853b387a1086f9",
-  "next_action": "Adjust parameter typography to readable single-line values and smaller refined normal EA/MA/EV on KF only, then compile and deliver new QR. Keep V0.0.6 at ef243c9648b1e3136fa01e645406a01a392365e1 unchanged.",
+  "next_action": "Compile and deliver new KF preview after single-line layout checks. Keep V0.0.6 fixed at ef243c9648b1e3136fa01e645406a01a392365e1; do not advance preserved snapshots.",
   "phase": "r6_full_ui_rebuild",
   "platform_validation": "18_UI_suites_and_WeChat_CI55_passed;computed_insets_text_bounds_header_and_six_choices_passed_three_viewports_plus_wide_capsule;old_layout_regression_fails;local_selected_screenshots_visually_checked;cloud69_generated_but_CLI_anchor_scene22_blank_not_accepted;native_user_review_pending;18_historical_originals_not_materialized",
   "product_version": "V0.0.6-dev",
   "project": "ENE智选微信小程序",
   "repository": "X-system/ENE-Zhixuan-WeChat-MiniProgram",
-  "requirements_source": "2026-10-25 user: ordinary readable EA/MA/EV for middle-aged/older owners, designed controls/animations, large industry cards, separate technical section, all parameters always open/no collapse/two columns/odd full span/icons/clickable, larger detail text and improved demos.",
+  "requirements_source": "2026-10-26 user: reduce technical parameter typography enough for complete values on one line; smaller refined normal EA/MA/EV; first copy V0.0.6 entirely into KF, leave V0.0.6 untouched, continue development on KF.",
   "schema_version": 1,
   "storage_policy": {
     "existing_runtime_prefix": "assets",
@@ -34,46 +34,16 @@
   "working_branch": "KF",
   "current_feedback_batch": {
     "date": "2026-10-26",
-    "base_remote_head": "69db1b24055ca7752658e80f494333a8523970b0",
-    "feedback_requirements": [
-      "IMG_5662_header_text_no_inner_space",
-      "IMG_5661_parameter_padding_overridden_to_zero",
-      "IMG_5660_nested_industry_scroller"
+    "base_remote_head": "06f9c82e1c3b6700b4b575689b30bf4fb88d1127",
+    "requirements": [
+      "smaller_single_line_parameter_values",
+      "smaller_refined_EA_MA_EV",
+      "V006_parallel_copy_to_KF_before_edits",
+      "keep_V006_unchanged"
     ],
-    "new_asset_ids": [
-      "FB-R6-HEADER-20261026",
-      "FB-R6-PARAMETERS-20261026",
-      "FB-R6-INDUSTRY-20261026"
-    ],
-    "status": "preview55_compiled_QR_saved_v34_pending_user",
-    "user_acceptance_status": "preview54_rejected_new_fix_pending_user",
-    "source_commit": "b15a5cea5639bbbac5b057b0df123cedbc8eab5e",
-    "build_commit": "b15a5cea5639bbbac5b057b0df123cedbc8eab5e",
-    "preview_number": 55,
-    "ci_run_id": 40265091873,
-    "qr_artifact_id": 12626625389,
-    "qr_library_version": 34,
-    "validation": {
-      "ui_suites": 18,
-      "frozen_NAV43_files": 20,
-      "configure_checks": 29,
-      "home_scenarios": 16,
-      "shared_component_checks": 8,
-      "products_scenarios": 10,
-      "viewports": [
-        "320x640",
-        "393x852",
-        "430x932",
-        "320x640_capsule110"
-      ],
-      "computed_geometry": "passed;old snapshot fails",
-      "runtime_source_files": 127,
-      "runtime_source_bytes": 1999705,
-      "upload_zip_bytes": 1822353,
-      "native_device_validation": "pending",
-      "cloud_generated_scenes": 69,
-      "cloud_anchor_scene22": "blank_CLI_capture_not_accepted;local_exact_viewport_passed"
-    }
+    "status": "local_implementation_preparing_CI",
+    "user_acceptance_status": "pending_new_KF_preview",
+    "preserved_V006": "ef243c9648b1e3136fa01e645406a01a392365e1"
   },
   "feedback_batch_preview49": {
     "date": "2026-10-23",
@@ -1127,5 +1097,48 @@
     "copy_method": "nonforce_fastforward;oldKF_is_ancestor_24_commits_ahead",
     "KF_exact_copy_readback": true,
     "source_branch_unchanged": true
+  },
+  "feedback_batch_preview55": {
+    "date": "2026-10-26",
+    "base_remote_head": "69db1b24055ca7752658e80f494333a8523970b0",
+    "feedback_requirements": [
+      "IMG_5662_header_text_no_inner_space",
+      "IMG_5661_parameter_padding_overridden_to_zero",
+      "IMG_5660_nested_industry_scroller"
+    ],
+    "new_asset_ids": [
+      "FB-R6-HEADER-20261026",
+      "FB-R6-PARAMETERS-20261026",
+      "FB-R6-INDUSTRY-20261026"
+    ],
+    "status": "preview55_compiled_QR_saved_v34_pending_user",
+    "user_acceptance_status": "preview54_rejected_new_fix_pending_user",
+    "source_commit": "b15a5cea5639bbbac5b057b0df123cedbc8eab5e",
+    "build_commit": "b15a5cea5639bbbac5b057b0df123cedbc8eab5e",
+    "preview_number": 55,
+    "ci_run_id": 40265091873,
+    "qr_artifact_id": 12626625389,
+    "qr_library_version": 34,
+    "validation": {
+      "ui_suites": 18,
+      "frozen_NAV43_files": 20,
+      "configure_checks": 29,
+      "home_scenarios": 16,
+      "shared_component_checks": 8,
+      "products_scenarios": 10,
+      "viewports": [
+        "320x640",
+        "393x852",
+        "430x932",
+        "320x640_capsule110"
+      ],
+      "computed_geometry": "passed;old snapshot fails",
+      "runtime_source_files": 127,
+      "runtime_source_bytes": 1999705,
+      "upload_zip_bytes": 1822353,
+      "native_device_validation": "pending",
+      "cloud_generated_scenes": 69,
+      "cloud_anchor_scene22": "blank_CLI_capture_not_accepted;local_exact_viewport_passed"
+    }
   }
 }

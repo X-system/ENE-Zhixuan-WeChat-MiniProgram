@@ -2,13 +2,13 @@
 .technical-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;font-family:-apple-system,"PingFang SC",sans-serif}
 .technical-grid .parameter-card{font-family:inherit}
 .parameter-card{box-sizing:border-box;position:relative;display:block;min-width:0;width:100%;margin:0;padding:0;text-align:left;border:1px solid #e1e8f0;border-radius:22px;background:linear-gradient(140deg,#fff,#f3f8fd);color:#1a3049;box-shadow:inset 0 1px 0 #fff,0 5px 15px rgba(48,76,108,.04);line-height:1.4;transition:transform .18s ease,background .18s ease}
-.parameter-content{box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-start;width:100%;min-height:142px;padding:14px}
+.parameter-content{box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-start;width:100%;min-height:132px;padding:14px}
 .parameter-card:after{border:0}.parameter-wide{grid-column:1 / -1}
 .parameter-top{display:flex;width:100%;align-items:center;justify-content:space-between;margin-bottom:10px}
 .parameter-icon{box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:32px;height:32px;flex:none;border-radius:10px;background:linear-gradient(145deg,#24546a,#123c54);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 3px 9px rgba(15,57,80,.1)}
 .parameter-icon image{display:block;width:23px;height:23px}.parameter-more{font-size:18px;color:#5b7e9e}
-.parameter-name{display:block;font-size:16px;font-weight:500;line-height:1.5;color:#4a6079;white-space:normal}
-.parameter-value{display:block;max-width:100%;margin-top:5px;font-size:20px;font-weight:600;line-height:1.4;color:#142b44;overflow-wrap:break-word;word-break:normal;white-space:normal;font-variant-numeric:tabular-nums}
+.parameter-name{display:block;font-size:14px;font-weight:500;line-height:1.5;color:#4a6079;white-space:nowrap}
+.parameter-value{display:block;max-width:100%;margin-top:5px;font-size:16px;font-weight:500;line-height:1.4;color:#142b44;white-space:nowrap;font-variant-numeric:tabular-nums}
 .parameter-pressed{transform:scale(.975);background:#e5f2ff}.motion-off .parameter-card{transition:none}
-@media(max-width:350px){.parameter-content{padding:12px}.technical-grid{gap:10px}.parameter-value{font-size:19px}}
+@media(max-width:350px){.parameter-content{padding:12px}.technical-grid{gap:10px}.parameter-value{font-size:14px}.value-spacing{font-size:13.5px}.value-dimension{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.parameter-card{transition:none}}
