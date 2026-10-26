@@ -1,0 +1,15 @@
+{
+  "failed_preview": 65,
+  "run_id": 40365432182,
+  "job_id": 121721715406,
+  "reason": "source size2062KB exceeds2MB",
+  "upload_gzip_bytes": 1867882,
+  "old_raw_source_bytes": 2025288,
+  "new_raw_source_bytes": 1958095,
+  "new_raw_source_files": 139,
+  "new_reserve_bytes": 98304,
+  "original_photos_unchanged": true,
+  "unused_old_icons_excluded": 15,
+  "accessory_JPEG_codec_saved_bytes": 39334,
+  "accessory_phone_PSNR_dB": 42.17080141178168
+}

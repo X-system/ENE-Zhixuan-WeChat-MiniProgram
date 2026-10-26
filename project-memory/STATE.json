@@ -9,7 +9,7 @@
   "bootstrap_branch": "KF",
   "checkpoint_policy": "本技能执行期间新增普通项目素材与确认决策及时归档，结束时核验远端；失败如实标待同步；非后台监控",
   "code_baseline_commit": "64cf52f5de0648a16abd845d2738c7100ec81f08",
-  "implementation_status": "KF_R65_native_image_packaging_repair_local_QA_passed_pending_CI",
+  "implementation_status": "KF_native_images_fixed_CI65_size_rejection_corrected_pending_new_preview",
   "main_baseline_commit": "b2459db55ea8a5d18fb99cf15a853b387a1086f9",
   "next_action": "Finish authorized existing KF preview, save and display fresh QR; user verifies home EA/MA and first configuration page photos. No added compiler upload diagnostic.",
   "phase": "r6_full_ui_rebuild",
@@ -40,15 +40,17 @@
       "restore_first_configuration_page_photographs",
       "native_packaged_JPEG_PNG_for_dynamic_images"
     ],
-    "status": "local_QA_passed_pending_existing_WeChat_CI",
+    "status": "CI65_source_size2062KB_rejected;package_trimmed_pending_next_preview",
     "application_geometry_unchanged": true,
     "validation": {
       "UI_suites": 20,
       "product_image_loads": 12,
       "actual_WebGL_frames": 78,
-      "runtime_source_files": 154,
-      "runtime_source_bytes": 2025288,
-      "native_WeChat": "pending"
+      "runtime_source_files": 139,
+      "runtime_source_bytes": 1958095,
+      "native_WeChat": "pending",
+      "compiler_reserve_bytes": 98304,
+      "previous_CI65": "failed_source_size2062KB_over_2MiB"
     },
     "preserved_V006": "ef243c9648b1e3136fa01e645406a01a392365e1"
   },

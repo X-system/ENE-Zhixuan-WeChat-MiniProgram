@@ -98,6 +98,70 @@
       {
         "type": "file",
         "value": "assets/images/ene-logo-light.png"
+      },
+      {
+        "type": "file",
+        "value": "assets/icons/precision.png"
+      },
+      {
+        "type": "file",
+        "value": "assets/icons/speed.png"
+      },
+      {
+        "type": "file",
+        "value": "assets/icons/check.png"
+      },
+      {
+        "type": "file",
+        "value": "assets/icons/settings.png"
+      },
+      {
+        "type": "file",
+        "value": "assets/icons/profile.png"
+      },
+      {
+        "type": "file",
+        "value": "assets/icons/service.png"
+      },
+      {
+        "type": "file",
+        "value": "assets/icons/plus.png"
+      },
+      {
+        "type": "file",
+        "value": "assets/icons/minus.png"
+      },
+      {
+        "type": "file",
+        "value": "assets/icons/home.png"
+      },
+      {
+        "type": "file",
+        "value": "assets/icons/save.png"
+      },
+      {
+        "type": "file",
+        "value": "assets/icons/cart.png"
+      },
+      {
+        "type": "file",
+        "value": "assets/icons/order.png"
+      },
+      {
+        "type": "file",
+        "value": "assets/icons/chevron.png"
+      },
+      {
+        "type": "file",
+        "value": "assets/icons/arrow-up-right.png"
+      },
+      {
+        "type": "file",
+        "value": "assets/icons/arrow-right.png"
+      },
+      {
+        "type": "file",
+        "value": "assets/r6/barrel.jpg"
       }
     ],
     "include": [

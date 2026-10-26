@@ -495,7 +495,9 @@
       "original_name": "arrow-right.png",
       "purpose": "现有运行时资源；使用前读取调用代码及实际预览",
       "repo_path": "assets/icons/arrow-right.png",
-      "storage_status": "repo_archived"
+      "storage_status": "repo_archived",
+      "consumers": [],
+      "runtime_status": "no_current_WXML_JS_reference;retained_original_bytes;excluded_only_from_runtime;not_NAV43"
     },
     {
       "approval_status": "existing_implementation_not_user_approved",
@@ -507,7 +509,9 @@
       "original_name": "arrow-up-right.png",
       "purpose": "现有运行时资源；使用前读取调用代码及实际预览",
       "repo_path": "assets/icons/arrow-up-right.png",
-      "storage_status": "repo_archived"
+      "storage_status": "repo_archived",
+      "consumers": [],
+      "runtime_status": "no_current_WXML_JS_reference;retained_original_bytes;excluded_only_from_runtime;not_NAV43"
     },
     {
       "approval_status": "existing_implementation_not_user_approved",
@@ -531,7 +535,9 @@
       "original_name": "cart.png",
       "purpose": "现有运行时资源；使用前读取调用代码及实际预览",
       "repo_path": "assets/icons/cart.png",
-      "storage_status": "repo_archived"
+      "storage_status": "repo_archived",
+      "consumers": [],
+      "runtime_status": "no_current_WXML_JS_reference;retained_original_bytes;excluded_only_from_runtime;not_NAV43"
     },
     {
       "approval_status": "existing_implementation_not_user_approved",
@@ -543,7 +549,9 @@
       "original_name": "check.png",
       "purpose": "现有运行时资源；使用前读取调用代码及实际预览",
       "repo_path": "assets/icons/check.png",
-      "storage_status": "repo_archived"
+      "storage_status": "repo_archived",
+      "consumers": [],
+      "runtime_status": "no_current_WXML_JS_reference;retained_original_bytes;excluded_only_from_runtime;not_NAV43"
     },
     {
       "approval_status": "existing_implementation_not_user_approved",
@@ -555,7 +563,9 @@
       "original_name": "chevron.png",
       "purpose": "现有运行时资源；使用前读取调用代码及实际预览",
       "repo_path": "assets/icons/chevron.png",
-      "storage_status": "repo_archived"
+      "storage_status": "repo_archived",
+      "consumers": [],
+      "runtime_status": "no_current_WXML_JS_reference;retained_original_bytes;excluded_only_from_runtime;not_NAV43"
     },
     {
       "approval_status": "existing_implementation_not_user_approved",
@@ -567,7 +577,9 @@
       "original_name": "home.png",
       "purpose": "现有运行时资源；使用前读取调用代码及实际预览",
       "repo_path": "assets/icons/home.png",
-      "storage_status": "repo_archived"
+      "storage_status": "repo_archived",
+      "consumers": [],
+      "runtime_status": "no_current_WXML_JS_reference;retained_original_bytes;excluded_only_from_runtime;not_NAV43"
     },
     {
       "approval_status": "existing_implementation_not_user_approved",
@@ -591,7 +603,9 @@
       "original_name": "minus.png",
       "purpose": "现有运行时资源；使用前读取调用代码及实际预览",
       "repo_path": "assets/icons/minus.png",
-      "storage_status": "repo_archived"
+      "storage_status": "repo_archived",
+      "consumers": [],
+      "runtime_status": "no_current_WXML_JS_reference;retained_original_bytes;excluded_only_from_runtime;not_NAV43"
     },
     {
       "approval_status": "existing_implementation_not_user_approved",
@@ -603,7 +617,9 @@
       "original_name": "order.png",
       "purpose": "现有运行时资源；使用前读取调用代码及实际预览",
       "repo_path": "assets/icons/order.png",
-      "storage_status": "repo_archived"
+      "storage_status": "repo_archived",
+      "consumers": [],
+      "runtime_status": "no_current_WXML_JS_reference;retained_original_bytes;excluded_only_from_runtime;not_NAV43"
     },
     {
       "approval_status": "existing_implementation_not_user_approved",
@@ -615,7 +631,9 @@
       "original_name": "plus.png",
       "purpose": "现有运行时资源；使用前读取调用代码及实际预览",
       "repo_path": "assets/icons/plus.png",
-      "storage_status": "repo_archived"
+      "storage_status": "repo_archived",
+      "consumers": [],
+      "runtime_status": "no_current_WXML_JS_reference;retained_original_bytes;excluded_only_from_runtime;not_NAV43"
     },
     {
       "approval_status": "existing_implementation_not_user_approved",
@@ -627,7 +645,9 @@
       "original_name": "precision.png",
       "purpose": "现有运行时资源；使用前读取调用代码及实际预览",
       "repo_path": "assets/icons/precision.png",
-      "storage_status": "repo_archived"
+      "storage_status": "repo_archived",
+      "consumers": [],
+      "runtime_status": "no_current_WXML_JS_reference;retained_original_bytes;excluded_only_from_runtime;not_NAV43"
     },
     {
       "approval_status": "existing_implementation_not_user_approved",
@@ -639,7 +659,9 @@
       "original_name": "profile.png",
       "purpose": "现有运行时资源；使用前读取调用代码及实际预览",
       "repo_path": "assets/icons/profile.png",
-      "storage_status": "repo_archived"
+      "storage_status": "repo_archived",
+      "consumers": [],
+      "runtime_status": "no_current_WXML_JS_reference;retained_original_bytes;excluded_only_from_runtime;not_NAV43"
     },
     {
       "approval_status": "existing_implementation_not_user_approved",
@@ -651,7 +673,9 @@
       "original_name": "save.png",
       "purpose": "现有运行时资源；使用前读取调用代码及实际预览",
       "repo_path": "assets/icons/save.png",
-      "storage_status": "repo_archived"
+      "storage_status": "repo_archived",
+      "consumers": [],
+      "runtime_status": "no_current_WXML_JS_reference;retained_original_bytes;excluded_only_from_runtime;not_NAV43"
     },
     {
       "approval_status": "existing_implementation_not_user_approved",
@@ -663,7 +687,9 @@
       "original_name": "service.png",
       "purpose": "现有运行时资源；使用前读取调用代码及实际预览",
       "repo_path": "assets/icons/service.png",
-      "storage_status": "repo_archived"
+      "storage_status": "repo_archived",
+      "consumers": [],
+      "runtime_status": "no_current_WXML_JS_reference;retained_original_bytes;excluded_only_from_runtime;not_NAV43"
     },
     {
       "approval_status": "existing_implementation_not_user_approved",
@@ -675,7 +701,9 @@
       "original_name": "settings.png",
       "purpose": "现有运行时资源；使用前读取调用代码及实际预览",
       "repo_path": "assets/icons/settings.png",
-      "storage_status": "repo_archived"
+      "storage_status": "repo_archived",
+      "consumers": [],
+      "runtime_status": "no_current_WXML_JS_reference;retained_original_bytes;excluded_only_from_runtime;not_NAV43"
     },
     {
       "approval_status": "existing_implementation_not_user_approved",
@@ -863,7 +891,9 @@
       "original_name": "speed.png",
       "purpose": "现有运行时资源；使用前读取调用代码及实际预览",
       "repo_path": "assets/icons/speed.png",
-      "storage_status": "repo_archived"
+      "storage_status": "repo_archived",
+      "consumers": [],
+      "runtime_status": "no_current_WXML_JS_reference;retained_original_bytes;excluded_only_from_runtime;not_NAV43"
     },
     {
       "approval_status": "existing_implementation_not_user_approved",
@@ -2677,7 +2707,9 @@
       "source": {
         "original_storage": "Company archive CORP-PACK-001",
         "design_record": "project-memory/R6-REBUILD.md"
-      }
+      },
+      "consumers": [],
+      "runtime_status": "original_bytes_retained;excluded_for_measured_WeChat_package_budget;native_JPEG_derivative_used"
     },
     {
       "id": "R6-PELLETS",
@@ -5017,6 +5049,31 @@
       "bytes": 230736,
       "sha256": "3ba8f0c8d3ff8c1c1a5e2b92c8f6a8eaa0cb8057eb678ae8b8deddc823c7e6e8",
       "git_blob_sha": "2d629214e7500a46e27ca805d9ae7f2ceb48ff72"
+    },
+    {
+      "id": "R65-NATIVE-BARREL",
+      "kind": "native_runtime_image_derivative",
+      "repo_path": "assets/r6/barrel-native.jpg",
+      "purpose": "Same700x700 accessories feature photograph;JPEG68 packaging derivative",
+      "source": {
+        "parent_ids": [
+          "R6-BARREL"
+        ]
+      },
+      "bytes": 56251,
+      "sha256": "fb37b22191e5e800b7652a4e10c2ac76bc607c7896e740a32b567f600d592d45",
+      "git_blob_sha": "66f5a46257ffd3d5204fb2db0a73ea323fd7111c",
+      "dimensions": [
+        700,
+        700
+      ],
+      "phone_393px_PSNR_dB": 42.17080141178168,
+      "storage_status": "repo_archived",
+      "inspection_status": "actual_decoding_and_phone_scale_PSNR_verified",
+      "approval_status": "pending_native_user_review",
+      "consumers": [
+        "pages/home"
+      ]
     }
   ],
   "historical_candidates": [

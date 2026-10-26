@@ -7,5 +7,5 @@ function excluded(relative){return relative.split('/').some(p=>p.startsWith('.')
 let bytes=0,count=0;
 function walk(dir,relative=''){for(const entry of fs.readdirSync(dir,{withFileTypes:true})){const p=relative?relative+'/'+entry.name:entry.name;if(excluded(p))continue;const full=path.join(dir,entry.name);if(entry.isDirectory())walk(full,p);else if(entry.isFile()){bytes+=fs.statSync(full).size;count++}}}
 walk(root);
-assert.ok(bytes<2*1024*1024-64*1024,`runtime source pack ${bytes} bytes leaves less than the measured compiler reserve (64 KiB) below 2 MiB; reduce actual bundled assets before preview`);
+assert.ok(bytes<2*1024*1024-96*1024,`runtime source pack ${bytes} bytes leaves less than the measured compiler reserve (96 KiB) below 2 MiB; reduce actual bundled assets before preview`);
 console.log(`PASS runtime package preflight: ${count} files / ${bytes} bytes, excludes docs and QA assets; actual WeChat upload still required`);
