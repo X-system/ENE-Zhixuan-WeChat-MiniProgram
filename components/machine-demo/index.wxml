@@ -1,6 +1,6 @@
 <view class="machine-demo kind-{{kind}}">
   <view class="demo-stage">
-    <image wx:if="{{!ready}}" class="demo-poster" src="/assets/technical-3d/{{posterKind}}.webp" mode="aspectFit"/>
+    <image wx:if="{{!ready}}" class="demo-poster" src="/assets/technical-native/{{posterKind}}.jpg" mode="aspectFit"/>
     <canvas type="webgl" id="machineCanvas" class="machine-canvas {{ready?'is-ready':''}}" bindtouchstart="touchStart" catchtouchmove="touchMove" bindtouchend="touchEnd" bindtouchcancel="touchEnd" binderror="contextLost" bindwebglcontextlost="contextLost" bindwebglcontextrestored="contextRestored" aria-label="可拖动查看的注塑机部件3D模型"/>
     <text wx:if="{{annotation}}" class="demo-annotation">{{annotation}}</text>
     <text wx:for="{{labels}}" wx:key="text" class="demo-pin {{item.kind}} tone-{{item.tone}}" style="left:{{item.x}}%;top:{{item.y}}%">{{item.text}}</text>

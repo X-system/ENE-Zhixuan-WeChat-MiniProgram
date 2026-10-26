@@ -1,0 +1,1593 @@
+{
+  "date": "2026-10-27",
+  "base_commit": "09545a999a2cb21ff38abad05573e2e063369cb7",
+  "UI_suites": 20,
+  "runtime_source_files": 154,
+  "runtime_source_bytes": 2025288,
+  "asset_preflight": {
+    "valid_native_images": 85,
+    "forced_product_photos": 4,
+    "forced_technical_images": 28,
+    "no_runtime_WebP": true
+  },
+  "product_image_checks": [
+    {
+      "width": 320,
+      "height": 640,
+      "native": false,
+      "result": [
+        {
+          "scene": "01-home",
+          "src": "file:///workspace/scratch/4dcafb8e0cf8/r63-project/assets/r6/hero-ea-native.jpg",
+          "loaded": true,
+          "natural": [
+            900,
+            1200
+          ],
+          "box": {
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "height": 425
+          },
+          "display": "block",
+          "visibility": "visible"
+        },
+        {
+          "scene": "12-home-ma",
+          "src": "file:///workspace/scratch/4dcafb8e0cf8/r63-project/assets/r6/hero-ma-native.jpg",
+          "loaded": true,
+          "natural": [
+            900,
+            1200
+          ],
+          "box": {
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "height": 425
+          },
+          "display": "block",
+          "visibility": "visible"
+        },
+        {
+          "scene": "00-device-overview",
+          "src": "file:///workspace/scratch/4dcafb8e0cf8/r63-project/assets/technical-native/machine-ea.jpg",
+          "loaded": true,
+          "natural": [
+            532,
+            310
+          ],
+          "box": {
+            "x": 24,
+            "y": 343.6875,
+            "width": 272,
+            "height": 125
+          },
+          "display": "block",
+          "visibility": "visible"
+        },
+        {
+          "scene": "00-device-overview-ma",
+          "src": "file:///workspace/scratch/4dcafb8e0cf8/r63-project/assets/technical-native/machine-ma.jpg",
+          "loaded": true,
+          "natural": [
+            518,
+            310
+          ],
+          "box": {
+            "x": 24,
+            "y": 343.6875,
+            "width": 272,
+            "height": 125
+          },
+          "display": "block",
+          "visibility": "visible"
+        }
+      ]
+    },
+    {
+      "width": 393,
+      "height": 852,
+      "native": false,
+      "result": [
+        {
+          "scene": "01-home",
+          "src": "file:///workspace/scratch/4dcafb8e0cf8/r63-project/assets/r6/hero-ea-native.jpg",
+          "loaded": true,
+          "natural": [
+            900,
+            1200
+          ],
+          "box": {
+            "x": 0,
+            "y": 0,
+            "width": 393,
+            "height": 523
+          },
+          "display": "block",
+          "visibility": "visible"
+        },
+        {
+          "scene": "12-home-ma",
+          "src": "file:///workspace/scratch/4dcafb8e0cf8/r63-project/assets/r6/hero-ma-native.jpg",
+          "loaded": true,
+          "natural": [
+            900,
+            1200
+          ],
+          "box": {
+            "x": 0,
+            "y": 0,
+            "width": 393,
+            "height": 523
+          },
+          "display": "block",
+          "visibility": "visible"
+        },
+        {
+          "scene": "00-device-overview",
+          "src": "file:///workspace/scratch/4dcafb8e0cf8/r63-project/assets/technical-native/machine-ea.jpg",
+          "loaded": true,
+          "natural": [
+            532,
+            310
+          ],
+          "box": {
+            "x": 32,
+            "y": 356.5,
+            "width": 329,
+            "height": 125
+          },
+          "display": "block",
+          "visibility": "visible"
+        },
+        {
+          "scene": "00-device-overview-ma",
+          "src": "file:///workspace/scratch/4dcafb8e0cf8/r63-project/assets/technical-native/machine-ma.jpg",
+          "loaded": true,
+          "natural": [
+            518,
+            310
+          ],
+          "box": {
+            "x": 32,
+            "y": 356.5,
+            "width": 329,
+            "height": 125
+          },
+          "display": "block",
+          "visibility": "visible"
+        }
+      ]
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "native": false,
+      "result": [
+        {
+          "scene": "01-home",
+          "src": "file:///workspace/scratch/4dcafb8e0cf8/r63-project/assets/r6/hero-ea-native.jpg",
+          "loaded": true,
+          "natural": [
+            900,
+            1200
+          ],
+          "box": {
+            "x": 0,
+            "y": 0,
+            "width": 430,
+            "height": 573
+          },
+          "display": "block",
+          "visibility": "visible"
+        },
+        {
+          "scene": "12-home-ma",
+          "src": "file:///workspace/scratch/4dcafb8e0cf8/r63-project/assets/r6/hero-ma-native.jpg",
+          "loaded": true,
+          "natural": [
+            900,
+            1200
+          ],
+          "box": {
+            "x": 0,
+            "y": 0,
+            "width": 430,
+            "height": 573
+          },
+          "display": "block",
+          "visibility": "visible"
+        },
+        {
+          "scene": "00-device-overview",
+          "src": "file:///workspace/scratch/4dcafb8e0cf8/r63-project/assets/technical-native/machine-ea.jpg",
+          "loaded": true,
+          "natural": [
+            532,
+            310
+          ],
+          "box": {
+            "x": 32,
+            "y": 356.5,
+            "width": 366,
+            "height": 125
+          },
+          "display": "block",
+          "visibility": "visible"
+        },
+        {
+          "scene": "00-device-overview-ma",
+          "src": "file:///workspace/scratch/4dcafb8e0cf8/r63-project/assets/technical-native/machine-ma.jpg",
+          "loaded": true,
+          "natural": [
+            518,
+            310
+          ],
+          "box": {
+            "x": 32,
+            "y": 356.5,
+            "width": 366,
+            "height": 125
+          },
+          "display": "block",
+          "visibility": "visible"
+        }
+      ]
+    }
+  ],
+  "WebGL": {
+    "frames": [
+      {
+        "name": "clamp",
+        "frame": 0,
+        "phase": 0,
+        "progress": 0,
+        "annotation": "F · 保持两半模具闭合",
+        "elapsed": 80.19999999995343,
+        "nonbackground": 110090,
+        "glError": 0,
+        "stats": {
+          "meshCount": 6,
+          "triangles": 1278,
+          "textureCount": 0,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "clamp",
+        "frame": 1,
+        "phase": 1,
+        "progress": 0.375,
+        "annotation": "F · 保持两半模具闭合",
+        "elapsed": 25,
+        "nonbackground": 110092,
+        "glError": 0,
+        "stats": {
+          "meshCount": 6,
+          "triangles": 1278,
+          "textureCount": 0,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "clamp",
+        "frame": 2,
+        "phase": 2,
+        "progress": 0.736111111111111,
+        "annotation": "F · 保持两半模具闭合",
+        "elapsed": 24.300000000046566,
+        "nonbackground": 110092,
+        "glError": 0,
+        "stats": {
+          "meshCount": 6,
+          "triangles": 1278,
+          "textureCount": 0,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "spacing",
+        "frame": 0,
+        "phase": 0,
+        "progress": 0,
+        "annotation": "四根拉杆 · 正视测量",
+        "elapsed": 19,
+        "nonbackground": 69091,
+        "glError": 0,
+        "stats": {
+          "meshCount": 6,
+          "triangles": 1278,
+          "textureCount": 0,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "spacing",
+        "frame": 1,
+        "phase": 1,
+        "progress": 0.375,
+        "annotation": "四根拉杆 · 正视测量",
+        "elapsed": 8.099999999860302,
+        "nonbackground": 69091,
+        "glError": 0,
+        "stats": {
+          "meshCount": 6,
+          "triangles": 1278,
+          "textureCount": 0,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "spacing",
+        "frame": 2,
+        "phase": 2,
+        "progress": 0.736111111111111,
+        "annotation": "四根拉杆 · 正视测量",
+        "elapsed": 11.100000000093132,
+        "nonbackground": 69091,
+        "glError": 0,
+        "stats": {
+          "meshCount": 6,
+          "triangles": 1278,
+          "textureCount": 0,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "speed",
+        "frame": 0,
+        "phase": 0,
+        "progress": 0.2058823529411764,
+        "annotation": "准备 → 快速注射 → 排料",
+        "elapsed": 15.399999999906868,
+        "nonbackground": 28724,
+        "glError": 0,
+        "stats": {
+          "meshCount": 10,
+          "triangles": 4290,
+          "textureCount": 0,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "speed",
+        "frame": 1,
+        "phase": 1,
+        "progress": 0.3558823529411763,
+        "annotation": "快速注射",
+        "elapsed": 18.100000000093132,
+        "nonbackground": 30143,
+        "glError": 0,
+        "stats": {
+          "meshCount": 11,
+          "triangles": 5010,
+          "textureCount": 0,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "speed",
+        "frame": 2,
+        "phase": 2,
+        "progress": 0.46470588235294136,
+        "annotation": "准备 → 快速注射 → 排料",
+        "elapsed": 18.100000000093132,
+        "nonbackground": 30208,
+        "glError": 0,
+        "stats": {
+          "meshCount": 11,
+          "triangles": 5010,
+          "textureCount": 0,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "stroke",
+        "frame": 0,
+        "phase": 0,
+        "progress": 0,
+        "annotation": "看螺杆同一基准点，从 A 移到 B",
+        "elapsed": 12.300000000046566,
+        "nonbackground": 31298,
+        "glError": 0,
+        "stats": {
+          "meshCount": 11,
+          "triangles": 5010,
+          "textureCount": 0,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "stroke",
+        "frame": 1,
+        "phase": 1,
+        "progress": 0.375,
+        "annotation": "看螺杆同一基准点，从 A 移到 B",
+        "elapsed": 12.5,
+        "nonbackground": 31104,
+        "glError": 0,
+        "stats": {
+          "meshCount": 11,
+          "triangles": 5010,
+          "textureCount": 0,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "stroke",
+        "frame": 2,
+        "phase": 2,
+        "progress": 0.736111111111111,
+        "annotation": "看螺杆同一基准点，从 A 移到 B",
+        "elapsed": 15.200000000186265,
+        "nonbackground": 30202,
+        "glError": 0,
+        "stats": {
+          "meshCount": 11,
+          "triangles": 5010,
+          "textureCount": 0,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "clamp-stroke",
+        "frame": 0,
+        "phase": 0,
+        "progress": 0,
+        "annotation": "动作 1 · 活动模板开合模",
+        "elapsed": 28,
+        "nonbackground": 83144,
+        "glError": 0,
+        "stats": {
+          "meshCount": 13,
+          "triangles": 5074,
+          "textureCount": 0,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "clamp-stroke",
+        "frame": 1,
+        "phase": 0,
+        "progress": 0.39583333333333326,
+        "annotation": "动作 1 · 活动模板开合模",
+        "elapsed": 29.5999999998603,
+        "nonbackground": 83299,
+        "glError": 0,
+        "stats": {
+          "meshCount": 13,
+          "triangles": 5074,
+          "textureCount": 0,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "clamp-stroke",
+        "frame": 2,
+        "phase": 1,
+        "progress": 0.8958333333333334,
+        "annotation": "动作 2 · 后板后移，调模空间增加",
+        "elapsed": 27.299999999813735,
+        "nonbackground": 78095,
+        "glError": 0,
+        "stats": {
+          "meshCount": 13,
+          "triangles": 5074,
+          "textureCount": 0,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "mold",
+        "frame": 0,
+        "phase": 0,
+        "progress": 0,
+        "annotation": "两副模具对比 · 沿轴向量总厚度",
+        "elapsed": 7.199999999953434,
+        "nonbackground": 62011,
+        "glError": 0,
+        "stats": {
+          "meshCount": 13,
+          "triangles": 5074,
+          "textureCount": 0,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "mold",
+        "frame": 1,
+        "phase": 1,
+        "progress": 0.375,
+        "annotation": "两副模具对比 · 沿轴向量总厚度",
+        "elapsed": 8.199999999953434,
+        "nonbackground": 62040,
+        "glError": 0,
+        "stats": {
+          "meshCount": 13,
+          "triangles": 5074,
+          "textureCount": 0,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "mold",
+        "frame": 2,
+        "phase": 2,
+        "progress": 0.736111111111111,
+        "annotation": "两副模具对比 · 沿轴向量总厚度",
+        "elapsed": 7.800000000046566,
+        "nonbackground": 62011,
+        "glError": 0,
+        "stats": {
+          "meshCount": 13,
+          "triangles": 5074,
+          "textureCount": 0,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "ejector",
+        "frame": 0,
+        "phase": 0,
+        "progress": 0.051724137931034454,
+        "annotation": "顶出板带动顶针推出板状制品",
+        "elapsed": 11.899999999906868,
+        "nonbackground": 69878,
+        "glError": 0,
+        "stats": {
+          "meshCount": 13,
+          "triangles": 5074,
+          "textureCount": 0,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "ejector",
+        "frame": 1,
+        "phase": 1,
+        "progress": 0.1931034482758621,
+        "annotation": "顶出板带动顶针推出板状制品",
+        "elapsed": 13.600000000093132,
+        "nonbackground": 76060,
+        "glError": 0,
+        "stats": {
+          "meshCount": 13,
+          "triangles": 5074,
+          "textureCount": 0,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "ejector",
+        "frame": 2,
+        "phase": 2,
+        "progress": 0.4655172413793104,
+        "annotation": "脱模 → 下落 → 落地",
+        "elapsed": 11.5,
+        "nonbackground": 70338,
+        "glError": 0,
+        "stats": {
+          "meshCount": 13,
+          "triangles": 5074,
+          "textureCount": 0,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "power",
+        "frame": 0,
+        "phase": 0,
+        "progress": 0,
+        "annotation": "整机视角 · 电气 / 驱动 / 电热",
+        "elapsed": 22.399999999906868,
+        "nonbackground": 39014,
+        "glError": 0,
+        "stats": {
+          "meshCount": 18,
+          "triangles": 5496,
+          "textureCount": 2,
+          "texturesReady": false,
+          "disposed": false
+        }
+      },
+      {
+        "name": "power",
+        "frame": 1,
+        "phase": 1,
+        "progress": 0.375,
+        "annotation": "整机视角 · 电气 / 驱动 / 电热",
+        "elapsed": 20,
+        "nonbackground": 71847,
+        "glError": 0,
+        "stats": {
+          "meshCount": 18,
+          "triangles": 5496,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "power",
+        "frame": 2,
+        "phase": 2,
+        "progress": 0.736111111111111,
+        "annotation": "整机视角 · 电气 / 驱动 / 电热",
+        "elapsed": 23.5,
+        "nonbackground": 71650,
+        "glError": 0,
+        "stats": {
+          "meshCount": 18,
+          "triangles": 5496,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "heat",
+        "frame": 0,
+        "phase": 0,
+        "progress": 0,
+        "annotation": "通电发热 · 亮点与热浪",
+        "elapsed": 21.5999999998603,
+        "nonbackground": 52787,
+        "glError": 0,
+        "stats": {
+          "meshCount": 18,
+          "triangles": 5496,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "heat",
+        "frame": 1,
+        "phase": 1,
+        "progress": 0.375,
+        "annotation": "通电发热 · 亮点与热浪",
+        "elapsed": 22.9000000001397,
+        "nonbackground": 52034,
+        "glError": 0,
+        "stats": {
+          "meshCount": 18,
+          "triangles": 5496,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "heat",
+        "frame": 2,
+        "phase": 2,
+        "progress": 0.736111111111111,
+        "annotation": "通电发热 · 亮点与热浪",
+        "elapsed": 27.100000000093132,
+        "nonbackground": 52609,
+        "glError": 0,
+        "stats": {
+          "meshCount": 18,
+          "triangles": 5496,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "dimension",
+        "frame": 0,
+        "phase": 0,
+        "progress": 0,
+        "annotation": "按产品正视图校准的 ENE 外形",
+        "elapsed": 22,
+        "nonbackground": 68653,
+        "glError": 0,
+        "stats": {
+          "meshCount": 18,
+          "triangles": 5496,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "dimension",
+        "frame": 1,
+        "phase": 1,
+        "progress": 0.375,
+        "annotation": "按产品正视图校准的 ENE 外形",
+        "elapsed": 19.800000000046566,
+        "nonbackground": 68653,
+        "glError": 0,
+        "stats": {
+          "meshCount": 18,
+          "triangles": 5496,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "dimension",
+        "frame": 2,
+        "phase": 2,
+        "progress": 0.736111111111111,
+        "annotation": "按产品正视图校准的 ENE 外形",
+        "elapsed": 29,
+        "nonbackground": 67931,
+        "glError": 0,
+        "stats": {
+          "meshCount": 18,
+          "triangles": 5496,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "weight",
+        "frame": 0,
+        "phase": 0,
+        "progress": 0,
+        "annotation": "向下的重力 → 机座 → 支脚 → 基础",
+        "elapsed": 28,
+        "nonbackground": 91825,
+        "glError": 0,
+        "stats": {
+          "meshCount": 18,
+          "triangles": 5496,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "weight",
+        "frame": 1,
+        "phase": 1,
+        "progress": 0.375,
+        "annotation": "向下的重力 → 机座 → 支脚 → 基础",
+        "elapsed": 29.9000000001397,
+        "nonbackground": 91823,
+        "glError": 0,
+        "stats": {
+          "meshCount": 18,
+          "triangles": 5496,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "weight",
+        "frame": 2,
+        "phase": 2,
+        "progress": 0.736111111111111,
+        "annotation": "向下的重力 → 机座 → 支脚 → 基础",
+        "elapsed": 21.4000000001397,
+        "nonbackground": 91828,
+        "glError": 0,
+        "stats": {
+          "meshCount": 18,
+          "triangles": 5496,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "screw",
+        "frame": 0,
+        "phase": 0,
+        "progress": 0,
+        "annotation": "Ø 38 mm",
+        "elapsed": 13.900000000139698,
+        "nonbackground": 47641,
+        "glError": 0,
+        "stats": {
+          "meshCount": 18,
+          "triangles": 5496,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "screw",
+        "frame": 1,
+        "phase": 1,
+        "progress": 0.35999999999999993,
+        "annotation": "Ø 38 mm",
+        "elapsed": 19.899999999906868,
+        "nonbackground": 47610,
+        "glError": 0,
+        "stats": {
+          "meshCount": 18,
+          "triangles": 5496,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "screw",
+        "frame": 2,
+        "phase": 2,
+        "progress": 0.7066666666666668,
+        "annotation": "Ø 38 mm",
+        "elapsed": 13.5,
+        "nonbackground": 47626,
+        "glError": 0,
+        "stats": {
+          "meshCount": 18,
+          "triangles": 5496,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "application",
+        "frame": 0,
+        "phase": 0,
+        "progress": 0,
+        "annotation": "电子连接器",
+        "elapsed": 11.300000000046566,
+        "nonbackground": 101811,
+        "glError": 0,
+        "stats": {
+          "meshCount": 18,
+          "triangles": 5496,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "application",
+        "frame": 1,
+        "phase": 1,
+        "progress": 0.35999999999999993,
+        "annotation": "电子连接器",
+        "elapsed": 11.600000000093132,
+        "nonbackground": 101319,
+        "glError": 0,
+        "stats": {
+          "meshCount": 18,
+          "triangles": 5496,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "application",
+        "frame": 2,
+        "phase": 2,
+        "progress": 0.7066666666666668,
+        "annotation": "电子连接器",
+        "elapsed": 11.400000000139698,
+        "nonbackground": 101201,
+        "glError": 0,
+        "stats": {
+          "meshCount": 18,
+          "triangles": 5496,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "material",
+        "frame": 0,
+        "phase": 0,
+        "progress": 0,
+        "annotation": "料斗进料 → 螺杆塑化 → 前端汇料",
+        "elapsed": 22.5,
+        "nonbackground": 69828,
+        "glError": 0,
+        "stats": {
+          "meshCount": 18,
+          "triangles": 5496,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "material",
+        "frame": 1,
+        "phase": 1,
+        "progress": 0.375,
+        "annotation": "料斗进料 → 螺杆塑化 → 前端汇料",
+        "elapsed": 24.899999999906868,
+        "nonbackground": 69724,
+        "glError": 0,
+        "stats": {
+          "meshCount": 18,
+          "triangles": 5496,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "material",
+        "frame": 2,
+        "phase": 2,
+        "progress": 0.736111111111111,
+        "annotation": "料斗进料 → 螺杆塑化 → 前端汇料",
+        "elapsed": 34.89999999990687,
+        "nonbackground": 69869,
+        "glError": 0,
+        "stats": {
+          "meshCount": 18,
+          "triangles": 5496,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "application-1",
+        "frame": 0,
+        "phase": 0,
+        "progress": 0,
+        "annotation": "眼镜/光学",
+        "elapsed": 11,
+        "nonbackground": 77717,
+        "glError": 0,
+        "stats": {
+          "meshCount": 18,
+          "triangles": 5496,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "application-1",
+        "frame": 1,
+        "phase": 1,
+        "progress": 0.35999999999999993,
+        "annotation": "眼镜/光学",
+        "elapsed": 30.100000000093132,
+        "nonbackground": 77289,
+        "glError": 0,
+        "stats": {
+          "meshCount": 18,
+          "triangles": 5496,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "application-1",
+        "frame": 2,
+        "phase": 2,
+        "progress": 0.7066666666666668,
+        "annotation": "眼镜/光学",
+        "elapsed": 8.5,
+        "nonbackground": 78276,
+        "glError": 0,
+        "stats": {
+          "meshCount": 18,
+          "triangles": 5496,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "application-2",
+        "frame": 0,
+        "phase": 0,
+        "progress": 0,
+        "annotation": "3C 数码",
+        "elapsed": 17.399999999906868,
+        "nonbackground": 93391,
+        "glError": 0,
+        "stats": {
+          "meshCount": 18,
+          "triangles": 5496,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "application-2",
+        "frame": 1,
+        "phase": 1,
+        "progress": 0.35999999999999993,
+        "annotation": "3C 数码",
+        "elapsed": 11.699999999953434,
+        "nonbackground": 92805,
+        "glError": 0,
+        "stats": {
+          "meshCount": 18,
+          "triangles": 5496,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "application-2",
+        "frame": 2,
+        "phase": 2,
+        "progress": 0.7066666666666668,
+        "annotation": "3C 数码",
+        "elapsed": 9.400000000139698,
+        "nonbackground": 93399,
+        "glError": 0,
+        "stats": {
+          "meshCount": 18,
+          "triangles": 5496,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "application-3",
+        "frame": 0,
+        "phase": 0,
+        "progress": 0,
+        "annotation": "玩具制品",
+        "elapsed": 13.699999999953434,
+        "nonbackground": 97214,
+        "glError": 0,
+        "stats": {
+          "meshCount": 18,
+          "triangles": 5496,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "application-3",
+        "frame": 1,
+        "phase": 1,
+        "progress": 0.35999999999999993,
+        "annotation": "玩具制品",
+        "elapsed": 13.100000000093132,
+        "nonbackground": 96715,
+        "glError": 0,
+        "stats": {
+          "meshCount": 18,
+          "triangles": 5496,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "application-3",
+        "frame": 2,
+        "phase": 2,
+        "progress": 0.7066666666666668,
+        "annotation": "玩具制品",
+        "elapsed": 10.399999999906868,
+        "nonbackground": 97565,
+        "glError": 0,
+        "stats": {
+          "meshCount": 18,
+          "triangles": 5496,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "application-4",
+        "frame": 0,
+        "phase": 0,
+        "progress": 0,
+        "annotation": "粉末冶金",
+        "elapsed": 9.800000000046566,
+        "nonbackground": 89956,
+        "glError": 0,
+        "stats": {
+          "meshCount": 18,
+          "triangles": 5496,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "application-4",
+        "frame": 1,
+        "phase": 1,
+        "progress": 0.35999999999999993,
+        "annotation": "粉末冶金",
+        "elapsed": 14,
+        "nonbackground": 89315,
+        "glError": 0,
+        "stats": {
+          "meshCount": 18,
+          "triangles": 5496,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "application-4",
+        "frame": 2,
+        "phase": 2,
+        "progress": 0.7066666666666668,
+        "annotation": "粉末冶金",
+        "elapsed": 8.399999999906868,
+        "nonbackground": 90097,
+        "glError": 0,
+        "stats": {
+          "meshCount": 18,
+          "triangles": 5496,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "application-5",
+        "frame": 0,
+        "phase": 0,
+        "progress": 0,
+        "annotation": "通用制品",
+        "elapsed": 14.600000000093132,
+        "nonbackground": 97023,
+        "glError": 0,
+        "stats": {
+          "meshCount": 18,
+          "triangles": 5496,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "application-5",
+        "frame": 1,
+        "phase": 1,
+        "progress": 0.35999999999999993,
+        "annotation": "通用制品",
+        "elapsed": 9.100000000093132,
+        "nonbackground": 96427,
+        "glError": 0,
+        "stats": {
+          "meshCount": 18,
+          "triangles": 5496,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "application-5",
+        "frame": 2,
+        "phase": 2,
+        "progress": 0.7066666666666668,
+        "annotation": "通用制品",
+        "elapsed": 8.199999999953434,
+        "nonbackground": 97592,
+        "glError": 0,
+        "stats": {
+          "meshCount": 18,
+          "triangles": 5496,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "speed-ma",
+        "frame": 0,
+        "phase": 0,
+        "progress": 0.2058823529411764,
+        "annotation": "准备 → 快速注射 → 排料",
+        "elapsed": 11.900000000139698,
+        "nonbackground": 28246,
+        "glError": 0,
+        "stats": {
+          "meshCount": 18,
+          "triangles": 5496,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "speed-ma",
+        "frame": 1,
+        "phase": 1,
+        "progress": 0.3558823529411763,
+        "annotation": "快速注射",
+        "elapsed": 17,
+        "nonbackground": 29536,
+        "glError": 0,
+        "stats": {
+          "meshCount": 18,
+          "triangles": 5496,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "speed-ma",
+        "frame": 2,
+        "phase": 2,
+        "progress": 0.46470588235294136,
+        "annotation": "准备 → 快速注射 → 排料",
+        "elapsed": 20,
+        "nonbackground": 29601,
+        "glError": 0,
+        "stats": {
+          "meshCount": 18,
+          "triangles": 5496,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "power-ma",
+        "frame": 0,
+        "phase": 0,
+        "progress": 0,
+        "annotation": "整机视角 · 电气 / 驱动 / 电热",
+        "elapsed": 19.699999999953434,
+        "nonbackground": 41024,
+        "glError": 0,
+        "stats": {
+          "meshCount": 20,
+          "triangles": 5515,
+          "textureCount": 3,
+          "texturesReady": false,
+          "disposed": false
+        }
+      },
+      {
+        "name": "power-ma",
+        "frame": 1,
+        "phase": 1,
+        "progress": 0.375,
+        "annotation": "整机视角 · 电气 / 驱动 / 电热",
+        "elapsed": 19,
+        "nonbackground": 73184,
+        "glError": 0,
+        "stats": {
+          "meshCount": 20,
+          "triangles": 5515,
+          "textureCount": 3,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "power-ma",
+        "frame": 2,
+        "phase": 2,
+        "progress": 0.736111111111111,
+        "annotation": "整机视角 · 电气 / 驱动 / 电热",
+        "elapsed": 19.399999999906868,
+        "nonbackground": 72915,
+        "glError": 0,
+        "stats": {
+          "meshCount": 20,
+          "triangles": 5515,
+          "textureCount": 3,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "dimension-ma",
+        "frame": 0,
+        "phase": 0,
+        "progress": 0,
+        "annotation": "按产品正视图校准的 ENE 外形",
+        "elapsed": 18.899999999906868,
+        "nonbackground": 69631,
+        "glError": 0,
+        "stats": {
+          "meshCount": 20,
+          "triangles": 5515,
+          "textureCount": 3,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "dimension-ma",
+        "frame": 1,
+        "phase": 1,
+        "progress": 0.375,
+        "annotation": "按产品正视图校准的 ENE 外形",
+        "elapsed": 22.4000000001397,
+        "nonbackground": 69631,
+        "glError": 0,
+        "stats": {
+          "meshCount": 20,
+          "triangles": 5515,
+          "textureCount": 3,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "dimension-ma",
+        "frame": 2,
+        "phase": 2,
+        "progress": 0.736111111111111,
+        "annotation": "按产品正视图校准的 ENE 外形",
+        "elapsed": 19.300000000046566,
+        "nonbackground": 68891,
+        "glError": 0,
+        "stats": {
+          "meshCount": 20,
+          "triangles": 5515,
+          "textureCount": 3,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "weight-ma",
+        "frame": 0,
+        "phase": 0,
+        "progress": 0,
+        "annotation": "向下的重力 → 机座 → 支脚 → 基础",
+        "elapsed": 24.800000000046566,
+        "nonbackground": 92345,
+        "glError": 0,
+        "stats": {
+          "meshCount": 20,
+          "triangles": 5515,
+          "textureCount": 3,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "weight-ma",
+        "frame": 1,
+        "phase": 1,
+        "progress": 0.375,
+        "annotation": "向下的重力 → 机座 → 支脚 → 基础",
+        "elapsed": 23.399999999906868,
+        "nonbackground": 92343,
+        "glError": 0,
+        "stats": {
+          "meshCount": 20,
+          "triangles": 5515,
+          "textureCount": 3,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "weight-ma",
+        "frame": 2,
+        "phase": 2,
+        "progress": 0.736111111111111,
+        "annotation": "向下的重力 → 机座 → 支脚 → 基础",
+        "elapsed": 23,
+        "nonbackground": 92348,
+        "glError": 0,
+        "stats": {
+          "meshCount": 20,
+          "triangles": 5515,
+          "textureCount": 3,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "material-ma",
+        "frame": 0,
+        "phase": 0,
+        "progress": 0,
+        "annotation": "料斗进料 → 螺杆塑化 → 前端汇料",
+        "elapsed": 21.5999999998603,
+        "nonbackground": 69828,
+        "glError": 0,
+        "stats": {
+          "meshCount": 20,
+          "triangles": 5515,
+          "textureCount": 3,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "material-ma",
+        "frame": 1,
+        "phase": 1,
+        "progress": 0.375,
+        "annotation": "料斗进料 → 螺杆塑化 → 前端汇料",
+        "elapsed": 19.5,
+        "nonbackground": 69724,
+        "glError": 0,
+        "stats": {
+          "meshCount": 20,
+          "triangles": 5515,
+          "textureCount": 3,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "material-ma",
+        "frame": 2,
+        "phase": 2,
+        "progress": 0.736111111111111,
+        "annotation": "料斗进料 → 螺杆塑化 → 前端汇料",
+        "elapsed": 21.699999999953434,
+        "nonbackground": 69869,
+        "glError": 0,
+        "stats": {
+          "meshCount": 20,
+          "triangles": 5515,
+          "textureCount": 3,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "diameter-22",
+        "frame": 0,
+        "phase": 0,
+        "progress": 0,
+        "annotation": "Ø 22 mm",
+        "elapsed": 15.899999999906868,
+        "nonbackground": 47641,
+        "glError": 0,
+        "stats": {
+          "meshCount": 20,
+          "triangles": 5515,
+          "textureCount": 3,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "diameter-22",
+        "frame": 1,
+        "phase": 1,
+        "progress": 0.35999999999999993,
+        "annotation": "Ø 22 mm",
+        "elapsed": 11.899999999906868,
+        "nonbackground": 47610,
+        "glError": 0,
+        "stats": {
+          "meshCount": 20,
+          "triangles": 5515,
+          "textureCount": 3,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "diameter-22",
+        "frame": 2,
+        "phase": 2,
+        "progress": 0.7066666666666668,
+        "annotation": "Ø 22 mm",
+        "elapsed": 13,
+        "nonbackground": 47626,
+        "glError": 0,
+        "stats": {
+          "meshCount": 20,
+          "triangles": 5515,
+          "textureCount": 3,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "diameter-120",
+        "frame": 0,
+        "phase": 0,
+        "progress": 0,
+        "annotation": "Ø 120 mm",
+        "elapsed": 12.900000000139698,
+        "nonbackground": 47641,
+        "glError": 0,
+        "stats": {
+          "meshCount": 20,
+          "triangles": 5515,
+          "textureCount": 3,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "diameter-120",
+        "frame": 1,
+        "phase": 1,
+        "progress": 0.35999999999999993,
+        "annotation": "Ø 120 mm",
+        "elapsed": 14.299999999813735,
+        "nonbackground": 47610,
+        "glError": 0,
+        "stats": {
+          "meshCount": 20,
+          "triangles": 5515,
+          "textureCount": 3,
+          "texturesReady": true,
+          "disposed": false
+        }
+      },
+      {
+        "name": "diameter-120",
+        "frame": 2,
+        "phase": 2,
+        "progress": 0.7066666666666668,
+        "annotation": "Ø 120 mm",
+        "elapsed": 17,
+        "nonbackground": 47626,
+        "glError": 0,
+        "stats": {
+          "meshCount": 20,
+          "triangles": 5515,
+          "textureCount": 3,
+          "texturesReady": true,
+          "disposed": false
+        }
+      }
+    ],
+    "drag": {
+      "before": {
+        "x": 46.16297706961631,
+        "y": 51.072002500295646
+      },
+      "right": {
+        "x": 50.820481684058905,
+        "y": 51.16657905280591
+      },
+      "left": {
+        "x": 41.883062571287155,
+        "y": 50.69721445441247
+      }
+    },
+    "note": "Production meshes in browser, not native WeChat"
+  },
+  "native_WeChat": "pending_new_CI_and_user",
+  "local_compile_diagnostic": "auto_review_rejected_possible_source_transmission_to_servicewechat;not_used_as_evidence;no_added_compile_API_in_CI",
+  "diagnosis_source": {
+    "package": "miniprogram-ci@2.1.31",
+    "file": "dist/utils/white_ext_list.js",
+    "sha256": "8ec9df8f17f171c19d441d522297652be726ac3729b257ec89dd38bacdc3e5fb",
+    "finding": "Default MiniProgramWhiteList includes JPEG/PNG but no WebP;native input format guard added"
+  }
+}

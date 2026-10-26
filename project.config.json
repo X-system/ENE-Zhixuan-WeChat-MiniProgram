@@ -73,38 +73,6 @@
       },
       {
         "type": "file",
-        "value": "assets/technical-3d/clamp.jpg"
-      },
-      {
-        "type": "file",
-        "value": "assets/technical-3d/dimension.jpg"
-      },
-      {
-        "type": "file",
-        "value": "assets/technical-3d/ejector.jpg"
-      },
-      {
-        "type": "file",
-        "value": "assets/technical-3d/machine-ea.jpg"
-      },
-      {
-        "type": "file",
-        "value": "assets/technical-3d/machine-ma.jpg"
-      },
-      {
-        "type": "file",
-        "value": "assets/technical-3d/power.jpg"
-      },
-      {
-        "type": "file",
-        "value": "assets/technical-3d/screw.jpg"
-      },
-      {
-        "type": "file",
-        "value": "assets/technical-3d/spacing.jpg"
-      },
-      {
-        "type": "file",
         "value": "assets/r6/hero-ma.jpg"
       },
       {
@@ -112,12 +80,38 @@
         "value": "assets/r6/hero-ea.jpg"
       },
       {
-        "type": "file",
-        "value": "assets/technical-3d/screw.webp"
+        "type": "folder",
+        "value": "assets/technical-3d"
       },
       {
         "type": "file",
-        "value": "assets/technical-3d/screw-ma.webp"
+        "value": "assets/r6/hero-ea.webp"
+      },
+      {
+        "type": "file",
+        "value": "assets/r6/hero-ma.webp"
+      },
+      {
+        "type": "file",
+        "value": "assets/r6/pellets.jpg"
+      },
+      {
+        "type": "file",
+        "value": "assets/images/ene-logo-light.png"
+      }
+    ],
+    "include": [
+      {
+        "type": "folder",
+        "value": "assets/technical-native"
+      },
+      {
+        "type": "file",
+        "value": "assets/r6/hero-ea-native.jpg"
+      },
+      {
+        "type": "file",
+        "value": "assets/r6/hero-ma-native.jpg"
       }
     ]
   }

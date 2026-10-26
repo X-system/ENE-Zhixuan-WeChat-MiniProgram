@@ -1,9 +1,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
+import {checkRuntimeImages} from './check-runtime-images.mjs';
 
 const require = createRequire(import.meta.url);
 const ci = require('miniprogram-ci');
+checkRuntimeImages();
 
 function required(name) {
   const value = process.env[name]?.trim();

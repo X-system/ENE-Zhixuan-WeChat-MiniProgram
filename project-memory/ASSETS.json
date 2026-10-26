@@ -27,7 +27,7 @@
         "visual_reference_folder": "/ENE软件项目/设备效果图"
       },
       "consumers": [],
-      "runtime_status": "historical_preview60_asset;retained_original_bytes;excluded_from_new_package"
+      "runtime_status": "retained_original_bytes;excluded_after_pinned_CI_WebP_whitelist_gap;native_JPEG_PNG_derivative_used"
     },
     {
       "id": "TECH3D-MACHINE-MA",
@@ -56,7 +56,7 @@
         "visual_reference_folder": "/ENE软件项目/设备效果图"
       },
       "consumers": [],
-      "runtime_status": "historical_preview60_asset;retained_original_bytes;excluded_from_new_package"
+      "runtime_status": "retained_original_bytes;excluded_after_pinned_CI_WebP_whitelist_gap;native_JPEG_PNG_derivative_used"
     },
     {
       "id": "TECH3D-MACHINE-EA",
@@ -85,7 +85,7 @@
         "visual_reference_folder": "/ENE软件项目/设备效果图"
       },
       "consumers": [],
-      "runtime_status": "historical_preview60_asset;retained_original_bytes;excluded_from_new_package"
+      "runtime_status": "retained_original_bytes;excluded_after_pinned_CI_WebP_whitelist_gap;native_JPEG_PNG_derivative_used"
     },
     {
       "id": "TECH3D-CLAMP",
@@ -114,7 +114,7 @@
         "visual_reference_folder": "/ENE软件项目/设备效果图"
       },
       "consumers": [],
-      "runtime_status": "historical_preview60_asset;retained_original_bytes;excluded_from_new_package"
+      "runtime_status": "retained_original_bytes;excluded_after_pinned_CI_WebP_whitelist_gap;native_JPEG_PNG_derivative_used"
     },
     {
       "id": "TECH3D-SPACING",
@@ -143,7 +143,7 @@
         "visual_reference_folder": "/ENE软件项目/设备效果图"
       },
       "consumers": [],
-      "runtime_status": "historical_preview60_asset;retained_original_bytes;excluded_from_new_package"
+      "runtime_status": "retained_original_bytes;excluded_after_pinned_CI_WebP_whitelist_gap;native_JPEG_PNG_derivative_used"
     },
     {
       "id": "TECH3D-EJECTOR",
@@ -172,7 +172,7 @@
         "visual_reference_folder": "/ENE软件项目/设备效果图"
       },
       "consumers": [],
-      "runtime_status": "historical_preview60_asset;retained_original_bytes;excluded_from_new_package"
+      "runtime_status": "retained_original_bytes;excluded_after_pinned_CI_WebP_whitelist_gap;native_JPEG_PNG_derivative_used"
     },
     {
       "id": "TECH3D-DIMENSION",
@@ -201,7 +201,7 @@
         "visual_reference_folder": "/ENE软件项目/设备效果图"
       },
       "consumers": [],
-      "runtime_status": "historical_preview60_asset;retained_original_bytes;excluded_from_new_package"
+      "runtime_status": "retained_original_bytes;excluded_after_pinned_CI_WebP_whitelist_gap;native_JPEG_PNG_derivative_used"
     },
     {
       "id": "TECH3D-SCREW",
@@ -230,7 +230,7 @@
         "visual_reference_folder": "/ENE软件项目/设备效果图"
       },
       "consumers": [],
-      "runtime_status": "historical_preview60_asset;retained_original_bytes;excluded_from_new_package"
+      "runtime_status": "retained_original_bytes;excluded_after_pinned_CI_WebP_whitelist_gap;native_JPEG_PNG_derivative_used"
     },
     {
       "id": "CORP-FOLDER-20261026",
@@ -935,7 +935,9 @@
       "original_name": "ene-logo-light.png",
       "purpose": "运行时ENE标志版本，原始身份以SRC-002为准",
       "repo_path": "assets/images/ene-logo-light.png",
-      "storage_status": "repo_archived"
+      "storage_status": "repo_archived",
+      "runtime_status": "unused_by_current_runtime;original_bytes_retained;excluded_for_package_budget",
+      "consumers": []
     },
     {
       "approval_status": "existing_implementation_not_user_approved",
@@ -2691,7 +2693,9 @@
       "source": {
         "original_storage": "Built-in imagegen automatic persistence; original not modified",
         "design_record": "project-memory/R6-REBUILD.md"
-      }
+      },
+      "runtime_status": "unused_by_current_runtime;original_bytes_retained;excluded_for_package_budget",
+      "consumers": []
     },
     {
       "id": "FB-R6-HEADER-20261023",
@@ -2832,9 +2836,7 @@
         "render_pose": "t=1.21 speed;t=3.8 clamp-stroke;t=1.12 ejector;t=2.7 otherwise",
         "transformation": "360x240 WebP quality65; fallback only"
       },
-      "consumers": [
-        "components/machine-demo"
-      ],
+      "consumers": [],
       "revision_history": [
         {
           "base_commit": "0c624d44c129a5f2f918d354c94a9c4c1a4cf8fd",
@@ -2864,7 +2866,8 @@
           "purpose": "Current production geometry at t=2.7 for initial/GPU fallback; correct scene semantics",
           "reason": "Replaced rejected preview62 render with independent R63 scene"
         }
-      ]
+      ],
+      "runtime_status": "retained_original_bytes;excluded_after_pinned_CI_WebP_whitelist_gap;native_JPEG_PNG_derivative_used"
     },
     {
       "id": "TECH3D-R61-APPLICATION-1",
@@ -2888,9 +2891,7 @@
         "render_pose": "t=1.21 speed;t=3.8 clamp-stroke;t=1.12 ejector;t=2.7 otherwise",
         "transformation": "360x240 WebP quality65; fallback only"
       },
-      "consumers": [
-        "components/machine-demo"
-      ],
+      "consumers": [],
       "revision_history": [
         {
           "base_commit": "0c624d44c129a5f2f918d354c94a9c4c1a4cf8fd",
@@ -2920,7 +2921,8 @@
           "purpose": "Current production geometry at t=2.7 for initial/GPU fallback; correct scene semantics",
           "reason": "Replaced rejected preview62 render with independent R63 scene"
         }
-      ]
+      ],
+      "runtime_status": "retained_original_bytes;excluded_after_pinned_CI_WebP_whitelist_gap;native_JPEG_PNG_derivative_used"
     },
     {
       "id": "TECH3D-R61-APPLICATION-2",
@@ -2944,9 +2946,7 @@
         "render_pose": "t=1.21 speed;t=3.8 clamp-stroke;t=1.12 ejector;t=2.7 otherwise",
         "transformation": "360x240 WebP quality65; fallback only"
       },
-      "consumers": [
-        "components/machine-demo"
-      ],
+      "consumers": [],
       "revision_history": [
         {
           "base_commit": "0c624d44c129a5f2f918d354c94a9c4c1a4cf8fd",
@@ -2976,7 +2976,8 @@
           "purpose": "Current production geometry at t=2.7 for initial/GPU fallback; correct scene semantics",
           "reason": "Replaced rejected preview62 render with independent R63 scene"
         }
-      ]
+      ],
+      "runtime_status": "retained_original_bytes;excluded_after_pinned_CI_WebP_whitelist_gap;native_JPEG_PNG_derivative_used"
     },
     {
       "id": "TECH3D-R61-APPLICATION-3",
@@ -3000,9 +3001,7 @@
         "render_pose": "t=1.21 speed;t=3.8 clamp-stroke;t=1.12 ejector;t=2.7 otherwise",
         "transformation": "360x240 WebP quality65; fallback only"
       },
-      "consumers": [
-        "components/machine-demo"
-      ],
+      "consumers": [],
       "revision_history": [
         {
           "base_commit": "0c624d44c129a5f2f918d354c94a9c4c1a4cf8fd",
@@ -3032,7 +3031,8 @@
           "purpose": "Current production geometry at t=2.7 for initial/GPU fallback; correct scene semantics",
           "reason": "Replaced rejected preview62 render with independent R63 scene"
         }
-      ]
+      ],
+      "runtime_status": "retained_original_bytes;excluded_after_pinned_CI_WebP_whitelist_gap;native_JPEG_PNG_derivative_used"
     },
     {
       "id": "TECH3D-R61-APPLICATION-4",
@@ -3056,9 +3056,7 @@
         "render_pose": "t=1.21 speed;t=3.8 clamp-stroke;t=1.12 ejector;t=2.7 otherwise",
         "transformation": "360x240 WebP quality65; fallback only"
       },
-      "consumers": [
-        "components/machine-demo"
-      ],
+      "consumers": [],
       "revision_history": [
         {
           "base_commit": "0c624d44c129a5f2f918d354c94a9c4c1a4cf8fd",
@@ -3088,7 +3086,8 @@
           "purpose": "Current production geometry at t=2.7 for initial/GPU fallback; correct scene semantics",
           "reason": "Replaced rejected preview62 render with independent R63 scene"
         }
-      ]
+      ],
+      "runtime_status": "retained_original_bytes;excluded_after_pinned_CI_WebP_whitelist_gap;native_JPEG_PNG_derivative_used"
     },
     {
       "id": "TECH3D-R61-APPLICATION-5",
@@ -3112,9 +3111,7 @@
         "render_pose": "t=1.21 speed;t=3.8 clamp-stroke;t=1.12 ejector;t=2.7 otherwise",
         "transformation": "360x240 WebP quality65; fallback only"
       },
-      "consumers": [
-        "components/machine-demo"
-      ],
+      "consumers": [],
       "revision_history": [
         {
           "base_commit": "0c624d44c129a5f2f918d354c94a9c4c1a4cf8fd",
@@ -3144,7 +3141,8 @@
           "purpose": "Current production geometry at t=2.7 for initial/GPU fallback; correct scene semantics",
           "reason": "Replaced rejected preview62 render with independent R63 scene"
         }
-      ]
+      ],
+      "runtime_status": "retained_original_bytes;excluded_after_pinned_CI_WebP_whitelist_gap;native_JPEG_PNG_derivative_used"
     },
     {
       "id": "TECH3D-R61-CLAMP",
@@ -3171,9 +3169,7 @@
         "render_pose": "t=1.21 speed;t=3.8 clamp-stroke;t=1.12 ejector;t=2.7 otherwise",
         "transformation": "360x240 WebP quality65; fallback only"
       },
-      "consumers": [
-        "components/machine-demo"
-      ],
+      "consumers": [],
       "revision_history": [
         {
           "base_commit": "0c624d44c129a5f2f918d354c94a9c4c1a4cf8fd",
@@ -3203,7 +3199,8 @@
           "purpose": "Current production geometry at t=2.7 for initial/GPU fallback; correct scene semantics",
           "reason": "Replaced rejected preview62 render with independent R63 scene"
         }
-      ]
+      ],
+      "runtime_status": "retained_original_bytes;excluded_after_pinned_CI_WebP_whitelist_gap;native_JPEG_PNG_derivative_used"
     },
     {
       "id": "TECH3D-R61-DIAMETER",
@@ -3229,9 +3226,7 @@
         "render_pose": "t=1.21 speed;t=3.8 clamp-stroke;t=1.12 ejector;t=2.7 otherwise",
         "transformation": "360x240 WebP quality65; fallback only"
       },
-      "consumers": [
-        "components/machine-demo"
-      ],
+      "consumers": [],
       "revision_history": [
         {
           "base_commit": "0c624d44c129a5f2f918d354c94a9c4c1a4cf8fd",
@@ -3261,7 +3256,8 @@
           "purpose": "Current production geometry at t=2.7 for initial/GPU fallback; correct scene semantics",
           "reason": "Replaced rejected preview62 render with independent R63 scene"
         }
-      ]
+      ],
+      "runtime_status": "retained_original_bytes;excluded_after_pinned_CI_WebP_whitelist_gap;native_JPEG_PNG_derivative_used"
     },
     {
       "id": "TECH3D-R61-DIMENSION",
@@ -3288,9 +3284,7 @@
         "render_pose": "t=1.21 speed;t=3.8 clamp-stroke;t=1.12 ejector;t=2.7 otherwise",
         "transformation": "360x240 WebP quality65; fallback only"
       },
-      "consumers": [
-        "components/machine-demo"
-      ],
+      "consumers": [],
       "revision_history": [
         {
           "base_commit": "0c624d44c129a5f2f918d354c94a9c4c1a4cf8fd",
@@ -3320,7 +3314,8 @@
           "purpose": "Current production geometry at t=2.7 for initial/GPU fallback; correct scene semantics",
           "reason": "Replaced rejected preview62 render with independent R63 scene"
         }
-      ]
+      ],
+      "runtime_status": "retained_original_bytes;excluded_after_pinned_CI_WebP_whitelist_gap;native_JPEG_PNG_derivative_used"
     },
     {
       "id": "TECH3D-R61-EJECTOR",
@@ -3347,9 +3342,7 @@
         "render_pose": "t=1.21 speed;t=3.8 clamp-stroke;t=1.12 ejector;t=2.7 otherwise",
         "transformation": "360x240 WebP quality65; fallback only"
       },
-      "consumers": [
-        "components/machine-demo"
-      ],
+      "consumers": [],
       "revision_history": [
         {
           "base_commit": "0c624d44c129a5f2f918d354c94a9c4c1a4cf8fd",
@@ -3379,7 +3372,8 @@
           "purpose": "Current production geometry at t=2.7 for initial/GPU fallback; correct scene semantics",
           "reason": "Replaced rejected preview62 render with independent R63 scene"
         }
-      ]
+      ],
+      "runtime_status": "retained_original_bytes;excluded_after_pinned_CI_WebP_whitelist_gap;native_JPEG_PNG_derivative_used"
     },
     {
       "id": "TECH3D-R61-HEAT",
@@ -3406,9 +3400,7 @@
         "render_pose": "t=1.21 speed;t=3.8 clamp-stroke;t=1.12 ejector;t=2.7 otherwise",
         "transformation": "360x240 WebP quality65; fallback only"
       },
-      "consumers": [
-        "components/machine-demo"
-      ],
+      "consumers": [],
       "revision_history": [
         {
           "base_commit": "0c624d44c129a5f2f918d354c94a9c4c1a4cf8fd",
@@ -3438,7 +3430,8 @@
           "purpose": "Current production geometry at t=2.7 for initial/GPU fallback; correct scene semantics",
           "reason": "Replaced rejected preview62 render with independent R63 scene"
         }
-      ]
+      ],
+      "runtime_status": "retained_original_bytes;excluded_after_pinned_CI_WebP_whitelist_gap;native_JPEG_PNG_derivative_used"
     },
     {
       "id": "TECH3D-R61-MACHINE-EA",
@@ -3462,9 +3455,8 @@
         "model_source": "assets/technical-3d/machine-ea.jpg",
         "visual_reference_folder": "/ENE软件项目/设备效果图"
       },
-      "consumers": [
-        "pages/configure"
-      ]
+      "consumers": [],
+      "runtime_status": "retained_original_bytes;excluded_after_pinned_CI_WebP_whitelist_gap;native_JPEG_PNG_derivative_used"
     },
     {
       "id": "TECH3D-R61-MACHINE-MA",
@@ -3488,9 +3480,8 @@
         "model_source": "assets/technical-3d/machine-ma.jpg",
         "visual_reference_folder": "/ENE软件项目/设备效果图"
       },
-      "consumers": [
-        "pages/configure"
-      ]
+      "consumers": [],
+      "runtime_status": "retained_original_bytes;excluded_after_pinned_CI_WebP_whitelist_gap;native_JPEG_PNG_derivative_used"
     },
     {
       "id": "TECH3D-R61-MOLD",
@@ -3517,9 +3508,7 @@
         "render_pose": "t=1.21 speed;t=3.8 clamp-stroke;t=1.12 ejector;t=2.7 otherwise",
         "transformation": "360x240 WebP quality65; fallback only"
       },
-      "consumers": [
-        "components/machine-demo"
-      ],
+      "consumers": [],
       "revision_history": [
         {
           "base_commit": "0c624d44c129a5f2f918d354c94a9c4c1a4cf8fd",
@@ -3549,7 +3538,8 @@
           "purpose": "Current production geometry at t=2.7 for initial/GPU fallback; correct scene semantics",
           "reason": "Replaced rejected preview62 render with independent R63 scene"
         }
-      ]
+      ],
+      "runtime_status": "retained_original_bytes;excluded_after_pinned_CI_WebP_whitelist_gap;native_JPEG_PNG_derivative_used"
     },
     {
       "id": "TECH3D-R61-POWER-MA",
@@ -3579,9 +3569,7 @@
         "render_pose": "t=1.21 speed;t=3.8 clamp-stroke;t=1.12 ejector;t=2.7 otherwise",
         "transformation": "360x240 WebP quality65; fallback only"
       },
-      "consumers": [
-        "components/machine-demo"
-      ],
+      "consumers": [],
       "revision_history": [
         {
           "base_commit": "0c624d44c129a5f2f918d354c94a9c4c1a4cf8fd",
@@ -3611,7 +3599,8 @@
           "purpose": "Current production geometry at t=2.7 for initial/GPU fallback; correct scene semantics",
           "reason": "Replaced rejected preview62 render with independent R63 scene"
         }
-      ]
+      ],
+      "runtime_status": "retained_original_bytes;excluded_after_pinned_CI_WebP_whitelist_gap;native_JPEG_PNG_derivative_used"
     },
     {
       "id": "TECH3D-R61-POWER",
@@ -3641,9 +3630,7 @@
         "render_pose": "t=1.21 speed;t=3.8 clamp-stroke;t=1.12 ejector;t=2.7 otherwise",
         "transformation": "360x240 WebP quality65; fallback only"
       },
-      "consumers": [
-        "components/machine-demo"
-      ],
+      "consumers": [],
       "revision_history": [
         {
           "base_commit": "0c624d44c129a5f2f918d354c94a9c4c1a4cf8fd",
@@ -3673,7 +3660,8 @@
           "purpose": "Current production geometry at t=2.7 for initial/GPU fallback; correct scene semantics",
           "reason": "Replaced rejected preview62 render with independent R63 scene"
         }
-      ]
+      ],
+      "runtime_status": "retained_original_bytes;excluded_after_pinned_CI_WebP_whitelist_gap;native_JPEG_PNG_derivative_used"
     },
     {
       "id": "TECH3D-R61-SCREW-MA",
@@ -3711,7 +3699,7 @@
         "reference_count_this_revision": 12
       },
       "consumers": [],
-      "runtime_status": "obsolete_fallback_retained_unchanged_and_excluded_from_new_package"
+      "runtime_status": "retained_original_bytes;excluded_after_pinned_CI_WebP_whitelist_gap;native_JPEG_PNG_derivative_used"
     },
     {
       "id": "TECH3D-R61-SCREW",
@@ -3749,7 +3737,7 @@
         "reference_count_this_revision": 12
       },
       "consumers": [],
-      "runtime_status": "obsolete_fallback_retained_unchanged_and_excluded_from_new_package"
+      "runtime_status": "retained_original_bytes;excluded_after_pinned_CI_WebP_whitelist_gap;native_JPEG_PNG_derivative_used"
     },
     {
       "id": "TECH3D-R61-SPACING",
@@ -3776,9 +3764,7 @@
         "render_pose": "t=1.21 speed;t=3.8 clamp-stroke;t=1.12 ejector;t=2.7 otherwise",
         "transformation": "360x240 WebP quality65; fallback only"
       },
-      "consumers": [
-        "components/machine-demo"
-      ],
+      "consumers": [],
       "revision_history": [
         {
           "base_commit": "0c624d44c129a5f2f918d354c94a9c4c1a4cf8fd",
@@ -3808,7 +3794,8 @@
           "purpose": "Current production geometry at t=2.7 for initial/GPU fallback; correct scene semantics",
           "reason": "Replaced rejected preview62 render with independent R63 scene"
         }
-      ]
+      ],
+      "runtime_status": "retained_original_bytes;excluded_after_pinned_CI_WebP_whitelist_gap;native_JPEG_PNG_derivative_used"
     },
     {
       "id": "TECH3D-R61-REVIEW",
@@ -3858,14 +3845,12 @@
       "sha256": "a6195ba7c77d4a8de9442d31fd5cc0860ff48f01863791583f0d47009ff8e7ca",
       "git_blob_sha": "c61b768703e38a22b0e805dd128af3955b8c3a83",
       "transformation": "WebP quality90,900x1200 unchanged dimensions; original JPEG untouched",
-      "consumers": [
-        "utils/showroom.js",
-        "pages/home"
-      ],
+      "consumers": [],
       "dimensions": [
         900,
         1200
-      ]
+      ],
+      "runtime_status": "retained_original_bytes;excluded_after_pinned_CI_WebP_whitelist_gap;native_JPEG_PNG_derivative_used"
     },
     {
       "id": "R63-HERO-MA-WEBP",
@@ -3884,14 +3869,12 @@
       "sha256": "2c40a5024e5ed775387954232bfa97ad1027895bf42e7b7fc8d55ee5ea261e80",
       "git_blob_sha": "a7d6a5e3d6147520f89a9a19cbbea573e9028898",
       "transformation": "WebP quality88,900x1200 unchanged dimensions; original JPEG untouched",
-      "consumers": [
-        "utils/showroom.js",
-        "pages/home"
-      ],
+      "consumers": [],
       "dimensions": [
         900,
         1200
-      ]
+      ],
+      "runtime_status": "retained_original_bytes;excluded_after_pinned_CI_WebP_whitelist_gap;native_JPEG_PNG_derivative_used"
     },
     {
       "id": "TECH3D-R63-EA-ATLAS",
@@ -3913,7 +3896,9 @@
       "dimensions": [
         1312,
         556
-      ]
+      ],
+      "consumers": [],
+      "runtime_status": "retained_original_bytes;excluded_after_pinned_CI_WebP_whitelist_gap;native_JPEG_PNG_derivative_used"
     },
     {
       "id": "TECH3D-R63-MA-ATLAS",
@@ -3935,7 +3920,9 @@
       "dimensions": [
         1000,
         1000
-      ]
+      ],
+      "consumers": [],
+      "runtime_status": "retained_original_bytes;excluded_after_pinned_CI_WebP_whitelist_gap;native_JPEG_PNG_derivative_used"
     },
     {
       "id": "TECH3D-R63-LOGO",
@@ -3957,7 +3944,9 @@
       "dimensions": [
         512,
         159
-      ]
+      ],
+      "consumers": [],
+      "runtime_status": "retained_original_bytes;excluded_after_pinned_CI_WebP_whitelist_gap;native_JPEG_PNG_derivative_used"
     },
     {
       "id": "TECH3D-R63-SPEED",
@@ -3981,13 +3970,12 @@
       "bytes": 1946,
       "sha256": "e4ba18bc9a1ac70ad2d5b9529bef9519a778d0653963648a6886cde1c8a9553d",
       "git_blob_sha": "0f6d5faf0cf05bc902c24c3990bf158b849462c8",
-      "consumers": [
-        "components/machine-demo"
-      ],
+      "consumers": [],
       "dimensions": [
         360,
         240
-      ]
+      ],
+      "runtime_status": "retained_original_bytes;excluded_after_pinned_CI_WebP_whitelist_gap;native_JPEG_PNG_derivative_used"
     },
     {
       "id": "TECH3D-R63-STROKE",
@@ -4010,13 +3998,12 @@
       "bytes": 1822,
       "sha256": "24338702f0e80996b5f3f91e7405d2344624f2c4aded1aca330c59118d22046a",
       "git_blob_sha": "842039a324a08ca5fa0bb0cc380294df7e25f292",
-      "consumers": [
-        "components/machine-demo"
-      ],
+      "consumers": [],
       "dimensions": [
         360,
         240
-      ]
+      ],
+      "runtime_status": "retained_original_bytes;excluded_after_pinned_CI_WebP_whitelist_gap;native_JPEG_PNG_derivative_used"
     },
     {
       "id": "TECH3D-R63-CLAMP-STROKE",
@@ -4042,13 +4029,12 @@
       "bytes": 3988,
       "sha256": "e30ca4d8bec6cc1ae41fbb335853b63c235acd7d9adf1b9f32704c783df9bda9",
       "git_blob_sha": "47b77a7377bae8466fa96a3214e368c1d6e70dc9",
-      "consumers": [
-        "components/machine-demo"
-      ],
+      "consumers": [],
       "dimensions": [
         360,
         240
-      ]
+      ],
+      "runtime_status": "retained_original_bytes;excluded_after_pinned_CI_WebP_whitelist_gap;native_JPEG_PNG_derivative_used"
     },
     {
       "id": "TECH3D-R63-WEIGHT",
@@ -4071,13 +4057,12 @@
       "bytes": 5032,
       "sha256": "50a3d6f95118180b6c2beb672959361e27795ed0de1fbe77b5264e0b674bd1b9",
       "git_blob_sha": "89a4f41321598a5f6e488c93a268290b283fc21f",
-      "consumers": [
-        "components/machine-demo"
-      ],
+      "consumers": [],
       "dimensions": [
         360,
         240
-      ]
+      ],
+      "runtime_status": "retained_original_bytes;excluded_after_pinned_CI_WebP_whitelist_gap;native_JPEG_PNG_derivative_used"
     },
     {
       "id": "TECH3D-R63-MATERIAL",
@@ -4100,13 +4085,12 @@
       "bytes": 2688,
       "sha256": "8326e12d999696995ae02d56a880a93251010c5e2cbd6ba61f02f38a31c303d6",
       "git_blob_sha": "25bbf13c17f9eb33902bfb49dee1d38ad1e6302f",
-      "consumers": [
-        "components/machine-demo"
-      ],
+      "consumers": [],
       "dimensions": [
         360,
         240
-      ]
+      ],
+      "runtime_status": "retained_original_bytes;excluded_after_pinned_CI_WebP_whitelist_gap;native_JPEG_PNG_derivative_used"
     },
     {
       "id": "TECH3D-R63-SPEED-MA",
@@ -4130,13 +4114,12 @@
       "bytes": 1972,
       "sha256": "aa8e026e4a27509cae805d252dca2861d8705ac387cf261e8650a58fd854277e",
       "git_blob_sha": "0f267c7e03e07df1b6921f8ae0e6e816fd3d6d72",
-      "consumers": [
-        "components/machine-demo"
-      ],
+      "consumers": [],
       "dimensions": [
         360,
         240
-      ]
+      ],
+      "runtime_status": "retained_original_bytes;excluded_after_pinned_CI_WebP_whitelist_gap;native_JPEG_PNG_derivative_used"
     },
     {
       "id": "TECH3D-R63-DIMENSION-MA",
@@ -4159,13 +4142,12 @@
       "bytes": 4444,
       "sha256": "2e466027d4c303a7e010c9fcc9794bd7d08ec44765b6ddd88c4fc5b22f2bb155",
       "git_blob_sha": "bb2b36e65d9ac38e1f194ffad39324cf9ac53d37",
-      "consumers": [
-        "components/machine-demo"
-      ],
+      "consumers": [],
       "dimensions": [
         360,
         240
-      ]
+      ],
+      "runtime_status": "retained_original_bytes;excluded_after_pinned_CI_WebP_whitelist_gap;native_JPEG_PNG_derivative_used"
     },
     {
       "id": "TECH3D-R63-WEIGHT-MA",
@@ -4188,13 +4170,12 @@
       "bytes": 4952,
       "sha256": "3f2fdb053c522da187392daa3350abad3cb39b8c5253d09cd52782ad53988fcb",
       "git_blob_sha": "33f6b35ede2138833a0d37e8d1f20373e4e80df7",
-      "consumers": [
-        "components/machine-demo"
-      ],
+      "consumers": [],
       "dimensions": [
         360,
         240
-      ]
+      ],
+      "runtime_status": "retained_original_bytes;excluded_after_pinned_CI_WebP_whitelist_gap;native_JPEG_PNG_derivative_used"
     },
     {
       "id": "TECH3D-R63-SCENES",
@@ -4264,6 +4245,778 @@
         1965,
         1704
       ]
+    },
+    {
+      "id": "R65-NATIVE-HERO-EA-NATIVE",
+      "repo_path": "assets/r6/hero-ea-native.jpg",
+      "kind": "native_runtime_image_derivative",
+      "purpose": "JPEG/PNG replacement for unsupported packaged WebP; same product/scene composition",
+      "source": {
+        "parent_ids": [
+          "R6-HERO-EA"
+        ],
+        "recipe": "Same900x1200 composition;JPEG72 progressive,4:2:0;original JPEG unchanged"
+      },
+      "storage_status": "repo_archived",
+      "inspection_status": "actual_file_magic_verified;12_product_image_loads;78_WebGL_frames;representative_views_inspected",
+      "approval_status": "pending_native_user_review",
+      "consumers": [
+        "pages/home"
+      ],
+      "bytes": 66960,
+      "sha256": "009cf1c77ea246b50be90853458bfa0f4e1616e8648bcd4772c9ae351414f6c2",
+      "git_blob_sha": "8dc79099b3e98a582e6ce86ba9b47436c270e779",
+      "dimensions": [
+        900,
+        1200
+      ],
+      "phone_393px_PSNR_dB": 44.85699758884504
+    },
+    {
+      "id": "R65-NATIVE-HERO-MA-NATIVE",
+      "repo_path": "assets/r6/hero-ma-native.jpg",
+      "kind": "native_runtime_image_derivative",
+      "purpose": "JPEG/PNG replacement for unsupported packaged WebP; same product/scene composition",
+      "source": {
+        "parent_ids": [
+          "R6-HERO-MA"
+        ],
+        "recipe": "Same900x1200 composition;JPEG72 progressive,4:2:0;original JPEG unchanged"
+      },
+      "storage_status": "repo_archived",
+      "inspection_status": "actual_file_magic_verified;12_product_image_loads;78_WebGL_frames;representative_views_inspected",
+      "approval_status": "pending_native_user_review",
+      "consumers": [
+        "pages/home"
+      ],
+      "bytes": 73123,
+      "sha256": "e453a7ce9178900ebedea13f36a119f4b18a9f730786beb5ef689e47f95a1b41",
+      "git_blob_sha": "6c7540891323d7ee2a86e9e88899edc9dfb44255",
+      "dimensions": [
+        900,
+        1200
+      ],
+      "phone_393px_PSNR_dB": 43.36950492775037
+    },
+    {
+      "id": "R65-NATIVE-CLAMP",
+      "repo_path": "assets/technical-native/clamp.jpg",
+      "kind": "native_runtime_image_derivative",
+      "purpose": "JPEG/PNG replacement for unsupported packaged WebP; same product/scene composition",
+      "source": {
+        "parent_ids": [
+          "TECH3D-R61-CLAMP"
+        ],
+        "recipe": "Same production rendered pose,from original PNG where retained;300x200 JPEG65;GPU/static fallback only"
+      },
+      "storage_status": "repo_archived",
+      "inspection_status": "actual_file_magic_verified;12_product_image_loads;78_WebGL_frames;representative_views_inspected",
+      "approval_status": "pending_native_user_review",
+      "consumers": [
+        "components/machine-demo"
+      ],
+      "bytes": 6185,
+      "sha256": "ba6d2744255b34ff0992595ec1d052a6c4902e670583ee1e5962d51942c46d9e",
+      "git_blob_sha": "0170cfba153eab37e995302d976d147dac2c7f1b",
+      "dimensions": [
+        300,
+        200
+      ]
+    },
+    {
+      "id": "R65-NATIVE-SPACING",
+      "repo_path": "assets/technical-native/spacing.jpg",
+      "kind": "native_runtime_image_derivative",
+      "purpose": "JPEG/PNG replacement for unsupported packaged WebP; same product/scene composition",
+      "source": {
+        "parent_ids": [
+          "TECH3D-R61-SPACING"
+        ],
+        "recipe": "Same production rendered pose,from original PNG where retained;300x200 JPEG65;GPU/static fallback only"
+      },
+      "storage_status": "repo_archived",
+      "inspection_status": "actual_file_magic_verified;12_product_image_loads;78_WebGL_frames;representative_views_inspected",
+      "approval_status": "pending_native_user_review",
+      "consumers": [
+        "components/machine-demo"
+      ],
+      "bytes": 3058,
+      "sha256": "42a5d3b1339c454b8412743693784df7376eecc182f17bf0877e5309983f55f6",
+      "git_blob_sha": "6180d65710722de53d8d63bba0262682cddac058",
+      "dimensions": [
+        300,
+        200
+      ]
+    },
+    {
+      "id": "R65-NATIVE-SPEED",
+      "repo_path": "assets/technical-native/speed.jpg",
+      "kind": "native_runtime_image_derivative",
+      "purpose": "JPEG/PNG replacement for unsupported packaged WebP; same product/scene composition",
+      "source": {
+        "parent_ids": [
+          "TECH3D-R63-SPEED"
+        ],
+        "recipe": "Same production rendered pose,from original PNG where retained;300x200 JPEG65;GPU/static fallback only"
+      },
+      "storage_status": "repo_archived",
+      "inspection_status": "actual_file_magic_verified;12_product_image_loads;78_WebGL_frames;representative_views_inspected",
+      "approval_status": "pending_native_user_review",
+      "consumers": [
+        "components/machine-demo"
+      ],
+      "bytes": 3852,
+      "sha256": "59884768726eff9f6f2a77ede9ddeef8ce403a3205de587e26e5fadc42206c7d",
+      "git_blob_sha": "7531508a7dd483466cffafc99701893b5ebce002",
+      "dimensions": [
+        300,
+        200
+      ]
+    },
+    {
+      "id": "R65-NATIVE-STROKE",
+      "repo_path": "assets/technical-native/stroke.jpg",
+      "kind": "native_runtime_image_derivative",
+      "purpose": "JPEG/PNG replacement for unsupported packaged WebP; same product/scene composition",
+      "source": {
+        "parent_ids": [
+          "TECH3D-R63-STROKE"
+        ],
+        "recipe": "Same production rendered pose,from original PNG where retained;300x200 JPEG65;GPU/static fallback only"
+      },
+      "storage_status": "repo_archived",
+      "inspection_status": "actual_file_magic_verified;12_product_image_loads;78_WebGL_frames;representative_views_inspected",
+      "approval_status": "pending_native_user_review",
+      "consumers": [
+        "components/machine-demo"
+      ],
+      "bytes": 3846,
+      "sha256": "f687d76e10b050c1ca0da25a8082d834a3877da94bd3c12bc85e361fbbd64638",
+      "git_blob_sha": "8c0953a4d9e1b3d45491dba3df457a8f7e265ed6",
+      "dimensions": [
+        300,
+        200
+      ]
+    },
+    {
+      "id": "R65-NATIVE-CLAMP-STROKE",
+      "repo_path": "assets/technical-native/clamp-stroke.jpg",
+      "kind": "native_runtime_image_derivative",
+      "purpose": "JPEG/PNG replacement for unsupported packaged WebP; same product/scene composition",
+      "source": {
+        "parent_ids": [
+          "TECH3D-R63-CLAMP-STROKE"
+        ],
+        "recipe": "Same production rendered pose,from original PNG where retained;300x200 JPEG65;GPU/static fallback only"
+      },
+      "storage_status": "repo_archived",
+      "inspection_status": "actual_file_magic_verified;12_product_image_loads;78_WebGL_frames;representative_views_inspected",
+      "approval_status": "pending_native_user_review",
+      "consumers": [
+        "components/machine-demo"
+      ],
+      "bytes": 6359,
+      "sha256": "c37d54f282273571cee16838666d3c2c7a56502ef95cf043ece65af07353d6c6",
+      "git_blob_sha": "c19e49006bee2abf7c5b8b90a39d8d6da0317616",
+      "dimensions": [
+        300,
+        200
+      ]
+    },
+    {
+      "id": "R65-NATIVE-MOLD",
+      "repo_path": "assets/technical-native/mold.jpg",
+      "kind": "native_runtime_image_derivative",
+      "purpose": "JPEG/PNG replacement for unsupported packaged WebP; same product/scene composition",
+      "source": {
+        "parent_ids": [
+          "TECH3D-R61-MOLD"
+        ],
+        "recipe": "Same production rendered pose,from original PNG where retained;300x200 JPEG65;GPU/static fallback only"
+      },
+      "storage_status": "repo_archived",
+      "inspection_status": "actual_file_magic_verified;12_product_image_loads;78_WebGL_frames;representative_views_inspected",
+      "approval_status": "pending_native_user_review",
+      "consumers": [
+        "components/machine-demo"
+      ],
+      "bytes": 3850,
+      "sha256": "a7774e3f45fca9febfb9f6b49f4b9baac8ecb0a6c3f6aa6a8e55bab0b229fca7",
+      "git_blob_sha": "051c0336267e78c35dfae32f221644ab121f283b",
+      "dimensions": [
+        300,
+        200
+      ]
+    },
+    {
+      "id": "R65-NATIVE-EJECTOR",
+      "repo_path": "assets/technical-native/ejector.jpg",
+      "kind": "native_runtime_image_derivative",
+      "purpose": "JPEG/PNG replacement for unsupported packaged WebP; same product/scene composition",
+      "source": {
+        "parent_ids": [
+          "TECH3D-R61-EJECTOR"
+        ],
+        "recipe": "Same production rendered pose,from original PNG where retained;300x200 JPEG65;GPU/static fallback only"
+      },
+      "storage_status": "repo_archived",
+      "inspection_status": "actual_file_magic_verified;12_product_image_loads;78_WebGL_frames;representative_views_inspected",
+      "approval_status": "pending_native_user_review",
+      "consumers": [
+        "components/machine-demo"
+      ],
+      "bytes": 4459,
+      "sha256": "31fe80cf5a86bb04b25e75e9bcd853aaeff0de220dbd5a6d709ec89599089705",
+      "git_blob_sha": "610a605ca3dad0511474508caee12494671f633c",
+      "dimensions": [
+        300,
+        200
+      ]
+    },
+    {
+      "id": "R65-NATIVE-POWER",
+      "repo_path": "assets/technical-native/power.jpg",
+      "kind": "native_runtime_image_derivative",
+      "purpose": "JPEG/PNG replacement for unsupported packaged WebP; same product/scene composition",
+      "source": {
+        "parent_ids": [
+          "TECH3D-R61-POWER"
+        ],
+        "recipe": "Same production rendered pose,from original PNG where retained;300x200 JPEG65;GPU/static fallback only"
+      },
+      "storage_status": "repo_archived",
+      "inspection_status": "actual_file_magic_verified;12_product_image_loads;78_WebGL_frames;representative_views_inspected",
+      "approval_status": "pending_native_user_review",
+      "consumers": [
+        "components/machine-demo"
+      ],
+      "bytes": 5907,
+      "sha256": "acbc896611d121281874b0e9eb8e38ca5f4e98b88b675920a01a39c9db2feee0",
+      "git_blob_sha": "fe242612076e9cbc22de23fc607ec6eae58e9bda",
+      "dimensions": [
+        300,
+        200
+      ]
+    },
+    {
+      "id": "R65-NATIVE-HEAT",
+      "repo_path": "assets/technical-native/heat.jpg",
+      "kind": "native_runtime_image_derivative",
+      "purpose": "JPEG/PNG replacement for unsupported packaged WebP; same product/scene composition",
+      "source": {
+        "parent_ids": [
+          "TECH3D-R61-HEAT"
+        ],
+        "recipe": "Same production rendered pose,from original PNG where retained;300x200 JPEG65;GPU/static fallback only"
+      },
+      "storage_status": "repo_archived",
+      "inspection_status": "actual_file_magic_verified;12_product_image_loads;78_WebGL_frames;representative_views_inspected",
+      "approval_status": "pending_native_user_review",
+      "consumers": [
+        "components/machine-demo"
+      ],
+      "bytes": 4848,
+      "sha256": "6560dc5cf99bc24b940a7b9c2a7dddee9776cf1de03b1ca706a8f0330aeddf07",
+      "git_blob_sha": "ecfedb1aa81a35bee6aff0bd9b29fc87bd2001be",
+      "dimensions": [
+        300,
+        200
+      ]
+    },
+    {
+      "id": "R65-NATIVE-DIMENSION",
+      "repo_path": "assets/technical-native/dimension.jpg",
+      "kind": "native_runtime_image_derivative",
+      "purpose": "JPEG/PNG replacement for unsupported packaged WebP; same product/scene composition",
+      "source": {
+        "parent_ids": [
+          "TECH3D-R61-DIMENSION"
+        ],
+        "recipe": "Same production rendered pose,from original PNG where retained;300x200 JPEG65;GPU/static fallback only"
+      },
+      "storage_status": "repo_archived",
+      "inspection_status": "actual_file_magic_verified;12_product_image_loads;78_WebGL_frames;representative_views_inspected",
+      "approval_status": "pending_native_user_review",
+      "consumers": [
+        "components/machine-demo"
+      ],
+      "bytes": 6482,
+      "sha256": "ac1d93c3d43c03dc660d7b40b48a7ded72f22f17a0998ae1212702899aee864d",
+      "git_blob_sha": "b9ed7bef338df77ca1f4f3c8fdecdd899f6388bc",
+      "dimensions": [
+        300,
+        200
+      ]
+    },
+    {
+      "id": "R65-NATIVE-WEIGHT",
+      "repo_path": "assets/technical-native/weight.jpg",
+      "kind": "native_runtime_image_derivative",
+      "purpose": "JPEG/PNG replacement for unsupported packaged WebP; same product/scene composition",
+      "source": {
+        "parent_ids": [
+          "TECH3D-R63-WEIGHT"
+        ],
+        "recipe": "Same production rendered pose,from original PNG where retained;300x200 JPEG65;GPU/static fallback only"
+      },
+      "storage_status": "repo_archived",
+      "inspection_status": "actual_file_magic_verified;12_product_image_loads;78_WebGL_frames;representative_views_inspected",
+      "approval_status": "pending_native_user_review",
+      "consumers": [
+        "components/machine-demo"
+      ],
+      "bytes": 6739,
+      "sha256": "9278aff80b761e4ad80df5d9479fc768950746d720cce30f665495722bed2bff",
+      "git_blob_sha": "5e75cef3465ca8e0a2fb9473d7c84e7ef3e67c44",
+      "dimensions": [
+        300,
+        200
+      ]
+    },
+    {
+      "id": "R65-NATIVE-MATERIAL",
+      "repo_path": "assets/technical-native/material.jpg",
+      "kind": "native_runtime_image_derivative",
+      "purpose": "JPEG/PNG replacement for unsupported packaged WebP; same product/scene composition",
+      "source": {
+        "parent_ids": [
+          "TECH3D-R63-MATERIAL"
+        ],
+        "recipe": "Same production rendered pose,from original PNG where retained;300x200 JPEG65;GPU/static fallback only"
+      },
+      "storage_status": "repo_archived",
+      "inspection_status": "actual_file_magic_verified;12_product_image_loads;78_WebGL_frames;representative_views_inspected",
+      "approval_status": "pending_native_user_review",
+      "consumers": [
+        "components/machine-demo"
+      ],
+      "bytes": 4509,
+      "sha256": "e9505b99ce2d3879b07b8761a065ef264c3ddc454fff26b6089506edf616f005",
+      "git_blob_sha": "9ba81119afa387d8c6a0721a52c42e9a88ec5305",
+      "dimensions": [
+        300,
+        200
+      ]
+    },
+    {
+      "id": "R65-NATIVE-DIAMETER",
+      "repo_path": "assets/technical-native/diameter.jpg",
+      "kind": "native_runtime_image_derivative",
+      "purpose": "JPEG/PNG replacement for unsupported packaged WebP; same product/scene composition",
+      "source": {
+        "parent_ids": [
+          "TECH3D-R61-DIAMETER"
+        ],
+        "recipe": "Same production rendered pose,from original PNG where retained;300x200 JPEG65;GPU/static fallback only"
+      },
+      "storage_status": "repo_archived",
+      "inspection_status": "actual_file_magic_verified;12_product_image_loads;78_WebGL_frames;representative_views_inspected",
+      "approval_status": "pending_native_user_review",
+      "consumers": [
+        "components/machine-demo"
+      ],
+      "bytes": 4077,
+      "sha256": "284011f3ca21cba3256dc053b823fe8539e63bc6975ebbca473914d7d26fcd0d",
+      "git_blob_sha": "9bc8f9caabdfdb0cd46059e6805744b568294619",
+      "dimensions": [
+        300,
+        200
+      ]
+    },
+    {
+      "id": "R65-NATIVE-APPLICATION-0",
+      "repo_path": "assets/technical-native/application-0.jpg",
+      "kind": "native_runtime_image_derivative",
+      "purpose": "JPEG/PNG replacement for unsupported packaged WebP; same product/scene composition",
+      "source": {
+        "parent_ids": [
+          "TECH3D-R61-APPLICATION-0"
+        ],
+        "recipe": "Same production rendered pose,from original PNG where retained;300x200 JPEG65;GPU/static fallback only"
+      },
+      "storage_status": "repo_archived",
+      "inspection_status": "actual_file_magic_verified;12_product_image_loads;78_WebGL_frames;representative_views_inspected",
+      "approval_status": "pending_native_user_review",
+      "consumers": [
+        "components/machine-demo"
+      ],
+      "bytes": 3307,
+      "sha256": "1cf6c6f4dc0a76300e68ff020f72bb404058606692d8a40fc207b4b01e915ad2",
+      "git_blob_sha": "87098d27c2514f3aadd78c6f93db36f14bc766ef",
+      "dimensions": [
+        300,
+        200
+      ]
+    },
+    {
+      "id": "R65-NATIVE-APPLICATION-1",
+      "repo_path": "assets/technical-native/application-1.jpg",
+      "kind": "native_runtime_image_derivative",
+      "purpose": "JPEG/PNG replacement for unsupported packaged WebP; same product/scene composition",
+      "source": {
+        "parent_ids": [
+          "TECH3D-R61-APPLICATION-1"
+        ],
+        "recipe": "Same production rendered pose,from original PNG where retained;300x200 JPEG65;GPU/static fallback only"
+      },
+      "storage_status": "repo_archived",
+      "inspection_status": "actual_file_magic_verified;12_product_image_loads;78_WebGL_frames;representative_views_inspected",
+      "approval_status": "pending_native_user_review",
+      "consumers": [
+        "components/machine-demo"
+      ],
+      "bytes": 4632,
+      "sha256": "8845813729dbe5d97a8956dde94c1faeb1f3dd2203157bb1c7f753a2aa0198ac",
+      "git_blob_sha": "9d6a4927a3b13d94acd937ce84113374047a4d5b",
+      "dimensions": [
+        300,
+        200
+      ]
+    },
+    {
+      "id": "R65-NATIVE-APPLICATION-2",
+      "repo_path": "assets/technical-native/application-2.jpg",
+      "kind": "native_runtime_image_derivative",
+      "purpose": "JPEG/PNG replacement for unsupported packaged WebP; same product/scene composition",
+      "source": {
+        "parent_ids": [
+          "TECH3D-R61-APPLICATION-2"
+        ],
+        "recipe": "Same production rendered pose,from original PNG where retained;300x200 JPEG65;GPU/static fallback only"
+      },
+      "storage_status": "repo_archived",
+      "inspection_status": "actual_file_magic_verified;12_product_image_loads;78_WebGL_frames;representative_views_inspected",
+      "approval_status": "pending_native_user_review",
+      "consumers": [
+        "components/machine-demo"
+      ],
+      "bytes": 3283,
+      "sha256": "2f6b1f00bdab9f2cd2a1ee1ec1dc4ff32f66ffe0aabd68394b34ba22fea6e9ed",
+      "git_blob_sha": "416fe1307c0f157de05bd662e5b7b66ad2c3c757",
+      "dimensions": [
+        300,
+        200
+      ]
+    },
+    {
+      "id": "R65-NATIVE-APPLICATION-3",
+      "repo_path": "assets/technical-native/application-3.jpg",
+      "kind": "native_runtime_image_derivative",
+      "purpose": "JPEG/PNG replacement for unsupported packaged WebP; same product/scene composition",
+      "source": {
+        "parent_ids": [
+          "TECH3D-R61-APPLICATION-3"
+        ],
+        "recipe": "Same production rendered pose,from original PNG where retained;300x200 JPEG65;GPU/static fallback only"
+      },
+      "storage_status": "repo_archived",
+      "inspection_status": "actual_file_magic_verified;12_product_image_loads;78_WebGL_frames;representative_views_inspected",
+      "approval_status": "pending_native_user_review",
+      "consumers": [
+        "components/machine-demo"
+      ],
+      "bytes": 3515,
+      "sha256": "40a375ab2b6f2293eecd64442b5d3e5c08ba19157557631f324354f9679516c0",
+      "git_blob_sha": "d7cff7fd2bc1732b08f051ca9e4c773d5676e607",
+      "dimensions": [
+        300,
+        200
+      ]
+    },
+    {
+      "id": "R65-NATIVE-APPLICATION-4",
+      "repo_path": "assets/technical-native/application-4.jpg",
+      "kind": "native_runtime_image_derivative",
+      "purpose": "JPEG/PNG replacement for unsupported packaged WebP; same product/scene composition",
+      "source": {
+        "parent_ids": [
+          "TECH3D-R61-APPLICATION-4"
+        ],
+        "recipe": "Same production rendered pose,from original PNG where retained;300x200 JPEG65;GPU/static fallback only"
+      },
+      "storage_status": "repo_archived",
+      "inspection_status": "actual_file_magic_verified;12_product_image_loads;78_WebGL_frames;representative_views_inspected",
+      "approval_status": "pending_native_user_review",
+      "consumers": [
+        "components/machine-demo"
+      ],
+      "bytes": 4245,
+      "sha256": "2780c4b63f9aedf6092cdb2904c44f896c171c52dcce3fb4d6a6372d7528d040",
+      "git_blob_sha": "124167d713790e89c433196e38734528480222aa",
+      "dimensions": [
+        300,
+        200
+      ]
+    },
+    {
+      "id": "R65-NATIVE-APPLICATION-5",
+      "repo_path": "assets/technical-native/application-5.jpg",
+      "kind": "native_runtime_image_derivative",
+      "purpose": "JPEG/PNG replacement for unsupported packaged WebP; same product/scene composition",
+      "source": {
+        "parent_ids": [
+          "TECH3D-R61-APPLICATION-5"
+        ],
+        "recipe": "Same production rendered pose,from original PNG where retained;300x200 JPEG65;GPU/static fallback only"
+      },
+      "storage_status": "repo_archived",
+      "inspection_status": "actual_file_magic_verified;12_product_image_loads;78_WebGL_frames;representative_views_inspected",
+      "approval_status": "pending_native_user_review",
+      "consumers": [
+        "components/machine-demo"
+      ],
+      "bytes": 3188,
+      "sha256": "5042763eecd6694853adf17020af1eea19e6d3df0311b757004dab4d37053e36",
+      "git_blob_sha": "d2bb66500e168e8f0777de3488c309eb0ef74012",
+      "dimensions": [
+        300,
+        200
+      ]
+    },
+    {
+      "id": "R65-NATIVE-SPEED-MA",
+      "repo_path": "assets/technical-native/speed-ma.jpg",
+      "kind": "native_runtime_image_derivative",
+      "purpose": "JPEG/PNG replacement for unsupported packaged WebP; same product/scene composition",
+      "source": {
+        "parent_ids": [
+          "TECH3D-R63-SPEED-MA"
+        ],
+        "recipe": "Same production rendered pose,from original PNG where retained;300x200 JPEG65;GPU/static fallback only"
+      },
+      "storage_status": "repo_archived",
+      "inspection_status": "actual_file_magic_verified;12_product_image_loads;78_WebGL_frames;representative_views_inspected",
+      "approval_status": "pending_native_user_review",
+      "consumers": [
+        "components/machine-demo"
+      ],
+      "bytes": 3871,
+      "sha256": "bb54ba0356c393f36a488593235eeb94434c30da2a3ff7c5eaca0c8f05c03f3d",
+      "git_blob_sha": "825fa0b64432ba63d5fea1152454ce8f586ab9ab",
+      "dimensions": [
+        300,
+        200
+      ]
+    },
+    {
+      "id": "R65-NATIVE-POWER-MA",
+      "repo_path": "assets/technical-native/power-ma.jpg",
+      "kind": "native_runtime_image_derivative",
+      "purpose": "JPEG/PNG replacement for unsupported packaged WebP; same product/scene composition",
+      "source": {
+        "parent_ids": [
+          "TECH3D-R61-POWER-MA"
+        ],
+        "recipe": "Same production rendered pose,from original PNG where retained;300x200 JPEG65;GPU/static fallback only"
+      },
+      "storage_status": "repo_archived",
+      "inspection_status": "actual_file_magic_verified;12_product_image_loads;78_WebGL_frames;representative_views_inspected",
+      "approval_status": "pending_native_user_review",
+      "consumers": [
+        "components/machine-demo"
+      ],
+      "bytes": 5825,
+      "sha256": "7ca37a79d20db8709aa4ae6432241a6a01d2f4a7aacdc5ca0c49a9c4f6dc1ed9",
+      "git_blob_sha": "5a2e782ad21f981f82241dcc51773efba9cd3f00",
+      "dimensions": [
+        300,
+        200
+      ]
+    },
+    {
+      "id": "R65-NATIVE-DIMENSION-MA",
+      "repo_path": "assets/technical-native/dimension-ma.jpg",
+      "kind": "native_runtime_image_derivative",
+      "purpose": "JPEG/PNG replacement for unsupported packaged WebP; same product/scene composition",
+      "source": {
+        "parent_ids": [
+          "TECH3D-R63-DIMENSION-MA"
+        ],
+        "recipe": "Same production rendered pose,from original PNG where retained;300x200 JPEG65;GPU/static fallback only"
+      },
+      "storage_status": "repo_archived",
+      "inspection_status": "actual_file_magic_verified;12_product_image_loads;78_WebGL_frames;representative_views_inspected",
+      "approval_status": "pending_native_user_review",
+      "consumers": [
+        "components/machine-demo"
+      ],
+      "bytes": 6360,
+      "sha256": "a718662cfbe409929fdb782a8e6642cb8dbf27a132adec01126801d1e93b2114",
+      "git_blob_sha": "4983885a832e9f5ebd30d948512a96b32ad814d5",
+      "dimensions": [
+        300,
+        200
+      ]
+    },
+    {
+      "id": "R65-NATIVE-WEIGHT-MA",
+      "repo_path": "assets/technical-native/weight-ma.jpg",
+      "kind": "native_runtime_image_derivative",
+      "purpose": "JPEG/PNG replacement for unsupported packaged WebP; same product/scene composition",
+      "source": {
+        "parent_ids": [
+          "TECH3D-R63-WEIGHT-MA"
+        ],
+        "recipe": "Same production rendered pose,from original PNG where retained;300x200 JPEG65;GPU/static fallback only"
+      },
+      "storage_status": "repo_archived",
+      "inspection_status": "actual_file_magic_verified;12_product_image_loads;78_WebGL_frames;representative_views_inspected",
+      "approval_status": "pending_native_user_review",
+      "consumers": [
+        "components/machine-demo"
+      ],
+      "bytes": 6685,
+      "sha256": "5b7067339ba429a36bf867a26d33c64f5e611ca3e160b6b0f3dc492c84fb49c1",
+      "git_blob_sha": "67e02eb380b647d7f05164595f6416a91a73670d",
+      "dimensions": [
+        300,
+        200
+      ]
+    },
+    {
+      "id": "R65-NATIVE-MACHINE-EA",
+      "repo_path": "assets/technical-native/machine-ea.jpg",
+      "kind": "native_runtime_image_derivative",
+      "purpose": "JPEG/PNG replacement for unsupported packaged WebP; same product/scene composition",
+      "source": {
+        "parent_ids": [
+          "TECH3D-MACHINE-EA"
+        ],
+        "recipe": "Existing original JPEG crop reused byte-for-byte"
+      },
+      "storage_status": "repo_archived",
+      "inspection_status": "actual_file_magic_verified;12_product_image_loads;78_WebGL_frames;representative_views_inspected",
+      "approval_status": "pending_native_user_review",
+      "consumers": [
+        "pages/configure"
+      ],
+      "bytes": 18680,
+      "sha256": "46d2374092728351734095d32373aafdabed42fe30a9981b16e9161404f37297",
+      "git_blob_sha": "c406dbb0a5b8c26cf4f4f34177c73d829ccf72e8",
+      "dimensions": [
+        532,
+        310
+      ]
+    },
+    {
+      "id": "R65-NATIVE-MACHINE-MA",
+      "repo_path": "assets/technical-native/machine-ma.jpg",
+      "kind": "native_runtime_image_derivative",
+      "purpose": "JPEG/PNG replacement for unsupported packaged WebP; same product/scene composition",
+      "source": {
+        "parent_ids": [
+          "TECH3D-MACHINE-MA"
+        ],
+        "recipe": "Existing original JPEG crop reused byte-for-byte"
+      },
+      "storage_status": "repo_archived",
+      "inspection_status": "actual_file_magic_verified;12_product_image_loads;78_WebGL_frames;representative_views_inspected",
+      "approval_status": "pending_native_user_review",
+      "consumers": [
+        "pages/configure"
+      ],
+      "bytes": 17091,
+      "sha256": "6e60f9761ad77df3dcf2cf356fe59b466a1f11719398cdde3a7b8af369a122cb",
+      "git_blob_sha": "51b68786940c163d530547f9a237a6de87906776",
+      "dimensions": [
+        518,
+        310
+      ]
+    },
+    {
+      "id": "R65-NATIVE-ENE-EA-ATLAS",
+      "repo_path": "assets/technical-native/ene-ea-atlas.jpg",
+      "kind": "native_runtime_image_derivative",
+      "purpose": "JPEG/PNG replacement for unsupported packaged WebP; same product/scene composition",
+      "source": {
+        "parent_ids": [
+          "SRC-001"
+        ],
+        "recipe": "Same photo extent/normalized panel UVs;JPEG82;long side1000"
+      },
+      "storage_status": "repo_archived",
+      "inspection_status": "actual_file_magic_verified;12_product_image_loads;78_WebGL_frames;representative_views_inspected",
+      "approval_status": "pending_native_user_review",
+      "consumers": [
+        "utils/machine-3d.js"
+      ],
+      "bytes": 40725,
+      "sha256": "faae32523d7d4f56b2fde08ff636c1eb4f4ea89a52a1fd31bdf7e9cd43c99334",
+      "git_blob_sha": "f54927f03d908c804a74df442fa33194406430da",
+      "dimensions": [
+        1000,
+        424
+      ]
+    },
+    {
+      "id": "R65-NATIVE-ENE-MA-ATLAS",
+      "repo_path": "assets/technical-native/ene-ma-atlas.jpg",
+      "kind": "native_runtime_image_derivative",
+      "purpose": "JPEG/PNG replacement for unsupported packaged WebP; same product/scene composition",
+      "source": {
+        "parent_ids": [
+          "RUN-052"
+        ],
+        "recipe": "Same photo extent/normalized panel UVs;JPEG82;long side900"
+      },
+      "storage_status": "repo_archived",
+      "inspection_status": "actual_file_magic_verified;12_product_image_loads;78_WebGL_frames;representative_views_inspected",
+      "approval_status": "pending_native_user_review",
+      "consumers": [
+        "utils/machine-3d.js"
+      ],
+      "bytes": 33554,
+      "sha256": "c7c09aba8888e7411462edfa818fd3cf3bb02fae4445b857108cb4778505dc09",
+      "git_blob_sha": "e94256b740bea4fd36b354b41959b5b803f92332",
+      "dimensions": [
+        900,
+        900
+      ]
+    },
+    {
+      "id": "R65-NATIVE-ENE-MARK",
+      "repo_path": "assets/technical-native/ene-mark.png",
+      "kind": "native_runtime_image_derivative",
+      "purpose": "JPEG/PNG replacement for unsupported packaged WebP; same product/scene composition",
+      "source": {
+        "parent_ids": [
+          "TECH3D-R63-LOGO"
+        ],
+        "recipe": "Lossless PNG of same supplied-logo512px alpha crop;original unchanged"
+      },
+      "storage_status": "repo_archived",
+      "inspection_status": "actual_file_magic_verified;12_product_image_loads;78_WebGL_frames;representative_views_inspected",
+      "approval_status": "pending_native_user_review",
+      "consumers": [
+        "utils/machine-3d.js"
+      ],
+      "bytes": 18816,
+      "sha256": "acd1386a27e61ddc4e1e3dcf7a09e777fd3e7b09d042d33fc38a1ca1f23aacbd",
+      "git_blob_sha": "a7aba2bf6a097f31b507b2ef953e84e8f1ca3af1",
+      "dimensions": [
+        512,
+        159
+      ]
+    },
+    {
+      "id": "R65-PRODUCT-PHOTO-REVIEW",
+      "repo_path": "project-memory/references/r65/PRODUCT-PHOTOS.jpg",
+      "kind": "browser_review_contact_sheet",
+      "purpose": "EA/MA home and first configuration page photos at393px;browser approximation",
+      "source": {
+        "parent_ids": [
+          "R65-NATIVE-HERO-EA-NATIVE",
+          "R65-NATIVE-HERO-MA-NATIVE",
+          "R65-NATIVE-MACHINE-EA",
+          "R65-NATIVE-MACHINE-MA"
+        ]
+      },
+      "storage_status": "repo_archived",
+      "inspection_status": "visually_inspected",
+      "approval_status": "pending_native_user_review",
+      "bytes": 230736,
+      "sha256": "3ba8f0c8d3ff8c1c1a5e2b92c8f6a8eaa0cb8057eb678ae8b8deddc823c7e6e8",
+      "git_blob_sha": "2d629214e7500a46e27ca805d9ae7f2ceb48ff72"
     }
   ],
   "historical_candidates": [
@@ -4341,5 +5094,5 @@
   "inventory_scope": "包含当前运行资源、本轮全新首页衍生图与导航资源，以及已登记的历史参考；不声称穷尽所有旧聊天素材。",
   "repository": "X-system/ENE-Zhixuan-WeChat-MiniProgram",
   "schema_version": 1,
-  "updated_at": "2026-10-26"
+  "updated_at": "2026-10-27"
 }

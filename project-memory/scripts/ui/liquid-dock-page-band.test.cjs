@@ -51,6 +51,6 @@ assert.match(markup,/class="r6-section-title glass-refract-source" data-glass-te
 assert.match(markup,/class="glass-refract-source" data-glass-image="{{scene.image}}"/)
 assert.match(markup,/class="r6-hero-image glass-refract-source" data-glass-image="{{scene.hero}}" data-glass-mode="aspectFill"[^>]*src="{{scene.hero}}"/,'the same measured EA/MA scene is sampled as the visible image')
 const {series}=require('../../../utils/showroom')
-assert.equal(series.find(item=>item.id==='EA').hero,'/assets/r6/hero-ea.webp')
-assert.equal(series.find(item=>item.id==='MA').hero,'/assets/r6/hero-ma.webp')
+assert.equal(series.find(item=>item.id==='EA').hero,'/assets/r6/hero-ea-native.jpg')
+assert.equal(series.find(item=>item.id==='MA').hero,'/assets/r6/hero-ma-native.jpg')
 console.log('PASS dock page band: measured viewport layers, image/text alignment, live scene and contrast-gated chromatic lens')

@@ -8,7 +8,7 @@
     </view>
     <view wx:if="{{step===0}}" class="config-section overview-section">
       <view class="section-heading"><view class="r6-title">{{machine.name}} 设备参数</view><text class="r6-subtitle">{{machine.series==='MA'?'双缸系列':'单缸系列'}} · 选配前，先确认设备能力</text></view>
-      <view class="machine-showcase"><image src="/assets/technical-3d/machine-{{machine.series==='MA'?'ma':'ea'}}.webp" mode="aspectFit"/><text class="media-note">系列外观参考</text></view>
+      <view class="machine-showcase"><image src="/assets/technical-native/machine-{{machine.series==='MA'?'ma':'ea'}}.jpg" mode="aspectFit"/><text class="media-note">系列外观参考</text></view>
     </view>
     <view wx:if="{{step===1}}" class="config-section screw-section">
       <view class="section-heading"><view class="r6-title">选择螺杆直径</view><text class="r6-subtitle">{{screws.length}} 种规格，按制品与注射量选择</text></view>
@@ -46,7 +46,7 @@
     </view>
     <view wx:if="{{step===4}}" class="config-section confirmation-section">
       <view class="section-heading"><view class="confirmation-eyebrow">ENE · 你的设备方案</view><view class="confirmation-model">{{machine.name}}</view><text class="r6-subtitle">三项选配完成，请核对这份配置</text></view>
-      <image class="confirmation-thumbnail" src="/assets/technical-3d/machine-{{machine.series==='MA'?'ma':'ea'}}.webp" mode="aspectFit"/>
+      <image class="confirmation-thumbnail" src="/assets/technical-native/machine-{{machine.series==='MA'?'ma':'ea'}}.jpg" mode="aspectFit"/>
     </view>
     <view wx:if="{{step>=2}}" class="config-section completed-section">
       <view class="section-heading"><view class="section-title">{{step===4?'你的选配清单':'已选配清单'}}</view><text class="r6-subtitle">点击查看 3D 示意与选配详情</text></view>

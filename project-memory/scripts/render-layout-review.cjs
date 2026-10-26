@@ -12,7 +12,7 @@ const layoutContext={wx:{getWindowInfo:()=>windowInfo,getMenuButtonBoundingClien
 vm.runInNewContext(fs.readFileSync(path.join(root,'utils/layout.js'),'utf8'),layoutContext);
 const layout={...layoutContext.module.exports.getLayout(),windowHeight:height};
 const {machines}=require(path.join(root,'utils/data.js'));
-const reviewMachine=machines.find(machine=>machine.id==='EA168')||machines[0];
+const reviewMachine=machines.find(machine=>machine.id===(process.env.REVIEW_MACHINE||'EA168'))||machines[0];
 const example={key:'review-example',machine:reviewMachine,screw:reviewMachine.screws[0][0],shot:reviewMachine.screws[0][1],application:'眼镜',materials:['PC','PMMA'],materialsText:'PC · 聚碳酸酯 / PMMA · 亚克力',other:'',quantity:1};
 function state(page,overrides={},invoke){
  let def;const app={globalData:{layout,selectedMachine:reviewMachine,shellTab:null}};
