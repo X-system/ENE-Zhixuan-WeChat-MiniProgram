@@ -1,0 +1,1114 @@
+{
+  "native_status": "pending",
+  "original_source_folder": "/ENE软件项目/设备效果图",
+  "production_3D": [
+    {
+      "id": "clamp",
+      "frame": 0,
+      "phase": 0,
+      "progress": 0,
+      "elapsed": 122.3000000002794,
+      "nonbackground": 96171,
+      "glError": 0,
+      "stats": {
+        "meshCount": 3,
+        "triangles": 540,
+        "disposed": false
+      }
+    },
+    {
+      "id": "clamp",
+      "frame": 1,
+      "phase": 1,
+      "progress": 0.36000000000000004,
+      "elapsed": 84.59999999962747,
+      "nonbackground": 100131,
+      "glError": 0,
+      "stats": {
+        "meshCount": 4,
+        "triangles": 700,
+        "disposed": false
+      }
+    },
+    {
+      "id": "clamp",
+      "frame": 2,
+      "phase": 2,
+      "progress": 0.7066666666666667,
+      "elapsed": 65.09999999962747,
+      "nonbackground": 98632,
+      "glError": 0,
+      "stats": {
+        "meshCount": 4,
+        "triangles": 700,
+        "disposed": false
+      }
+    },
+    {
+      "id": "spacing",
+      "frame": 0,
+      "phase": 0,
+      "progress": 0,
+      "elapsed": 54.6999999997206,
+      "nonbackground": 119087,
+      "glError": 0,
+      "stats": {
+        "meshCount": 4,
+        "triangles": 700,
+        "disposed": false
+      }
+    },
+    {
+      "id": "spacing",
+      "frame": 1,
+      "phase": 1,
+      "progress": 0.36000000000000004,
+      "elapsed": 47.09999999962747,
+      "nonbackground": 119085,
+      "glError": 0,
+      "stats": {
+        "meshCount": 4,
+        "triangles": 700,
+        "disposed": false
+      }
+    },
+    {
+      "id": "spacing",
+      "frame": 2,
+      "phase": 2,
+      "progress": 0.7066666666666667,
+      "elapsed": 40.700000000186265,
+      "nonbackground": 118959,
+      "glError": 0,
+      "stats": {
+        "meshCount": 4,
+        "triangles": 700,
+        "disposed": false
+      }
+    },
+    {
+      "id": "speed",
+      "frame": 0,
+      "phase": 0,
+      "progress": 0,
+      "elapsed": 56.09999999962747,
+      "nonbackground": 86780,
+      "glError": 0,
+      "stats": {
+        "meshCount": 5,
+        "triangles": 2428,
+        "disposed": false
+      }
+    },
+    {
+      "id": "speed",
+      "frame": 1,
+      "phase": 1,
+      "progress": 0.36000000000000004,
+      "elapsed": 70.5,
+      "nonbackground": 86942,
+      "glError": 0,
+      "stats": {
+        "meshCount": 5,
+        "triangles": 2428,
+        "disposed": false
+      }
+    },
+    {
+      "id": "speed",
+      "frame": 2,
+      "phase": 2,
+      "progress": 0.7066666666666667,
+      "elapsed": 100.09999999962747,
+      "nonbackground": 86626,
+      "glError": 0,
+      "stats": {
+        "meshCount": 5,
+        "triangles": 2428,
+        "disposed": false
+      }
+    },
+    {
+      "id": "stroke",
+      "frame": 0,
+      "phase": 0,
+      "progress": 0,
+      "elapsed": 112.5,
+      "nonbackground": 86380,
+      "glError": 0,
+      "stats": {
+        "meshCount": 5,
+        "triangles": 2428,
+        "disposed": false
+      }
+    },
+    {
+      "id": "stroke",
+      "frame": 1,
+      "phase": 1,
+      "progress": 0.36000000000000004,
+      "elapsed": 53.60000000009313,
+      "nonbackground": 86546,
+      "glError": 0,
+      "stats": {
+        "meshCount": 5,
+        "triangles": 2428,
+        "disposed": false
+      }
+    },
+    {
+      "id": "stroke",
+      "frame": 2,
+      "phase": 2,
+      "progress": 0.7066666666666667,
+      "elapsed": 41.8000000002794,
+      "nonbackground": 86229,
+      "glError": 0,
+      "stats": {
+        "meshCount": 5,
+        "triangles": 2428,
+        "disposed": false
+      }
+    },
+    {
+      "id": "clamp-stroke",
+      "frame": 0,
+      "phase": 0,
+      "progress": 0,
+      "elapsed": 52.39999999990687,
+      "nonbackground": 98632,
+      "glError": 0,
+      "stats": {
+        "meshCount": 5,
+        "triangles": 2428,
+        "disposed": false
+      }
+    },
+    {
+      "id": "clamp-stroke",
+      "frame": 1,
+      "phase": 1,
+      "progress": 0.36000000000000004,
+      "elapsed": 45.39999999990687,
+      "nonbackground": 96959,
+      "glError": 0,
+      "stats": {
+        "meshCount": 5,
+        "triangles": 2428,
+        "disposed": false
+      }
+    },
+    {
+      "id": "clamp-stroke",
+      "frame": 2,
+      "phase": 2,
+      "progress": 0.7066666666666667,
+      "elapsed": 47.5,
+      "nonbackground": 97816,
+      "glError": 0,
+      "stats": {
+        "meshCount": 5,
+        "triangles": 2428,
+        "disposed": false
+      }
+    },
+    {
+      "id": "mold",
+      "frame": 0,
+      "phase": 0,
+      "progress": 0,
+      "elapsed": 48,
+      "nonbackground": 98349,
+      "glError": 0,
+      "stats": {
+        "meshCount": 5,
+        "triangles": 2428,
+        "disposed": false
+      }
+    },
+    {
+      "id": "mold",
+      "frame": 1,
+      "phase": 1,
+      "progress": 0.36000000000000004,
+      "elapsed": 88.3000000002794,
+      "nonbackground": 99394,
+      "glError": 0,
+      "stats": {
+        "meshCount": 5,
+        "triangles": 2428,
+        "disposed": false
+      }
+    },
+    {
+      "id": "mold",
+      "frame": 2,
+      "phase": 2,
+      "progress": 0.7066666666666667,
+      "elapsed": 57.5,
+      "nonbackground": 99581,
+      "glError": 0,
+      "stats": {
+        "meshCount": 5,
+        "triangles": 2428,
+        "disposed": false
+      }
+    },
+    {
+      "id": "ejector",
+      "frame": 0,
+      "phase": 0,
+      "progress": 0,
+      "elapsed": 33,
+      "nonbackground": 95996,
+      "glError": 0,
+      "stats": {
+        "meshCount": 5,
+        "triangles": 2428,
+        "disposed": false
+      }
+    },
+    {
+      "id": "ejector",
+      "frame": 1,
+      "phase": 1,
+      "progress": 0.36000000000000004,
+      "elapsed": 41.1999999997206,
+      "nonbackground": 99555,
+      "glError": 0,
+      "stats": {
+        "meshCount": 5,
+        "triangles": 2428,
+        "disposed": false
+      }
+    },
+    {
+      "id": "ejector",
+      "frame": 2,
+      "phase": 2,
+      "progress": 0.7066666666666667,
+      "elapsed": 35.5,
+      "nonbackground": 98967,
+      "glError": 0,
+      "stats": {
+        "meshCount": 5,
+        "triangles": 2428,
+        "disposed": false
+      }
+    },
+    {
+      "id": "power",
+      "frame": 0,
+      "phase": 0,
+      "progress": 0,
+      "elapsed": 50.8000000002794,
+      "nonbackground": 86404,
+      "glError": 0,
+      "stats": {
+        "meshCount": 5,
+        "triangles": 2428,
+        "disposed": false
+      }
+    },
+    {
+      "id": "power",
+      "frame": 1,
+      "phase": 1,
+      "progress": 0.36000000000000004,
+      "elapsed": 34,
+      "nonbackground": 86223,
+      "glError": 0,
+      "stats": {
+        "meshCount": 5,
+        "triangles": 2428,
+        "disposed": false
+      }
+    },
+    {
+      "id": "power",
+      "frame": 2,
+      "phase": 2,
+      "progress": 0.7066666666666667,
+      "elapsed": 26.800000000279397,
+      "nonbackground": 86505,
+      "glError": 0,
+      "stats": {
+        "meshCount": 5,
+        "triangles": 2428,
+        "disposed": false
+      }
+    },
+    {
+      "id": "heat",
+      "frame": 0,
+      "phase": 0,
+      "progress": 0,
+      "elapsed": 27.399999999906868,
+      "nonbackground": 86367,
+      "glError": 0,
+      "stats": {
+        "meshCount": 5,
+        "triangles": 2428,
+        "disposed": false
+      }
+    },
+    {
+      "id": "heat",
+      "frame": 1,
+      "phase": 1,
+      "progress": 0.36000000000000004,
+      "elapsed": 31.100000000093132,
+      "nonbackground": 86154,
+      "glError": 0,
+      "stats": {
+        "meshCount": 5,
+        "triangles": 2428,
+        "disposed": false
+      }
+    },
+    {
+      "id": "heat",
+      "frame": 2,
+      "phase": 2,
+      "progress": 0.7066666666666667,
+      "elapsed": 28.5,
+      "nonbackground": 86401,
+      "glError": 0,
+      "stats": {
+        "meshCount": 5,
+        "triangles": 2428,
+        "disposed": false
+      }
+    },
+    {
+      "id": "dimension",
+      "frame": 0,
+      "phase": 0,
+      "progress": 0,
+      "elapsed": 23.399999999906868,
+      "nonbackground": 72308,
+      "glError": 0,
+      "stats": {
+        "meshCount": 5,
+        "triangles": 2428,
+        "disposed": false
+      }
+    },
+    {
+      "id": "dimension",
+      "frame": 1,
+      "phase": 1,
+      "progress": 0.36000000000000004,
+      "elapsed": 19.299999999813735,
+      "nonbackground": 72361,
+      "glError": 0,
+      "stats": {
+        "meshCount": 5,
+        "triangles": 2428,
+        "disposed": false
+      }
+    },
+    {
+      "id": "dimension",
+      "frame": 2,
+      "phase": 2,
+      "progress": 0.7066666666666667,
+      "elapsed": 33.299999999813735,
+      "nonbackground": 72272,
+      "glError": 0,
+      "stats": {
+        "meshCount": 5,
+        "triangles": 2428,
+        "disposed": false
+      }
+    },
+    {
+      "id": "weight",
+      "frame": 0,
+      "phase": 0,
+      "progress": 0,
+      "elapsed": 17.40000000037253,
+      "nonbackground": 72102,
+      "glError": 0,
+      "stats": {
+        "meshCount": 5,
+        "triangles": 2428,
+        "disposed": false
+      }
+    },
+    {
+      "id": "weight",
+      "frame": 1,
+      "phase": 1,
+      "progress": 0.36000000000000004,
+      "elapsed": 21.800000000279397,
+      "nonbackground": 72102,
+      "glError": 0,
+      "stats": {
+        "meshCount": 5,
+        "triangles": 2428,
+        "disposed": false
+      }
+    },
+    {
+      "id": "weight",
+      "frame": 2,
+      "phase": 2,
+      "progress": 0.7066666666666667,
+      "elapsed": 18.5,
+      "nonbackground": 72102,
+      "glError": 0,
+      "stats": {
+        "meshCount": 5,
+        "triangles": 2428,
+        "disposed": false
+      }
+    },
+    {
+      "id": "screw",
+      "frame": 0,
+      "phase": 0,
+      "progress": 0,
+      "elapsed": 38.60000000009313,
+      "nonbackground": 86780,
+      "glError": 0,
+      "stats": {
+        "meshCount": 5,
+        "triangles": 2428,
+        "disposed": false
+      }
+    },
+    {
+      "id": "screw",
+      "frame": 1,
+      "phase": 1,
+      "progress": 0.36000000000000004,
+      "elapsed": 26.100000000093132,
+      "nonbackground": 86676,
+      "glError": 0,
+      "stats": {
+        "meshCount": 5,
+        "triangles": 2428,
+        "disposed": false
+      }
+    },
+    {
+      "id": "screw",
+      "frame": 2,
+      "phase": 2,
+      "progress": 0.7066666666666667,
+      "elapsed": 25.899999999906868,
+      "nonbackground": 86701,
+      "glError": 0,
+      "stats": {
+        "meshCount": 5,
+        "triangles": 2428,
+        "disposed": false
+      }
+    },
+    {
+      "id": "application",
+      "frame": 0,
+      "phase": 0,
+      "progress": 0,
+      "elapsed": 36.39999999990687,
+      "nonbackground": 117827,
+      "glError": 0,
+      "stats": {
+        "meshCount": 5,
+        "triangles": 2428,
+        "disposed": false
+      }
+    },
+    {
+      "id": "application",
+      "frame": 1,
+      "phase": 1,
+      "progress": 0.36000000000000004,
+      "elapsed": 28.200000000186265,
+      "nonbackground": 115709,
+      "glError": 0,
+      "stats": {
+        "meshCount": 5,
+        "triangles": 2428,
+        "disposed": false
+      }
+    },
+    {
+      "id": "application",
+      "frame": 2,
+      "phase": 2,
+      "progress": 0.7066666666666667,
+      "elapsed": 46.6999999997206,
+      "nonbackground": 116784,
+      "glError": 0,
+      "stats": {
+        "meshCount": 5,
+        "triangles": 2428,
+        "disposed": false
+      }
+    },
+    {
+      "id": "material",
+      "frame": 0,
+      "phase": 0,
+      "progress": 0,
+      "elapsed": 26.199999999720603,
+      "nonbackground": 82894,
+      "glError": 0,
+      "stats": {
+        "meshCount": 5,
+        "triangles": 2428,
+        "disposed": false
+      }
+    },
+    {
+      "id": "material",
+      "frame": 1,
+      "phase": 1,
+      "progress": 0.36000000000000004,
+      "elapsed": 28.5,
+      "nonbackground": 82686,
+      "glError": 0,
+      "stats": {
+        "meshCount": 5,
+        "triangles": 2428,
+        "disposed": false
+      }
+    },
+    {
+      "id": "material",
+      "frame": 2,
+      "phase": 2,
+      "progress": 0.7066666666666667,
+      "elapsed": 42,
+      "nonbackground": 83045,
+      "glError": 0,
+      "stats": {
+        "meshCount": 5,
+        "triangles": 2428,
+        "disposed": false
+      }
+    }
+  ],
+  "layouts": [
+    {
+      "width": 320,
+      "height": 640,
+      "report": [
+        {
+          "scene": "00-device-overview",
+          "bodyWidth": 320,
+          "textItems": 49,
+          "action": {
+            "x": 14,
+            "y": 541.5,
+            "right": 306,
+            "bottom": 602,
+            "width": 292,
+            "height": 60.5,
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "scene": "05-screw",
+          "bodyWidth": 320,
+          "textItems": 70,
+          "action": {
+            "x": 14,
+            "y": 541.5,
+            "right": 306,
+            "bottom": 602,
+            "width": 292,
+            "height": 60.5,
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "scene": "06-industry",
+          "bodyWidth": 320,
+          "textItems": 64,
+          "action": {
+            "x": 14,
+            "y": 541.5,
+            "right": 306,
+            "bottom": 602,
+            "width": 292,
+            "height": 60.5,
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "scene": "07-material",
+          "bodyWidth": 320,
+          "textItems": 81,
+          "action": {
+            "x": 14,
+            "y": 541.5,
+            "right": 306,
+            "bottom": 602,
+            "width": 292,
+            "height": 60.5,
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "scene": "08-result",
+          "bodyWidth": 320,
+          "textItems": 65,
+          "action": {
+            "x": 14,
+            "y": 541.5,
+            "right": 306,
+            "bottom": 602,
+            "width": 292,
+            "height": 60.5,
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "scene": "20-config-saved",
+          "bodyWidth": 320,
+          "textItems": 67,
+          "action": {
+            "x": 14,
+            "y": 541.5,
+            "right": 306,
+            "bottom": 602,
+            "width": 292,
+            "height": 60.5,
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "scene": "choice-screw",
+          "bodyWidth": 320,
+          "textItems": 84,
+          "action": {
+            "x": 14,
+            "y": 541.5,
+            "right": 306,
+            "bottom": 602,
+            "width": 292,
+            "height": 60.5,
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "scene": "25-spec-speed",
+          "bodyWidth": 320,
+          "textItems": 82,
+          "action": {
+            "x": 14,
+            "y": 541.5,
+            "right": 306,
+            "bottom": 602,
+            "width": 292,
+            "height": 60.5,
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "scene": "01-home",
+          "bodyWidth": 320,
+          "textItems": 73,
+          "action": null
+        },
+        {
+          "scene": "02-accessories",
+          "bodyWidth": 320,
+          "textItems": 23,
+          "action": null
+        },
+        {
+          "scene": "03-wishlist",
+          "bodyWidth": 320,
+          "textItems": 13,
+          "action": null
+        },
+        {
+          "scene": "04-mine",
+          "bodyWidth": 320,
+          "textItems": 18,
+          "action": null
+        },
+        {
+          "scene": "09-settings",
+          "bodyWidth": 320,
+          "textItems": 24,
+          "action": null
+        },
+        {
+          "scene": "10-cart-route",
+          "bodyWidth": 320,
+          "textItems": 21,
+          "action": null
+        },
+        {
+          "scene": "11-products-route",
+          "bodyWidth": 320,
+          "textItems": 140,
+          "action": null
+        }
+      ],
+      "note": "Production meshes and WXML approximation, not native WeChat"
+    },
+    {
+      "width": 393,
+      "height": 852,
+      "report": [
+        {
+          "scene": "00-device-overview",
+          "bodyWidth": 393,
+          "textItems": 49,
+          "action": {
+            "x": 20,
+            "y": 753.5,
+            "right": 373,
+            "bottom": 814,
+            "width": 353,
+            "height": 60.5,
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "scene": "05-screw",
+          "bodyWidth": 393,
+          "textItems": 70,
+          "action": {
+            "x": 20,
+            "y": 753.5,
+            "right": 373,
+            "bottom": 814,
+            "width": 353,
+            "height": 60.5,
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "scene": "06-industry",
+          "bodyWidth": 393,
+          "textItems": 64,
+          "action": {
+            "x": 20,
+            "y": 753.5,
+            "right": 373,
+            "bottom": 814,
+            "width": 353,
+            "height": 60.5,
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "scene": "07-material",
+          "bodyWidth": 393,
+          "textItems": 81,
+          "action": {
+            "x": 20,
+            "y": 753.5,
+            "right": 373,
+            "bottom": 814,
+            "width": 353,
+            "height": 60.5,
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "scene": "08-result",
+          "bodyWidth": 393,
+          "textItems": 65,
+          "action": {
+            "x": 20,
+            "y": 753.5,
+            "right": 373,
+            "bottom": 814,
+            "width": 353,
+            "height": 60.5,
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "scene": "20-config-saved",
+          "bodyWidth": 393,
+          "textItems": 67,
+          "action": {
+            "x": 20,
+            "y": 753.5,
+            "right": 373,
+            "bottom": 814,
+            "width": 353,
+            "height": 60.5,
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "scene": "choice-screw",
+          "bodyWidth": 393,
+          "textItems": 84,
+          "action": {
+            "x": 20,
+            "y": 753.5,
+            "right": 373,
+            "bottom": 814,
+            "width": 353,
+            "height": 60.5,
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "scene": "25-spec-speed",
+          "bodyWidth": 393,
+          "textItems": 82,
+          "action": {
+            "x": 20,
+            "y": 753.5,
+            "right": 373,
+            "bottom": 814,
+            "width": 353,
+            "height": 60.5,
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "scene": "01-home",
+          "bodyWidth": 393,
+          "textItems": 73,
+          "action": null
+        },
+        {
+          "scene": "02-accessories",
+          "bodyWidth": 393,
+          "textItems": 23,
+          "action": null
+        },
+        {
+          "scene": "03-wishlist",
+          "bodyWidth": 393,
+          "textItems": 13,
+          "action": null
+        },
+        {
+          "scene": "04-mine",
+          "bodyWidth": 393,
+          "textItems": 18,
+          "action": null
+        },
+        {
+          "scene": "09-settings",
+          "bodyWidth": 393,
+          "textItems": 24,
+          "action": null
+        },
+        {
+          "scene": "10-cart-route",
+          "bodyWidth": 393,
+          "textItems": 21,
+          "action": null
+        },
+        {
+          "scene": "11-products-route",
+          "bodyWidth": 393,
+          "textItems": 140,
+          "action": null
+        }
+      ],
+      "note": "Production meshes and WXML approximation, not native WeChat"
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "report": [
+        {
+          "scene": "00-device-overview",
+          "bodyWidth": 430,
+          "textItems": 49,
+          "action": {
+            "x": 20,
+            "y": 833.5,
+            "right": 410,
+            "bottom": 894,
+            "width": 390,
+            "height": 60.5,
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "scene": "05-screw",
+          "bodyWidth": 430,
+          "textItems": 70,
+          "action": {
+            "x": 20,
+            "y": 833.5,
+            "right": 410,
+            "bottom": 894,
+            "width": 390,
+            "height": 60.5,
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "scene": "06-industry",
+          "bodyWidth": 430,
+          "textItems": 64,
+          "action": {
+            "x": 20,
+            "y": 833.5,
+            "right": 410,
+            "bottom": 894,
+            "width": 390,
+            "height": 60.5,
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "scene": "07-material",
+          "bodyWidth": 430,
+          "textItems": 81,
+          "action": {
+            "x": 20,
+            "y": 833.5,
+            "right": 410,
+            "bottom": 894,
+            "width": 390,
+            "height": 60.5,
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "scene": "08-result",
+          "bodyWidth": 430,
+          "textItems": 65,
+          "action": {
+            "x": 20,
+            "y": 833.5,
+            "right": 410,
+            "bottom": 894,
+            "width": 390,
+            "height": 60.5,
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "scene": "20-config-saved",
+          "bodyWidth": 430,
+          "textItems": 67,
+          "action": {
+            "x": 20,
+            "y": 833.5,
+            "right": 410,
+            "bottom": 894,
+            "width": 390,
+            "height": 60.5,
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "scene": "choice-screw",
+          "bodyWidth": 430,
+          "textItems": 84,
+          "action": {
+            "x": 20,
+            "y": 833.5,
+            "right": 410,
+            "bottom": 894,
+            "width": 390,
+            "height": 60.5,
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "scene": "25-spec-speed",
+          "bodyWidth": 430,
+          "textItems": 82,
+          "action": {
+            "x": 20,
+            "y": 833.5,
+            "right": 410,
+            "bottom": 894,
+            "width": 390,
+            "height": 60.5,
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "scene": "01-home",
+          "bodyWidth": 430,
+          "textItems": 73,
+          "action": null
+        },
+        {
+          "scene": "02-accessories",
+          "bodyWidth": 430,
+          "textItems": 23,
+          "action": null
+        },
+        {
+          "scene": "03-wishlist",
+          "bodyWidth": 430,
+          "textItems": 13,
+          "action": null
+        },
+        {
+          "scene": "04-mine",
+          "bodyWidth": 430,
+          "textItems": 18,
+          "action": null
+        },
+        {
+          "scene": "09-settings",
+          "bodyWidth": 430,
+          "textItems": 24,
+          "action": null
+        },
+        {
+          "scene": "10-cart-route",
+          "bodyWidth": 430,
+          "textItems": 21,
+          "action": null
+        },
+        {
+          "scene": "11-products-route",
+          "bodyWidth": 430,
+          "textItems": 140,
+          "action": null
+        }
+      ],
+      "note": "Production meshes and WXML approximation, not native WeChat"
+    }
+  ],
+  "typography": [
+    {
+      "ok": true,
+      "viewport": {
+        "width": 320,
+        "height": 640
+      },
+      "originalDataUnchanged": true,
+      "parameterValueChecks": 384,
+      "failures": [],
+      "note": "Browser geometry with supplied fonts, not native WeChat device acceptance."
+    },
+    {
+      "ok": true,
+      "viewport": {
+        "width": 393,
+        "height": 852
+      },
+      "originalDataUnchanged": true,
+      "parameterValueChecks": 384,
+      "failures": [],
+      "note": "Browser geometry with supplied fonts, not native WeChat device acceptance."
+    },
+    {
+      "ok": true,
+      "viewport": {
+        "width": 430,
+        "height": 932
+      },
+      "originalDataUnchanged": true,
+      "parameterValueChecks": 384,
+      "failures": [],
+      "note": "Browser geometry with supplied fonts, not native WeChat device acceptance."
+    }
+  ]
+}
