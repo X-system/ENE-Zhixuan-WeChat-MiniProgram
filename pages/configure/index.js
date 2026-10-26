@@ -18,14 +18,13 @@ Page({
  onDockChange(e){const index=Number(e.detail.index);if(!Number.isInteger(index)||index<0||index>3||this.data.leaving)return;this.saveDraft();getApp().globalData.shellTab=index;this.setData({leaving:true});wx.reLaunch({url:'/pages/home/index?tab='+index,fail:()=>{this.setData({leaving:false});wx.showToast({title:'暂时无法返回，请重试',icon:'none'})}})},
  scheduleGlassBand(){if(!this._visible||this._glassTimer)return;this._glassTimer=setTimeout(()=>{this._glassTimer=null;this.syncGlassBand()},65)},
  syncGlassBand(){if(!this._visible||!wx.createSelectorQuery)return;const epoch=this._glassEpoch||0;wx.createSelectorQuery().in(this).selectAll('.r6-glass-source').fields({rect:true,dataset:true,computedStyle:['color','font-size','font-weight']}).exec(results=>{if(!this._visible||epoch!==(this._glassEpoch||0))return;const items=(results&&results[0]||[]).map(node=>({left:node.left,top:node.top,width:node.width,height:node.height,text:node.dataset&&node.dataset.glassText,color:node.color||node['color'],fontSize:node.fontSize||node['font-size'],fontWeight:node.fontWeight||node['font-weight']}));const dock=this.selectComponent&&this.selectComponent('#configDock');if(dock&&dock.setPageBand)dock.setPageBand(items,'#eaf0f5')})},
- data:{glassTier:'lite',specDetail:null,demoPaused:true,guideStyle:'',step:0,direction:'forward',stepMotion:false,stepLeaving:false,leaving:false,machine:null,screws:[],shots:[],screwIndex:0,industryIndex:0,previousIndustryIndex:0,industryMotion:true,industryScrollTop:0,applicationPhotoHeight:180,applicationChoicesHeight:200,applicationWorkspaceHeight:576,applicationBottom:180,industries,materials:[],selected:{},selectedLabels:'',selectedCount:0,other:'',gallery:[imgs.front,imgs.angle,imgs.side],screwPulse:false,editingKey:'',successOpen:false,layout:getApp().globalData.layout,bottomDense:false,fromCatalog:false},
+ data:{glassTier:'lite',specDetail:null,demoPaused:true,guideStyle:'',step:0,direction:'forward',stepMotion:false,stepLeaving:false,leaving:false,machine:null,screws:[],shots:[],screwIndex:0,industryIndex:0,previousIndustryIndex:0,industryMotion:true,applicationPhotoHeight:180,applicationChoicesHeight:132,applicationWorkspaceHeight:576,applicationBottom:180,industries,materials:[],selected:{},selectedLabels:'',selectedCount:0,other:'',gallery:[imgs.front,imgs.angle,imgs.side],screwPulse:false,editingKey:'',successOpen:false,layout:getApp().globalData.layout,bottomDense:false,fromCatalog:false},
  onLoad(query={}){
   this._timers={}
   this._unloaded=false
   this._cartAdded=false
   this._stepChanging=false
   this._pageScrollTop=0
-  this._industryScrollTop=0
   const editingKey=query.editKey?decodeURIComponent(query.editKey):''
   const cart=wx.getStorageSync('ene-cart')||[]
   const editingItem=editingKey?cart.find(item=>item.key===editingKey):null
@@ -55,13 +54,12 @@ Page({
   let info={};try{info=wx.getWindowInfo?wx.getWindowInfo():wx.getSystemInfoSync?wx.getSystemInfoSync():{}}catch(error){}
   const width=Number(info.windowWidth)||Number(layout&&layout.windowWidth)||375,height=Number(info.windowHeight)||Number(layout&&layout.windowHeight)||780
   const safeBottom=info.safeArea?Math.max(0,Math.min(44,(Number(info.screenHeight)||height)-Number(info.safeArea.bottom))):22
-  // Industry selection owns this viewport-sized chapter. The complete image
-  // stays above a large-card local scroller; all parameters live below it on
-  // the normal page, so reading specifications never competes for this space.
+  // Six named choices are visible together; no nested option scroller.
+  // Specifications remain a separate normal page section below this chapter.
   const applicationBottom=158+safeBottom
   const applicationWorkspaceHeight=Math.max(334,Math.floor(height-(Number(layout&&layout.contentTop)||96)-applicationBottom))
-  const applicationPhotoHeight=Math.floor(Math.max(92,Math.min((width-28)*9/16,applicationWorkspaceHeight-242)))
-  const applicationChoicesHeight=applicationWorkspaceHeight-142-applicationPhotoHeight
+  const applicationChoicesHeight=132
+  const applicationPhotoHeight=Math.floor(Math.max(92,Math.min((width-28)*9/16,applicationWorkspaceHeight-250)))
   return {applicationBottom,applicationWorkspaceHeight,applicationPhotoHeight,applicationChoicesHeight}
  },
  initialScrewGuide(layout){const width=Number(layout&&layout.windowWidth)||375;const stageWidth=width-24;return guideStyle(stageWidth,stageWidth*9/16)},
@@ -78,7 +76,6 @@ Page({
  closeSpec(){this.setData({specDetail:null,demoPaused:true})},
  toggleDemo(){this.setData({demoPaused:!this.data.demoPaused})},
  onPageScroll(e){if(this.data.successOpen||this.data.specDetail||this.data.screwHelpOpen)return;this._pageScrollTop=Math.max(0,Number(e.scrollTop)||0);const dense=this._pageScrollTop>12;if(dense!==this.data.bottomDense)this.setData({bottomDense:dense});this.scheduleGlassBand()},
- onIndustryScroll(e){this._industryScrollTop=Math.max(0,Number(e.detail&&e.detail.scrollTop)||0);this.scheduleGlassBand()},
  onResize(){const layout=getLayout();getApp().globalData.layout=layout;this.setData({layout,...this.applicationViewport(layout),guideStyle:this.initialScrewGuide(layout)});this.later('measure',()=>this.measureScrew(),50)},
  onHide(){this.saveDraft();this.closeSpec();this._visible=false;this._glassEpoch=(this._glassEpoch||0)+1;clearTimeout(this._glassTimer);this._glassTimer=null;clearTimeout(this._timers.screwStart);clearTimeout(this._timers.screwStop);clearTimeout(this._timers.industry);this.setData({pageVisible:false,screwPulse:false,industryMotion:true})},
  onUnload(){this.saveDraft();this._unloaded=true;this._visible=false;this.setData({pageVisible:false});this._glassEpoch=(this._glassEpoch||0)+1;clearTimeout(this._glassTimer);Object.keys(this._timers||{}).forEach(name=>clearTimeout(this._timers[name]))},
@@ -93,7 +90,7 @@ Page({
   this.later('stepChange',()=>wx.pageScrollTo({scrollTop:0,duration:0,complete:()=>{
    if(this._unloaded)return
    this._pageScrollTop=0
-   this.setData({step,direction,stepLeaving:false,bottomDense:false,screwPulse:false,industryScrollTop:step===1?(this._industryScrollTop||0):0});this.saveDraft();this.scheduleGlassBand();this.later('measure',()=>this.measureScrew(),30)
+   this.setData({step,direction,stepLeaving:false,bottomDense:false,screwPulse:false});this.saveDraft();this.scheduleGlassBand();this.later('measure',()=>this.measureScrew(),30)
    this.later('stepUnlock',()=>{this._stepChanging=false;if(step===0)this.focusScrew()},320)
   }}),150)
  },

@@ -48,7 +48,9 @@ test('the full grid is persistent with a final odd card spanning both columns an
  assert.match(wxml,/aria-label="{{item\[0\]}}，{{item\[1\]}}，查看参数详情"/);
  const page=read('pages/configure/index.wxml');
  assert.ok(!page.includes('technicalOpen')&&!page.includes('toggleTechnical'),'parameter disclosure cannot return');
- assert.ok(page.indexOf('</scroll-view>')<page.indexOf('<technical-grid'),'technical grid must be outside industry scroller');
+ assert.ok(!page.includes('r6-application-scroll\"'),'parameter chapter cannot be nested in an industry scroller');
+ assert.ok(wxml.includes('class=\"parameter-content\"'),'component owns a dedicated padded inner surface');
+ assert.ok(!/\.r6-config\s+button\s*\{/.test(read('pages/configure/index.wxss')),'page-wide button reset must not erase child-component geometry');
  assert.equal((page.match(/<technical-grid\b/g)||[]).length,1,'four steps share one unconditional parameter section');
  assert.match(page,/<view[^>]*class="r6-parameters-section"/);
 });

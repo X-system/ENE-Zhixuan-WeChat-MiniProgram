@@ -1,7 +1,7 @@
 page{background:#eaf0f5;color:#152037;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
 .r6-config{min-height:100vh;background:linear-gradient(160deg,#f2f6f9,#eaf0f5 70%);color:#152037;padding-bottom:calc(180px + env(safe-area-inset-bottom));overflow-x:hidden}
-.r6-config button{padding:0;margin:0;font-family:inherit;line-height:1.4;font-weight:400;color:inherit}
-.r6-config button:after{border:0}
+.r6-back,.r6-industry,.r6-screw,.r6-info-row,.r6-search-clear,.r6-material,.r6-show-all,.r6-summary-row,.r6-primary,.r6-help-close{padding:0;margin:0;font-family:inherit;line-height:1.4;font-weight:400;color:inherit}
+.r6-back:after,.r6-industry:after,.r6-screw:after,.r6-info-row:after,.r6-search-clear:after,.r6-material:after,.r6-show-all:after,.r6-summary-row:after,.r6-primary:after,.r6-help-close:after{border:0}
 .r6-header{position:fixed;top:0;left:0;right:0;z-index:50;box-sizing:border-box;transition:background .2s}
 .r6-header.is-scrolled{background:rgba(242,247,250,.85);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
 .r6-header-inner{position:absolute;display:flex;align-items:center;gap:11px}
@@ -58,8 +58,8 @@ page{background:#eaf0f5;color:#152037;font-family:-apple-system,"PingFang SC","M
 .r6-industry-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .r6-config .r6-industry{position:relative;border:1px solid rgba(255,255,255,.95);border-radius:19px;overflow:hidden;background:rgba(255,255,255,.7);text-align:left;box-shadow:0 4px 12px rgba(73,105,135,.05);transition:transform .2s,background .2s}
 .r6-industry image{width:100%;height:69px;display:block}.r6-industry-name{display:block;padding:6px 9px;font-size:12px;font-weight:550;color:#17263c;line-height:1.4}
-/* One industry-only chapter; the always-open parameter chapter follows in
-   normal document flow. Local option scrolling never moves the photograph. */
+/* All choices share one chapter with the complete application image.
+   Specifications follow as a separate always-open page section. */
 .r6-application-workspace{position:relative;display:flex;flex-direction:column;min-height:0;transition:opacity .15s,transform .15s}
 .r6-application-workspace>.r6-stepper{height:32px;min-height:32px;flex:none;margin:0 22px}
 .r6-application-head{height:44px;min-height:44px;padding:4px 22px 8px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex:none}
@@ -74,17 +74,14 @@ page{background:#eaf0f5;color:#152037;font-family:-apple-system,"PingFang SC","M
 .r6-application-caption{height:28px;min-height:28px;flex:none;display:flex;align-items:center;justify-content:space-between;margin:0 22px;color:#526a81}
 .r6-application-caption>text:first-child{font-size:15px;font-weight:600;color:#304b65}
 .r6-application-caption>text:last-child{font-size:13px;letter-spacing:.1px;color:#667d92}
-.r6-application-options{flex:none;margin:0 12px;padding:7px 10px;border-radius:25px;background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(239,247,253,.8));box-shadow:inset 0 2px 2px #fff,0 8px 25px rgba(58,90,119,.07);overflow:hidden}
-.r6-application-scroll{display:block;min-height:0;overscroll-behavior:contain}
-.r6-application-scroll .r6-industry-grid{gap:10px}
-.r6-config .r6-application-scroll .r6-industry{height:100px;min-height:100px;padding:7px;display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:4px;border-radius:18px;border:1px solid #dde7f0;background:rgba(255,255,255,.9);box-shadow:inset 0 1px 1px #fff,0 3px 10px rgba(73,105,135,.05)}
-.r6-application-scroll .r6-industry image{width:100%;height:53px;flex:none;border-radius:9px;background:#e8eef4}
-.r6-application-scroll .r6-industry-name{display:block;min-width:0;padding:0;font-size:16px;line-height:24px;text-align:center;white-space:nowrap;color:#263d56}
-.r6-industry-indicator{position:absolute;right:8px;top:8px;display:flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;border:1.5px solid #b7c9da;background:rgba(255,255,255,.94);color:#fff;font-size:13px;font-weight:600}
-.r6-config .r6-application-scroll .r6-industry.selected{border-color:#3095ef;background:linear-gradient(135deg,#f0faff,#dceefe);box-shadow:inset 0 1px 1px #fff,0 4px 14px rgba(48,136,217,.14)}
-.r6-application-scroll .selected .r6-industry-name{color:#086bbd;font-weight:600}
-.r6-application-scroll .selected .r6-industry-indicator{border-color:#1388ef;background:#1388ef;box-shadow:0 0 0 2px rgba(19,136,239,.1)}
-.r6-application-scroll-note{height:24px;min-height:24px;flex:none;text-align:center;font-size:13px;color:#566f86;line-height:24px}
+.r6-application-options{flex:none;margin:8px 14px 0}
+.r6-application-choices .r6-industry-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:8px}
+.r6-config .r6-industry{box-sizing:border-box;display:flex;align-items:center;justify-content:center;position:relative;min-width:0;width:100%;height:62px;padding:6px;border:1px solid #dae4ed;border-radius:16px;background:rgba(255,255,255,.82);box-shadow:inset 0 1px 0 #fff,0 3px 8px rgba(54,85,112,.03)}
+.r6-industry-name{display:block;max-width:100%;padding:0;font-size:16px;line-height:22px;text-align:center;white-space:normal;word-break:keep-all;color:#263d56}
+.r6-industry-indicator{position:absolute;right:6px;top:5px;width:12px;height:12px;display:flex;align-items:center;justify-content:center;font-size:10px;line-height:1;border-radius:50%;background:transparent;color:transparent;pointer-events:none}
+.r6-config .r6-industry.selected{border-color:#3095ef;background:linear-gradient(135deg,#f0faff,#dceefe);box-shadow:inset 0 1px 1px #fff,0 4px 14px rgba(48,136,217,.1)}
+.selected .r6-industry-name{color:#086bbd;font-weight:600}
+.selected .r6-industry-indicator{background:#1388ef;color:#fff}
 .r6-parameters-section{position:relative;margin:28px 14px 0;padding:21px 0 0;border-top:1px solid rgba(101,129,156,.16)}
 .r6-parameters-heading{padding:0 7px 18px}
 .r6-parameters-heading>view{font-size:24px;line-height:1.35;font-weight:650;letter-spacing:-.4px}
@@ -93,7 +90,7 @@ page{background:#eaf0f5;color:#152037;font-family:-apple-system,"PingFang SC","M
 .application-enter-forward{animation:r6Rise .3s cubic-bezier(.2,.8,.2,1) both}
 .application-enter-back{animation:r6Back .28s ease both}
 .r6-search{height:38px;display:flex;align-items:center;gap:9px;padding:0 12px;border-radius:24px;background:rgba(255,255,255,.68);box-shadow:inset 0 1px 1px #fff,0 4px 12px rgba(73,105,135,.04);margin:0 0 11px}
-.r6-search-symbol{font-size:25px;line-height:1;color:#75859b}.r6-search input{flex:1;min-width:0;font-size:12px}.r6-search button{width:25px;height:25px;background:transparent;font-size:20px;color:#78879b}
+.r6-search-symbol{font-size:25px;line-height:1;color:#75859b}.r6-search input{flex:1;min-width:0;font-size:12px}.r6-search-clear{width:25px;height:25px;background:transparent;font-size:20px;color:#78879b}
 .r6-material-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .r6-config .r6-material{position:relative;min-width:0;height:64px;border-radius:17px;border:1px solid rgba(255,255,255,.97);overflow:hidden;text-align:left;background:#f8fbfd;box-shadow:0 3px 10px rgba(73,105,135,.05);padding:10px 12px;transition:transform .2s,background .2s}
 .r6-resin{position:absolute;right:0;top:0;width:70%;height:100%;opacity:.65}.r6-resin-fade{position:absolute;inset:0;background:linear-gradient(90deg,#f6faff 12%,rgba(246,250,255,.9) 42%,rgba(246,250,255,.1))}.selected .r6-resin-fade{background:linear-gradient(90deg,#e1f2ff 10%,rgba(224,243,255,.88) 50%,rgba(221,241,255,.3))}
@@ -112,7 +109,7 @@ page{background:#eaf0f5;color:#152037;font-family:-apple-system,"PingFang SC","M
 .r6-config .r6-pressed,.r6-config .glass-pressed{transform:scale(.98);filter:brightness(.98)}
 .r6-help-overlay,.r6-success-mask{position:fixed;inset:0;z-index:135}.r6-help-mask{position:absolute;inset:0;background:rgba(28,45,69,.28);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .r6-help-sheet{position:absolute;bottom:0;left:0;right:0;padding:25px 24px calc(25px + env(safe-area-inset-bottom));background:linear-gradient(145deg,#f9fcff,#e8f1f8);border-radius:30px 30px 0 0;box-shadow:inset 0 2px 1px #fff,0 -10px 40px rgba(43,72,100,.14);animation:r6Rise .3s ease both}
-.r6-help-head{display:flex;align-items:center;justify-content:space-between;font-size:21px;font-weight:650;margin-bottom:20px}.r6-help-head button{width:30px;height:30px;background:rgba(123,151,180,.12);border-radius:50%;font-size:22px}
+.r6-help-head{display:flex;align-items:center;justify-content:space-between;font-size:21px;font-weight:650;margin-bottom:20px}.r6-help-close{width:30px;height:30px;background:rgba(123,151,180,.12);border-radius:50%;font-size:22px}
 .r6-help-section{margin:20px 0}.r6-help-section>view{font-size:14px;font-weight:550;margin-bottom:7px}.r6-help-section>text{font-size:12px;line-height:1.7;color:#6c7f95}
 .r6-success-mask{background:rgba(28,45,69,.25);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);display:flex;align-items:center;justify-content:center;padding:24px;overscroll-behavior:none;touch-action:none}.r6-success-card{width:100%;max-width:340px;text-align:center;padding:29px 23px;border-radius:30px;background:linear-gradient(135deg,rgba(255,255,255,.96),rgba(229,244,255,.95));box-shadow:inset 0 2px 1px #fff,0 20px 70px rgba(30,71,112,.2);animation:r6Rise .35s cubic-bezier(.2,.8,.2,1) both}
 .r6-success-check{position:relative;width:64px;height:64px;border-radius:50%;margin:0 auto 19px;background:linear-gradient(135deg,#e5f5ff,#cbe7ff);box-shadow:inset 0 2px 2px #fff,0 5px 20px rgba(66,151,225,.1)}

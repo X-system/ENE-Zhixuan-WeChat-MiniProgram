@@ -47,8 +47,8 @@ assert.match(markup,/<swiper-item[^>]*wx:for="{{seriesPages}}"[^>]*wx:key="id"/)
 assert.match(markup,/data-series="{{scene.id}}" bindscroll="onShellScroll"/,'outgoing scroll events identify their original series');
 assert.match(css,/\.r6-series\s*{[^}]*justify-content:flex-start;[^}]*width:auto;/,'series wordmarks form a compact left-aligned group');
 assert.match(markup,/class="r6-series"[^>]*gap:{{seriesGap}}px/,'computed native-safe spacing reaches the actual group');
-assert.match(markup,/class="series-entry [^"]*"[^>]*width:{{seriesEntryWidth}}px/,'each complete caption has a bounded touch slot');
-assert.match(css,/\.series-entry\s*{[^}]*height:44px/,'series choices retain a comfortable hit height');
+assert.match(markup,/class="series-entry [^"]*"[^>]*width:{{seriesWidths\[index\]}}px/,'each complete caption has a bounded touch slot');
+assert.match(css,/\.series-entry\s*{[^}]*height:50px/,'series choices retain a comfortable hit height');
 assert.ok(!css.includes('motion.wxss')&&!css.includes('catalog.wxss'),'rebuilt home cannot inherit retired catalog/page layout');
 assert.match(css,/\.r6-bottom-space\s*{[^}]*padding:[^}]*125px/,'last content must scroll above the floating navigation');
 assert.ok(!/animation[^;}]*infinite/.test(css),'no perpetual decorative animation');

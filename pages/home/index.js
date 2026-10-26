@@ -12,7 +12,7 @@ Page({
     seriesPages: series.map(item => Object.assign({}, item, { models: modelsFor(item.id), scrollTop: 0, scrollAnchor: '' })),
     seriesIndex: 0, seriesInputLocked: false, currentSeries: series[0], models: modelsFor('EA'), parts,
     partFilters: ['全部', '注射系统', '塑化部件', '锁模机构'], partFilter: '全部', visibleParts: parts,
-    applications, heroHeight: 780, heroMediaHeight: 330, showroomContentTop: 96, seriesGap: 12, seriesEntryWidth: 64, seriesLabelFontSize: 12, seriesSignatureFontSize: 26, compactHero: false, dockColor: '#ffffff', scrollTop: 0, scrollAnchor: '', headerDense: false,
+    applications, heroHeight: 780, heroMediaHeight: 330, showroomContentTop: 96, seriesGap: 12, seriesWidths: [74,74,52], seriesOffsets: [0,80,160], seriesTextInset: 6, seriesLabelFontSize: 12, seriesSignatureFontSize: 26, compactHero: false, dockColor: '#ffffff', scrollTop: 0, scrollAnchor: '', headerDense: false,
     cart: [], user: null, draft: null, loginOpen: false, phone: '', code: '',
     partDetail: null, catalogOpen: false, modelDetail: null, specDetail: null, demoPaused: true, configTransition: false,
     dockImage: '', dockRect: { x: 0, y: 0, width: 375, height: 780 }, pageVisible: true
@@ -52,14 +52,14 @@ Page({
     const layout = getLayout()
     const windowHeight = Number(info.windowHeight) || 780
     const available = Math.max(0, layout.windowWidth - layout.headerLeft - layout.headerRight)
-    // Keep the three wordmarks together at the left instead of distributing
-    // them across the whole line up to the native WeChat menu capsule.
-    const seriesEntryWidth = Math.min(68, Math.max(44, Math.floor(available / 3)))
-    const seriesGap = Math.max(0, Math.min(12, Math.floor((available - seriesEntryWidth * 3) / 2)))
-    // Normal letterforms stay legible; the complete Chinese name scales only
-    // with the capsule-safe slot, never by hiding words or clipping a glyph.
-    const seriesLabelFontSize = seriesEntryWidth >= 65 ? 13 : seriesEntryWidth >= 59 ? 12 : 11
-    const seriesSignatureFontSize = seriesEntryWidth >= 65 ? 28 : 26
+    // Complete Chinese captions need inner space; EV has a shorter label.
+    const large = available >= 246, medium = available >= 212
+    const seriesWidths = large ? [82,82,62] : medium ? [74,74,52] : [62,62,44]
+    const seriesGap = large ? 10 : medium ? 6 : Math.max(0, Math.min(4, Math.floor((available - 168) / 2)))
+    const seriesOffsets = [0, seriesWidths[0] + seriesGap, seriesWidths[0] + seriesWidths[1] + seriesGap * 2]
+    const seriesTextInset = large ? 8 : medium ? 6 : 3
+    const seriesLabelFontSize = large ? 13 : medium ? 12 : 11
+    const seriesSignatureFontSize = large ? 28 : 26
     const safeBottom = info.safeArea ? Math.max(0, Math.min(44, (info.screenHeight || info.windowHeight) - info.safeArea.bottom)) : 0
     this._dockNavTop = windowHeight - safeBottom - 76
     // The image occupies about three fifths of the viewport; the next chapter
@@ -70,7 +70,7 @@ Page({
     this.setData({ layout, heroHeight, heroMediaHeight,
       heroHeadingTop: layout.contentTop + (heroHeadingCompact ? 0 : 8), heroHeadingCompact,
       showroomContentTop: layout.contentTop, compactHero: windowHeight < 720,
-      seriesEntryWidth, seriesGap, seriesLabelFontSize, seriesSignatureFontSize }, () => this.scheduleGlassBand())
+      seriesWidths, seriesOffsets, seriesTextInset, seriesGap, seriesLabelFontSize, seriesSignatureFontSize }, () => this.scheduleGlassBand())
     this.updateDock()
     startup.mark('home:layout-ready')
   },

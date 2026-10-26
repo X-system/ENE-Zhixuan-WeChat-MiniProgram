@@ -112,7 +112,7 @@ const scenes=[
  {name:'18-model-detail',page:'home',invoke:page=>page.openModelDetail({currentTarget:{dataset:{id:machines[0].id}}})},
  {name:'19-wishlist-empty',page:'home',data:{activeTab:2,cart:[]}},
  {name:'20-config-saved',page:'configure',data:{step:3,successOpen:true,selected:{PC:true},selectedCount:1,selectedLabels:'PC'}},
- {name:'21-industry-last',page:'configure',data:{step:1,industryIndex:5},scroll:{selector:'.r6-application-scroll',bottom:true}},
+ {name:'21-industry-last',page:'configure',data:{step:1,industryIndex:5}},
  {name:'22-industry-specs',page:'configure',data:{step:1},scroll:{page:true,anchor:'.r6-parameters-section'}}
 ];
 for(const [index,spec] of reviewMachine.specs.entries())scenes.push({name:String(index+23)+'-spec-'+spec[2],page:'configure',data:{step:3},invoke:page=>page.openSpec({currentTarget:{dataset:{spec:spec[2]}}})});

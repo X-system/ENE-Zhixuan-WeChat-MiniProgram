@@ -216,7 +216,7 @@ check('reduced motion pauses parameter demo and completion always opens wishlist
  let target;wx.reLaunch=options=>{target=options.url;options.fail()};page.setData({successOpen:true});page.finishSuccess();advance(1);
  assert.equal(target,'/pages/home/index?tab=2');assert.equal(page.data.leaving,false);assert.equal(page.data.successOpen,true);
 });
-check('application viewport keeps the whole photo and a readable complete card row above the action area',()=>{
+check('application viewport budgets the complete photo and all six readable choices',()=>{
  const wxml=fs.readFileSync(path.join(root,'pages/configure/index.wxml'),'utf8');
  assert.match(wxml,/class="r6-application-image current[^"]*"[^>]*mode="aspectFit"/);
  assert.ok(!wxml.includes('application-hero'),'application must not inherit the overlapping generic hero stage');
@@ -228,13 +228,13 @@ check('application viewport keeps the whole photo and a readable complete card r
    assert.equal(d.applicationWorkspaceHeight,Math.max(334,available));
    assert.ok(d.applicationPhotoHeight>=92);
    assert.ok(d.applicationPhotoHeight<=(width-28)*9/16,'photo frame uses aspectFit to keep the entire landscape source');
-   assert.ok(d.applicationChoicesHeight>=100,'one full 100px card row must remain readable on short screens');
-   assert.equal(d.applicationPhotoHeight+d.applicationChoicesHeight+142,d.applicationWorkspaceHeight);
+   assert.equal(d.applicationChoicesHeight,132,'two fixed rows of six named choices need no inner scroller');
+   assert.ok(d.applicationPhotoHeight+d.applicationChoicesHeight+110<=d.applicationWorkspaceHeight);
   }
  }
  const css=fs.readFileSync(path.join(root,'pages/configure/index.wxss'),'utf8');
- assert.match(css,/\.r6-application-scroll \.r6-industry-name\{[^}]*font-size:16px/,'industry labels are readable text, not compressed captions');
- assert.match(css,/\.r6-config \.r6-application-scroll \.r6-industry\{height:100px;min-height:100px/,'the choice target is substantially larger than the retired 52px row');
+ assert.match(css,/\.r6-industry-name\{[^}]*font-size:16px/,'all industry names remain readable');
+ assert.match(css,/\.r6-config \.r6-industry\{[^}]*height:62px/,'each named tile is a large touch target');
 });
 check('application photo budget adapts on resize without discarding the chosen screw or industry',()=>{
  const viewport={width:393,height:852,safeBottom:22,contentTop:96},{page}=setup({viewport});
@@ -242,35 +242,32 @@ check('application photo budget adapts on resize without discarding the chosen s
  const largePhoto=page.data.applicationPhotoHeight;
  viewport.width=320;viewport.height=640;page.onResize();
  assert.ok(page.data.applicationPhotoHeight<largePhoto);
- assert.equal(page.data.applicationPhotoHeight+page.data.applicationChoicesHeight+142,page.data.applicationWorkspaceHeight);
+ assert.ok(page.data.applicationPhotoHeight+page.data.applicationChoicesHeight+110<=page.data.applicationWorkspaceHeight);
  assert.equal(page.data.screwIndex,1);assert.equal(page.data.industryIndex,3);assert.equal(page.data.selected.PC,true);
 });
-check('industry-only scrolling preserves the photo and technical cards stay in their own page section',()=>{
- const {page,events,advance}=setup();page.setData({step:1});const h=page.data.applicationPhotoHeight;
- page.onIndustryScroll({detail:{scrollTop:290}});
- assert.equal(page.data.applicationPhotoHeight,h);assert.equal(page._industryScrollTop,290);
- assert.equal(events.filter(event=>event[0]==='scroll').length,0);
+check('six choices need no nested scroll and technical parameters keep their own always-open section',()=>{
+ const {page,advance}=setup();page.setData({step:1,industryIndex:5});const h=page.data.applicationPhotoHeight;
  page.changeStep(2);advance(500);page.changeStep(1);advance(500);
- assert.equal(page.data.industryScrollTop,290);assert.equal(page.data.applicationPhotoHeight,h);
+ assert.equal(page.data.industryIndex,5);assert.equal(page.data.applicationPhotoHeight,h);
  const wxml=fs.readFileSync(path.join(root,'pages/configure/index.wxml'),'utf8');
- const scroller=wxml.match(/<scroll-view class="r6-application-scroll"[\s\S]*?<\/scroll-view>/)[0];
- assert.ok(scroller.includes('wx:for="{{industries}}"'));
- assert.ok(!scroller.includes('machine.specs')&&!scroller.includes('technical-grid'),'technical cards cannot be hidden in the industry choice scroller');
+ const choices=wxml.match(/<view class="r6-application-choices"[\s\S]*?<\/view>\s*<\/view>/)[0];
+ assert.ok(choices.includes('wx:for="{{industries}}"'));
+ assert.ok(!choices.includes('scroll-view')&&!choices.includes('image')&&!choices.includes('technical-grid'),'no hidden options, redundant thumbnails or nested technical content');
  assert.match(wxml,/<view id="technical-parameters" class="r6-parameters-section">[\s\S]*?<technical-grid specs="{{machine.specs}}"/);
- assert.ok(!wxml.includes('technicalOpen')&&!wxml.includes('toggleTechnical'),'all steps must expose their parameter grid without a disclosure control');
+ assert.ok(!wxml.includes('technicalOpen')&&!wxml.includes('toggleTechnical'));
  assert.equal(page.toggleTechnical,undefined);
  page.onTechnicalSpec({detail:{id:'spacing'}});
  assert.equal(page.data.specDetail.id,'spacing');assert.equal(page.data.specDetail.value,page.data.machine.specs.find(s=>s[2]==='spacing')[1]);
  page.onTechnicalSpec({detail:{id:'invalid'}});assert.equal(page.data.specDetail.id,'spacing');
- page.closeSpec();assert.equal(page.data.industryIndex,0);assert.equal(page.data.screwIndex,0);
+ page.closeSpec();assert.equal(page.data.industryIndex,5);assert.equal(page.data.screwIndex,0);
 });
 check('industry switching retains the viewport and rejects invalid selection while updating real material candidates',()=>{
- const {page,advance}=setup();page.setData({step:1,screwIndex:1,selected:{PC:true}});page.onIndustryScroll({detail:{scrollTop:90}});
+ const {page,advance}=setup();page.setData({step:1,screwIndex:1,selected:{PC:true}});
  const geometry=[page.data.applicationPhotoHeight,page.data.applicationChoicesHeight];
  page.chooseIndustry({currentTarget:{dataset:{index:1}}});advance(16);
  page.chooseIndustry({currentTarget:{dataset:{index:2}}});advance(32);
  assert.equal(page.data.industryIndex,2);assert.equal(page.data.previousIndustryIndex,1);assert.equal(page.data.industryMotion,true);
- assert.equal(page._industryScrollTop,90);assert.equal(page.data.screwIndex,1);assert.equal(Object.keys(page.data.selected).length,0);
+ assert.equal(page.data.screwIndex,1);assert.equal(Object.keys(page.data.selected).length,0);
  assert.deepEqual(page.data.materials.map(x=>x.code),industries[2][2]);
  assert.deepEqual([page.data.applicationPhotoHeight,page.data.applicationChoicesHeight],geometry);
  for(const index of [NaN,1.5,-1,100])page.chooseIndustry({currentTarget:{dataset:{index}}});
@@ -302,7 +299,7 @@ check('application body remains scrollable to its always-open parameters and rea
  const {page}=setup();const wxml=fs.readFileSync(path.join(root,'pages/configure/index.wxml'),'utf8');
  const expression=wxml.match(/^<page-meta page-style="{{([\s\S]*?)}}"\/>/)[1];
  page.setData({step:1});assert.equal(vm.runInNewContext(expression,page.data),'','normal page scrolling must reach the independent technical chapter');
- assert.match(wxml,/<scroll-view class="r6-application-scroll"[^>]*scroll-y="{{!successOpen && !specDetail}}"/);
+ assert.ok(!wxml.includes('class="r6-application-scroll"'),'all choices are visible in normal flow');
  page.openSpec({currentTarget:{dataset:{spec:'clamp'}}});assert.equal(vm.runInNewContext(expression,page.data),'overflow:hidden;');
  page.closeSpec();assert.equal(vm.runInNewContext(expression,page.data),'');
  page.openScrewHelp();assert.equal(vm.runInNewContext(expression,page.data),'overflow:hidden;');

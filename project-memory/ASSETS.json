@@ -2392,6 +2392,60 @@
         "provenance": "project-memory/references/generated/hero-ma-r48.provenance.json"
       },
       "transformation": "Generated PNG1086x1448 mechanically resized900x1200 JPEG88 4:4:4; no iterative editing of EA image"
+    },
+    {
+      "id": "FB-R6-HEADER-20261026",
+      "kind": "user_feedback_screenshot",
+      "original_name": "IMG_5662.png",
+      "purpose": "真机反馈：普通EA/MA/EV顶部选中底框与完整中文无余量；用户否决preview54整体",
+      "bytes": 1266062,
+      "sha256": "c6db92f34697e3fc65d5fd3d57b827999eda37dcb834a06555db532c3b39e155",
+      "dimensions": [
+        944,
+        2048
+      ],
+      "source": {
+        "library_file_id": "libfile_42d2854b328881919c071496b96715e6"
+      },
+      "storage_status": "library_existing",
+      "inspection_status": "visually_inspected",
+      "approval_status": "feedback_not_approved_design"
+    },
+    {
+      "id": "FB-R6-PARAMETERS-20261026",
+      "kind": "user_feedback_screenshot",
+      "original_name": "IMG_5661.png",
+      "purpose": "真机反馈：技术参数卡图标/名称/数值贴边、布局空白失衡；用于回归验证边距与内容边界",
+      "bytes": 1457437,
+      "sha256": "670e81fe324e6de22882a15c98d420e9139d5f031499c2951a1f08fb7d2ea9f5",
+      "dimensions": [
+        944,
+        2048
+      ],
+      "source": {
+        "library_file_id": "libfile_9a6f802eafc48191aebaca8b020070be"
+      },
+      "storage_status": "library_existing",
+      "inspection_status": "visually_inspected",
+      "approval_status": "feedback_not_approved_design"
+    },
+    {
+      "id": "FB-R6-INDUSTRY-20261026",
+      "kind": "user_feedback_screenshot",
+      "original_name": "IMG_5660.png",
+      "purpose": "真机反馈：应用页重复缩略选择、内层滚动与参数分区仍不够直观；用于六项同屏与完整主图验证",
+      "bytes": 1433973,
+      "sha256": "3bd77483a4a0137962d589824c68529356a0f4411516dcbf28bfb8d7bcf0dede",
+      "dimensions": [
+        944,
+        2048
+      ],
+      "source": {
+        "library_file_id": "libfile_8fd105988cdc8191804e0b79ce27b471"
+      },
+      "storage_status": "library_existing",
+      "inspection_status": "visually_inspected",
+      "approval_status": "feedback_not_approved_design"
     }
   ],
   "historical_candidates": [
@@ -2469,5 +2523,5 @@
   "inventory_scope": "包含当前运行资源、本轮全新首页衍生图与导航资源，以及已登记的历史参考；不声称穷尽所有旧聊天素材。",
   "repository": "X-system/ENE-Zhixuan-WeChat-MiniProgram",
   "schema_version": 1,
-  "updated_at": "2026-10-23"
+  "updated_at": "2026-10-26"
 }

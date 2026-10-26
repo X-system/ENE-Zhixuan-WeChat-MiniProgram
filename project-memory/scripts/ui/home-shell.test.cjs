@@ -85,11 +85,12 @@ test('series choices stay grouped at the left and clear changing native menu geo
   for(const capsuleWidth of [90,110]){
    const capsule={top:50,left:viewport.width-capsuleWidth-15,width:capsuleWidth,height:32};
    t.wx.getMenuButtonBoundingClientRect=()=>capsule;t.page.onResize();
-   const d=t.page.data,groupWidth=d.seriesEntryWidth*3+d.seriesGap*2;
-   assert.ok(d.seriesEntryWidth>=50,'each complete caption keeps a bounded native touch slot');
-   assert.ok(d.seriesEntryWidth<=68&&d.seriesGap<=12,'wide screens keep a compact group rather than stretching choices apart');
+   const d=t.page.data,groupWidth=d.seriesWidths.reduce((sum,width)=>sum+width,0)+d.seriesGap*2;
+   assert.ok(d.seriesWidths[0]>=62&&d.seriesWidths[1]>=62&&d.seriesWidths[2]>=44,'full labels and ordinary letters keep separate usable slots');
+   assert.ok(d.seriesWidths[0]<=82&&d.seriesGap<=10,'entries stay grouped');
    assert.ok(d.seriesLabelFontSize>=11&&d.seriesLabelFontSize<=13,'Chinese labels are enlarged within the real native-safe width');
-   assert.ok(d.seriesLabelFontSize*5<=d.seriesEntryWidth,'all five Chinese characters fit without clipping');
+   assert.ok(d.seriesLabelFontSize*5+d.seriesTextInset*2<=d.seriesWidths[0],'complete Chinese label includes true left/right insets');
+   assert.equal(d.seriesOffsets[2],d.seriesWidths[0]+d.seriesWidths[1]+d.seriesGap*2,'cursor uses the unequal slots');
    assert.ok(d.seriesSignatureFontSize>=26,'ordinary English signatures stay prominent and readable');
    assert.ok(d.layout.headerLeft+groupWidth<=capsule.left-10,'EV touch slot clears the actual native capsule');
    assert.equal(d.layout.headerTop,capsule.top,'choices remain in the same native navigation band');
@@ -97,7 +98,7 @@ test('series choices stay grouped at the left and clear changing native menu geo
   }
  }
  t.wx.getMenuButtonBoundingClientRect=()=>({left:0,top:0,width:0,height:0});t.page.onResize();
- const d=t.page.data;assert.ok(d.layout.headerLeft+d.seriesEntryWidth*3+d.seriesGap*2<=d.layout.windowWidth-d.layout.headerRight,'missing menu geometry retains the reserved fallback area');
+ const d=t.page.data;assert.ok(d.layout.headerLeft+d.seriesWidths.reduce((sum,width)=>sum+width,0)+d.seriesGap*2<=d.layout.windowWidth-d.layout.headerRight,'missing menu geometry retains the reserved fallback area');
 });
 test('campaign shortcuts target sections and parameter entry opens the real model catalog',()=>{
  const t=setup();for(const [action,anchor] of [['scrollToModels','models'],['exploreDetails','engineering'],['exploreApplications','applications']]){

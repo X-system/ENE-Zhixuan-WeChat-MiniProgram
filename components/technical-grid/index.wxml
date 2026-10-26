@@ -1,8 +1,9 @@
 <view class="technical-grid {{reducedMotion?'motion-off':''}}">
   <button wx:for="{{specs}}" wx:key="2" class="parameter-card {{index===specs.length-1 && specs.length%2===1?'parameter-wide':''}}" data-id="{{item[2]}}" bindtap="select" hover-class="parameter-pressed" hover-stay-time="100" aria-label="{{item[0]}}，{{item[1]}}，查看参数详情">
+    <view class="parameter-content">
     <view class="parameter-top"><view class="parameter-icon"><image src="/assets/icons/spec-{{item[2]}}.png" mode="aspectFit"/></view><text class="parameter-more">↗</text></view>
     <text class="parameter-name">{{item[0]}}</text>
     <text class="parameter-value">{{item[1]}}</text>
-    <text class="parameter-hint">查看说明</text>
+    </view>
   </button>
 </view>
