@@ -1,0 +1,11 @@
+<view class="machine-demo">
+  <view class="demo-stage">
+    <image wx:if="{{!ready}}" class="demo-poster" src="/assets/technical-3d/{{posterKind}}.jpg" mode="aspectFit"/>
+    <canvas type="webgl" id="machineCanvas" class="machine-canvas {{ready?'is-ready':''}}" bindtouchstart="touchStart" catchtouchmove="touchMove" bindtouchend="touchEnd" bindtouchcancel="touchEnd" binderror="contextLost" bindwebglcontextlost="contextLost" bindwebglcontextrestored="contextRestored" aria-label="可拖动查看的注塑机部件3D模型"/>
+    <text class="demo-view-note">{{failed?'3D 静态示意':'拖动旋转视角'}}</text>
+    <button wx:if="{{failed}}" class="demo-retry" bindtap="retry">重新加载 3D</button>
+  </view>
+  <view class="demo-phase"><text class="phase-dot"></text><text>{{phaseLabel}}</text></view>
+  <view class="demo-timeline"><view style="width:{{progress}}%"></view></view>
+  <view class="demo-parts"><text wx:for="{{parts}}" wx:key="*this">{{index+1}} · {{item}}</text></view>
+</view>

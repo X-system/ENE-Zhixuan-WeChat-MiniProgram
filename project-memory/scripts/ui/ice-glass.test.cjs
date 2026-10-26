@@ -25,11 +25,11 @@ for(const name of ['home','products','configure','cart','settings']){
  assert.equal(stack.length,0,name+': unclosed elements');
  assert.ok(/hover-class="[^"]+"/.test(markup)||/<button\b/.test(markup),name+': missing native press feedback');
  assert.ok(!markup.includes('class="liquid-lens"'),name+': retired fake lens must not duplicate NAV43');
- {
+ if(name!=='configure'){
   assert.equal(config.usingComponents?.['liquid-dock'],'/components/liquid-dock/index',name+': approved NAV43 registration');
   assert.equal((markup.match(/<liquid-dock\b/g)||[]).length,1,name+': one navigation instance');
   assert.match(markup,/<liquid-dock\b[^>]*bind:?change="onDockChange"/,name+': navigation must route');
- }
+ }else{assert.equal(config.usingComponents?.['liquid-dock'],undefined);assert.ok(!markup.includes('<liquid-dock'),'configuration has only step controls')} 
 }
 const {getGlassTier}=require(path.join(root,'utils/glass.js'));
 assert.equal(getGlassTier(),'lite');

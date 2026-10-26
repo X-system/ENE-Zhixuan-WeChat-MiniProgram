@@ -9,15 +9,15 @@
   "bootstrap_branch": "KF",
   "checkpoint_policy": "本技能执行期间新增普通项目素材与确认决策及时归档，结束时核验远端；失败如实标待同步；非后台监控",
   "code_baseline_commit": "dcc029804b12401c1a85a185015c0413dd22b2d7",
-  "implementation_status": "KF_typography_preview57_compiled_QR_saved_preserved_V006",
+  "implementation_status": "KF_five_page_configuration_real_3D_implemented_local_validation_preparing_CI",
   "main_baseline_commit": "b2459db55ea8a5d18fb99cf15a853b387a1086f9",
-  "next_action": "User scans KF preview57 to review smaller single-line parameter cards and refined EA/MA/EV. Continue all daily development on KF; keep V0.0.6 at ef243c9648b1e3136fa01e645406a01a392365e1. PC diagnostics and supplemental CLI screenshot issue remain separate pending tasks.",
+  "next_action": "Compile KF five-page 3D configuration and deliver current QR; native review pending; do not advance V0.0.6.",
   "phase": "r6_full_ui_rebuild",
   "platform_validation": "18_suites_CI57_passed;NAV20_original_bytes;1152_value_and1152_label_single_line_actual_container_checks_320_393_430_passed;18local_screenshots_selected_reviewed;cloud48_generated_before3min_timeout_not_full_pass;native_user_review_pending;18_archived_originals_not_materialized",
   "product_version": "V0.0.6-dev",
   "project": "ENE智选微信小程序",
   "repository": "X-system/ENE-Zhixuan-WeChat-MiniProgram",
-  "requirements_source": "2026-10-26 user: reduce technical parameter typography enough for complete values on one line; smaller refined normal EA/MA/EV; first copy V0.0.6 entirely into KF, leave V0.0.6 untouched, continue development on KF.",
+  "requirements_source": "2026-10-26 user: readable ordinary text, hide navigation in configure, transparent step control wrapper, rebuild all technical demos with actual 3D parts from current individual equipment images, five-page flow and read-only prior selections with bottom reconfigure; source folder correction replaces deleted ZIP.",
   "schema_version": 1,
   "storage_policy": {
     "existing_runtime_prefix": "assets",
@@ -30,49 +30,23 @@
     "sensitive_data": "do_not_auto_upload"
   },
   "updated_at": "2026-10-26",
-  "user_acceptance_status": "User requested smaller typography after preview55 and explicit full V0.0.6 copy to KF. Preview57 compiled; actual native/user review pending. NAV43 accepted/preserved. Retained V0.0.6 does not imply complete UI acceptance.",
+  "user_acceptance_status": "New five-page flow and 3D scenes are implementation, not native/user approval. NAV43 remains accepted unchanged.",
   "working_branch": "KF",
   "current_feedback_batch": {
     "date": "2026-10-26",
-    "base_remote_head": "06f9c82e1c3b6700b4b575689b30bf4fb88d1127",
+    "base_remote_head": "68aa225f51fac80e94c0c88a044b65ac769e4b92",
     "requirements": [
-      "smaller_single_line_parameter_values",
-      "smaller_refined_EA_MA_EV",
-      "V006_parallel_copy_to_KF_before_edits",
-      "keep_V006_unchanged"
+      "five_page_configuration",
+      "readable_ordinary_copy",
+      "configuration_dock_hidden",
+      "transparent_step_controls",
+      "actual_3D_parameter_scenes",
+      "completed_readonly_cards_and_explicit_reconfigure",
+      "equipment_folder_individual_sources"
     ],
-    "status": "KF_preview57_compiled_QR_saved_pending_user",
-    "user_acceptance_status": "pending_new_KF_preview",
-    "preserved_V006": "ef243c9648b1e3136fa01e645406a01a392365e1",
-    "source_commit": "dcc029804b12401c1a85a185015c0413dd22b2d7",
-    "build_commit": "dcc029804b12401c1a85a185015c0413dd22b2d7",
-    "preview_number": 57,
-    "ci_run_id": 40268795366,
-    "qr_artifact_id": 12627058386,
-    "qr_library_version": 35,
-    "validation": {
-      "ui_suites": 18,
-      "shared_component_checks": 9,
-      "configure_checks": 29,
-      "home_scenarios": 16,
-      "products_scenarios": 10,
-      "frozen_NAV43_files": 20,
-      "viewports": [
-        "320x640",
-        "393x852",
-        "430x932"
-      ],
-      "local_screenshots": 18,
-      "parameter_value_single_line_checks": 1152,
-      "parameter_name_single_line_checks": 1152,
-      "raw_data_unchanged": true,
-      "runtime_source_files": 128,
-      "runtime_source_bytes": 2000788,
-      "upload_zip_bytes": 1823432,
-      "native_user_validation": "pending",
-      "cloud_scenes_generated": 48,
-      "cloud_capture_status": "3min_timeout_partial_not_passed_full"
-    }
+    "status": "implemented_local_validation_preparing_CI",
+    "user_acceptance_status": "not_approved_new_preview_pending",
+    "preserved_V006": "ef243c9648b1e3136fa01e645406a01a392365e1"
   },
   "feedback_batch_preview49": {
     "date": "2026-10-23",
@@ -308,7 +282,7 @@
     }
   },
   "branch_model": "KF is the current daily development and handoff branch. V0.0.6 retained at ef243c9648b1e3136fa01e645406a01a392365e1; V0.0.5 and other snapshots unchanged.",
-  "version_snapshot_policy": "V0.0.5 preserved; V0.0.6 is active rebuild branch by explicit authorization; KF/main unchanged.",
+  "version_snapshot_policy": "KF daily development; V0.0.6 and other snapshots preserved unless user explicitly authorizes saving.",
   "branch_migration": {
     "date": "2026-09-19",
     "development_branch": "KF",
@@ -369,7 +343,7 @@
   },
   "development_target": {
     "version": "V0.0.6-dev",
-    "branch": "V0.0.6",
+    "branch": "KF",
     "started_from_sha": "2ca39485899e15c40ff7c337ed198087546f312f",
     "approved_navigation_snapshot": "V0.0.5"
   },
@@ -1180,5 +1154,12 @@
     "application_unchanged": true,
     "qr_artifact_id": 12633226771,
     "qr_library_version": 36
+  },
+  "current_asset_source": {
+    "library_path": "/ENE软件项目/设备效果图",
+    "file_count": 20,
+    "individual_file_map": "project-memory/references/DEVICE_SOURCES.json",
+    "verified_original_count": 9,
+    "obsolete_archive_removed": true
   }
 }

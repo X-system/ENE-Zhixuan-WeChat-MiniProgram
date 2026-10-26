@@ -50,8 +50,27 @@
       {
         "type": "folder",
         "value": "cloud-assets"
+      },
+      {
+        "type": "file",
+        "value": "assets/showroom/hero-ea.jpg"
+      },
+      {
+        "type": "folder",
+        "value": "assets/r6/series"
+      },
+      {
+        "type": "file",
+        "value": "pages/configure/details.wxss"
+      },
+      {
+        "type": "file",
+        "value": "pages/configure/fixes.wxss"
+      },
+      {
+        "type": "file",
+        "value": "pages/configure/showroom.wxss"
       }
     ]
   }
 }
-

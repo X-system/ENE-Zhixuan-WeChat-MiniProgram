@@ -42,8 +42,8 @@ Page({
     getApp().globalData.shellTab = null
     this.refreshLayout()
   },
-  onHide() { this._visible = false; this._epoch++; clearTimeout(this._glassTimer); this._glassTimer=null; this.cancelSeriesMotion(); this.setData({ pageVisible: false, specDetail:null, demoPaused:true }) },
-  onUnload() { this._visible = false; this._epoch++; clearTimeout(this._glassTimer); this._glassTimer=null; this.cancelSeriesMotion() },
+  onHide() { this._visible = false; this._epoch++; clearTimeout(this._glassTimer);clearTimeout(this._configRouteTimer); this._glassTimer=null; this.cancelSeriesMotion(); this.setData({ pageVisible: false, specDetail:null, demoPaused:true }) },
+  onUnload() { clearTimeout(this._configRouteTimer);this._visible = false; this._epoch++; clearTimeout(this._glassTimer); this._glassTimer=null; this.cancelSeriesMotion() },
   onResize() { this.cancelSeriesMotion(); this.refreshLayout() },
   onReady() { startup.mark('home:ready') },
   refreshLayout() {
@@ -223,7 +223,7 @@ Page({
   openTechnicalSpec(e) {
     if (!this._visible || !this.data.modelDetail) return
     const detail=detailFor(this.data.modelDetail.specs.find(spec=>spec[2]===e.detail.id))
-    if(detail){tap();this.setData({specDetail:detail,demoPaused:!!this.data.reducedMotion})}
+    if(detail){detail.series=this.data.modelDetail.series;tap();this.setData({specDetail:detail,demoPaused:!!this.data.reducedMotion})}
   },
   closeTechnicalSpec() { this.setData({specDetail:null,demoPaused:true}) },
   toggleTechnicalDemo() { this.setData({demoPaused:this.data.reducedMotion?true:!this.data.demoPaused}) },
@@ -249,13 +249,17 @@ Page({
     const previous = getApp().globalData.selectedMachine
     if (model) getApp().globalData.selectedMachine = model
     this.setData({ configTransition: true })
-    wx.navigateTo({ url, fail: () => {
-      if (epoch !== this._epoch || !this._visible) return
-      if (model) getApp().globalData.selectedMachine = previous
-      this._routePending = false
-      this.setData({ configTransition: false })
-      wx.showToast({ title: '暂时无法打开，请重试', icon: 'none' })
-    } })
+    const navigate=()=>{
+      if(epoch!==this._epoch||!this._visible)return;
+      wx.navigateTo({ url, fail: () => {
+        if (epoch !== this._epoch || !this._visible) return
+        if (model) getApp().globalData.selectedMachine = previous
+        this._routePending = false
+        this.setData({ configTransition: false })
+        wx.showToast({ title: '暂时无法打开，请重试', icon: 'none' })
+      } })
+    };
+    if(model&&!this.data.reducedMotion)this._configRouteTimer=setTimeout(navigate,220);else navigate()
   },
   changeQuantity(e) {
     const key = String(e.currentTarget.dataset.key), delta = Number(e.currentTarget.dataset.delta)

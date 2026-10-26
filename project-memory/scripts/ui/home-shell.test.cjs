@@ -29,7 +29,7 @@ test('wishlist delete confirms, cancel preserves, stale confirm cannot delete an
 });
 test('wishlist edit passes encoded key and original machine through guarded configure route',()=>{
  const key='EA 68|25|日用品|PP|',t=setup({seed:{'ene-cart':[{key,machine:machines[0],materials:['PP'],quantity:1}]}});
- t.page.openCartItem(event({key}));t.page.openCartItem(event({key}));assert.equal(t.routes.length,1);
+ t.page.openCartItem(event({key}));t.advance(220);t.page.openCartItem(event({key}));t.advance(220);assert.equal(t.routes.length,1);
  assert.ok(t.routes[0].url.startsWith('/pages/configure/index?'));assert.ok(t.routes[0].url.includes('editKey='+encodeURIComponent(key)));
  assert.equal(t.app.globalData.selectedMachine.id,machines[0].id);t.routes[0].fail();assert.equal(t.app.globalData.selectedMachine,null);assert.equal(t.page.data.configTransition,false);
 });
@@ -46,7 +46,7 @@ test('mine, checkout and parts consultation remain explicit no-backend dialogs',
 });
 test('draft continuation preserves stored draft and opens the stored model',()=>{
  const draft={machineId:machines[2].id,step:2,selected:{PC:true}},t=setup({seed:{'ene-config-draft':draft}});
- assert.equal(t.page.data.draft.machineId,machines[2].id);t.page.resumeDraft();assert.equal(t.routes.length,1);assert.equal(t.app.globalData.selectedMachine.id,machines[2].id);
+ assert.equal(t.page.data.draft.machineId,machines[2].id);t.page.resumeDraft();t.advance(220);assert.equal(t.routes.length,1);assert.equal(t.app.globalData.selectedMachine.id,machines[2].id);
  assert.deepEqual(t.storage['ene-config-draft'],draft);
  const invalid=setup({seed:{'ene-config-draft':{machineId:'missing'}}});assert.equal(invalid.page.data.draft,null);invalid.page.resumeDraft();assert.equal(invalid.routes.length,0);
 });

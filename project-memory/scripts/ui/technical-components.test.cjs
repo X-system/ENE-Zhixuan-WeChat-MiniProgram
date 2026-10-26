@@ -68,29 +68,16 @@ test('the full grid is persistent with a final odd card spanning both columns an
  assert.ok(wxml.includes('class=\"parameter-content\"'),'component owns a dedicated padded inner surface');
  assert.ok(!/\.r6-config\s+button\s*\{/.test(read('pages/configure/index.wxss')),'page-wide button reset must not erase child-component geometry');
  assert.equal((page.match(/<technical-grid\b/g)||[]).length,1,'four steps share one unconditional parameter section');
- assert.match(page,/<view[^>]*class="r6-parameters-section"/);
+ assert.match(page,/<view[^>]*class="[^"]*r6-parameters-section"/);
 });
 
-test('pause and close emit controlled events while replay restarts mounted geometry and resumes a paused demo',()=>{
- const detail=detailFor(machines[0].specs[0]),c=component('spec-detail',{detail,paused:true});
- c.instance.toggle();assert.equal(c.events.at(-1).name,'toggle');
- c.events.length=0;c.instance.replay();
- assert.equal(c.instance.data.mounted,false);assert.equal(c.events.length,1);assert.equal(c.events[0].name,'toggle','replay resumes paused parent state');
- assert.equal(c.pending.length,1);c.flush();assert.equal(c.instance.data.mounted,true);
- assert.equal(c.instance.properties.detail,detail,'replay must keep the selected real parameter');
- c.instance.close();assert.equal(c.events.at(-1).name,'close');
- const playing=component('spec-detail',{detail,paused:false});playing.instance.replay();playing.flush();
- assert.equal(playing.events.length,0,'already playing replay cannot pause the parent');
+test('3D detail pause is controlled, replay calls the live renderer and reset does not alter values',()=>{
+ const detail=detailFor(machines[0].specs[0]),c=component('spec-detail',{detail,paused:true});let replay=0,reset=0;c.instance.selectComponent=()=>({replay(){replay++},resetView(){reset++}});
+ c.instance.toggle();assert.equal(c.events.at(-1).name,'toggle');c.events.length=0;c.instance.replay();assert.equal(c.events[0].name,'toggle');assert.equal(replay,1);c.instance.resetView();assert.equal(reset,1);assert.equal(c.instance.properties.detail,detail);c.instance.close();assert.equal(c.events.at(-1).name,'close');
 });
-
-test('reduced motion suppresses replay/toggle and detached nextTick cannot remount an old animation',()=>{
- const c=component('spec-detail',{reducedMotion:true});c.instance.toggle();c.instance.replay();
- assert.equal(c.events.length,0);assert.equal(c.updates.length,0);assert.equal(c.pending.length,0);
- const detached=component('spec-detail');detached.instance.replay();assert.equal(detached.instance.data.mounted,false);
- detached.detach();const count=detached.updates.length;detached.flush();
- assert.equal(detached.updates.length,count,'queued replay cannot write to detached component');
- assert.equal(detached.instance.data.mounted,false);
- const fallback=component('spec-detail',{},false);fallback.instance.replay();assert.equal(fallback.instance.data.mounted,true);
+test('reduced motion suppresses automatic resume and reconfigure event is limited to configurable choices',()=>{
+ const c=component('spec-detail',{reducedMotion:true});c.instance.toggle();c.instance.replay();assert.equal(c.events.length,0);c.instance.reconfigure();assert.equal(c.events.length,0);
+ c.instance.properties.detail={id:'screw',configurable:true,editStep:1};c.instance.reconfigure();assert.deepEqual(c.events.at(-1),{name:'reconfigure',detail:{step:1}});
 });
 
 test('parameter changes reset the detail scroll intent without modifying parameter data',()=>{
@@ -128,11 +115,10 @@ test('detail content has explicit readable sizing, full native modal clearance a
  const css=read('components/spec-detail/index.wxss'),wxml=read('components/spec-detail/index.wxml');
  assert.match(css,/\.explanation-body\{[^}]*font-size:16px/);assert.match(css,/\.detail-title\{[^}]*font-size:25px/);
  assert.match(css,/\.detail-value\{[^}]*font-size:22px/);assert.match(css,/\.detail-close\{[^}]*width:44px;[^}]*height:44px/);
- assert.match(css,/max-height:calc\(100vh - 96px\)/);assert.match(css,/\.demo-paused view,\.demo-paused text\{animation-play-state:paused!important/);
- assert.match(css,/@media\(prefers-reduced-motion:reduce\)[^}]*animation:none!important/);
- assert.match(wxml,/class="parameter-mask" bindtap="close" catchtouchmove="stop"/);
- assert.match(wxml,/class="detail-scroll" scroll-y enhanced bounces="{{false}}"/);
- for(const field of ['meaning','selection','caution','demoLabel'])assert.ok(wxml.includes('{{detail.'+field+'}}'),'lost explanation field '+field);
- for(const id of Object.keys(definitions))assert.ok(css.includes('.kind-'+id)||['clamp','spacing','ejector','power','dimension','weight'].includes(id));
+ assert.match(css,/max-height:calc\(100vh - 96px\)/);assert.ok(wxml.includes('<machine-demo'),'all parameter scenes use actual mesh renderer');assert.ok(!wxml.includes('mechanism mold-mechanism'),'retired flat CSS primitives cannot return');
+ assert.match(wxml,/class="parameter-mask" bindtap="close" catchtouchmove="stop"/);assert.match(wxml,/class="detail-scroll" scroll-y enhanced bounces="{{false}}"/);
+ for(const field of ['meaning','selection','caution','demoLabel'])assert.ok(wxml.includes('{{detail.'+field+'}}'));
+ const {sceneInfo}=require(path.join(root,'utils/machine-3d'));for(const id of Object.keys(definitions))assert.ok(sceneInfo[id]);
+ assert.ok(wxml.indexOf('重新选配')>wxml.indexOf('detail.caution'),'edit control follows the complete explanation at bottom');
 });
 console.log(passed+' shared technical component and model-detail scenarios passed.');

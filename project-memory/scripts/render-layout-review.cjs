@@ -30,7 +30,7 @@ function state(page,overrides={},invoke){
  // Apply a tab through real page logic before visual/modal overrides so backdrop state is current.
  if(page==='home'&&Number.isInteger(overrides.activeTab)&&instance.setTab)instance.setTab(overrides.activeTab);
  if(invoke)invoke(instance);
- return {...instance.data,glassTier:'standard',...overrides};
+ if(page==='configure'){instance.setData(overrides);instance.syncProgress();instance.setData({selectedCodes:Object.keys(instance.data.selected||{})})}return {...instance.data,glassTier:'standard',...overrides};
 }
 function parse(source){
  const expressions=[];const prepared=source.replace(/{{[\s\S]*?}}/g,expression=>{const id=expressions.push(expression)-1;return '__WXML_EXPR_'+id+'__'});const restore=text=>text.replace(/__WXML_EXPR_(\d+)__/g,(_,index)=>expressions[Number(index)]);
@@ -65,6 +65,7 @@ function component(name,props){
  const{def,nodes}=componentCache.get(name),data={...structuredClone(def.data)};
  for(const[k,v]of Object.entries(def.properties||{}))data[k]=props[k]??v.value;
  Object.assign(data,props);
+ if(name==='machine-demo'){const info=require(path.join(root,'utils/machine-3d')).sceneInfo[data.kind];data.phaseLabel=info.phases[0];data.parts=info.parts;const src=fs.readFileSync(path.join(root,'components/machine-demo/index.js'),'utf8');data.posterKind=({clamp:'clamp','clamp-stroke':'clamp',mold:'clamp',application:'clamp',screw:'screw',speed:'screw',stroke:'screw',heat:'screw',power:'power',material:'screw',dimension:'dimension',weight:'dimension',spacing:'spacing',ejector:'ejector'})[data.kind];}
  if(name==='technical-grid')def.observers.specs.call({setData:patch=>Object.assign(data,patch)},data.specs);
  if(name==='liquid-dock'){
   data.ready=false;data.selected=props.active||0;data.canvasBottom=2;
@@ -80,7 +81,7 @@ function render(n,d){
  for(const[k,v]of Object.entries(n.attrs)){if(/^(wx:|bind|catch|hover|scroll|enhanced|indicator)/.test(k))continue;const actual=value(v,d);if(k==='hidden'){isHidden=!!actual;continue}attrs[k]=actual}
  if(isHidden)attrs.style=(attrs.style||'')+';display:none';
  if(n.tag==='page-meta')return `<style data-review-page-meta>body{${attrs['page-style']||''}}</style>`;
- if(['liquid-dock','technical-grid','spec-detail'].includes(n.tag))return component(n.tag,Object.fromEntries(Object.entries(attrs).map(([key,val])=>[key.replace(/-([a-z])/g,(_,c)=>c.toUpperCase()),val])));
+ if(['liquid-dock','technical-grid','spec-detail','machine-demo'].includes(n.tag))return component(n.tag,Object.fromEntries(Object.entries(attrs).map(([key,val])=>[key.replace(/-([a-z])/g,(_,c)=>c.toUpperCase()),val])));
  if(n.tag==='image'&&/^\/(?:assets|components)\//.test(attrs.src)){const asset=root+attrs.src;if(!fs.existsSync(asset))throw Error('Missing layout asset '+attrs.src);attrs.src='file://'+asset}
  if(n.tag==='image')attrs.style=(attrs.style||'')+';object-fit:'+(attrs.mode==='aspectFill'?'cover':'contain');
  if(n.tag==='scroll-view'){attrs.style=(attrs.style||'')+('scroll-y'in n.attrs?';overflow-y:auto':';overflow-x:auto');attrs['data-review-scroll']='true';}
@@ -97,10 +98,11 @@ const scenes=[
  {name:'02-accessories',page:'home',data:{activeTab:1}},
  {name:'03-wishlist',page:'home',data:{activeTab:2}},
  {name:'04-mine',page:'home',data:{activeTab:3}},
- {name:'05-screw',page:'configure',data:{step:0}},
- {name:'06-industry',page:'configure',data:{step:1}},
- {name:'07-material',page:'configure',data:{step:2,selected:{PC:true},selectedCount:1,selectedLabels:'PC'}},
- {name:'08-result',page:'configure',data:{step:3,selected:{PC:true},selectedCount:1,selectedLabels:'PC'}},
+ {name:'00-device-overview',page:'configure',data:{step:0}},
+ {name:'05-screw',page:'configure',data:{step:1}},
+ {name:'06-industry',page:'configure',data:{step:2,completed:[true,false,false]}},
+ {name:'07-material',page:'configure',data:{step:3,completed:[true,true,false],selected:{PC:true},selectedCount:1,selectedLabels:'PC'}},
+ {name:'08-result',page:'configure',data:{step:4,completed:[true,true,true],selected:{PC:true},selectedCount:1,selectedLabels:'PC'}},
  {name:'09-settings',page:'settings'},
  {name:'10-cart-route',page:'cart'},
  {name:'11-products-route',page:'products'},
@@ -112,11 +114,12 @@ const scenes=[
  {name:'17-part-detail',page:'home',data:{activeTab:1},invoke:page=>page.openPart({currentTarget:{dataset:{id:'injection'}}})},
  {name:'18-model-detail',page:'home',invoke:page=>page.openModelDetail({currentTarget:{dataset:{id:machines[0].id}}})},
  {name:'19-wishlist-empty',page:'home',data:{activeTab:2,cart:[]}},
- {name:'20-config-saved',page:'configure',data:{step:3,successOpen:true,selected:{PC:true},selectedCount:1,selectedLabels:'PC'}},
- {name:'21-industry-last',page:'configure',data:{step:1,industryIndex:5}},
- {name:'22-industry-specs',page:'configure',data:{step:1},scroll:{page:true,anchor:'.r6-parameters-section'}}
+ {name:'20-config-saved',page:'configure',data:{step:4,successOpen:true,selected:{PC:true},selectedCount:1,selectedLabels:'PC'}},
+ {name:'21-industry-last',page:'configure',data:{step:2,completed:[true,false,false],industryIndex:5}},
+ {name:'22-industry-specs',page:'configure',data:{step:2,completed:[true,false,false]},scroll:{page:true,anchor:'.r6-parameters-section'}}
 ];
-for(const [index,spec] of reviewMachine.specs.entries())scenes.push({name:String(index+23)+'-spec-'+spec[2],page:'configure',data:{step:3},invoke:page=>page.openSpec({currentTarget:{dataset:{spec:spec[2]}}})});
+for(const [index,spec] of reviewMachine.specs.entries())scenes.push({name:String(index+23)+'-spec-'+spec[2],page:'configure',data:{step:4,completed:[true,true,true]},invoke:page=>page.openSpec({currentTarget:{dataset:{spec:spec[2]}}})});
+for(const kind of ['screw','industry','material'])scenes.push({name:'choice-'+kind,page:'configure',data:{step:4,completed:[true,true,true]},invoke:page=>page.openChoice({currentTarget:{dataset:{kind}}})});
 const requestedScenes=process.env.REVIEW_SCENES?.split(',').map(name=>name.trim()).filter(Boolean);
 if(requestedScenes?.some(name=>!scenes.some(scene=>scene.name===name)))throw Error('Unknown REVIEW_SCENES scene');
 const selectedScenes=requestedScenes?scenes.filter(scene=>requestedScenes.includes(scene.name)):scenes;
@@ -124,7 +127,7 @@ for(const scene of selectedScenes){
  const {name,page}=scene,data=state(page,scene.data,scene.invoke),html=children(parse(fs.readFileSync(path.join(root,`pages/${page}/index.wxml`),'utf8')),data);
  const usesDock=JSON.parse(fs.readFileSync(path.join(root,`pages/${page}/index.json`),'utf8')).usingComponents?.['liquid-dock'];
  const dockCss=(usesDock?css(path.join(root,'components/liquid-dock/index.wxss')):'')+['technical-grid','spec-detail'].filter(name=>JSON.parse(fs.readFileSync(path.join(root,'pages',page,'index.json'),'utf8')).usingComponents?.[name]).map(name=>css(path.join(root,'components',name,'index.wxss'))).join('');
- const style=css(path.join(root,'app.wxss'))+css(path.join(root,`pages/${page}/index.wxss`))+dockCss,target=path.join(out,name+'.html');
+ const style=css(path.join(root,'components/machine-demo/index.wxss'))+css(path.join(root,'app.wxss'))+css(path.join(root,`pages/${page}/index.wxss`))+dockCss,target=path.join(out,name+'.html');
  const scrollScript=scene.scroll?scene.scroll.page?`<script>const anchor=document.querySelector(${JSON.stringify(scene.scroll.anchor)});if(anchor)window.scrollTo(0,anchor.getBoundingClientRect().top+scrollY-100);</script>`:`<script>const scroller=document.querySelector(${JSON.stringify(scene.scroll.selector)});${scene.scroll.bottom?'if(scroller)scroller.scrollTop=scroller.scrollHeight;':`const anchor=document.querySelector(${JSON.stringify(scene.scroll.anchor)});if(scroller&&anchor)scroller.scrollTop=anchor.getBoundingClientRect().top-scroller.getBoundingClientRect().top+scroller.scrollTop;`}</script>`:'';
  const swiperScript='<script>document.querySelectorAll(".review-swiper").forEach(el=>Array.from(el.children).forEach((child,index)=>child.style.display=index===Number(el.dataset.reviewCurrent)?"":"none"));</script>';
  const lightHeader=false; // The native capsule stays light over every backdrop.

@@ -6,13 +6,9 @@ Component({
  methods:{
   close(){this.triggerEvent('close')},
   toggle(){if(!this.properties.reducedMotion)this.triggerEvent('toggle')},
-  replay(){
-   if(this.properties.reducedMotion)return;
-   this.setData({mounted:false});
-   if(this.properties.paused)this.triggerEvent('toggle');
-   const mount=()=>{if(this._alive)this.setData({mounted:true})};
-   if(typeof wx.nextTick==='function')wx.nextTick(mount);else mount()
-  },
+  replay(){if(this.properties.reducedMotion)return;if(this.properties.paused)this.triggerEvent('toggle');const demo=this.selectComponent&&this.selectComponent('#technicalDemo');if(demo)demo.replay()},
+  resetView(){const demo=this.selectComponent&&this.selectComponent('#technicalDemo');if(demo)demo.resetView()},
+  reconfigure(){if(this.properties.detail&&this.properties.detail.configurable)this.triggerEvent('reconfigure',{step:this.properties.detail.editStep})},
   stop(){}
  }
 })

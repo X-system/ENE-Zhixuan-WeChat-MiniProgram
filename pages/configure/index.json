@@ -1,10 +1,8 @@
 {
   "usingComponents": {
-    "liquid-dock": "/components/liquid-dock/index",
     "technical-grid": "/components/technical-grid/index",
     "spec-detail": "/components/spec-detail/index"
   },
   "navigationBarTextStyle": "black",
   "backgroundColor": "#eaf0f5"
 }
-

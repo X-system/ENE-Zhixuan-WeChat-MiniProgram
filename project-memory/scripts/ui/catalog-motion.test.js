@@ -24,19 +24,19 @@ test('configure completion supports query tab and global shellTab return',()=>{
  const invalid=setup({query:{tab:'invalid'}});assert.equal(invalid.page.data.activeTab,0);
 });
 test('machine double tap opens exactly one real configure route',()=>{
- const t=setup();t.page.openMachine(event({id:machines[0].id}));t.page.openMachine(event({id:machines[1].id}));assert.equal(t.routes.length,1);
+ const t=setup();t.page.openMachine(event({id:machines[0].id}));t.advance(220);t.page.openMachine(event({id:machines[1].id}));t.advance(220);assert.equal(t.routes.length,1);
  assert.equal(t.routes[0].url,'/pages/configure/index?fromCatalog=1');assert.equal(t.app.globalData.selectedMachine.id,machines[0].id);t.routes[0].fail();assert.equal(t.page._routePending,false);assert.equal(t.app.globalData.selectedMachine,null);assert.equal(t.page.data.configTransition,false);
 });
 test('late failure from an earlier route cannot cancel a retry',()=>{
- const t=setup();t.page.openMachine(event({id:machines[0].id}));const old=t.routes[0].fail;old();t.page.openMachine(event({id:machines[1].id}));old();
+ const t=setup();t.page.openMachine(event({id:machines[0].id}));t.advance(220);const old=t.routes[0].fail;old();t.page.openMachine(event({id:machines[1].id}));t.advance(220);old();
  assert.equal(t.page._routePending,true);assert.equal(t.page.data.configTransition,true);assert.equal(t.app.globalData.selectedMachine.id,machines[1].id);assert.equal(t.routes.length,2);
 });
 test('hidden page ignores navigation and stale failure, returns without losing series',()=>{
- const t=setup();t.page.selectSeries(event({value:'MA'}));scroll(t.page,220);t.page.openMachine(event({id:machines[5].id}));t.page.onHide();const count=t.updates.length;t.routes[0].fail();assert.equal(t.updates.length,count);
+ const t=setup();t.page.selectSeries(event({value:'MA'}));scroll(t.page,220);t.page.openMachine(event({id:machines[5].id}));t.advance(220);t.page.onHide();const count=t.updates.length;t.routes[0].fail();assert.equal(t.updates.length,count);
  t.page.openSettings();assert.equal(t.routes.length,1);t.page.onShow();assert.equal(t.page.data.seriesId,'MA');assert.equal(t.page.data.pageVisible,true);assert.equal(t.page.data.configTransition,false);assert.equal(t.page._routePending,false);
 });
 test('settings keeps selected machine, invalid product IDs do not route',()=>{
- const t=setup();t.app.globalData.selectedMachine=machines[3];t.page.openMachine(event({id:'invalid'}));assert.equal(t.routes.length,0);t.page.openSettings();assert.equal(t.routes[0].url,'/pages/settings/index');assert.equal(t.app.globalData.selectedMachine.id,machines[3].id);
+ const t=setup();t.app.globalData.selectedMachine=machines[3];t.page.openMachine(event({id:'invalid'}));t.advance(220);assert.equal(t.routes.length,0);t.page.openSettings();assert.equal(t.routes[0].url,'/pages/settings/index');assert.equal(t.app.globalData.selectedMachine.id,machines[3].id);
 });
 test('separate EA photography never leaks beyond the R6 light surface or into other tabs',()=>{
  const t=setup();

@@ -1,6 +1,270 @@
 {
   "assets": [
     {
+      "id": "TECH3D-POWER",
+      "kind": "procedural_3d_render",
+      "repo_path": "assets/technical-3d/power.jpg",
+      "bytes": 8636,
+      "sha256": "ab689b818c0e1e5d5cff6dc117112de2ed0b526bb582bfd71a92b4c106efe400",
+      "git_blob_sha": "576be666026f2f95bfd1ea6593934929357129a5",
+      "storage_status": "repo_archived",
+      "inspection_status": "locally_rendered_and_visually_inspected",
+      "approval_status": "pending_user_native_review",
+      "purpose": "deterministic render of production utils/machine-3d.js at t=0; shared initial/fallback pose",
+      "source": {
+        "parent_ids": [
+          "CORP-IMG-001",
+          "CORP-IMG-003",
+          "CORP-IMG-006",
+          "CORP-IMG-008",
+          "CORP-IMG-011",
+          "CORP-IMG-013",
+          "CORP-IMG-014",
+          "CORP-IMG-016",
+          "CORP-IMG-019"
+        ],
+        "model_source": "utils/machine-3d.js",
+        "visual_reference_folder": "/ENE软件项目/设备效果图"
+      },
+      "consumers": [
+        "components/machine-demo",
+        "pages/configure"
+      ]
+    },
+    {
+      "id": "TECH3D-MACHINE-MA",
+      "kind": "company_image_derivative",
+      "repo_path": "assets/technical-3d/machine-ma.jpg",
+      "bytes": 17091,
+      "sha256": "6e60f9761ad77df3dcf2cf356fe59b466a1f11719398cdde3a7b8af369a122cb",
+      "git_blob_sha": "51b68786940c163d530547f9a237a6de87906776",
+      "storage_status": "repo_archived",
+      "inspection_status": "locally_rendered_and_visually_inspected",
+      "approval_status": "pending_user_native_review",
+      "purpose": "company image automatic white-margin crop only",
+      "source": {
+        "parent_ids": [
+          "CORP-IMG-001",
+          "CORP-IMG-003",
+          "CORP-IMG-006",
+          "CORP-IMG-008",
+          "CORP-IMG-011",
+          "CORP-IMG-013",
+          "CORP-IMG-014",
+          "CORP-IMG-016",
+          "CORP-IMG-019"
+        ],
+        "model_source": "utils/machine-3d.js",
+        "visual_reference_folder": "/ENE软件项目/设备效果图"
+      },
+      "consumers": [
+        "components/machine-demo",
+        "pages/configure"
+      ]
+    },
+    {
+      "id": "TECH3D-MACHINE-EA",
+      "kind": "company_image_derivative",
+      "repo_path": "assets/technical-3d/machine-ea.jpg",
+      "bytes": 18680,
+      "sha256": "46d2374092728351734095d32373aafdabed42fe30a9981b16e9161404f37297",
+      "git_blob_sha": "c406dbb0a5b8c26cf4f4f34177c73d829ccf72e8",
+      "storage_status": "repo_archived",
+      "inspection_status": "locally_rendered_and_visually_inspected",
+      "approval_status": "pending_user_native_review",
+      "purpose": "company image automatic white-margin crop only",
+      "source": {
+        "parent_ids": [
+          "CORP-IMG-001",
+          "CORP-IMG-003",
+          "CORP-IMG-006",
+          "CORP-IMG-008",
+          "CORP-IMG-011",
+          "CORP-IMG-013",
+          "CORP-IMG-014",
+          "CORP-IMG-016",
+          "CORP-IMG-019"
+        ],
+        "model_source": "utils/machine-3d.js",
+        "visual_reference_folder": "/ENE软件项目/设备效果图"
+      },
+      "consumers": [
+        "components/machine-demo",
+        "pages/configure"
+      ]
+    },
+    {
+      "id": "TECH3D-CLAMP",
+      "kind": "procedural_3d_render",
+      "repo_path": "assets/technical-3d/clamp.jpg",
+      "bytes": 8473,
+      "sha256": "3cd1e57e37b73b8427dd9f7b7994995d49a8cd6efe8d1a0f7b82b8179d94002a",
+      "git_blob_sha": "acb61980159e5214899323333c96995741ab6d25",
+      "storage_status": "repo_archived",
+      "inspection_status": "locally_rendered_and_visually_inspected",
+      "approval_status": "pending_user_native_review",
+      "purpose": "deterministic render of production utils/machine-3d.js at t=0; shared initial/fallback pose",
+      "source": {
+        "parent_ids": [
+          "CORP-IMG-001",
+          "CORP-IMG-003",
+          "CORP-IMG-006",
+          "CORP-IMG-008",
+          "CORP-IMG-011",
+          "CORP-IMG-013",
+          "CORP-IMG-014",
+          "CORP-IMG-016",
+          "CORP-IMG-019"
+        ],
+        "model_source": "utils/machine-3d.js",
+        "visual_reference_folder": "/ENE软件项目/设备效果图"
+      },
+      "consumers": [
+        "components/machine-demo",
+        "pages/configure"
+      ]
+    },
+    {
+      "id": "TECH3D-SPACING",
+      "kind": "procedural_3d_render",
+      "repo_path": "assets/technical-3d/spacing.jpg",
+      "bytes": 8541,
+      "sha256": "554ce65be1308851019daa26a375a97c7c464b46ae615dc89589537c3922940b",
+      "git_blob_sha": "1bcca8308d82cf626529a021d2137b4c5e6cffbc",
+      "storage_status": "repo_archived",
+      "inspection_status": "locally_rendered_and_visually_inspected",
+      "approval_status": "pending_user_native_review",
+      "purpose": "deterministic render of production utils/machine-3d.js at t=0; shared initial/fallback pose",
+      "source": {
+        "parent_ids": [
+          "CORP-IMG-001",
+          "CORP-IMG-003",
+          "CORP-IMG-006",
+          "CORP-IMG-008",
+          "CORP-IMG-011",
+          "CORP-IMG-013",
+          "CORP-IMG-014",
+          "CORP-IMG-016",
+          "CORP-IMG-019"
+        ],
+        "model_source": "utils/machine-3d.js",
+        "visual_reference_folder": "/ENE软件项目/设备效果图"
+      },
+      "consumers": [
+        "components/machine-demo",
+        "pages/configure"
+      ]
+    },
+    {
+      "id": "TECH3D-EJECTOR",
+      "kind": "procedural_3d_render",
+      "repo_path": "assets/technical-3d/ejector.jpg",
+      "bytes": 6434,
+      "sha256": "c4f0047b04935fcabb803f069af940a91b21b6299440e4a3fe40f61ee0eeec4d",
+      "git_blob_sha": "d0e1b67cc9685b3a76b4e2b4d8b0c151244a702b",
+      "storage_status": "repo_archived",
+      "inspection_status": "locally_rendered_and_visually_inspected",
+      "approval_status": "pending_user_native_review",
+      "purpose": "deterministic render of production utils/machine-3d.js at t=0; shared initial/fallback pose",
+      "source": {
+        "parent_ids": [
+          "CORP-IMG-001",
+          "CORP-IMG-003",
+          "CORP-IMG-006",
+          "CORP-IMG-008",
+          "CORP-IMG-011",
+          "CORP-IMG-013",
+          "CORP-IMG-014",
+          "CORP-IMG-016",
+          "CORP-IMG-019"
+        ],
+        "model_source": "utils/machine-3d.js",
+        "visual_reference_folder": "/ENE软件项目/设备效果图"
+      },
+      "consumers": [
+        "components/machine-demo",
+        "pages/configure"
+      ]
+    },
+    {
+      "id": "TECH3D-DIMENSION",
+      "kind": "procedural_3d_render",
+      "repo_path": "assets/technical-3d/dimension.jpg",
+      "bytes": 7303,
+      "sha256": "9dd235cd3d27af6df63af51ba467c42b02a46a168375cda3af40a291ec98bb0e",
+      "git_blob_sha": "936466648479558686a87113e8d0d19703335434",
+      "storage_status": "repo_archived",
+      "inspection_status": "locally_rendered_and_visually_inspected",
+      "approval_status": "pending_user_native_review",
+      "purpose": "deterministic render of production utils/machine-3d.js at t=0; shared initial/fallback pose",
+      "source": {
+        "parent_ids": [
+          "CORP-IMG-001",
+          "CORP-IMG-003",
+          "CORP-IMG-006",
+          "CORP-IMG-008",
+          "CORP-IMG-011",
+          "CORP-IMG-013",
+          "CORP-IMG-014",
+          "CORP-IMG-016",
+          "CORP-IMG-019"
+        ],
+        "model_source": "utils/machine-3d.js",
+        "visual_reference_folder": "/ENE软件项目/设备效果图"
+      },
+      "consumers": [
+        "components/machine-demo",
+        "pages/configure"
+      ]
+    },
+    {
+      "id": "TECH3D-SCREW",
+      "kind": "procedural_3d_render",
+      "repo_path": "assets/technical-3d/screw.jpg",
+      "bytes": 8628,
+      "sha256": "a2276d5aaf912a2cde828dd72f1e343b3ebccb8ef9e8d7ec559892681b43cf8e",
+      "git_blob_sha": "dede428aacda97cfd58bf0b885b6aef0dd9593ac",
+      "storage_status": "repo_archived",
+      "inspection_status": "locally_rendered_and_visually_inspected",
+      "approval_status": "pending_user_native_review",
+      "purpose": "deterministic render of production utils/machine-3d.js at t=0; shared initial/fallback pose",
+      "source": {
+        "parent_ids": [
+          "CORP-IMG-001",
+          "CORP-IMG-003",
+          "CORP-IMG-006",
+          "CORP-IMG-008",
+          "CORP-IMG-011",
+          "CORP-IMG-013",
+          "CORP-IMG-014",
+          "CORP-IMG-016",
+          "CORP-IMG-019"
+        ],
+        "model_source": "utils/machine-3d.js",
+        "visual_reference_folder": "/ENE软件项目/设备效果图"
+      },
+      "consumers": [
+        "components/machine-demo",
+        "pages/configure"
+      ]
+    },
+    {
+      "id": "CORP-FOLDER-20261026",
+      "kind": "source_folder",
+      "original_name": "设备效果图",
+      "purpose": "当前ENE设备/模板/射台/机铰/螺杆原图入口；用户2026-10-26纠正，不再使用旧ZIP",
+      "source": {
+        "library_path": "/ENE软件项目/设备效果图"
+      },
+      "files_count": 20,
+      "storage_status": "repo_archived",
+      "inspection_status": "20_file_metadata_listed;9_original_hashes_verified_and_visually_inspected",
+      "approval_status": "company_supplied_reference_not_CAD_or_model_specific",
+      "repo_path": "project-memory/references/DEVICE_SOURCES.json",
+      "bytes": 4750,
+      "sha256": "986881c090812d052b5477812c2cd9faf57f963e0488cc7928a058fd338d450d"
+    },
+    {
       "repo_path": "project-memory/references/series-wordmarks-r50.svg",
       "bytes": 1196,
       "sha256": "6ed1e1d9b393976709eb94a171788a5e71469d150400e447aa8f442fbe5a2f5b",
@@ -1172,15 +1436,17 @@
       "id": "CORP-PACK-001",
       "kind": "source_archive",
       "original_name": "公司设备效果图.zip",
-      "purpose": "公司提供的EA/MA系列整机多角度及结构细节高清原件；作为来源档案，不进入小程序包",
+      "purpose": "历史ZIP已由用户删除；当前原图入口为/ENE软件项目/设备效果图内20张独立图片",
       "bytes": 25390193,
       "sha256": "cf5cb54bc0bcd58af50bcb8dc2a11d3182ef23fda658a5d7d23b92a24288e6d3",
       "source": {
         "library_file_id": "libfile_242d1c23856c819181d544f6aafa350a"
       },
-      "storage_status": "library_archived",
+      "storage_status": "retired_source_archive_removed_by_user",
       "inspection_status": "archive_listed_and_all_images_visually_inspected",
-      "approval_status": "company_supplied_source_not_model_specific"
+      "approval_status": "company_supplied_source_not_model_specific",
+      "superseded_by": "CORP-FOLDER-20261026",
+      "availability": "404 confirmed 2026-10-26; do not retry as current source"
     },
     {
       "id": "CORP-IMG-001",
@@ -1189,14 +1455,21 @@
       "purpose": "EA单缸机构特写",
       "bytes": 1551516,
       "sha256": "ec82587754de1fe796063a44f733ad621d0f70ac2ceef4f9799683cb6601d289",
-      "parent_id": "CORP-PACK-001",
+      "parent_id": "CORP-FOLDER-20261026",
       "source": {
+        "library_file_id": "libfile_835e21deed7c81918f9f41cc2f737001",
+        "library_path": "/ENE软件项目/设备效果图/EA单缸.1 拷贝.jpg"
+      },
+      "storage_status": "library_individual_original",
+      "inspection_status": "current_individual_original_hash_and_visual_verified",
+      "approval_status": "company_supplied_source_not_model_specific",
+      "historical_source": {
         "library_file_id": "libfile_242d1c23856c819181d544f6aafa350a",
         "archive_member": "公司设备效果图/EA单缸.1 拷贝.jpg"
       },
-      "storage_status": "library_archived_in_source_archive",
-      "inspection_status": "visually_inspected",
-      "approval_status": "company_supplied_source_not_model_specific"
+      "consumers": [
+        "utils/machine-3d.js conceptual structure reference"
+      ]
     },
     {
       "id": "CORP-IMG-002",
@@ -1205,14 +1478,18 @@
       "purpose": "EA系列右侧整机效果图",
       "bytes": 795336,
       "sha256": "3347886b9a36006e5a36f3c0956da92b92ca5d4ddae7d6341e688976ee0c1b1f",
-      "parent_id": "CORP-PACK-001",
+      "parent_id": "CORP-FOLDER-20261026",
       "source": {
+        "library_file_id": "libfile_cf4c17dd2df88191bc718e926b93cbb0",
+        "library_path": "/ENE软件项目/设备效果图/EA右侧.1 拷贝.jpg"
+      },
+      "storage_status": "library_individual_original",
+      "inspection_status": "current_individual_file_metadata_verified",
+      "approval_status": "company_supplied_source_not_model_specific",
+      "historical_source": {
         "library_file_id": "libfile_242d1c23856c819181d544f6aafa350a",
         "archive_member": "公司设备效果图/EA右侧.1 拷贝.jpg"
-      },
-      "storage_status": "library_archived_in_source_archive",
-      "inspection_status": "visually_inspected",
-      "approval_status": "company_supplied_source_not_model_specific"
+      }
     },
     {
       "id": "CORP-IMG-003",
@@ -1221,14 +1498,21 @@
       "purpose": "EA射台结构效果图",
       "bytes": 1781642,
       "sha256": "3ba7d8dda50bbb2cbf2270c111517cfb748c2048c49749ff7f23a5acc0d3056f",
-      "parent_id": "CORP-PACK-001",
+      "parent_id": "CORP-FOLDER-20261026",
       "source": {
+        "library_file_id": "libfile_6134a4f1024881918d34fa09174bacb3",
+        "library_path": "/ENE软件项目/设备效果图/EA射台 拷贝.jpg"
+      },
+      "storage_status": "library_individual_original",
+      "inspection_status": "current_individual_original_hash_and_visual_verified",
+      "approval_status": "company_supplied_source_not_model_specific",
+      "historical_source": {
         "library_file_id": "libfile_242d1c23856c819181d544f6aafa350a",
         "archive_member": "公司设备效果图/EA射台 拷贝.jpg"
       },
-      "storage_status": "library_archived_in_source_archive",
-      "inspection_status": "visually_inspected",
-      "approval_status": "company_supplied_source_not_model_specific"
+      "consumers": [
+        "utils/machine-3d.js conceptual structure reference"
+      ]
     },
     {
       "id": "CORP-IMG-004",
@@ -1237,14 +1521,18 @@
       "purpose": "EA系列左侧整机效果图",
       "bytes": 703524,
       "sha256": "b12a7e5840a93b1397fdeede095e9e26615af971246eed73a4c84ad8c005f481",
-      "parent_id": "CORP-PACK-001",
+      "parent_id": "CORP-FOLDER-20261026",
       "source": {
+        "library_file_id": "libfile_34509f2e82588191aff66fa593a75fa4",
+        "library_path": "/ENE软件项目/设备效果图/EA左侧.1 拷贝.jpg"
+      },
+      "storage_status": "library_individual_original",
+      "inspection_status": "current_individual_file_metadata_verified",
+      "approval_status": "company_supplied_source_not_model_specific",
+      "historical_source": {
         "library_file_id": "libfile_242d1c23856c819181d544f6aafa350a",
         "archive_member": "公司设备效果图/EA左侧.1 拷贝.jpg"
-      },
-      "storage_status": "library_archived_in_source_archive",
-      "inspection_status": "visually_inspected",
-      "approval_status": "company_supplied_source_not_model_specific"
+      }
     },
     {
       "id": "CORP-IMG-005",
@@ -1253,14 +1541,18 @@
       "purpose": "EA系列正面整机效果图",
       "bytes": 664390,
       "sha256": "3631e2acd0a141df9ee769b8c4f870d24b6a243d74b90213d1820a158347b10a",
-      "parent_id": "CORP-PACK-001",
+      "parent_id": "CORP-FOLDER-20261026",
       "source": {
+        "library_file_id": "libfile_4d30851eba0c8191aa4686bbe5401a63",
+        "library_path": "/ENE软件项目/设备效果图/EA正 拷贝.jpg"
+      },
+      "storage_status": "library_individual_original",
+      "inspection_status": "current_individual_file_metadata_verified",
+      "approval_status": "company_supplied_source_not_model_specific",
+      "historical_source": {
         "library_file_id": "libfile_242d1c23856c819181d544f6aafa350a",
         "archive_member": "公司设备效果图/EA正 拷贝.jpg"
-      },
-      "storage_status": "library_archived_in_source_archive",
-      "inspection_status": "visually_inspected",
-      "approval_status": "company_supplied_source_not_model_specific"
+      }
     },
     {
       "id": "CORP-IMG-006",
@@ -1269,14 +1561,21 @@
       "purpose": "MA双缸机构特写",
       "bytes": 1671753,
       "sha256": "0807df66f769508e9c354f5fec91664b67e739367e87cdeca8bed0a586e3fe8e",
-      "parent_id": "CORP-PACK-001",
+      "parent_id": "CORP-FOLDER-20261026",
       "source": {
+        "library_file_id": "libfile_41c712978cb48191b5212b978e754e15",
+        "library_path": "/ENE软件项目/设备效果图/MA双缸 拷贝.jpg"
+      },
+      "storage_status": "library_individual_original",
+      "inspection_status": "current_individual_original_hash_and_visual_verified",
+      "approval_status": "company_supplied_source_not_model_specific",
+      "historical_source": {
         "library_file_id": "libfile_242d1c23856c819181d544f6aafa350a",
         "archive_member": "公司设备效果图/MA双缸 拷贝.jpg"
       },
-      "storage_status": "library_archived_in_source_archive",
-      "inspection_status": "visually_inspected",
-      "approval_status": "company_supplied_source_not_model_specific"
+      "consumers": [
+        "utils/machine-3d.js conceptual structure reference"
+      ]
     },
     {
       "id": "CORP-IMG-007",
@@ -1285,14 +1584,18 @@
       "purpose": "MA系列右侧整机效果图",
       "bytes": 746126,
       "sha256": "282e520f271dd9df71fa4c9edd79eb95ab0daf5f8d05ed5f6fbc10dbac3e006f",
-      "parent_id": "CORP-PACK-001",
+      "parent_id": "CORP-FOLDER-20261026",
       "source": {
+        "library_file_id": "libfile_aebd29234c4c8191a52224c1bfdba868",
+        "library_path": "/ENE软件项目/设备效果图/MA右侧.1 拷贝.jpg"
+      },
+      "storage_status": "library_individual_original",
+      "inspection_status": "current_individual_file_metadata_verified",
+      "approval_status": "company_supplied_source_not_model_specific",
+      "historical_source": {
         "library_file_id": "libfile_242d1c23856c819181d544f6aafa350a",
         "archive_member": "公司设备效果图/MA右侧.1 拷贝.jpg"
-      },
-      "storage_status": "library_archived_in_source_archive",
-      "inspection_status": "visually_inspected",
-      "approval_status": "company_supplied_source_not_model_specific"
+      }
     },
     {
       "id": "CORP-IMG-008",
@@ -1301,14 +1604,21 @@
       "purpose": "MA射台结构效果图",
       "bytes": 1740610,
       "sha256": "4f0bf1fe85722504d4eac1278fc9323cff2d89168f452d9ca429d92c29ab02e9",
-      "parent_id": "CORP-PACK-001",
+      "parent_id": "CORP-FOLDER-20261026",
       "source": {
+        "library_file_id": "libfile_7feb96b7e2688191a78b905f3e99c2af",
+        "library_path": "/ENE软件项目/设备效果图/MA射台 拷贝.jpg"
+      },
+      "storage_status": "library_individual_original",
+      "inspection_status": "current_individual_original_hash_and_visual_verified",
+      "approval_status": "company_supplied_source_not_model_specific",
+      "historical_source": {
         "library_file_id": "libfile_242d1c23856c819181d544f6aafa350a",
         "archive_member": "公司设备效果图/MA射台 拷贝.jpg"
       },
-      "storage_status": "library_archived_in_source_archive",
-      "inspection_status": "visually_inspected",
-      "approval_status": "company_supplied_source_not_model_specific"
+      "consumers": [
+        "utils/machine-3d.js conceptual structure reference"
+      ]
     },
     {
       "id": "CORP-IMG-009",
@@ -1317,14 +1627,18 @@
       "purpose": "MA系列左侧整机效果图",
       "bytes": 689648,
       "sha256": "c24f6645f7786fde559599912ffda683f191fd5b5bff5f12a780a78935b1d7ac",
-      "parent_id": "CORP-PACK-001",
+      "parent_id": "CORP-FOLDER-20261026",
       "source": {
+        "library_file_id": "libfile_b0bf5d7d39e08191b61212497e3a4b91",
+        "library_path": "/ENE软件项目/设备效果图/MA左侧.1 拷贝.jpg"
+      },
+      "storage_status": "library_individual_original",
+      "inspection_status": "current_individual_file_metadata_verified",
+      "approval_status": "company_supplied_source_not_model_specific",
+      "historical_source": {
         "library_file_id": "libfile_242d1c23856c819181d544f6aafa350a",
         "archive_member": "公司设备效果图/MA左侧.1 拷贝.jpg"
-      },
-      "storage_status": "library_archived_in_source_archive",
-      "inspection_status": "visually_inspected",
-      "approval_status": "company_supplied_source_not_model_specific"
+      }
     },
     {
       "id": "CORP-IMG-010",
@@ -1333,14 +1647,18 @@
       "purpose": "MA系列正面整机效果图",
       "bytes": 639480,
       "sha256": "1d02bbaf87872f2684c5717ed8333996733978d03828d51e53fe8d82fd8b2a13",
-      "parent_id": "CORP-PACK-001",
+      "parent_id": "CORP-FOLDER-20261026",
       "source": {
+        "library_file_id": "libfile_f1b78ecd4fb481919bc8a605784a0e7c",
+        "library_path": "/ENE软件项目/设备效果图/MA正 拷贝.jpg"
+      },
+      "storage_status": "library_individual_original",
+      "inspection_status": "current_individual_file_metadata_verified",
+      "approval_status": "company_supplied_source_not_model_specific",
+      "historical_source": {
         "library_file_id": "libfile_242d1c23856c819181d544f6aafa350a",
         "archive_member": "公司设备效果图/MA正 拷贝.jpg"
-      },
-      "storage_status": "library_archived_in_source_archive",
-      "inspection_status": "visually_inspected",
-      "approval_status": "company_supplied_source_not_model_specific"
+      }
     },
     {
       "id": "CORP-IMG-011",
@@ -1349,14 +1667,21 @@
       "purpose": "中模板结构效果图",
       "bytes": 1368678,
       "sha256": "772d6ef7c7b0c934f87a79020e4287395770a3daa98a2edee94421886ab45019",
-      "parent_id": "CORP-PACK-001",
+      "parent_id": "CORP-FOLDER-20261026",
       "source": {
+        "library_file_id": "libfile_ea681b130330819181e06a5d3527ae95",
+        "library_path": "/ENE软件项目/设备效果图/中模板 拷贝.jpg"
+      },
+      "storage_status": "library_individual_original",
+      "inspection_status": "current_individual_original_hash_and_visual_verified",
+      "approval_status": "company_supplied_source_not_model_specific",
+      "historical_source": {
         "library_file_id": "libfile_242d1c23856c819181d544f6aafa350a",
         "archive_member": "公司设备效果图/中模板 拷贝.jpg"
       },
-      "storage_status": "library_archived_in_source_archive",
-      "inspection_status": "visually_inspected",
-      "approval_status": "company_supplied_source_not_model_specific"
+      "consumers": [
+        "utils/machine-3d.js conceptual structure reference"
+      ]
     },
     {
       "id": "CORP-IMG-012",
@@ -1365,14 +1690,18 @@
       "purpose": "公司Logo原件",
       "bytes": 324761,
       "sha256": "0cb9148dec04a6c2ae30701eb4895d54725c700f633a71602a81f85f51c1fc3d",
-      "parent_id": "CORP-PACK-001",
+      "parent_id": "CORP-FOLDER-20261026",
       "source": {
+        "library_file_id": "libfile_8f94614de27c8191950fd83e706a7c06",
+        "library_path": "/ENE软件项目/设备效果图/公司logo.png"
+      },
+      "storage_status": "library_individual_original",
+      "inspection_status": "current_individual_file_metadata_verified",
+      "approval_status": "company_supplied_source_not_model_specific",
+      "historical_source": {
         "library_file_id": "libfile_242d1c23856c819181d544f6aafa350a",
         "archive_member": "公司设备效果图/公司logo.png"
-      },
-      "storage_status": "library_archived_in_source_archive",
-      "inspection_status": "visually_inspected",
-      "approval_status": "company_supplied_source_not_model_specific"
+      }
     },
     {
       "id": "CORP-IMG-013",
@@ -1381,14 +1710,21 @@
       "purpose": "前模板结构效果图",
       "bytes": 1904815,
       "sha256": "7825a7d4bbdbdf253ebfb20c8e9ffaaef4a6733b00a8db71b4388e838f88e285",
-      "parent_id": "CORP-PACK-001",
+      "parent_id": "CORP-FOLDER-20261026",
       "source": {
+        "library_file_id": "libfile_eeaa602e29688191bfcd823c77cf08de",
+        "library_path": "/ENE软件项目/设备效果图/前模板 拷贝.jpg"
+      },
+      "storage_status": "library_individual_original",
+      "inspection_status": "current_individual_original_hash_and_visual_verified",
+      "approval_status": "company_supplied_source_not_model_specific",
+      "historical_source": {
         "library_file_id": "libfile_242d1c23856c819181d544f6aafa350a",
         "archive_member": "公司设备效果图/前模板 拷贝.jpg"
       },
-      "storage_status": "library_archived_in_source_archive",
-      "inspection_status": "visually_inspected",
-      "approval_status": "company_supplied_source_not_model_specific"
+      "consumers": [
+        "utils/machine-3d.js conceptual structure reference"
+      ]
     },
     {
       "id": "CORP-IMG-014",
@@ -1397,14 +1733,21 @@
       "purpose": "双缸尾板结构效果图",
       "bytes": 1638825,
       "sha256": "ae46c799ac9a82c07fa7707928dcb69ad533e1a26f170a2c4c44c2823241ba68",
-      "parent_id": "CORP-PACK-001",
+      "parent_id": "CORP-FOLDER-20261026",
       "source": {
+        "library_file_id": "libfile_9677d5284400819184743ad0892a86fa",
+        "library_path": "/ENE软件项目/设备效果图/双缸尾板 拷贝.jpg"
+      },
+      "storage_status": "library_individual_original",
+      "inspection_status": "current_individual_original_hash_and_visual_verified",
+      "approval_status": "company_supplied_source_not_model_specific",
+      "historical_source": {
         "library_file_id": "libfile_242d1c23856c819181d544f6aafa350a",
         "archive_member": "公司设备效果图/双缸尾板 拷贝.jpg"
       },
-      "storage_status": "library_archived_in_source_archive",
-      "inspection_status": "visually_inspected",
-      "approval_status": "company_supplied_source_not_model_specific"
+      "consumers": [
+        "utils/machine-3d.js conceptual structure reference"
+      ]
     },
     {
       "id": "CORP-IMG-015",
@@ -1413,14 +1756,18 @@
       "purpose": "控料系统效果图",
       "bytes": 2533000,
       "sha256": "db32251214c11fdb6d92d64cdf11a401e7637f9385794b405815adada80d2887",
-      "parent_id": "CORP-PACK-001",
+      "parent_id": "CORP-FOLDER-20261026",
       "source": {
+        "library_file_id": "libfile_5aa952a527108191b0bf00734734cf65",
+        "library_path": "/ENE软件项目/设备效果图/控料系统 拷贝.jpg"
+      },
+      "storage_status": "library_individual_original",
+      "inspection_status": "current_individual_file_metadata_verified",
+      "approval_status": "company_supplied_source_not_model_specific",
+      "historical_source": {
         "library_file_id": "libfile_242d1c23856c819181d544f6aafa350a",
         "archive_member": "公司设备效果图/控料系统 拷贝.jpg"
-      },
-      "storage_status": "library_archived_in_source_archive",
-      "inspection_status": "visually_inspected",
-      "approval_status": "company_supplied_source_not_model_specific"
+      }
     },
     {
       "id": "CORP-IMG-016",
@@ -1429,14 +1776,21 @@
       "purpose": "机铰结构效果图",
       "bytes": 2139949,
       "sha256": "670a06a2de3f6ce40bf777999825a5e8931498e599d61111ca136f13b5632700",
-      "parent_id": "CORP-PACK-001",
+      "parent_id": "CORP-FOLDER-20261026",
       "source": {
+        "library_file_id": "libfile_59894b9d2f288191a6f67c7fbc341812",
+        "library_path": "/ENE软件项目/设备效果图/机铰 拷贝.jpg"
+      },
+      "storage_status": "library_individual_original",
+      "inspection_status": "current_individual_original_hash_and_visual_verified",
+      "approval_status": "company_supplied_source_not_model_specific",
+      "historical_source": {
         "library_file_id": "libfile_242d1c23856c819181d544f6aafa350a",
         "archive_member": "公司设备效果图/机铰 拷贝.jpg"
       },
-      "storage_status": "library_archived_in_source_archive",
-      "inspection_status": "visually_inspected",
-      "approval_status": "company_supplied_source_not_model_specific"
+      "consumers": [
+        "utils/machine-3d.js conceptual structure reference"
+      ]
     },
     {
       "id": "CORP-IMG-017",
@@ -1445,14 +1799,18 @@
       "purpose": "控制系统效果图",
       "bytes": 1479506,
       "sha256": "981311c19d06a609c4f410d58b6c1ff447e7caf94a7782954d23d1ba720e6f98",
-      "parent_id": "CORP-PACK-001",
+      "parent_id": "CORP-FOLDER-20261026",
       "source": {
+        "library_file_id": "libfile_ec72bb98c7288191af75510bfb6386d7",
+        "library_path": "/ENE软件项目/设备效果图/系统 拷贝.jpg"
+      },
+      "storage_status": "library_individual_original",
+      "inspection_status": "current_individual_file_metadata_verified",
+      "approval_status": "company_supplied_source_not_model_specific",
+      "historical_source": {
         "library_file_id": "libfile_242d1c23856c819181d544f6aafa350a",
         "archive_member": "公司设备效果图/系统 拷贝.jpg"
-      },
-      "storage_status": "library_archived_in_source_archive",
-      "inspection_status": "visually_inspected",
-      "approval_status": "company_supplied_source_not_model_specific"
+      }
     },
     {
       "id": "CORP-IMG-018",
@@ -1461,14 +1819,18 @@
       "purpose": "系统油路效果图",
       "bytes": 1463206,
       "sha256": "0af54d9387dc1816b7505820acbf440c2945c435e2da8d27d132d3f0d62fb380",
-      "parent_id": "CORP-PACK-001",
+      "parent_id": "CORP-FOLDER-20261026",
       "source": {
+        "library_file_id": "libfile_b2acdc71a46c81918602a0a83f994abc",
+        "library_path": "/ENE软件项目/设备效果图/系统油路 拷贝.jpg"
+      },
+      "storage_status": "library_individual_original",
+      "inspection_status": "current_individual_file_metadata_verified",
+      "approval_status": "company_supplied_source_not_model_specific",
+      "historical_source": {
         "library_file_id": "libfile_242d1c23856c819181d544f6aafa350a",
         "archive_member": "公司设备效果图/系统油路 拷贝.jpg"
-      },
-      "storage_status": "library_archived_in_source_archive",
-      "inspection_status": "visually_inspected",
-      "approval_status": "company_supplied_source_not_model_specific"
+      }
     },
     {
       "id": "CORP-IMG-019",
@@ -1477,14 +1839,21 @@
       "purpose": "螺杆结构效果图",
       "bytes": 1893044,
       "sha256": "35fc3ed2e0c34ad4d3c4fdb6b78eaded8b6c3539aea553c9902b5d4d2d5a0c45",
-      "parent_id": "CORP-PACK-001",
+      "parent_id": "CORP-FOLDER-20261026",
       "source": {
+        "library_file_id": "libfile_27bfb2f7fbf88191bbcb795cc9df9eca",
+        "library_path": "/ENE软件项目/设备效果图/螺杆 拷贝.jpg"
+      },
+      "storage_status": "library_individual_original",
+      "inspection_status": "current_individual_original_hash_and_visual_verified",
+      "approval_status": "company_supplied_source_not_model_specific",
+      "historical_source": {
         "library_file_id": "libfile_242d1c23856c819181d544f6aafa350a",
         "archive_member": "公司设备效果图/螺杆 拷贝.jpg"
       },
-      "storage_status": "library_archived_in_source_archive",
-      "inspection_status": "visually_inspected",
-      "approval_status": "company_supplied_source_not_model_specific"
+      "consumers": [
+        "utils/machine-3d.js conceptual structure reference"
+      ]
     },
     {
       "id": "CORP-IMG-020",
@@ -1493,14 +1862,18 @@
       "purpose": "齿轮结构效果图",
       "bytes": 2256194,
       "sha256": "ddb9677d1b2e9a0ee161d25ce23dc075f46102c0bf4c9f0be7e9aa80f65478f2",
-      "parent_id": "CORP-PACK-001",
+      "parent_id": "CORP-FOLDER-20261026",
       "source": {
+        "library_file_id": "libfile_ae216f0b2eb48191aaafacb25f0cd2ac",
+        "library_path": "/ENE软件项目/设备效果图/齿轮 拷贝.jpg"
+      },
+      "storage_status": "library_individual_original",
+      "inspection_status": "current_individual_file_metadata_verified",
+      "approval_status": "company_supplied_source_not_model_specific",
+      "historical_source": {
         "library_file_id": "libfile_242d1c23856c819181d544f6aafa350a",
         "archive_member": "公司设备效果图/齿轮 拷贝.jpg"
-      },
-      "storage_status": "library_archived_in_source_archive",
-      "inspection_status": "visually_inspected",
-      "approval_status": "company_supplied_source_not_model_specific"
+      }
     },
     {
       "id": "RUN-047",

@@ -1,73 +1,70 @@
 <page-meta page-style="{{pageVisible && (successOpen || specDetail || screwHelpOpen) ? 'overflow:hidden;' : ''}}"/>
-<view class="r6-config {{step===1?'is-application':''}} {{leaving?'route-leaving':''}} {{reducedMotion?'reduce-motion':''}}" style="{{step===1?'padding-top:'+layout.contentTop+'px':''}}" wx:if="{{machine}}">
-  <view class="r6-header {{bottomDense?'is-scrolled':''}}" style="padding-top:{{layout.headerTop}}px;height:{{layout.contentTop}}px"><view class="r6-header-inner" style="height:{{layout.headerHeight}}px;left:{{layout.headerLeft}}px;right:{{layout.headerRight}}px"><button class="r6-back" bindtap="back" hover-class="r6-pressed" aria-label="返回"><image src="/assets/icons/back.png"/></button><text class="r6-header-title">选配 {{machine.name}}</text></view></view>
-  <view wx:if="{{step===1}}" class="r6-application-workspace {{stepLeaving?'application-leaving':''}} {{stepMotion?'application-enter-'+direction:''}}" style="height:{{applicationWorkspaceHeight}}px">
-    <view class="r6-stepper"><view wx:for="{{steps}}" wx:key="*this" class="r6-step {{step===index?'active':''}} {{step>index?'complete':''}}" data-step="{{index}}" bindtap="goStep"><text>0{{index+1}} {{item}}</text><text wx:if="{{step>index}}" class="r6-step-check">✓</text></view></view>
-    <view class="r6-application-head"><view class="r6-title">选择应用方向</view><text>选择一种行业</text></view>
-    <view class="r6-application-photo" style="height:{{applicationPhotoHeight}}px" aria-label="{{industries[industryIndex][0]}}完整应用示意图">
-      <image class="r6-application-image previous {{industryMotion?'is-hidden':''}}" src="/assets/images/industry-{{industries[previousIndustryIndex][1]}}.jpg" mode="aspectFit"/>
-      <image class="r6-application-image current {{industryMotion?'is-visible':''}}" src="/assets/images/industry-{{industries[industryIndex][1]}}.jpg" mode="aspectFit"/>
+<view class="r6-config {{reducedMotion?'reduce-motion':''}}" wx:if="{{machine}}" style="padding-top:{{layout.contentTop}}px">
+  <view class="r6-header {{bottomDense?'is-scrolled':''}}" style="padding-top:{{layout.headerTop}}px;height:{{layout.contentTop}}px"><view class="r6-header-inner" style="height:{{layout.headerHeight}}px;left:{{layout.headerLeft}}px;right:{{layout.headerRight}}px"><button class="r6-back" bindtap="back" hover-class="r6-pressed" aria-label="返回"><image src="/assets/icons/back.png"/></button><text class="r6-header-title">{{machine.name}} · 选配</text></view></view>
+  <view class="config-content {{stepLeaving?'content-leaving':''}} {{stepMotion?'content-enter-'+direction:''}}">
+    <view class="flow-intro"><text class="flow-page">{{step+1}} / 5</text><text class="flow-label">{{step===0?'先了解设备，再开始选配':step===4?'核对方案，完成选配':'按你的生产需求，逐项选择'}}</text></view>
+    <view class="config-progress" aria-label="螺杆、行业、材料选配进度">
+      <view wx:for="{{progress}}" wx:key="label" class="progress-item {{item.status}}"><view class="progress-top"><text class="progress-index">{{item.status==='done'?'✓':'0'+(index+1)}}</text><text class="progress-label">{{item.label}}</text></view><text class="progress-state">{{item.state}}</text></view>
     </view>
-    <view class="r6-application-caption"><text>{{industries[industryIndex][0]}}</text><text>应用示意 · {{industryIndex+1}} / {{industries.length}}</text></view>
-    <view class="r6-application-options">
-      <view class="r6-application-choices" aria-label="六种产品应用方向">
-        <view class="r6-industry-grid"><button wx:for="{{industries}}" wx:key="0" class="r6-industry {{industryIndex===index?'selected':''}}" data-index="{{index}}" bindtap="chooseIndustry" hover-class="r6-pressed" aria-label="选择{{item[0]}}应用" aria-pressed="{{industryIndex===index}}"><text class="r6-industry-name r6-glass-source" data-glass-text="{{item[0]}}">{{item[0]}}</text><view class="r6-industry-indicator"><text wx:if="{{industryIndex===index}}">✓</text></view></button></view>
-      </view>
+    <view wx:if="{{step===0}}" class="config-section overview-section">
+      <view class="section-heading"><view class="r6-title">{{machine.name}} 设备参数</view><text class="r6-subtitle">{{machine.series==='MA'?'双缸系列':'单缸系列'}} · 选配前，先确认设备能力</text></view>
+      <view class="machine-showcase"><image src="/assets/technical-3d/machine-{{machine.series==='MA'?'ma':'ea'}}.jpg" mode="aspectFit"/><text class="media-note">系列外观参考</text></view>
     </view>
-  </view>
-  <block wx:else>
-  <view class="r6-stage step-{{step}} {{stepLeaving?'stage-leaving':''}}" style="padding-top:{{layout.contentTop}}px">
-    <view wx:if="{{step===0}}" class="r6-screw-frame">
+    <view wx:if="{{step===1}}" class="config-section screw-section">
+      <view class="section-heading"><view class="r6-title">选择螺杆直径</view><text class="r6-subtitle">{{screws.length}} 种规格，按制品与注射量选择</text></view>
       <view class="r6-screw-showcase screw-stage" bindtap="focusScrew" aria-label="查看当前 {{screws[screwIndex]}} 毫米螺杆部位">
         <image class="r6-screw-photo" src="/assets/images/config-screw.jpg" mode="aspectFill"/>
-        <view class="r6-screw-wash"></view>
         <image class="r6-screw-cutout {{screwPulse?'is-focusing':''}}" src="/assets/images/config-screw.jpg" mode="aspectFill"/>
         <view class="r6-screw-highlight {{screwPulse?'is-focusing':''}}"></view>
-        <view class="r6-screw-label {{screwPulse?'is-focusing':''}}"><text>当前规格</text><view>Ø {{screws[screwIndex]}}<text>mm</text></view></view>
+        <view class="r6-screw-label {{screwPulse?'is-focusing':''}}"><view>Ø {{screws[screwIndex]}}<text>mm</text></view></view>
         <view class="r6-screw-guide {{screwPulse?'is-focusing':''}}" style="{{guideStyle}}"><view class="r6-screw-guide-path"></view><view class="r6-screw-guide-node"></view></view>
-        <text class="r6-screw-source-note">部位示意 · 非按比例</text>
-        <text class="r6-screw-hint">轻触查看螺杆</text>
+        <text class="r6-screw-hint">轻触高亮螺杆部位</text>
+      </view>
+      <view class="r6-screw-options {{screws.length>3?'has-four':''}}"><button wx:for="{{screws}}" wx:key="*this" class="r6-screw {{screwIndex===index?'selected':''}}" hover-class="r6-pressed" data-index="{{index}}" bindtap="chooseScrew" aria-label="螺杆直径 {{item}} 毫米，PS注射重量 {{shots[index]}} 克" aria-pressed="{{screwIndex===index}}"><text class="screw-choice-state">{{screwIndex===index?'已选':'可选'}}</text><view><text class="r6-diameter">{{item}}</text><text class="r6-unit">mm</text></view><text class="r6-shot">{{shots[index]}} g</text></button></view>
+      <view class="r6-selection-row"><view><text class="selection-label">当前选择</text><view class="selection-value">Ø {{screws[screwIndex]}} <text>mm</text></view></view><view><text class="selection-label">注射重量（PS）</text><view class="selection-value">{{shots[screwIndex]}} <text>g</text></view></view></view>
+      <button class="r6-info-row" hover-class="r6-pressed" bindtap="openScrewHelp"><text class="info-dot">i</text><text>如何选择螺杆规格？</text><text class="r6-chevron">›</text></button>
+    </view>
+    <view wx:if="{{step===2}}" class="config-section industry-section">
+      <view class="section-heading"><view class="r6-title">选择应用行业</view><text class="r6-subtitle">你准备生产哪一类产品？</text></view>
+      <view class="industry-selector">
+        <view class="r6-application-photo" style="height:{{applicationPhotoHeight}}px;top:{{layout.contentTop}}px">
+          <image class="r6-application-image previous {{industryMotion?'is-hidden':''}}" src="/assets/images/industry-{{industries[previousIndustryIndex][1]}}.jpg" mode="aspectFit"/>
+          <image class="r6-application-image current {{industryMotion?'is-visible':''}}" src="/assets/images/industry-{{industries[industryIndex][1]}}.jpg" mode="aspectFit"/>
+        </view>
+        <view class="r6-application-caption"><text>{{industries[industryIndex][0]}}</text><text class="media-note">应用示意</text></view>
+        <view class="r6-application-choices"><view class="r6-industry-grid"><button wx:for="{{industries}}" wx:key="0" class="r6-industry {{industryIndex===index?'selected':''}}" data-index="{{index}}" bindtap="chooseIndustry" hover-class="r6-pressed" aria-pressed="{{industryIndex===index}}"><text class="r6-industry-name">{{item[0]}}</text><text class="industry-selected" wx:if="{{industryIndex===index}}">✓</text></button></view></view>
       </view>
     </view>
-    <image wx:elif="{{step===2}}" class="r6-hero" src="/assets/r6/pellets.jpg" mode="aspectFill"/>
-    <image wx:else class="r6-hero machine-hero" src="{{gallery[0]}}" mode="aspectFit"/>
-    <view wx:if="{{step!==0}}" class="r6-stage-light"></view><text class="r6-media-note">{{step===0?'螺杆部位示意 · 非按比例':step===1?'应用示意':step===2?'树脂颗粒示意 · 非具体牌号':'设备外观参考'}}</text>
-    <view wx:if="{{step===3}}" class="r6-machine-name"><text>{{machine.name}}</text><view>配置预览</view></view>
-  </view>
-  <view class="r6-panel {{stepLeaving?'panel-leaving':''}} {{stepMotion?'panel-enter-'+direction:''}}">
-    <view class="r6-stepper"><view wx:for="{{steps}}" wx:key="*this" class="r6-step {{step===index?'active':''}} {{step>index?'complete':''}}" data-step="{{index}}" bindtap="goStep"><text>0{{index+1}} {{item}}</text><text wx:if="{{step>index}}" class="r6-step-check">✓</text></view></view>
-    <view class="r6-section-head"><view class="r6-title">{{step===0?'螺杆直径':step===1?'选择应用':step===2?'选择材料':'确认你的配置'}}</view><view class="r6-subtitle">{{step===0?machine.name+' · '+screws.length+' 种规格可选':step===1?'选择你的产品应用方向':step===2?'应用：'+industries[industryIndex][0]+' · 支持多选':'检查完成后，保存至本机心愿单。'}}</view></view>
-    <block wx:if="{{step===0}}">
-      <view class="r6-screw-options {{screws.length>3?'has-four':''}}"><button wx:for="{{screws}}" wx:key="*this" class="r6-screw {{screwIndex===index?'selected':''}}" hover-class="r6-pressed" data-index="{{index}}" bindtap="chooseScrew" aria-label="螺杆直径 {{item}} 毫米"><text wx:if="{{screwIndex===index}}" class="r6-check">✓</text><text class="r6-diameter">{{item}}</text><text class="r6-unit">mm</text><text class="r6-shot">{{shots[index]}} g · PS</text></button></view>
-      <button class="r6-info-row" hover-class="r6-pressed" bindtap="openScrewHelp"><text class="r6-info-icon">i</text><text>如何选择螺杆规格？</text><text class="r6-chevron">›</text></button>
-      <view class="r6-selection-row"><text class="r6-secondary">当前选择</text><text>{{screws[screwIndex]}} mm</text><text class="r6-selection-weight">注射重量 {{shots[screwIndex]}} g</text></view>
-    </block>
-    <block wx:if="{{step===2}}">
-      <view class="r6-search"><text class="r6-search-symbol">⌕</text><input value="{{materialQuery}}" bindinput="searchMaterials" placeholder="搜索材料名称或缩写" placeholder-style="color:#8490a1" confirm-type="search"/><button class="r6-search-clear" wx:if="{{materialQuery}}" bindtap="clearMaterialSearch" aria-label="清除搜索">×</button></view>
-      <view class="r6-material-grid"><button wx:for="{{visibleMaterials}}" wx:key="code" class="r6-material {{selected[item.code]?'selected':''}}" data-code="{{item.code}}" bindtap="toggle" hover-class="r6-pressed"><image class="r6-resin" src="/assets/r6/pellets.jpg" mode="aspectFill"/><view class="r6-resin-fade"></view><text class="r6-material-code r6-glass-source" data-glass-text="{{item.code}}">{{item.code}}</text><text class="r6-material-name r6-glass-source" data-glass-text="{{item.name}}">{{item.name}}</text><text wx:if="{{selected[item.code]}}" class="r6-check">✓</text></button></view>
+    <view wx:if="{{step===3}}" class="config-section material-section">
+      <view class="section-heading"><view class="r6-title">选择原材料</view><text class="r6-subtitle">{{industries[industryIndex][0]}} · 可多选</text></view>
+      <view class="r6-search"><text class="search-symbol">⌕</text><input value="{{materialQuery}}" bindinput="searchMaterials" placeholder="搜索名称或材料缩写" placeholder-style="color:#52697f" confirm-type="search"/><button class="r6-search-clear" wx:if="{{materialQuery}}" bindtap="clearMaterialSearch" aria-label="清除搜索">×</button></view>
+      <view class="r6-material-grid"><button wx:for="{{visibleMaterials}}" wx:key="code" class="r6-material {{selected[item.code]?'selected':''}}" data-code="{{item.code}}" bindtap="toggle" hover-class="r6-pressed" aria-pressed="{{selected[item.code]}}"><view class="material-top"><text class="r6-material-code">{{item.code}}</text><text class="material-tick">{{selected[item.code]?'✓':'+'}}</text></view><text class="r6-material-name">{{item.name}}</text><text class="material-selected-tag" wx:if="{{selected[item.code]}}">免烘干！</text></button></view>
       <view class="r6-no-results" wx:if="{{!visibleMaterials.length}}">未找到该材料，可在下方填写。</view>
-      <button class="r6-show-all" wx:if="{{!materialQuery}}" bindtap="toggleAllMaterials">{{showAllMaterials?'收起材料':'查看全部 '+materials.length+' 种材料'}} <text>{{showAllMaterials?'⌃':'›'}}</text></button>
-      <view class="r6-other"><text>其他材料</text><input value="{{other}}" bindinput="other" placeholder="填写未列出的材料（选填）" maxlength="120" placeholder-style="color:#8490a1"/></view>
-      <view class="r6-selected-summary" wx:if="{{selectedCount||other}}">已选 {{selectedCount}} 种<text wx:if="{{other}}"> + 自填材料</text><view>{{selectedLabels}}{{other?((selectedLabels?'、':'')+other):''}}</view></view>
-    </block>
-    <block wx:if="{{step===3}}">
-      <view class="r6-summary">
-        <view class="r6-summary-row"><text class="r6-summary-symbol">▧</text><text class="r6-secondary">机型</text><text class="r6-summary-value">{{machine.name}}</text></view>
-        <button class="r6-summary-row" bindtap="goStep" data-step="0" hover-class="r6-pressed"><text class="r6-summary-symbol">Ø</text><text class="r6-secondary">螺杆直径</text><text class="r6-summary-value">{{screws[screwIndex]}} mm</text><text class="r6-chevron">›</text></button>
-        <button class="r6-summary-row" bindtap="goStep" data-step="1" hover-class="r6-pressed"><text class="r6-summary-symbol">▦</text><text class="r6-secondary">应用</text><text class="r6-summary-value">{{industries[industryIndex][0]}}</text><text class="r6-chevron">›</text></button>
-        <button class="r6-summary-row" bindtap="goStep" data-step="2" hover-class="r6-pressed"><text class="r6-summary-symbol">◇</text><text class="r6-secondary">材料</text><text class="r6-summary-value">{{selectedLabels}}{{other?((selectedLabels?'、':'')+other):''}}</text><text class="r6-chevron">›</text></button>
+      <button class="r6-show-all" wx:if="{{!materialQuery}}" bindtap="toggleAllMaterials" hover-class="r6-pressed">{{showAllMaterials?'收起材料':'查看全部 '+materials.length+' 种材料'}} <text>{{showAllMaterials?'⌃':'›'}}</text></button>
+      <view class="r6-other"><text>其他材料</text><input value="{{other}}" bindinput="other" placeholder="填写未列出的材料（选填）" maxlength="120" placeholder-style="color:#52697f"/></view>
+      <view class="r6-selected-summary" wx:if="{{selectedCount||other}}"><text>已选 {{selectedCount}} 种{{other?' + 自填材料':''}}</text><view>{{selectedLabels}}{{other?((selectedLabels?'、':'')+other):''}}</view></view>
+    </view>
+    <view wx:if="{{step===4}}" class="config-section confirmation-section">
+      <view class="section-heading"><view class="confirmation-eyebrow">ENE · 你的设备方案</view><view class="confirmation-model">{{machine.name}}</view><text class="r6-subtitle">三项选配完成，请核对这份配置</text></view>
+      <image class="confirmation-thumbnail" src="/assets/technical-3d/machine-{{machine.series==='MA'?'ma':'ea'}}.jpg" mode="aspectFit"/>
+    </view>
+    <view wx:if="{{step>=2}}" class="config-section completed-section">
+      <view class="section-heading"><view class="section-title">{{step===4?'你的选配清单':'已选配清单'}}</view><text class="r6-subtitle">点击查看 3D 示意与选配详情</text></view>
+      <view class="completed-grid">
+        <button class="choice-card" bindtap="openChoice" data-kind="screw" hover-class="r6-pressed"><view class="choice-card-top"><image src="/assets/icons/spec-stroke.png"/><text class="configurable-badge">可选配</text></view><text class="choice-label">螺杆直径</text><view class="choice-big">{{screws[screwIndex]}}<text> mm</text></view><text class="choice-secondary">{{shots[screwIndex]}} g · PS</text><view class="choice-detail-link">3D 示意与详情 <text>›</text></view></button>
+        <button wx:if="{{step>=3}}" class="choice-card" bindtap="openChoice" data-kind="industry" hover-class="r6-pressed"><view class="choice-card-top"><image src="/assets/icons/machines.png"/><text class="configurable-badge">可选配</text></view><text class="choice-label">应用行业</text><view class="choice-industry">{{industries[industryIndex][0]}}</view><text class="choice-secondary">生产应用方向</text><view class="choice-detail-link">3D 示意与详情 <text>›</text></view></button>
+        <button wx:if="{{step===4}}" class="choice-card choice-material" bindtap="openChoice" data-kind="material" hover-class="r6-pressed"><view class="choice-card-top"><text class="choice-label">原材料 · {{selectedCount}} 种{{other?' + 自填':''}}</text><text class="configurable-badge">可选配</text></view><view class="material-chips"><text wx:for="{{selectedCodes}}" wx:key="*this">{{item}}</text><text wx:if="{{other}}">{{other}}</text></view><view class="choice-detail-link">3D 示意与详情 <text>›</text></view></button>
       </view>
-      <view class="r6-key-specs"><block wx:for="{{machine.specs}}" wx:key="0"><view wx:if="{{index<2}}" bindtap="openSpec" data-spec="{{item[2]}}"><text>{{item[0]}}</text><view>{{item[1]}}</view></view></block></view>
-      <view class="r6-local-note"><text class="r6-info-icon">i</text> 配置仅保存在本机，清除数据后可能丢失。</view>
-    </block>
+    </view>
+    <view wx:if="{{step===4}}" class="config-section exterior-section"><view class="section-heading"><view class="section-title">设备外观参考</view><text class="r6-subtitle">左右滑动查看多角度</text></view>
+      <swiper class="confirmation-gallery" indicator-dots indicator-color="#cbd9e5" indicator-active-color="#1686df"><swiper-item wx:for="{{gallery}}" wx:key="*this"><image src="{{item}}" mode="aspectFit"/></swiper-item></swiper>
+      <view class="confirmation-caption">{{machine.series==='MA'?'双缸':'单缸'}}系列 · 外观参考</view>
+    </view>
+    <view id="technical-parameters" class="config-section r6-parameters-section"><view class="section-heading"><view class="section-title">设备技术参数</view><text class="r6-subtitle">{{machine.name}} · 点击参数查看 3D 示意</text></view><technical-grid specs="{{machine.specs}}" reduced-motion="{{reducedMotion}}" bind:specselect="onTechnicalSpec"/></view>
+    <text class="local-storage-note" wx:if="{{step===4}}">配置保存在本机心愿单，可用于后续技术沟通。</text>
   </view>
-  </block>
-  <view id="technical-parameters" class="r6-parameters-section"><view class="r6-parameters-heading"><view>设备技术参数</view><text>11 项参数 · 点击卡片查看说明</text></view><technical-grid specs="{{machine.specs}}" reduced-motion="{{reducedMotion}}" bind:specselect="onTechnicalSpec"/></view>
-  <view class="r6-action-area"><button class="r6-primary" bindtap="next" hover-class="r6-pressed">{{step===0?'下一步 · 应用':step===1?'下一步 · 材料':step===2?'下一步 · 确认':editingKey?'更新心愿单':'保存至心愿单'}}</button></view>
-  <liquid-dock id="configDock" active="{{0}}" visible="{{pageVisible && !specDetail && !screwHelpOpen && !successOpen}}" background-color="#eaf0f5" bind:change="onDockChange" bind:ready="syncGlassBand"/>
-  <spec-detail wx:if="{{specDetail}}" detail="{{specDetail}}" paused="{{demoPaused}}" reduced-motion="{{reducedMotion}}" bind:close="closeSpec" bind:toggle="toggleDemo"/>
-
-  <view wx:if="{{screwHelpOpen}}" class="r6-help-overlay"><view class="r6-help-mask" bindtap="closeScrewHelp" catchtouchmove="stop"></view><view class="r6-help-sheet"><view class="r6-help-head"><view>如何选择螺杆规格</view><button class="r6-help-close" bindtap="closeScrewHelp" aria-label="关闭说明">×</button></view><view class="r6-help-section"><view>先看制品与用料</view><text>结合单次注射量、材料特性与生产工艺选择，不能仅凭螺杆直径判断是否适用。</text></view><view class="r6-help-section"><view>留意注射重量</view><text>当前 {{screws[screwIndex]}} mm 规格对应 {{shots[screwIndex]}} g（PS）。不同材料的密度与工艺不同，实际可用注射量需另行确认。</text></view><view class="r6-help-section"><view>确认后再选型</view><text>请将制品、模具及材料信息与设备技术人员核对。此界面用于整理配置意向。</text></view><button class="r6-primary" bindtap="closeScrewHelp">我知道了</button></view></view>
+  <view class="r6-action-area {{leaving?'is-leaving':''}}"><button class="step-back" wx:if="{{step>0}}" bindtap="back" hover-class="r6-pressed" aria-label="上一步">上一步</button><button class="r6-primary" bindtap="next" hover-class="r6-pressed">{{step===0?'开始选配':step===1?'确认螺杆 · 下一步':step===2?'确认行业 · 下一步':step===3?'查看完整配置':editingKey?'更新心愿单':'保存至心愿单'}}<text>›</text></button></view>
+  <spec-detail wx:if="{{specDetail}}" detail="{{specDetail}}" paused="{{demoPaused}}" reduced-motion="{{reducedMotion}}" bind:close="closeSpec" bind:toggle="toggleDemo" bind:reconfigure="reconfigure"/>
+  <view wx:if="{{screwHelpOpen}}" class="r6-help-overlay"><view class="r6-help-mask" bindtap="closeScrewHelp" catchtouchmove="stop"></view><view class="r6-help-sheet"><view class="r6-help-head"><view>如何选择螺杆规格</view><button class="r6-help-close" bindtap="closeScrewHelp" aria-label="关闭说明">×</button></view><view class="r6-help-section"><view>先看制品与用料</view><text>结合单次注射量、材料特性与生产工艺选择，不能仅凭螺杆直径判断是否适用。</text></view><view class="r6-help-section"><view>留意注射重量</view><text>当前 {{screws[screwIndex]}} mm 规格对应 {{shots[screwIndex]}} g（PS）。不同材料的密度与工艺不同，实际可用注射量需另行确认。</text></view><view class="r6-help-section"><view>确认后再选型</view><text>请将制品、模具及材料信息与设备技术人员核对。</text></view><button class="r6-primary" bindtap="closeScrewHelp">我知道了</button></view></view>
   <view wx:if="{{successOpen}}" class="r6-success-mask" catchtouchmove="stop"><view class="r6-success-card" catchtap="stop" role="dialog" aria-modal="true" aria-label="配置已保存"><view class="r6-success-check" aria-hidden="true"><view class="r6-success-halo"></view><view class="r6-check-stroke short"><view></view></view><view class="r6-check-stroke long"><view></view></view></view><view class="r6-title">配置已保存</view><text>你的 {{machine.name}} 方案已加入本机心愿单</text><button class="r6-primary" bindtap="finishSuccess" hover-class="r6-pressed">查看心愿单</button></view></view>
 </view>
-

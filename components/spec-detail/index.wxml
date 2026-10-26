@@ -2,26 +2,18 @@
   <view class="parameter-mask" bindtap="close" catchtouchmove="stop"></view>
   <view class="parameter-sheet">
     <view class="detail-handle"></view>
-    <view class="detail-header"><view><text class="detail-title">{{detail.title}}</text><text class="detail-value">{{detail.value}}</text></view><button class="detail-close" bindtap="close" aria-label="关闭参数详情" hover-class="detail-pressed">×</button></view>
+    <view class="detail-header"><view class="detail-heading-copy"><text class="detail-title">{{detail.title}}</text><text class="detail-value">{{detail.value}}</text></view><button class="detail-close" bindtap="close" aria-label="关闭参数详情" hover-class="detail-pressed">×</button></view>
     <scroll-view class="detail-scroll" scroll-y enhanced bounces="{{false}}" scroll-top="{{scrollTop}}">
-      <view class="principle-heading">工作原理示意</view>
-      <view wx:if="{{mounted}}" class="principle-demo kind-{{detail.id}} {{paused?'demo-paused':''}}">
-        <view wx:if="{{detail.id==='clamp'||detail.id==='clamp-stroke'||detail.id==='mold'}}" class="mechanism mold-mechanism">
-          <view class="rail"></view><view class="fixed-plate"></view><view class="moving-plate"></view><view class="mold-body"></view><text class="force-left">→</text><text class="force-right">←</text><text class="moving-label">活动模板</text><text class="fixed-label">固定模板</text>
-        </view>
-        <view wx:elif="{{detail.id==='spacing'}}" class="mechanism spacing-mechanism"><view class="rod rod-a"></view><view class="rod rod-b"></view><view class="rod rod-c"></view><view class="rod rod-d"></view><view class="space-horizontal"><text>水平净距</text></view><view class="space-vertical"><text>垂直净距</text></view></view>
-        <view wx:elif="{{detail.id==='speed'||detail.id==='stroke'||detail.id==='heat'}}" class="mechanism barrel-mechanism"><view class="barrel-body"><view class="screw-body"></view><view class="heater heater-a"></view><view class="heater heater-b"></view><view class="heater heater-c"></view></view><view class="material-flow"><view></view><view></view><view></view></view><view class="travel-ruler"><text>轴向行程</text></view><text class="barrel-label">{{detail.id==='heat'?'料筒加热分区':'螺杆沿轴向前进'}}</text></view>
-        <view wx:elif="{{detail.id==='ejector'}}" class="mechanism eject-mechanism"><view class="eject-mold"></view><view class="eject-pins"></view><view class="eject-product"></view><text class="eject-label">顶针推动制品脱模</text></view>
-        <view wx:elif="{{detail.id==='power'}}" class="mechanism motor-mechanism"><view class="energy-track"><view></view></view><view class="motor-body"><view class="rotor"><view></view><view></view></view></view><view class="drive-shaft"></view><text class="motor-label">能量输入 → 驱动机构</text></view>
-        <view wx:else class="mechanism machine-mechanism"><view class="mini-machine"><view class="mini-cabin"></view><view class="mini-drive"></view><view class="mini-base"></view></view><view wx:if="{{detail.id==='dimension'}}" class="dimension-ruler"><text class="length">长</text><text class="height">高</text><text class="width">宽</text></view><view wx:else class="weight-support"><text>↓</text><text>↓</text><view></view></view><text class="machine-label">{{detail.id==='dimension'?'外形尺寸与安装空间':'设备载荷传递至基础'}}</text></view>
-      </view>
+      <view class="principle-heading">3D 结构与动作示意</view>
+      <machine-demo id="technicalDemo" kind="{{detail.id}}" series="{{detail.series || 'EA'}}" paused="{{paused}}" reduced-motion="{{reducedMotion}}"/>
       <view class="demo-description">{{detail.demoLabel}}</view>
-      <view class="demo-actions"><button bindtap="toggle" disabled="{{reducedMotion}}" hover-class="detail-pressed">{{reducedMotion?'静态示意':paused?'继续播放':'暂停动画'}}</button><button bindtap="replay" disabled="{{reducedMotion}}" hover-class="detail-pressed">重新播放 ↻</button></view>
-      <text class="demo-note">原理示意 · 非实机录像 · 不按比例</text>
-      <view class="explanation"><view class="explanation-number">01</view><view><text class="explanation-title">这个参数是什么</text><text class="explanation-body">{{detail.meaning}}</text></view></view>
-      <view class="explanation"><view class="explanation-number">02</view><view><text class="explanation-title">选型时怎么看</text><text class="explanation-body">{{detail.selection}}</text></view></view>
+      <view class="demo-actions"><button bindtap="toggle" disabled="{{reducedMotion}}" hover-class="detail-pressed">{{reducedMotion?'静态示意':paused?'继续播放':'暂停动画'}}</button><button bindtap="replay" disabled="{{reducedMotion}}" hover-class="detail-pressed">重播</button><button bindtap="resetView" hover-class="detail-pressed">复位视角</button></view>
+      <text class="demo-note">结构示意 · 非精确工程模型 · 不按比例</text>
+      <view class="explanation"><text class="explanation-title">这个参数是什么</text><text class="explanation-body">{{detail.meaning}}</text></view>
+      <view class="explanation"><text class="explanation-title">选型时怎么看</text><text class="explanation-body">{{detail.selection}}</text></view>
       <view class="detail-caution"><text>需要留意</text><view>{{detail.caution}}</view></view>
-      <button class="detail-done" bindtap="close" hover-class="detail-pressed">明白了</button>
+      <view wx:if="{{detail.configurable}}" class="detail-edit-section"><text>想调整这项配置？</text><view>返回对应选配页重新选择，设备参数保持不变。</view><button class="detail-reconfigure" bindtap="reconfigure" hover-class="detail-pressed">重新选配</button></view>
+      <button class="detail-done" bindtap="close" hover-class="detail-pressed">{{detail.configurable?'保留当前选择':'明白了'}}</button>
     </scroll-view>
   </view>
 </view>

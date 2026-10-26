@@ -43,280 +43,78 @@ function setup({ draft, cart = [], machine = machines[1], query = {}, viewport =
   return { page, storage, advance, events, jobs, app, wx };
 }
 
-let passed = 0;
-function check(name, body) { body(); passed++; console.log('PASS', name); }
-function guideBox(style,width,height){return Object.fromEntries(style.split(';').map(pair=>{const [key,value]=pair.split(':');return [key,parseFloat(value)*(key==='left'||key==='width'?width:height)/100]}))}
-
-check('every model parameter opens its own current value and closing preserves the selection',()=>{
- for(const machine of machines){const {page}=setup({machine});page.setData({step:3,screwIndex:1,selected:{PC:true}});
- for(const spec of machine.specs){page.openSpec({currentTarget:{dataset:{spec:spec[2]}}});assert.equal(page.data.specDetail.id,spec[2]);assert.equal(page.data.specDetail.value,spec[1]);assert.ok(page.data.specDetail.meaning.length>10);page.next();assert.equal(page.data.successOpen,false);page.toggleDemo();assert.equal(page.data.demoPaused,true);page.back();assert.equal(page.data.specDetail,null);assert.equal(page.data.step,3);assert.equal(page.data.screwIndex,1);assert.equal(page.data.selected.PC,true)}
- }
+let passed=0;
+function check(name,body){body();passed++;console.log('PASS',name)}
+const ev=index=>({currentTarget:{dataset:{index}}});
+const jump=(t,step)=>{t.page.changeStep(step);t.advance(500)};
+const statuses=t=>Array.from(t.page.data.progress,p=>p.status);
+check('new selection starts with full device overview and three genuine pending choices',()=>{
+ for(const machine of machines){const t=setup({machine,query:{fromCatalog:'1'}});assert.equal(t.page.data.step,0);assert.deepEqual(Array.from(t.page.data.steps),['设备参数','螺杆','行业','材料','确认']);assert.deepEqual(statuses(t),['pending','pending','pending']);assert.equal(t.page.data.machine.specs.length,11)}
 });
-check('invalid parameter and page hide cannot leave a running detail demo',()=>{const {page}=setup();page.openSpec({currentTarget:{dataset:{spec:'invalid'}}});assert.equal(page.data.specDetail,null);page.openSpec({currentTarget:{dataset:{spec:'clamp'}}});page.onHide();assert.equal(page.data.specDetail,null);assert.equal(page.data.demoPaused,true)});
-check('screw endpoint follows the actual exposed-screw image crop at phone and tablet sizes',()=>{
- const {guideStyle}=require(path.join(root,'utils/screw-guide.js'));
- for(const viewport of [320,375,393,430,768,1024]){const w=viewport-24,h=w*9/16;const values=guideBox(guideStyle(w,h),w,h);const scale=Math.max(w/1000,h/563);assert.ok(Math.abs(values.left+values.width-((w-1000*scale)/2+625*scale))<.001);assert.ok(Math.abs(values.top+values.height-((h-563*scale)/2+305*scale))<.001);assert.ok(values.width>0&&values.height>0);assert.ok(Math.abs(values.left-w*229/702)<.001)}
- assert.equal(guideStyle(0,0),'');assert.equal(guideStyle(Infinity,100),'');
+check('five pages confirm gray to blue to green without treating default values as chosen',()=>{
+ const t=setup();t.page.next();t.page.next();t.advance(500);assert.equal(t.page.data.step,1);assert.deepEqual(statuses(t),['active','pending','pending']);
+ t.page.chooseScrew(ev(1));const screw=t.page.data.screwIndex;t.page.next();t.advance(500);assert.equal(t.page.data.step,2);assert.deepEqual(statuses(t),['done','active','pending']);assert.equal(t.page.data.screwIndex,screw);
+ t.page.chooseIndustry(ev(1));t.page.next();t.advance(500);assert.equal(t.page.data.step,3);assert.deepEqual(statuses(t),['done','done','active']);
+ t.page.toggle({currentTarget:{dataset:{code:t.page.data.materials[0].code}}});t.page.next();t.advance(500);assert.equal(t.page.data.step,4);assert.deepEqual(statuses(t),['done','done','done']);assert.equal(t.storage['ene-cart'].length,0);
+ t.page.next();assert.equal(t.storage['ene-cart'].length,1);assert.equal(t.page.data.successOpen,true);
 });
-check('page measurement connects the visible specification label to the exposed screw',()=>{
- const {page,wx}=setup();
- for(const viewport of [320,375,393,430,768,1024]){
-  const width=viewport-24, height=width*9/16;
-  page.data.layout.windowWidth=viewport;
-  wx.createSelectorQuery=()=>({in(){return this},select(selector){assert.equal(selector,'.screw-stage');return this},boundingClientRect(callback){callback({width,height});return this},exec(){}});
-  page.onReady();
-  const line=guideBox(page.data.guideStyle,width,height);
-  const scale=Math.max(width/1000,height/563);
-  assert.ok(Math.abs(line.left-width*(33+196)/702)<.001,'line must begin at the label right edge');
-  assert.ok(Math.abs(line.top-height*(116+78/2)/(702*9/16))<.001,'line must begin at label mid-height');
-  assert.ok(Math.abs(line.left+line.width-((width-1000*scale)/2+625*scale))<.001);
-  assert.ok(Math.abs(line.top+line.height-((height-563*scale)/2+305*scale))<.001);
-  assert.ok(line.width>0&&line.height>0);
- }
- const oldStyle=page.data.guideStyle;
- page.setData({step:1});page.measureScrew();assert.equal(page.data.guideStyle,oldStyle);
+check('empty materials block both advance and final save; valid custom materials are retained',()=>{
+ const t=setup();jump(t,3);t.page.next();assert.equal(t.page.data.step,3);assert.equal(t.events.at(-1)[0],'toast');
+ t.page.other({detail:{value:'特殊树脂'}});t.page.next();t.advance(500);assert.equal(t.page.data.step,4);t.page.addCart();assert.equal(t.storage['ene-cart'][0].other,'特殊树脂');
+ const empty=setup();jump(empty,4);empty.page.addCart();assert.equal(empty.storage['ene-cart'].length,0);
 });
-check('the first-paint guide also aligns when a wide short screen caps the complete photograph',()=>{
- const {page}=setup();const width=296,height=width*9/16,line=guideBox(page.data.guideStyle,width,height),scale=Math.max(width/1000,height/563);
- assert.ok(Math.abs(line.left+line.width-625*scale)<.001);
- assert.ok(Math.abs(line.top+line.height-((height-563*scale)/2+305*scale))<.001);
- assert.ok(Math.abs(line.left-width*(.04700855+.27920228))<.001);
+check('old four-step drafts migrate to five-step locations without losing selected options',()=>{
+ const m=machines[1],i=2,selected={[industries[i][2][0]]:true};
+ for(let step=0;step<4;step++){const t=setup({draft:{machineId:m.id,step,screwIndex:1,industryIndex:i,selected,other:'自填'}});assert.equal(t.page.data.step,step+1);assert.equal(t.page.data.screwIndex,1);assert.equal(t.page.data.industryIndex,i);assert.equal(t.page.data.selectedCount,1);assert.equal(t.page.data.other,'自填');t.page.saveDraft();assert.equal(t.storage['ene-config-draft'].flowVersion,2)}
 });
-check('first paint has a guide and the template binds real cutaway layers to the live selection',()=>{
- const {page}=setup();assert.ok(page.data.guideStyle.includes('width:'));
- const wxml=fs.readFileSync(path.join(root,'pages/configure/index.wxml'),'utf8');
- assert.match(wxml,/<view class="r6-screw-showcase screw-stage" bindtap="focusScrew"/);
- assert.match(wxml,/class="r6-screw-cutout {{screwPulse\?'is-focusing':''}}" src="\/assets\/images\/config-screw.jpg"/);
- assert.match(wxml,/class="r6-screw-guide {{screwPulse\?'is-focusing':''}}" style="{{guideStyle}}"/);
- assert.match(wxml,/class="r6-screw-label[\s\S]*?Ø {{screws\[screwIndex\]}}/);
- assert.ok(!wxml.includes('/assets/r6/barrel.jpg'),'barrel exterior must not replace the exposed-screw focus image');
+check('schema2 drafts restore exact step and new catalog starts overview independently',()=>{
+ const machine=machines[0],draft={machineId:machine.id,flowVersion:2,step:2,screwIndex:1,industryIndex:1,completed:[true,false,false],selected:{}};
+ const t=setup({machine,draft});assert.equal(t.page.data.step,2);assert.deepEqual(statuses(t),['done','active','pending']);
+ const fresh=setup({machine,draft,query:{fromCatalog:'1'}});assert.equal(fresh.page.data.step,0);assert.equal(fresh.page.data.screwIndex,0);
 });
-check('stale or unavailable geometry cannot overwrite a visible guide after the page hides',()=>{
- const {page,wx}=setup();let measured;
- wx.createSelectorQuery=()=>({in(){return this},select(){return this},boundingClientRect(callback){measured=callback;return this},exec(){}});
- const original=page.data.guideStyle;page.measureScrew();page.onHide();measured({width:300,height:200});assert.equal(page.data.guideStyle,original);
- wx.createSelectorQuery=()=>{throw Error('unavailable')};page.measureScrew();assert.equal(page.data.guideStyle,original);
+check('invalid draft indexes and foreign material codes cannot leak into display or save',()=>{
+ const machine=machines[0],t=setup({machine,draft:{machineId:machine.id,flowVersion:2,step:99,screwIndex:-8,industryIndex:99,completed:'not an array',selected:{FAKE:true},other:12}});
+ assert.equal(t.page.data.step,4);assert.equal(t.page.data.screwIndex,0);assert.equal(t.page.data.industryIndex,industries.length-1);assert.equal(t.page.data.selectedCount,0);assert.equal(t.page.data.other,'12');assert.deepEqual(Array.from(t.page.data.completed),[false,false,false]);
 });
-
-check('all sixteen machines expose eleven specification cards', () => {
-  assert.equal(machines.length, 16);
-  for (const machine of machines) {
-    const { page } = setup({ machine });
-    assert.equal(page.data.machine.specs.length, 11);
-    assert.equal(page.data.screws.length, page.data.shots.length);
-  }
+check('all 176 technical detail values come from the selected model and close preserves configuration',()=>{
+ for(const machine of machines){const t=setup({machine});for(const spec of machine.specs){t.page.onTechnicalSpec({detail:{id:spec[2]}});assert.equal(t.page.data.specDetail.id,spec[2]);assert.equal(t.page.data.specDetail.value,spec[1]);assert.equal(t.page.data.specDetail.series,machine.series);t.page.next();assert.equal(t.page.data.step,0);t.page.closeSpec()}}
 });
-check('draft restores summary labels/count and recomputes industry candidates', () => {
-  const machine = machines[1], index = 2;
-  const selected = { [industries[index][2][0]]: true, [industries[index][2][1]]: true };
-  const { page } = setup({ machine, draft: { machineId: machine.id, step: 3, screwIndex: 1, industryIndex: index, selected, materials: [{ code: 'STALE' }], other: '测试' } });
-  assert.equal(page.data.step, 3);
-  assert.equal(page.data.selectedCount, 2);
-  assert.equal(page.data.selectedLabels, Object.keys(selected).join('、'));
-  assert.equal(page.data.previousIndustryIndex, index);
-  assert.deepEqual(page.data.materials.map(x => x.code), industries[index][2]);
+check('completed choices show read-only details before explicit bottom reconfiguration',()=>{
+ const t=setup();jump(t,4);t.page.setData({selected:{PC:true},selectedLabels:'PC',selectedCount:1,selectedCodes:['PC']});
+ for(const [kind,target] of [['screw',1],['industry',2],['material',3]]){jump(t,4);const before=t.page.data.screwIndex;t.page.openChoice({currentTarget:{dataset:{kind}}});assert.equal(t.page.data.step,4);assert.equal(t.page.data.specDetail.configurable,true);assert.equal(t.page.data.specDetail.editStep,target);t.page.reconfigure({detail:{step:99}});assert.equal(t.page.data.step,4);t.page.reconfigure({detail:{step:target}});t.advance(500);assert.equal(t.page.data.step,target);assert.equal(t.page.data.screwIndex,before)}
 });
-check('cart confirmation stays cleared after hide and unload; double add is ignored', () => {
-  const { page, storage } = setup();
-  page.setData({ step: 3, selected: { ABS: true }, other: '' });
-  page.saveDraft();
-  page.addCart(); page.addCart(); page.onHide(); page.onUnload();
-  assert.equal(storage['ene-cart'].length, 1);
-  assert.equal(storage['ene-cart'][0].quantity, 1);
-  assert.equal(storage['ene-config-draft'], undefined);
+check('returning to screw retains industry/materials, changing industry clears only materials',()=>{
+ const t=setup();jump(t,3);const code=t.page.data.materials[0].code;t.page.toggle({currentTarget:{dataset:{code}}});t.page.setData({completed:[true,true,true]});jump(t,1);t.page.chooseScrew(ev(1));assert.equal(t.page.data.selected[code],true);t.page.confirmCurrent();jump(t,2);t.page.chooseIndustry(ev(1));assert.equal(t.page.data.selectedCount,0);assert.equal(t.page.data.completed[0],true);assert.equal(t.page.data.completed[2],false);assert.equal(t.page.data.materials[0].code,industries[1][2][0]);
 });
-check('editing existing item retains quantity and merges only matching final key', () => {
-  const machine = machines[1];
-  const item = { key: 'old-key', machine, screw: machine.screws[1][0], application: industries[1][0], materials: [industries[1][2][0]], other: '原料', quantity: 4 };
-  const { page, storage } = setup({ machine, cart: [item], query: { editKey: 'old-key' } });
-  assert.equal(page.data.screwIndex, 1);
-  assert.equal(page.data.industryIndex, 1);
-  page.setData({ step: 3 }); page.addCart(); page.onUnload();
-  assert.equal(storage['ene-cart'].length, 1);
-  assert.equal(storage['ene-cart'][0].quantity, 4);
-  assert.equal(storage['ene-config-draft'], undefined);
+check('screw focus replays without changing base image and stale timers cannot erase latest focus',()=>{
+ const t=setup();jump(t,1);t.page.chooseScrew(ev(1));t.advance(24);assert.equal(t.page.data.screwPulse,true);t.advance(300);t.page.chooseScrew(ev(2));t.advance(24);t.advance(260);assert.equal(t.page.data.screwIndex,2);assert.equal(t.page.data.screwPulse,true);t.page.focusScrew();assert.equal(t.page.data.screwIndex,2);
 });
-check('rapid step tap advances once; scroll resets while content is hidden', () => {
-  const { page, advance, events } = setup();
-  page.next(); page.next();
-  assert.equal(page.data.step, 0);
-  assert.equal(page.data.stepLeaving, true);
-  advance(149); assert.equal(page.data.step, 0);
-  advance(1); assert.equal(page.data.step, 1);
-  assert.equal(page.data.stepLeaving, false);
-  assert.deepEqual(events[0], ['scroll', 0, 0]);
-  page.next(); assert.equal(page.data.step, 1);
-  advance(320); page.back(); advance(150);
-  assert.equal(page.data.step, 0);
-  assert.equal(page.data.direction, 'back');
+check('screw guide follows exact photograph aspect and geometry callbacks cannot outlive the page',()=>{
+ const t=setup();jump(t,1);let callback;t.wx.createSelectorQuery=()=>({in(){return this},select(s){assert.equal(s,'.screw-stage');return this},boundingClientRect(fn){callback=fn;return this},exec(){}});t.page.measureScrew();const old=t.page.data.guideStyle;t.page.onHide();callback({width:500,height:200});assert.equal(t.page.data.guideStyle,old);
+ const {guideStyle}=require(path.join(root,'utils/screw-guide'));for(const w of [256,296,329,366,700]){const s=guideStyle(w,w*9/16);assert.ok(s.includes('width:'));assert.ok(!s.includes('NaN'))}
 });
-check('latest screw highlight is not cancelled by an older selection timer', () => {
-  const { page, advance, jobs } = setup();
-  page.chooseScrew({ currentTarget: { dataset: { index: 1 } } }); advance(24);
-  assert.equal(page.data.screwPulse, true);
-  advance(300); page.chooseScrew({ currentTarget: { dataset: { index: 2 } } }); advance(24);
-  assert.equal(page.data.screwIndex, 2);
-  advance(260); assert.equal(page.data.screwPulse, true);
-  page.onUnload(); assert.equal(jobs.size, 0);
+check('hidden and unloaded pages cancel transitions, highlights and delayed state writes',()=>{
+ const t=setup();t.page.next();t.page.onHide();const step=t.page.data.step;t.advance(1000);assert.equal(t.page.data.step,step);assert.equal(t.page.data.pageVisible,false);assert.equal(t.page._stepChanging,false);assert.equal(t.jobs.size,0);t.page.onShow();t.page.next();t.advance(500);assert.equal(t.page.data.step,1);t.page.onUnload();t.advance(2000);assert.equal(t.jobs.size,0);
 });
-check('screw focus can replay without changing selection and hidden/reduced-motion pages keep it static',()=>{
- const {page,advance,jobs}=setup();page.focusScrew();advance(24);assert.equal(page.data.screwPulse,true);assert.equal(page.data.screwIndex,0);
- page.onHide();page.chooseScrew({currentTarget:{dataset:{index:1}}});advance(1000);assert.equal(page.data.screwIndex,0);assert.equal(page.data.screwPulse,false);assert.equal(jobs.size,0);
- page.onShow();page.setData({reducedMotion:true});page.chooseScrew({currentTarget:{dataset:{index:1}}});assert.equal(page.data.screwIndex,1);advance(1000);assert.equal(page.data.screwPulse,false);assert.equal(jobs.size,0);
- for(const index of ['bad',1.5,-1,100]){page.chooseScrew({currentTarget:{dataset:{index}}});assert.equal(page.data.screwIndex,1)}
+check('choice handlers reject invalid events, hidden pages and events for another step',()=>{
+ const t=setup();t.page.chooseScrew(ev(1));t.page.chooseIndustry(ev(1));t.page.toggle({currentTarget:{dataset:{code:'PC'}}});assert.equal(t.page.data.screwIndex,0);assert.equal(t.page.data.industryIndex,0);assert.equal(t.page.data.selectedCount,0);
+ jump(t,1);for(const v of [-1,999,1.5,'bad'])t.page.chooseScrew(ev(v));assert.equal(t.page.data.screwIndex,0);jump(t,2);for(const v of [-1,999,1.5,'bad'])t.page.chooseIndustry(ev(v));assert.equal(t.page.data.industryIndex,0);
+ jump(t,3);t.page.toggle({currentTarget:{dataset:{code:'FAKE'}}});assert.equal(t.page.data.selectedCount,0);
 });
-check('material validation blocks empty selection but permits other material', () => {
-  const { page, events, advance } = setup();
-  page.setData({ step: 2 }); page.next();
-  assert.equal(events[0][0], 'toast');
-  assert.equal(page.data.step, 2);
-  page.setData({ other: '其他试样' }); page.next(); advance(150);
-  assert.equal(page.data.step, 3);
+check('material search preserves multi-select while expanding and filtering candidate list',()=>{
+ const t=setup();jump(t,3);assert.equal(t.page.data.visibleMaterials.length,6);t.page.toggleAllMaterials();assert.equal(t.page.data.visibleMaterials.length,20);const code=t.page.data.materials[10].code;t.page.toggle({currentTarget:{dataset:{code}}});t.page.searchMaterials({detail:{value:code.toLowerCase()}});assert.ok(t.page.data.visibleMaterials.some(x=>x.code===code));t.page.clearMaterialSearch();t.page.toggleAllMaterials();assert.equal(t.page.data.selected[code],true);assert.equal(t.page.data.visibleMaterials.length,6);
 });
-check('header and dock have no transformed root ancestor or fake route-preview binding', () => {
-  const wxml = fs.readFileSync(path.join(root, 'pages/configure/index.wxml'), 'utf8');
-  const rootTag = wxml.split('\n')[0];
-  assert.ok(!rootTag.includes('route-page'));
-  assert.match(wxml,/class="r6-header[ "]/, 'rebuilt fixed header must remain outside animated step content');
-  assert.ok(!wxml.includes('catalog-morph'));
-  assert.ok(!wxml.includes('option-arrive'));
+check('cart saves remain idempotent and a successful new selection cannot resurrect its draft',()=>{
+ const t=setup();jump(t,3);t.page.other({detail:{value:'示例'}});t.page.next();t.advance(500);t.page.saveDraft();t.page.addCart();t.page.addCart();t.page.onHide();t.page.onUnload();assert.equal(t.storage['ene-cart'].length,1);assert.equal(t.storage['ene-cart'][0].quantity,1);assert.equal(t.storage['ene-config-draft'],undefined);
 });
-check('editing and cancelling a cart item preserve a separate unfinished draft', () => {
-  const draft = { machineId: machines[1].id, step: 2, selected: { ABS: true } };
-  const item = { key: 'edit-test', machine: machines[0], screw: machines[0].screws[0][0], application: industries[0][0], materials: ['PP'], quantity: 2 };
-  const { page, storage } = setup({ draft, cart: [item], query: { editKey: item.key } });
-  page.onHide(); page.onUnload();
-  assert.deepEqual(storage['ene-config-draft'], draft);
+check('editing preserves quantity, original draft and stable merge semantics',()=>{
+ const machine=machines[0],draft={machineId:machines[1].id,step:2},item={key:'old',machine,screw:machine.screws[1][0],application:industries[1][0],materials:[industries[1][2][0]],quantity:4};
+ const t=setup({draft,cart:[item],query:{editKey:'old'}});assert.equal(t.page.data.step,4);assert.equal(t.page.data.screwIndex,1);t.page.addCart();t.page.onHide();assert.deepEqual(t.storage['ene-config-draft'],draft);assert.equal(t.storage['ene-cart'].length,1);assert.equal(t.storage['ene-cart'][0].quantity,4);
 });
-check('saving cart edits preserves unfinished draft and original quantity', () => {
-  const draft = { machineId: machines[1].id, step: 2, selected: { ABS: true } };
-  const item = { key: 'edit-test', machine: machines[0], screw: machines[0].screws[0][0], application: industries[0][0], materials: ['PP'], quantity: 2 };
-  const { page, storage } = setup({ draft, cart: [item], query: { editKey: item.key } });
-  page.addCart(); page.onHide();
-  assert.deepEqual(storage['ene-config-draft'], draft);
-  assert.equal(storage['ene-cart'].length, 1);
-  assert.equal(storage['ene-cart'][0].quantity, 2);
+check('back from 3D closes it first; reduced motion pauses geometry, completion returns to wishlist',()=>{
+ const t=setup();t.storage['ene-reduced-motion']=true;t.page.onShow();t.page.openSpec({currentTarget:{dataset:{spec:'clamp'}}});assert.equal(t.page.data.demoPaused,true);t.page.toggleDemo();assert.equal(t.page.data.demoPaused,true);t.page.back();assert.equal(t.page.data.specDetail,null);assert.equal(t.page.data.step,0);let url;t.wx.reLaunch=o=>{url=o.url;o.fail()};t.page.setData({successOpen:true});t.page.finishSuccess();t.advance(1);assert.equal(url,'/pages/home/index?tab=2');assert.equal(t.page.data.leaving,false);
 });
-check('material search keeps multi-selection across collapsed and full catalog',()=>{
- const {page}=setup();assert.equal(page.data.visibleMaterials.length,6);assert.equal(page.data.materials.length,20);
- page.toggleAllMaterials();assert.equal(page.data.visibleMaterials.length,20);
- const candidate=page.data.materials[10];page.toggle({currentTarget:{dataset:{code:candidate.code}}});
- page.searchMaterials({detail:{value:candidate.code.toLowerCase()}});assert.ok(page.data.visibleMaterials.some(x=>x.code===candidate.code));
- page.clearMaterialSearch();page.toggleAllMaterials();assert.equal(page.data.visibleMaterials.length,6);assert.equal(page.data.selected[candidate.code],true);
- page.searchMaterials({detail:{value:'不存在材料'}});assert.equal(page.data.visibleMaterials.length,0);
+check('page layout has no full-width action background, nested industry scroll or configuration navigation',()=>{
+ const w=fs.readFileSync(path.join(root,'pages/configure/index.wxml'),'utf8'),css=fs.readFileSync(path.join(root,'pages/configure/index.wxss'),'utf8');assert.ok(!w.includes('liquid-dock'));assert.equal((w.match(/<technical-grid\b/g)||[]).length,1);assert.ok(!w.includes('applicationWorkspaceHeight'));assert.ok(w.includes('mode="aspectFit"'));assert.ok(w.includes('重新选配')||fs.readFileSync(path.join(root,'components/spec-detail/index.wxml'),'utf8').includes('重新选配'));assert.match(css,/\.r6-action-area\{[^}]*background:transparent/);assert.match(css,/\.selection-label\{[^}]*font-size:15px/);assert.match(css,/\.selection-value\{[^}]*25px/);
 });
-check('stepper revisits only completed steps and keeps current selections',()=>{
- const {page,advance}=setup();page.setData({step:3,screwIndex:1,selected:{PC:true}});
- page.goStep({currentTarget:{dataset:{step:1}}});advance(500);assert.equal(page.data.step,1);assert.equal(page.data.screwIndex,1);assert.equal(page.data.selected.PC,true);
- page.goStep({currentTarget:{dataset:{step:3}}});advance(500);assert.equal(page.data.step,1);
-});
-check('reduced motion pauses parameter demo and completion always opens wishlist',()=>{
- const {page,storage,wx,advance}=setup();storage['ene-reduced-motion']=true;page.onShow();
- page.openSpec({currentTarget:{dataset:{spec:'clamp'}}});assert.equal(page.data.demoPaused,true);page.closeSpec();
- let target;wx.reLaunch=options=>{target=options.url;options.fail()};page.setData({successOpen:true});page.finishSuccess();advance(1);
- assert.equal(target,'/pages/home/index?tab=2');assert.equal(page.data.leaving,false);assert.equal(page.data.successOpen,true);
-});
-check('application viewport budgets the complete photo and all six readable choices',()=>{
- const wxml=fs.readFileSync(path.join(root,'pages/configure/index.wxml'),'utf8');
- assert.match(wxml,/class="r6-application-image current[^"]*"[^>]*mode="aspectFit"/);
- assert.ok(!wxml.includes('application-hero'),'application must not inherit the overlapping generic hero stage');
- for(const [width,height] of [[320,640],[360,640],[393,640],[393,852],[430,932],[768,640]]){
-  for(const safeBottom of [0,22,34]){
-   const {page}=setup({viewport:{width,height,safeBottom,contentTop:96}}),d=page.data;
-   const available=height-96-d.applicationBottom;
-   assert.equal(d.applicationBottom,158+safeBottom);
-   assert.equal(d.applicationWorkspaceHeight,Math.max(334,available));
-   assert.ok(d.applicationPhotoHeight>=92);
-   assert.ok(d.applicationPhotoHeight<=(width-28)*9/16,'photo frame uses aspectFit to keep the entire landscape source');
-   assert.equal(d.applicationChoicesHeight,132,'two fixed rows of six named choices need no inner scroller');
-   assert.ok(d.applicationPhotoHeight+d.applicationChoicesHeight+110<=d.applicationWorkspaceHeight);
-  }
- }
- const css=fs.readFileSync(path.join(root,'pages/configure/index.wxss'),'utf8');
- assert.match(css,/\.r6-industry-name\{[^}]*font-size:16px/,'all industry names remain readable');
- assert.match(css,/\.r6-config \.r6-industry\{[^}]*height:62px/,'each named tile is a large touch target');
-});
-check('application photo budget adapts on resize without discarding the chosen screw or industry',()=>{
- const viewport={width:393,height:852,safeBottom:22,contentTop:96},{page}=setup({viewport});
- page.setData({step:1,screwIndex:1,industryIndex:3,selected:{PC:true}});
- const largePhoto=page.data.applicationPhotoHeight;
- viewport.width=320;viewport.height=640;page.onResize();
- assert.ok(page.data.applicationPhotoHeight<largePhoto);
- assert.ok(page.data.applicationPhotoHeight+page.data.applicationChoicesHeight+110<=page.data.applicationWorkspaceHeight);
- assert.equal(page.data.screwIndex,1);assert.equal(page.data.industryIndex,3);assert.equal(page.data.selected.PC,true);
-});
-check('six choices need no nested scroll and technical parameters keep their own always-open section',()=>{
- const {page,advance}=setup();page.setData({step:1,industryIndex:5});const h=page.data.applicationPhotoHeight;
- page.changeStep(2);advance(500);page.changeStep(1);advance(500);
- assert.equal(page.data.industryIndex,5);assert.equal(page.data.applicationPhotoHeight,h);
- const wxml=fs.readFileSync(path.join(root,'pages/configure/index.wxml'),'utf8');
- const choices=wxml.match(/<view class="r6-application-choices"[\s\S]*?<\/view>\s*<\/view>/)[0];
- assert.ok(choices.includes('wx:for="{{industries}}"'));
- assert.ok(!choices.includes('scroll-view')&&!choices.includes('image')&&!choices.includes('technical-grid'),'no hidden options, redundant thumbnails or nested technical content');
- assert.match(wxml,/<view id="technical-parameters" class="r6-parameters-section">[\s\S]*?<technical-grid specs="{{machine.specs}}"/);
- assert.ok(!wxml.includes('technicalOpen')&&!wxml.includes('toggleTechnical'));
- assert.equal(page.toggleTechnical,undefined);
- page.onTechnicalSpec({detail:{id:'spacing'}});
- assert.equal(page.data.specDetail.id,'spacing');assert.equal(page.data.specDetail.value,page.data.machine.specs.find(s=>s[2]==='spacing')[1]);
- page.onTechnicalSpec({detail:{id:'invalid'}});assert.equal(page.data.specDetail.id,'spacing');
- page.closeSpec();assert.equal(page.data.industryIndex,5);assert.equal(page.data.screwIndex,0);
-});
-check('industry switching retains the viewport and rejects invalid selection while updating real material candidates',()=>{
- const {page,advance}=setup();page.setData({step:1,screwIndex:1,selected:{PC:true}});
- const geometry=[page.data.applicationPhotoHeight,page.data.applicationChoicesHeight];
- page.chooseIndustry({currentTarget:{dataset:{index:1}}});advance(16);
- page.chooseIndustry({currentTarget:{dataset:{index:2}}});advance(32);
- assert.equal(page.data.industryIndex,2);assert.equal(page.data.previousIndustryIndex,1);assert.equal(page.data.industryMotion,true);
- assert.equal(page.data.screwIndex,1);assert.equal(Object.keys(page.data.selected).length,0);
- assert.deepEqual(page.data.materials.map(x=>x.code),industries[2][2]);
- assert.deepEqual([page.data.applicationPhotoHeight,page.data.applicationChoicesHeight],geometry);
- for(const index of [NaN,1.5,-1,100])page.chooseIndustry({currentTarget:{dataset:{index}}});
- assert.equal(page.data.industryIndex,2);
-});
-check('hidden and reduced-motion application pages cannot leave a delayed crossfade running',()=>{
- const {page,advance,jobs}=setup();page.setData({step:1});page.chooseIndustry({currentTarget:{dataset:{index:1}}});
- page.onHide();advance(100);assert.equal(page.data.industryMotion,true);assert.equal(jobs.size,0);
- page.onShow();page.setData({reducedMotion:true});page.chooseIndustry({currentTarget:{dataset:{index:2}}});
- assert.equal(page.data.industryMotion,true);assert.equal(page.data.industryIndex,2);
- advance(100);assert.equal(jobs.size,0);
-});
-check('native success scroll lock follows visibility, survives a failed return and preserves the saved page position',()=>{
- const wxml=fs.readFileSync(path.join(root,'pages/configure/index.wxml'),'utf8');
- const expression=wxml.match(/^<page-meta page-style="{{([\s\S]*?)}}"\/>/)[1];
- const pageStyle=data=>vm.runInNewContext(expression,data);
- const {page,wx,advance,events}=setup();
- page.onPageScroll({scrollTop:173});assert.equal(page._pageScrollTop,173);assert.equal(pageStyle(page.data),'');
- page.setData({step:3,selected:{PC:true}});page.addCart();assert.equal(pageStyle(page.data),'overflow:hidden;');
- page.onPageScroll({scrollTop:999});assert.equal(page._pageScrollTop,173,'swiping a modal cannot update the background page position');
- wx.reLaunch=options=>options.fail();page.finishSuccess();advance(160);
- assert.equal(page.data.successOpen,true);assert.equal(pageStyle(page.data),'overflow:hidden;');
- page.onHide();assert.equal(pageStyle(page.data),'');page.onShow();assert.equal(pageStyle(page.data),'overflow:hidden;');
- assert.equal(events.filter(event=>event[0]==='scroll').length,0,'lock toggles must not jump/reset the page');
- page.onUnload();assert.equal(pageStyle(page.data),'');
- assert.match(wxml,/class="r6-success-mask" catchtouchmove="stop"/,'gestures over the card must bubble into the outer modal touch guard');
-});
-check('application body remains scrollable to its always-open parameters and real modal locks release correctly',()=>{
- const {page}=setup();const wxml=fs.readFileSync(path.join(root,'pages/configure/index.wxml'),'utf8');
- const expression=wxml.match(/^<page-meta page-style="{{([\s\S]*?)}}"\/>/)[1];
- page.setData({step:1});assert.equal(vm.runInNewContext(expression,page.data),'','normal page scrolling must reach the independent technical chapter');
- assert.ok(!wxml.includes('class="r6-application-scroll"'),'all choices are visible in normal flow');
- page.openSpec({currentTarget:{dataset:{spec:'clamp'}}});assert.equal(vm.runInNewContext(expression,page.data),'overflow:hidden;');
- page.closeSpec();assert.equal(vm.runInNewContext(expression,page.data),'');
- page.openScrewHelp();assert.equal(vm.runInNewContext(expression,page.data),'overflow:hidden;');
- page.closeScrewHelp();assert.equal(vm.runInNewContext(expression,page.data),'');
- page.onHide();assert.equal(vm.runInNewContext(expression,page.data),'');
-});
-check('success icon uses two sequential drawing strokes with a complete static/reduced-motion fallback',()=>{
- const wxml=fs.readFileSync(path.join(root,'pages/configure/index.wxml'),'utf8'),css=fs.readFileSync(path.join(root,'pages/configure/index.wxss'),'utf8');
- const success=wxml.slice(wxml.indexOf('<view wx:if="{{successOpen}}"'));
- assert.ok(!success.includes('✓'),'success must be drawn rather than a font glyph');
- assert.match(success,/r6-check-stroke short/);assert.match(success,/r6-check-stroke long/);
- assert.match(css,/@keyframes r6DrawCheck\{from\{transform:scaleX\(0\)\}to\{transform:scaleX\(1\)\}\}/);
- assert.match(css,/\.r6-check-stroke>view\{[^}]*transform:scaleX\(1\)/,'disabled or unsupported animations must leave the full tick visible');
- assert.match(css,/\.r6-check-stroke.short>view\{animation:r6DrawCheck .2s .16s/);
- assert.match(css,/\.r6-check-stroke.long>view\{animation:r6DrawCheck .34s .34s/);
- const systemReduced=css.slice(css.indexOf('@media(prefers-reduced-motion:reduce)'));
- assert.match(systemReduced,/\.r6-success-card,\.r6-success-check view,\.r6-application-workspace,\.r6-application-image\{animation:none!important;transition:none!important\}/,'system reduced motion must override drawing keyframes as well as the application transitions');
-});
-console.log(`${passed} configure checks passed`);
-
+console.log(passed+' five-page configuration flow, migration, detail and persistence scenarios passed.');

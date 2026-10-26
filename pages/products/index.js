@@ -38,7 +38,7 @@ Page({
     if(!this._visible||this._leaving)return
     const machine=machines.find(m=>m.id===e.currentTarget.dataset.id)
     const detail=machine&&detailFor(machine.specs.find(s=>s[2]===e.currentTarget.dataset.spec))
-    if(detail){tap();this.setData({specDetail:detail,demoPaused:!!this.data.reducedMotion})}
+    if(detail){detail.series=machine.series;tap();this.setData({specDetail:detail,demoPaused:!!this.data.reducedMotion})}
   },
   closeSpec(){this.setData({specDetail:null,demoPaused:true})},
   toggleDemo(){this.setData({demoPaused:this.data.reducedMotion?true:!this.data.demoPaused})},
