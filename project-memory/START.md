@@ -1,3 +1,11 @@
+## 2026-10-27 · 产品图片修复已编译：preview66，待手机验收
+
+运行提交`2c9e358277a28eb22e7590b5177eae663ad6e8a8`，微信CI66/run40367036275/job121727453672成功。20套检查通过；原ci.preview流程的纯本地图片门禁确认70张图片格式、4处产品图和28个技术资源显式include；minify=false/postcss=true，实际上传ZIP1801265B，临时私钥清理成功。没有加入被自动审批拒绝的getCompiledResult网络诊断，也不把该被拒绝调用算验证成功。
+
+新二维码Artifact12670248994，原始JPEG470×470/47061B，SHA256`eac9ff84b8199dccdf98c2c447073f7f4c61664ddedb5a2e619097c5e60b758d`；固定身份libfile_73a7607277108191b8aea013d23248ee第41版已保存，image/jpeg原字节内嵌交付。辅助排版实际结果：Artifact12671091645_generated_not_newly_inspected;not_native。本次用户需重点核对EA/MA首页与选配第一页图片；CI成功仍不等于手机已验收。
+
+336blob源树保留全部原299路径，57项授权变更逐项hash回读；V0.0.6仍为ef243c9648b1e3136fa01e645406a01a392365e1，NAV43的20文件原字节保持。CI65源码2062KB被微信拒绝后，已排除15个无引用旧图标并优化配件图编码，原图全部保留；源码现139文件/1958095B，余量门禁提高至96KiB。此前本地12次产品图片解码/可见尺寸及78帧更新纹理后的WebGL通过，图片原构图保留；详见history/PRODUCT-IMAGES-R65-VALIDATION.json。交接检查仅余16份历史参考原件本地未展开，远端原件保留。仅KF的preview，无正式上传/审核/发布；PC启动及云日志仍独立待办。
+
 ## 2026-10-27 · R65修复首页及选配第一页图片丢失（待新微信预览）
 
 用户报告preview64首页注塑机和选配第一页图片不见。原件仍在；上轮将运行图片转WebP而只验证了浏览器解码，未验证当前微信打包白名单，是本轮回归。静态实读官方发布的miniprogram-ci@2.1.31/dist/utils/white_ext_list.js，其默认MiniProgramWhiteList不含.webp。不能再以源码存在、浏览器显示或CI成功替代图片打包兼容性检查。
