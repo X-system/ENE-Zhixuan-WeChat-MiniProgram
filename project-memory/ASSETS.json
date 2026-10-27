@@ -4302,7 +4302,8 @@
         900,
         1200
       ],
-      "phone_393px_PSNR_dB": 44.85699758884504
+      "phone_393px_PSNR_dB": 44.85699758884504,
+      "runtime_status": "archived_R67_replaced_by_interactive_model;original_bytes_retained"
     },
     {
       "id": "R65-NATIVE-HERO-MA-NATIVE",
@@ -4328,28 +4329,29 @@
         900,
         1200
       ],
-      "phone_393px_PSNR_dB": 43.36950492775037
+      "phone_393px_PSNR_dB": 43.36950492775037,
+      "runtime_status": "archived_R67_replaced_by_interactive_model;original_bytes_retained"
     },
     {
       "id": "R65-NATIVE-CLAMP",
       "repo_path": "assets/technical-native/clamp.jpg",
       "kind": "native_runtime_image_derivative",
-      "purpose": "JPEG/PNG replacement for unsupported packaged WebP; same product/scene composition",
+      "purpose": "R67 static fallback for the new closed-and-loaded clamp study",
       "source": {
         "parent_ids": [
           "TECH3D-R61-CLAMP"
         ],
-        "recipe": "Same production rendered pose,from original PNG where retained;300x200 JPEG65;GPU/static fallback only"
+        "recipe": "Exact production R67 clamp geometry, t=2.8s, white-to-red load state, no synthetic photograph"
       },
       "storage_status": "repo_archived",
-      "inspection_status": "actual_file_magic_verified;12_product_image_loads;78_WebGL_frames;representative_views_inspected",
+      "inspection_status": "actual_WebGL_frame_verified;native_user_pending",
       "approval_status": "pending_native_user_review",
       "consumers": [
         "components/machine-demo"
       ],
-      "bytes": 6185,
-      "sha256": "ba6d2744255b34ff0992595ec1d052a6c4902e670583ee1e5962d51942c46d9e",
-      "git_blob_sha": "0170cfba153eab37e995302d976d147dac2c7f1b",
+      "bytes": 6091,
+      "sha256": "fa3f089248c7285866b3fc4d3764e1416bdd734e7f57cec533b79f3f3f1350d5",
+      "git_blob_sha": "5b00a4044f6cff11dba849f4034c2fd33707c9b7",
       "dimensions": [
         300,
         200
@@ -5074,6 +5076,44 @@
       "consumers": [
         "pages/home"
       ]
+    },
+    {
+      "id": "R67-ASSEMBLY-VIEWS",
+      "repo_path": "project-memory/references/r67/ASSEMBLY-VIEWS.jpg",
+      "kind": "browser_review_contact_sheet",
+      "purpose": "EA/MA real production 3D scene from four horizontal camera angles; browser WebGL",
+      "source": {
+        "parent_ids": [
+          "SRC-001",
+          "SRC-002"
+        ],
+        "company_reference_index": "project-memory/references/DEVICE_SOURCES.json"
+      },
+      "storage_status": "repo_archived",
+      "inspection_status": "actual_image_visually_inspected;browser_approximation_not_native",
+      "approval_status": "pending_native_user_review",
+      "bytes": 94010,
+      "sha256": "66bfc966829d7376eb75d650f6591aeb8bae3b19e9f7a2f845ff98f56a40df26",
+      "git_blob_sha": "81ef8328b3a86f6a77869a164f29e0c61d9152af"
+    },
+    {
+      "id": "R67-UI-REVIEW",
+      "repo_path": "project-memory/references/r67/UI-REVIEW.jpg",
+      "kind": "browser_review_contact_sheet",
+      "purpose": "Compact wishlist, home assembly and increasing clamp load in the real WXML/WXSS browser approximation",
+      "source": {
+        "parent_ids": [
+          "SRC-001",
+          "SRC-002"
+        ],
+        "company_reference_index": "project-memory/references/DEVICE_SOURCES.json"
+      },
+      "storage_status": "repo_archived",
+      "inspection_status": "actual_image_visually_inspected;browser_approximation_not_native",
+      "approval_status": "pending_native_user_review",
+      "bytes": 114086,
+      "sha256": "62ed66961d3bb215dcb8ae3978a3ef6e8efd9d0ff83d72403db17e5349b3bf84",
+      "git_blob_sha": "74a231f2e6569886050540bc53e62ca521506996"
     }
   ],
   "historical_candidates": [

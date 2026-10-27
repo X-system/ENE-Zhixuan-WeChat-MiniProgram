@@ -61,18 +61,14 @@ test('R6 image and actions leave the next chapter visible and stay clear of the 
   Object.assign(t.viewport,viewport);t.page.onResize();const data=t.page.data;
   assert.equal(data.layout.windowWidth,viewport.width);
   assert.equal(data.showroomContentTop,data.layout.contentTop,'series uses native header band without another row');
-  assert.deepEqual(Array.from(data.seriesList,item=>item.label),['单缸注塑机','双缸注塑机','电动机']);
-  assert.deepEqual(Array.from(data.seriesList,item=>item.signature),['EA','MA','EV']);
+  assert.deepEqual(Array.from(data.seriesList,item=>item.label),['单缸注塑机','双缸注塑机','电动机','专用系列']);
+  assert.deepEqual(Array.from(data.seriesList,item=>item.signature),['EA','MA','FE','行业机']);
   assert.ok(data.heroHeight<viewport.height-100,'first screen must reveal the following independent chapter');
   assert.ok(data.heroMediaHeight>=viewport.height*.5&&data.heroMediaHeight<=viewport.height*.68,'product visual occupies a large part, not all of the screen');
   assert.ok(data.heroMediaHeight+24+46<=t.page._dockNavTop-12,'both primary actions must remain above navigation on short phones');
   assert.ok(data.heroHeadingTop>=data.layout.contentTop,'product title clears native header');
   assert.ok(data.heroHeadingTop+65<data.heroMediaHeight-67,'product heading and specification row cannot overlap');
-  // Approved asset is 3:4, with reviewed machine bounds x=.025..985,y=.385..76.
-  // aspectFill may remove only ceiling/floor, not the actual machine body.
-  const imageHeight=viewport.width*4/3,crop=(imageHeight-data.heroMediaHeight)/2;
-  const machine={left:viewport.width*.025,right:viewport.width*.985,top:imageHeight*.385-crop,bottom:imageHeight*.76-crop};
-  assert.ok(machine.left>=0&&machine.right<=viewport.width&&machine.top>=0&&machine.bottom<data.heroMediaHeight-67,'machine stays complete above specifications');
+  assert.ok(data.heroMediaHeight-data.heroHeadingTop-162>=140,'interactive 3D stage has useful height even on short phones');
   assert.equal(data.compactHero,viewport.height<720);assert.equal(data.seriesId,'MA');assert.equal(data.models.length,11);
  }
  assert.ok(t.navigationColors.length,'native chrome color should be set');
@@ -85,20 +81,20 @@ test('series choices stay grouped at the left and clear changing native menu geo
   for(const capsuleWidth of [90,110]){
    const capsule={top:50,left:viewport.width-capsuleWidth-15,width:capsuleWidth,height:32};
    t.wx.getMenuButtonBoundingClientRect=()=>capsule;t.page.onResize();
-   const d=t.page.data,groupWidth=d.seriesWidths.reduce((sum,width)=>sum+width,0)+d.seriesGap*2;
+   const d=t.page.data,groupWidth=d.seriesWidths.reduce((sum,width)=>sum+width,0)+d.seriesGap*3;
    assert.ok(d.seriesWidths[0]>=62&&d.seriesWidths[1]>=62&&d.seriesWidths[2]>=44,'full labels and ordinary letters keep separate usable slots');
    assert.ok(d.seriesWidths[0]<=82&&d.seriesGap<=10,'entries stay grouped');
    assert.ok(d.seriesLabelFontSize>=11&&d.seriesLabelFontSize<=13,'Chinese labels are enlarged within the real native-safe width');
    assert.ok(d.seriesLabelFontSize*5+d.seriesTextInset*2<=d.seriesWidths[0],'complete Chinese label includes true left/right insets');
    assert.equal(d.seriesOffsets[2],d.seriesWidths[0]+d.seriesWidths[1]+d.seriesGap*2,'cursor uses the unequal slots');
    assert.ok(d.seriesSignatureFontSize>=20&&d.seriesSignatureFontSize<=22,'ordinary English signatures are refined without shrinking their touch targets');
-   assert.ok(d.layout.headerLeft+groupWidth<=capsule.left-10,'EV touch slot clears the actual native capsule');
+   assert.ok(d.layout.windowWidth-d.layout.headerLeft-d.layout.headerRight<=capsule.left-d.layout.headerLeft-10,'scrolling series viewport clears capsule; text remains full size');assert.equal(d.seriesWidths.length,4);assert.equal(d.seriesOffsets[3],d.seriesWidths.slice(0,3).reduce((a,b)=>a+b,0)+d.seriesGap*3);
    assert.equal(d.layout.headerTop,capsule.top,'choices remain in the same native navigation band');
-   for(const id of ['EA','MA','EL']){t.page.selectSeries(event({value:id}));assert.equal(t.page.data.seriesId,id)}
+   for(const id of ['EA','MA','FE']){t.page.selectSeries(event({value:id}));assert.equal(t.page.data.seriesId,id)}
   }
  }
  t.wx.getMenuButtonBoundingClientRect=()=>({left:0,top:0,width:0,height:0});t.page.onResize();
- const d=t.page.data;assert.ok(d.layout.headerLeft+d.seriesWidths.reduce((sum,width)=>sum+width,0)+d.seriesGap*2<=d.layout.windowWidth-d.layout.headerRight,'missing menu geometry retains the reserved fallback area');
+ const d=t.page.data;assert.ok(d.layout.headerLeft+d.layout.headerRight<d.layout.windowWidth,'missing menu geometry reserves fallback area for the horizontal series viewport');
 });
 test('campaign shortcuts target sections and parameter entry opens the real model catalog',()=>{
  const t=setup();for(const [action,anchor] of [['scrollToModels','models'],['exploreDetails','engineering'],['exploreApplications','applications']]){
@@ -110,10 +106,10 @@ test('campaign shortcuts target sections and parameter entry opens the real mode
 test('rapid series taps keep the latest destination despite late native change and finish events',()=>{
  const t=setup();
  t.page.selectSeries(event({value:'MA'}));assert.equal(t.page.data.seriesInputLocked,true);
- t.page.selectSeries(event({value:'EL'}));assert.equal(t.page.data.seriesIndex,2);
+ t.page.selectSeries(event({value:'FE'}));assert.equal(t.page.data.seriesIndex,2);
  t.page.onSeriesSwipe({detail:{current:1,source:''}});
  t.page.onSeriesAnimationFinish({detail:{current:1,source:''}});
- assert.equal(t.page.data.seriesId,'EL');assert.equal(t.page.data.models.length,0);assert.equal(t.page.data.seriesInputLocked,true);
+ assert.equal(t.page.data.seriesId,'FE');assert.equal(t.page.data.models.length,0);assert.equal(t.page.data.seriesInputLocked,true);
  t.page.selectSeries(event({value:'EA'}));assert.equal(t.page.data.seriesIndex,0);
  t.page.onSeriesAnimationFinish({detail:{current:2,source:''}});assert.equal(t.page.data.seriesInputLocked,true);
  t.page.onSeriesAnimationFinish({detail:{current:0,source:''}});assert.equal(t.page.data.seriesInputLocked,false);
@@ -121,9 +117,9 @@ test('rapid series taps keep the latest destination despite late native change a
  t.advance(1500);assert.equal(t.page.data.seriesId,'EA');assert.equal(t.page.data.models.length,5);
  t.page.selectSeries(event({value:'MA'}));assert.equal(t.page.data.seriesInputLocked,true);
  t.page.onSeriesSwipe({detail:{current:2,source:'touch'}});
- assert.equal(t.page.data.seriesId,'EL','a gesture already in flight before a tap remains aligned with the final native page');
+ assert.equal(t.page.data.seriesId,'FE','a gesture already in flight before a tap remains aligned with the final native page');
  assert.equal(t.page.data.seriesInputLocked,false);assert.equal(t.page._seriesMotionTimer,null);
- t.advance(1000);assert.equal(t.page.data.seriesId,'EL');assert.equal(t.page.data.seriesIndex,2);
+ t.advance(1000);assert.equal(t.page.data.seriesId,'FE');assert.equal(t.page.data.seriesIndex,2);
 });
 test('native gestures switch full pages and each outgoing scroll event retains its true owner',()=>{
  const t=setup();
@@ -163,7 +159,7 @@ test('a series change invalidates old dock measurements and queries only the sel
 });
 test('ordinary readable series names remain real text and all labels survive narrow capsule geometry',()=>{
  const t=setup({viewport:{width:320,height:640}});
- assert.deepEqual(Array.from(t.page.data.seriesList,item=>item.signature),['EA','MA','EV']);
+ assert.deepEqual(Array.from(t.page.data.seriesList,item=>item.signature),['EA','MA','FE','行业机']);
  assert.ok(t.page.data.seriesList.every(item=>!item.wordmark),'series names must not be replaced by abstract image glyphs');
  const narrowFont=t.page.data.seriesLabelFontSize;
  Object.assign(t.viewport,{width:430,height:932});t.page.onResize();

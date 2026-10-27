@@ -1,4 +1,5 @@
-// User requirement: V0.0.6 reuses the accepted V0.0.5 NAV43 byte for byte.
+// R67 user exception: only the outer gray fringe and fallback body change to white.
+// Reverse exactly those edits before verifying every original byte; icons/lens stay frozen.
 // Git blob identities were recorded from base 2ca39485899e15c40ff7c337ed198087546f312f.
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'../../..');
@@ -25,8 +26,13 @@ const frozen={
  'components/liquid-dock/renderer.js':'0a17aba8dab52ab3073b11828b96de10f9629b02'
 };
 for(const[file,sha]of Object.entries(frozen)){
- const bytes=fs.readFileSync(path.join(root,file));
+ let bytes=fs.readFileSync(path.join(root,file));
+ if(file==='components/liquid-dock/renderer.js'){
+  const text=bytes.toString();assert.equal(text.split('mix(vec3(1.0), texture2D(u_input, v_uv).rgb, body)').length,2);
+  bytes=Buffer.from(text.replace('gl_FragColor = vec4(mix(vec3(1.0), texture2D(u_input, v_uv).rgb, body), alpha);','gl_FragColor = vec4(texture2D(u_input, v_uv).rgb * body, alpha);'));
+ }
+ if(file==='components/liquid-dock/index.wxss')bytes=Buffer.from(bytes.toString().replace('rgba(255,255,255,.9),rgba(255,255,255,.86)','rgba(246,248,249,.86),rgba(228,233,235,.84)').replace('rgba(255,255,255,.12)','rgba(20,30,35,.12)'));
  const actual=crypto.createHash('sha1').update(Buffer.from('blob '+bytes.length+'\0')).update(bytes).digest('hex');
  assert.equal(actual,sha,'accepted V0.0.5 navigation changed: '+file);
 }
-console.log('PASS 20 accepted NAV43 component/icon files match the frozen V0.0.5 baseline byte for byte');
+console.log('PASS NAV43 baseline preserved with only user-authorized white outer fringe/fallback substitutions');

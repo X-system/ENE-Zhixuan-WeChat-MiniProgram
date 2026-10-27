@@ -28,7 +28,7 @@ for (const machine of machines) {
 // The rebuilt showroom resolves imagery through its data module; no hardcoded
 // white-background photo or retired homepage markup is required.
 const { series, parts, modelsFor, applications } = require(path.join(root, 'utils/showroom'))
-assert.deepStrictEqual(series.map(item => item.id), ['EA', 'MA', 'EL'])
+assert.deepStrictEqual(series.map(item => item.id), ['EA', 'MA', 'FE', 'INDUSTRY'])
 for (const id of ['EA', 'MA']) {
   const models = modelsFor(id)
   assert.strictEqual(models.length, machines.filter(machine => machine.series === id).length)
@@ -40,7 +40,7 @@ for (const id of ['EA', 'MA']) {
     assert.deepStrictEqual(model.specs, original.specs)
   }
 }
-assert.strictEqual(modelsFor('EL').length, 0, 'do not invent an electric catalog')
+assert.strictEqual(modelsFor('FE').length, 0, 'do not invent an electric catalog')
 assert.strictEqual(modelsFor('invalid').length, 0)
 for (const item of [...series, ...parts, ...applications]) {
   for (const key of ['hero', 'image', 'feature']) {

@@ -1,0 +1,5 @@
+<view class="product-viewer">
+  <image wx:if="{{!ready}}" class="product-fallback" src="/assets/technical-native/machine-{{series==='MA'?'ma':'ea'}}.jpg" mode="aspectFit"/>
+  <canvas wx:if="{{active}}" type="webgl" id="productCanvas" class="product-canvas {{ready?'ready':''}}" catchtouchstart="touchStart" catchtouchmove="touchMove" bindtouchend="touchEnd" bindtouchcancel="touchEnd" bindwebglcontextlost="contextLost" bindwebglcontextrestored="retry" binderror="contextLost" aria-label="ENE整机三维模型，单指旋转，双指缩放和平移"/>
+  <view class="viewer-tools"><text>{{failed?'设备外观图':'单指旋转 · 双指缩放 / 平移'}}</text><button wx:if="{{!failed}}" bindtap="resetView" aria-label="复位模型视角">复位</button><button wx:else bindtap="retry">重试 3D</button></view>
+</view>

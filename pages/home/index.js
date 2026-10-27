@@ -12,17 +12,17 @@ Page({
     seriesPages: series.map(item => Object.assign({}, item, { models: modelsFor(item.id), scrollTop: 0, scrollAnchor: '' })),
     seriesIndex: 0, seriesInputLocked: false, currentSeries: series[0], models: modelsFor('EA'), parts,
     partFilters: ['全部', '注射系统', '塑化部件', '锁模机构'], partFilter: '全部', visibleParts: parts,
-    applications, heroHeight: 780, heroMediaHeight: 330, showroomContentTop: 96, seriesGap: 12, seriesWidths: [74,74,52], seriesOffsets: [0,80,160], seriesTextInset: 6, seriesLabelFontSize: 12, seriesSignatureFontSize: 22, compactHero: false, dockColor: '#ffffff', scrollTop: 0, scrollAnchor: '', headerDense: false,
+    applications, heroHeight: 780, heroMediaHeight: 330, showroomContentTop: 96, seriesGap: 12, seriesWidths: [78,78,62,72], seriesOffsets: [0,84,168,236], seriesTextInset: 6, seriesLabelFontSize: 12, seriesSignatureFontSize: 22, compactHero: false, dockColor: '#ffffff', scrollTop: 0, scrollAnchor: '', headerDense: false,
     cart: [], user: null, draft: null, loginOpen: false, phone: '', code: '',
     partDetail: null, catalogOpen: false, modelDetail: null, specDetail: null, demoPaused: true, configTransition: false,
-    dockImage: '', dockRect: { x: 0, y: 0, width: 375, height: 780 }, pageVisible: true
+    dockImage: '', dockRect: { x: 0, y: 0, width: 375, height: 780 }, pageVisible: true, heroInView: true
   },
   onLoad(query = {}) {
     startup.mark('home:load')
     this._visible = true
     this._epoch = 0
     this._routePending = false
-    this._seriesScroll = { EA: 0, MA: 0, EL: 0 }
+    this._seriesScroll = { EA: 0, MA: 0, FE: 0, INDUSTRY: 0 }
     this._seriesIntentIndex = null
     this._tabScroll = [0, 0, 0, 0]
     const tab = Number(query.tab)
@@ -54,11 +54,11 @@ Page({
     const available = Math.max(0, layout.windowWidth - layout.headerLeft - layout.headerRight)
     // Complete Chinese captions need inner space; EV has a shorter label.
     const large = available >= 246, medium = available >= 212
-    const seriesWidths = large ? [82,82,62] : medium ? [74,74,52] : [62,62,44]
-    const seriesGap = large ? 10 : medium ? 6 : Math.max(0, Math.min(4, Math.floor((available - 168) / 2)))
-    const seriesOffsets = [0, seriesWidths[0] + seriesGap, seriesWidths[0] + seriesWidths[1] + seriesGap * 2]
-    const seriesTextInset = large ? 8 : medium ? 6 : 3
-    const seriesLabelFontSize = large ? 13 : medium ? 12 : 11
+    const seriesWidths = [78,78,62,72]
+    const seriesGap = 6
+    const seriesOffsets = seriesWidths.map((_,i)=>seriesWidths.slice(0,i).reduce((a,b)=>a+b,0)+i*seriesGap)
+    const seriesTextInset = 6
+    const seriesLabelFontSize = 13
     const seriesSignatureFontSize = large ? 22 : 20
     const safeBottom = info.safeArea ? Math.max(0, Math.min(44, (info.screenHeight || info.windowHeight) - info.safeArea.bottom)) : 0
     this._dockNavTop = windowHeight - safeBottom - 76
@@ -78,6 +78,7 @@ Page({
   decorateCart(cart) {
     return cart.filter(item => item && item.machine).map(item => Object.assign({}, item, {
       quantity: Math.max(1, Number(item.quantity) || 1),
+      materialSummary: Array.isArray(item.materials) ? item.materials.map(label=>String(label).split('·')[0].trim()).join(' · ') : item.materials || '未选择材料',
       materialsText: Array.isArray(item.materials) ? item.materials.join(' · ') : item.materials || '未选择材料'
     }))
   },
@@ -108,6 +109,7 @@ Page({
     this._tabScroll[tab] = top
     if (tab !== this.data.activeTab) return
     if (this.data.headerDense !== (top > 28)) this.setData({ headerDense: top > 28 })
+    if(tab===0&&this.data.heroInView!==(top<this.data.heroMediaHeight))this.setData({heroInView:top<this.data.heroMediaHeight})
     this.updateDock(top)
     this.scheduleGlassBand()
   },
@@ -117,7 +119,7 @@ Page({
     const src = ''
     const rect = { x: 0, y: -top, width: this.data.layout.windowWidth || 375, height: this.data.heroHeight }
     if (this.data.dockImage !== src) this.setData({ dockImage: src })
-    let dockColor = '#f5f7fa'
+    let dockColor = '#ffffff'
     if (this.data.dockColor !== dockColor) this.setData({ dockColor })
     if (!this._lightChrome && typeof wx.setNavigationBarColor === 'function') {
       this._lightChrome = true
@@ -149,7 +151,7 @@ Page({
           fontWeight:node.fontWeight||node['font-weight'],align:node.textAlign||node['text-align']
         }))
         const dock=this.selectComponent&&this.selectComponent('#homeDock')
-        if(dock&&dock.setPageBand)dock.setPageBand(items,'#f5f7fa')
+        if(dock&&dock.setPageBand)dock.setPageBand(items,'#ffffff')
       })
   },
   selectSeries(e) {
@@ -173,7 +175,7 @@ Page({
       models: modelsFor(current.id), scrollTop: top, scrollAnchor: '',
       ['seriesPages[' + index + '].scrollTop']: top,
       ['seriesPages[' + index + '].scrollAnchor']: '',
-      seriesInputLocked: !!lockInput, headerDense: top > 28, catalogOpen: false, modelDetail: null },
+      heroInView:top<this.data.heroMediaHeight, seriesInputLocked: !!lockInput, headerDense: top > 28, catalogOpen: false, modelDetail: null },
     () => { this.updateDock(top); this.scheduleGlassBand() })
   },
   onSeriesSwipe(e) {

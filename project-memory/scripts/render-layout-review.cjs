@@ -13,7 +13,7 @@ vm.runInNewContext(fs.readFileSync(path.join(root,'utils/layout.js'),'utf8'),lay
 const layout={...layoutContext.module.exports.getLayout(),windowHeight:height};
 const {machines}=require(path.join(root,'utils/data.js'));
 const reviewMachine=machines.find(machine=>machine.id===(process.env.REVIEW_MACHINE||'EA168'))||machines[0];
-const example={key:'review-example',machine:reviewMachine,screw:reviewMachine.screws[0][0],shot:reviewMachine.screws[0][1],application:'眼镜',materials:['PC','PMMA'],materialsText:'PC · 聚碳酸酯 / PMMA · 亚克力',other:'',quantity:1};
+const example={key:'review-example',machine:reviewMachine,screw:reviewMachine.screws[0][0],shot:reviewMachine.screws[0][1],application:'眼镜',materials:['PC','PMMA'],materialSummary:'PC · PMMA',materialsText:'PC · 聚碳酸酯 / PMMA · 亚克力',other:'',quantity:1};
 function state(page,overrides={},invoke){
  let def;const app={globalData:{layout,selectedMachine:reviewMachine,shellTab:null}};
  const storage={'ene-cart':[example]};
@@ -73,7 +73,7 @@ function component(name,props){
   // This converter does not execute the production canvas lifecycle.
   data.dark=false;
  }
- const html=children(nodes,data);return name==='machine-demo'?html.replace('<div','<div data-review-kind="'+data.kind+'" data-review-series="'+data.series+'" data-review-diameter="'+data.diameter+'" data-review-industry="'+data.industryIndex+'" data-review-spec-value="'+escape(data.specValue||'')+'" data-review-machine-name="'+escape(data.machineName||'')+'"'):html;
+ let html=children(nodes,data);if(name==='product-viewer')return html.replace('<div','<div data-review-product="'+data.series+'"');return name==='machine-demo'?html.replace('<div','<div data-review-kind="'+data.kind+'" data-review-series="'+data.series+'" data-review-diameter="'+data.diameter+'" data-review-industry="'+data.industryIndex+'" data-review-spec-value="'+escape(data.specValue||'')+'" data-review-machine-name="'+escape(data.machineName||'')+'"'):html;
 }
 function render(n,d){
  const tags={view:'div',text:'span',image:'img','scroll-view':'div',swiper:'div','swiper-item':'div',block:'div',switch:'input','direction-arrow':'span',canvas:'div'};
@@ -81,7 +81,7 @@ function render(n,d){
  for(const[k,v]of Object.entries(n.attrs)){if(/^(wx:|bind|catch|hover|scroll|enhanced|indicator)/.test(k))continue;const actual=value(v,d);if(k==='hidden'){isHidden=!!actual;continue}attrs[k]=actual}
  if(isHidden)attrs.style=(attrs.style||'')+';display:none';
  if(n.tag==='page-meta')return `<style data-review-page-meta>body{${attrs['page-style']||''}}</style>`;
- if(['liquid-dock','technical-grid','spec-detail','machine-demo'].includes(n.tag))return component(n.tag,Object.fromEntries(Object.entries(attrs).map(([key,val])=>[key.replace(/-([a-z])/g,(_,c)=>c.toUpperCase()),val])));
+ if(['liquid-dock','technical-grid','spec-detail','machine-demo','product-viewer'].includes(n.tag))return component(n.tag,Object.fromEntries(Object.entries(attrs).map(([key,val])=>[key.replace(/-([a-z])/g,(_,c)=>c.toUpperCase()),val])));
  if(n.tag==='image'&&/^\/(?:assets|components)\//.test(attrs.src)){const asset=root+attrs.src;if(!fs.existsSync(asset))throw Error('Missing layout asset '+attrs.src);attrs.src='file://'+asset}
  if(n.tag==='image')attrs.style=(attrs.style||'')+';object-fit:'+(attrs.mode==='aspectFill'?'cover':'contain');
  if(n.tag==='scroll-view'){attrs.style=(attrs.style||'')+('scroll-y'in n.attrs?';overflow-y:auto':';overflow-x:auto');attrs['data-review-scroll']='true';}
@@ -108,7 +108,9 @@ const scenes=[
  {name:'10-cart-route',page:'cart'},
  {name:'11-products-route',page:'products'},
  {name:'12-home-ma',page:'home',invoke:page=>page.selectSeries({currentTarget:{dataset:{value:'MA'}}})},
- {name:'13-home-electric',page:'home',invoke:page=>page.selectSeries({currentTarget:{dataset:{value:'EL'}}})},
+ {name:'13-home-electric',page:'home',invoke:page=>page.selectSeries({currentTarget:{dataset:{value:'FE'}}})},
+ {name:'13b-home-industry',page:'home',invoke:page=>page.selectSeries({currentTarget:{dataset:{value:'INDUSTRY'}}})},
+ {name:'03b-wishlist-three',page:'home',data:{activeTab:2,cart:[example,{...example,key:'review-2',machine:machines[6],quantity:3},{...example,key:'review-3',materialsText:'PC · PMMA · PA66 · ABS · POM',other:'特定牌号需确认'}]}},
  {name:'14-home-models',page:'home',data:{headerDense:true,dockImage:''},scroll:{selector:'.r6-scroll[data-series="EA"]',anchor:'#EA-models'}},
  {name:'15-home-engineering',page:'home',data:{headerDense:true,dockImage:''},scroll:{selector:'.r6-scroll[data-series="EA"]',anchor:'#EA-engineering'}},
  {name:'16-home-login',page:'home',data:{activeTab:3,loginOpen:true}},
@@ -127,7 +129,7 @@ const selectedScenes=requestedScenes?scenes.filter(scene=>requestedScenes.includ
 for(const scene of selectedScenes){
  const {name,page}=scene,data=state(page,scene.data,scene.invoke),html=children(parse(fs.readFileSync(path.join(root,`pages/${page}/index.wxml`),'utf8')),data);
  const usesDock=JSON.parse(fs.readFileSync(path.join(root,`pages/${page}/index.json`),'utf8')).usingComponents?.['liquid-dock'];
- const dockCss=(usesDock?css(path.join(root,'components/liquid-dock/index.wxss')):'')+['technical-grid','spec-detail'].filter(name=>JSON.parse(fs.readFileSync(path.join(root,'pages',page,'index.json'),'utf8')).usingComponents?.[name]).map(name=>css(path.join(root,'components',name,'index.wxss'))).join('');
+ const dockCss=(usesDock?css(path.join(root,'components/liquid-dock/index.wxss')):'')+['technical-grid','spec-detail','product-viewer'].filter(name=>JSON.parse(fs.readFileSync(path.join(root,'pages',page,'index.json'),'utf8')).usingComponents?.[name]).map(name=>css(path.join(root,'components',name,'index.wxss'))).join('');
  const style=css(path.join(root,'components/machine-demo/index.wxss'))+css(path.join(root,'app.wxss'))+css(path.join(root,`pages/${page}/index.wxss`))+dockCss,target=path.join(out,name+'.html');
  const scrollScript=scene.scroll?scene.scroll.page?`<script>const anchor=document.querySelector(${JSON.stringify(scene.scroll.anchor)});if(anchor)window.scrollTo(0,anchor.getBoundingClientRect().top+scrollY-100);</script>`:`<script>const scroller=document.querySelector(${JSON.stringify(scene.scroll.selector)});${scene.scroll.bottom?'if(scroller)scroller.scrollTop=scroller.scrollHeight;':`const anchor=document.querySelector(${JSON.stringify(scene.scroll.anchor)});if(scroller&&anchor)scroller.scrollTop=anchor.getBoundingClientRect().top-scroller.getBoundingClientRect().top+scroller.scrollTop;`}</script>`:'';
  const swiperScript='<script>document.querySelectorAll(".review-swiper").forEach(el=>Array.from(el.children).forEach((child,index)=>child.style.display=index===Number(el.dataset.reviewCurrent)?"":"none"));</script>';

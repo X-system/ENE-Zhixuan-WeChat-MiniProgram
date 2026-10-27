@@ -49,8 +49,8 @@ assert.match(host,/selectAll\(selector\)/,'the current-pane selector reaches nat
 assert.match(host,/setPageBand\(items,/,'measured scene reaches the dock')
 assert.match(markup,/class="r6-section-title glass-refract-source" data-glass-text=/)
 assert.match(markup,/class="glass-refract-source" data-glass-image="{{scene.image}}"/)
-assert.match(markup,/class="r6-hero-image glass-refract-source" data-glass-image="{{scene.hero}}" data-glass-mode="aspectFill"[^>]*src="{{scene.hero}}"/,'the same measured EA/MA scene is sampled as the visible image')
+assert.ok(markup.includes('<product-viewer series="{{scene.id}}"'), 'EA/MA share the dedicated interactive product viewer');
 const {series}=require('../../../utils/showroom')
-assert.equal(series.find(item=>item.id==='EA').hero,'/assets/r6/hero-ea-native.jpg')
-assert.equal(series.find(item=>item.id==='MA').hero,'/assets/r6/hero-ma-native.jpg')
+assert.equal(series.find(item=>item.id==='EA').hero,'/assets/technical-native/machine-ea.jpg')
+assert.equal(series.find(item=>item.id==='MA').hero,'/assets/technical-native/machine-ma.jpg')
 console.log('PASS dock page band: measured viewport layers, image/text alignment, live scene and contrast-gated chromatic lens')

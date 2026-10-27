@@ -8,7 +8,7 @@ let passed=0;function test(name,run){run();passed++;console.log('PASS',name)}
 const scroll=(page,top,tab=0)=>page.onShellScroll({currentTarget:{dataset:{tab}},detail:{scrollTop:top}});
 test('series switches the full model set; nonexistent electric inventory stays empty',()=>{
  const t=setup();assert.equal(t.page.data.models.length,5);t.page.selectSeries(event({value:'MA'}));assert.equal(t.page.data.seriesId,'MA');assert.equal(t.page.data.models.length,11);assert.ok(t.page.data.models.every(m=>m.series==='MA'));
- t.page.selectSeries(event({value:'EL'}));assert.equal(t.page.data.models.length,0);t.page.selectSeries(event({value:'invalid'}));assert.equal(t.page.data.seriesId,'EL');
+ t.page.selectSeries(event({value:'FE'}));assert.equal(t.page.data.models.length,0);t.page.selectSeries(event({value:'invalid'}));assert.equal(t.page.data.seriesId,'FE');
 });
 test('each series restores its scroll offset and dock rect uses viewport coordinates',()=>{
  const t=setup();scroll(t.page,260);assert.equal(t.page.data.dockRect.y,-260);t.page.selectSeries(event({value:'MA'}));assert.equal(t.page.data.scrollTop,0);scroll(t.page,490);
@@ -40,19 +40,19 @@ test('settings keeps selected machine, invalid product IDs do not route',()=>{
 });
 test('separate EA photography never leaks beyond the R6 light surface or into other tabs',()=>{
  const t=setup();
- for(const id of ['EA','MA','EL']){
+ for(const id of ['EA','MA','FE']){
   t.page.selectSeries(event({value:id}));scroll(t.page,0);
   assert.equal(t.page.data.dockImage,'','hidden photo pixels must never be presented as the dock backdrop');
   assert.equal(t.page.data.dockRect.width,t.page.data.layout.windowWidth);assert.equal(t.page.data.dockRect.height,t.page.data.heroHeight);
-  assert.equal(t.page.data.dockColor,'#f5f7fa');
+  assert.equal(t.page.data.dockColor,'#ffffff');
   scroll(t.page,t.page.data.heroHeight+1);
   assert.equal(t.page.data.dockImage,'');
   assert.ok(t.page.data.dockRect.y+t.page.data.dockRect.height<0,'scrolled-out photography has no visible viewport intersection');
-  assert.equal(t.page.data.dockColor,'#f5f7fa');
+  assert.equal(t.page.data.dockColor,'#ffffff');
  }
- t.page.selectSeries(event({value:'EA'}));scroll(t.page,0);assert.equal(t.page.data.dockImage,'');assert.equal(t.page.data.dockColor,'#f5f7fa');
- for(const tab of [1,2,3]){t.page.setTab(tab);assert.equal(t.page.data.dockImage,'');assert.equal(t.page.data.dockColor,'#f5f7fa')}
- t.page.setTab(0);assert.equal(t.page.data.seriesId,'EA');assert.equal(t.page.data.dockImage,'');assert.equal(t.page.data.dockColor,'#f5f7fa');
+ t.page.selectSeries(event({value:'EA'}));scroll(t.page,0);assert.equal(t.page.data.dockImage,'');assert.equal(t.page.data.dockColor,'#ffffff');
+ for(const tab of [1,2,3]){t.page.setTab(tab);assert.equal(t.page.data.dockImage,'');assert.equal(t.page.data.dockColor,'#ffffff')}
+ t.page.setTab(0);assert.equal(t.page.data.seriesId,'EA');assert.equal(t.page.data.dockImage,'');assert.equal(t.page.data.dockColor,'#ffffff');
 });
 test('retired flight overlay cannot overlap the rebuilt homepage',()=>{
  for(const ext of ['js','wxml','wxss'])assert.ok(!fs.readFileSync(path.join(root,'pages/home/index.'+ext),'utf8').includes('seriesFlight'));

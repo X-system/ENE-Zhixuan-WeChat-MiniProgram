@@ -19,9 +19,10 @@ function kit(){const nodes=[],pins=[],rulers=[],metrics=[];
  function glow(pos,r=.18,color='warm',alpha=.35){const n=add('panel',...pos,r*2,r*2,1,color);n.fx='glow';n.unlit=1;n.opacity=alpha;return n}
  return {nodes,pins,rulers,metrics,add,box,cyl,ring,line,arrow,label,dim,ground,plate,screw,glow};
 }
+const showroomCache={};
 const camera=(yaw,pitch,center=[0,0,0])=>({yaw,pitch,center});
 const technicalInfo={
- clamp:{title:'锁模力：抵住型腔向外的压力',parts:['闭合模具','向内锁紧力','型腔向外的压力'],phases:['合模后建立锁模力','抵抗型腔向外的压力','保持两半模具闭合'],view:5.7,camera:camera(.36,.16)},
+ clamp:{title:'合模贴紧，再建立锁模力',parts:['活动模板向前合模','锁模力由 1 快速累加','白色模具逐渐变红表示受力'],phases:['活动模板向前合模','贴紧后快速建立锁模力','保持额定锁模力'],view:6.3,camera:camera(.35,.16)},
  spacing:{title:'拉杆内侧到内侧的净距',parts:['水平净距 W','垂直净距 H','四根拉杆'],phases:['四根拉杆的正视图','横向标尺贴住左右内侧','纵向标尺贴住上下内侧'],view:4.6,camera:camera(-PI/2,0,[-.6,-.08,0])},
  speed:{title:'快速推进 · 喷嘴高速排料',parts:['螺杆快速前进','喷嘴出口','熔料向前飞出'],phases:['蓄料准备','快速注射','排料后等待下一次示意'],view:8.6,camera:camera(-.15,.08,[-.45,.06,0])},
  stroke:{title:'注射行程 = 同一基准点的轴向位移',parts:['A 螺杆起点','B 螺杆终点','S 轴向移动距离'],phases:['A：记录螺杆尾端基准点','螺杆向前移动，标尺累计','B：起点到终点即注射行程'],view:6.7,camera:camera(0,.06,[.05,-.03,0])},
@@ -36,6 +37,7 @@ const technicalInfo={
 };
 for(const [id,info]of Object.entries(technicalInfo))info.minHeight=['power','dimension','weight'].includes(id)?6.4:3.5;
 function technicalSceneAt(id,t=0,series='EA',ctx={}){
+ if(id==='showroom'){if(!showroomCache[series]){const h=kit();productNodes(h,series,'showroom');h.ground(12.4,4.7,-1.43);showroomCache[series]={nodes:h.nodes,pins:[],phase:0,progress:0,info:{title:'ENE 整机',phases:['整机展示'],parts:[],view:11.8,minHeight:4.8,camera:camera(-.42,.15,[0,.63,0])}}}return showroomCache[series];}
  if(!technicalInfo[id])return null;const h=kit(),period=id==='speed'?3.4:id==='ejector'?5.8:id==='clamp-stroke'?9.6:7.2,seconds=((t%period)+period)%period,m=seconds/period,wave=.5-.5*Math.cos(m*TAU);let phase=Math.min(2,Math.floor(m*3)),phaseLabel='',annotation='',note='',info=technicalInfo[id];
  const numbers=String(ctx.specValue||'').match(/\d+(?:\.\d+)?/g)||[],v=(i,unit,fallback)=>numbers[i]?numbers[i]+' '+unit:fallback;
  const metric=(label,value,tone='blue')=>h.metrics.push({label,value,tone});
@@ -81,9 +83,13 @@ function technicalSceneAt(id,t=0,series='EA',ctx={}){
   label('固定模板',[fixed,1.21,.7],'cyan');note='后板调模与每次开合模是两种动作；调模用于适应不同闭合模具厚度。';
  }
  if(id==='clamp'){
-  h.ground(6,3.3);for(const y of [-.78,.78])for(const z of [-.7,.7])cyl(0,y,z,3.7,.07,'bright');plate(-1.3);plate(1.3);box(-.55,0,0,1.2,1.42,1.32,'silver');box(.55,0,0,1.0,1.42,1.32,'dark');
-  const force=.85+.12*wave;for(const y of [-.43,.43]){arrow([-2.0,y,1.1],[-.7*force,y,1.1],'blue',.065,.29);arrow([2.0,y,1.1],[.7*force,y,1.1],'blue',.065,.29)}for(const y of [-.28,.28]){arrow([0,y,.77],[-.42,y,.77],'warm',.025);arrow([0,y,.77],[.42,y,.77],'warm',.025)}
-  label('锁模力向内',[0,1.22,.95]);label('型腔压力向外',[0,-.98,.8],'warm');annotation='F · 保持两半模具闭合';metric('锁模力',ctx.specValue||'抵抗型腔压力');note='只展示受力关系，模具闭合后不再用往复开模动作代替锁模力。';
+  const closed=seconds>=1.55,travel=ease(seconds/1.55),load=ease((seconds-1.55)/1.25),gap=1.22*(1-travel),target=Number(numbers[0])||0,force=closed&&target?Math.min(target,1+Math.floor((target-1)*load)):0;
+  h.ground(6.5,3.5);for(const y of [-.84,.84])for(const z of [-.78,.78])cyl(-.35,y,z,4.9,.065,'bright');plate(-1.01-gap);plate(1.01);
+  const tint=[mix(.96,.94,load),mix(.97,.055,load),mix(.98,.035,load)];
+  box(-.45-gap,0,0,.9,1.4,1.28,tint,null,'force-moving-mold');box(.45,0,0,.9,1.4,1.28,tint,null,'force-fixed-mold');
+  if(!closed)arrow([-2.0,1.12,.9],[-.7,1.12,.9],'blue',.035,.2);
+  if(closed){label(target?force+' kN':'锁模力',[0,1.18,.5],load>.2?'warm':'blue','force');for(const side of [-1,1])arrow([side*1.85,-.05,.94],[side*.7,-.05,.94],'warm',.025+load*.025,.2);}
+  phase=!closed?0:load<1?1:2;phaseLabel=info.phases[phase];annotation=closed?'贴紧后建立锁模力':'向前合模 · 模具贴紧';metric('当前锁模力',closed?(target?force+' kN':'以设备参数为准'):'合模中',closed?'warm':'blue');metric('设备锁模力',ctx.specValue||'以设备参数为准');note='白色 → 红色表示两半模具相互受力，不表示温度；贴紧后才开始累计锁模力。';
  }
  if(id==='mold'){
   h.ground(6,2.8);for(const [i,y]of [[0,.77],[1,-.66]]){const len=i?2.5:(numbers[1]?2.5*Number(numbers[0])/Number(numbers[1]):.95),x0=-1.55,x1=x0+len;box(x0-.12,y,0,.19,.98,1.17,'silver');box(x1+.12,y,0,.19,.98,1.17,'silver');box(x0+len*.25,y,0,len*.5,.85,1.08,i===phase?'teal':'silver');box(x0+len*.75,y,0,len*.5,.85,1.08,'dark');dim('thickness-'+i,'闭合模具厚度',[x0,y-.58,.7],[x1,y-.58,.7],[],'blue',.025);label(i?'B 较厚模具':'A 较薄模具',[1.75,y+.05,.65],i?'warm':'blue');}

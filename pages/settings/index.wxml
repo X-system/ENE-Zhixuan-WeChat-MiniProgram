@@ -1,6 +1,6 @@
 <view class="settings-page {{reducedMotion?'reduce-motion':''}}" style="padding-top:{{layout.contentTop}}px">
   <view class="chrome" style="height:{{layout.contentTop}}px"></view>
-  <view class="page-header" style="top:{{layout.headerTop}}px;height:{{layout.headerHeight}}px;left:{{layout.headerLeft}}px;right:{{layout.headerRight}}px"><button class="round-back" bindtap="back" aria-label="返回">‹</button><text>设置</text></view>
+  <view class="page-header" style="top:{{layout.headerTop}}px;height:{{layout.headerHeight}}px;left:{{layout.headerLeft}}px;right:{{layout.headerRight}}px"><button class="round-back liquid-control" bindtap="back" aria-label="返回">‹</button><text>设置</text></view>
   <view class="settings-content {{leaving?'route-leaving':''}}">
     <view class="settings-intro"><text class="kicker">MAKE IT YOURS</text><view class="page-title">恰到好处的体验。</view><view class="page-description">让每一次操作，更合心意。</view></view>
     <view class="brand-card"><view class="brand-mark"><image src="/assets/showroom/logo.png" mode="aspectFit"/></view><view class="brand-copy"><text>ENE 智选</text><text>注塑装备更简单</text></view><text class="version">V0.0.6</text></view>

@@ -1,7 +1,7 @@
 <page-meta page-style="{{pageVisible && specDetail?'overflow:hidden;':''}}"/>
 <view class="catalog-page {{reducedMotion?'reduce-motion':''}}" style="padding-top:{{layout.contentTop}}px">
   <view class="chrome" style="height:{{layout.contentTop}}px"></view>
-  <view class="page-header" style="top:{{layout.headerTop}}px;height:{{layout.headerHeight}}px;left:{{layout.headerLeft}}px;right:{{layout.headerRight}}px"><button class="round-back" bindtap="back" aria-label="返回">‹</button><text>选择机型</text></view>
+  <view class="page-header" style="top:{{layout.headerTop}}px;height:{{layout.headerHeight}}px;left:{{layout.headerLeft}}px;right:{{layout.headerRight}}px"><button class="round-back liquid-control" bindtap="back" aria-label="返回">‹</button><text>选择机型</text></view>
   <view class="catalog-intro"><text class="kicker">ENE COLLECTION</text><view class="catalog-title">为你的生产，<view>找到合适的力量。</view></view><view class="catalog-description">从系列开始，再选择适合的设备规格。</view></view>
   <view class="series-switch"><button class="series-option {{series==='ALL'?'selected':''}}" data-value="ALL" bindtap="select">全部<text>16 款</text></button><button class="series-option {{series==='EA'?'selected':''}}" data-value="EA" bindtap="select">EA<text>单缸注塑机</text></button><button class="series-option {{series==='MA'?'selected':''}}" data-value="MA" bindtap="select">MA<text>双缸注塑机</text></button></view>
   <view class="results-heading"><text>{{series==='ALL'?'全部机型':(series==='EA'?'单缸注塑机':'双缸注塑机')}}</text><text>{{list.length}} 款可选</text></view>

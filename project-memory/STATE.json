@@ -9,15 +9,15 @@
   "bootstrap_branch": "KF",
   "checkpoint_policy": "本技能执行期间新增普通项目素材与确认决策及时归档，结束时核验远端；失败如实标待同步；非后台监控",
   "code_baseline_commit": "2c9e358277a28eb22e7590b5177eae663ad6e8a8",
-  "implementation_status": "KF_native_JPEG_PNG_product_image_repair_preview66_compiled_QR_v41_saved_pending_user",
+  "implementation_status": "KF_R67_eight_updates_locally_implemented_pending_CI",
   "main_baseline_commit": "b2459db55ea8a5d18fb99cf15a853b387a1086f9",
-  "next_action": "User scans preview66 and verifies EA/MA home and first configuration-page photographs. Existing geometry remains R63; native rendering and user acceptance pending.",
+  "next_action": "Compile the R67 KF changes using existing authorized WeChat preview and deliver actual new QR; then native user review.",
   "phase": "r6_full_ui_rebuild",
-  "platform_validation": "CI20_suites_and_live70_image_preflight_passed;local12_product_image_loads;78_WebGL_frames;NAV43_20_unchanged;native_user_pending;16_historical_originals_not_materialized",
+  "platform_validation": "21 local suites;33 browser layouts;8 assembly views;clamp stage sequence;not_native",
   "product_version": "V0.0.6-dev",
   "project": "ENE智选微信小程序",
   "repository": "X-system/ENE-Zhixuan-WeChat-MiniProgram",
-  "requirements_source": "2026-10-26 current10-point user feedback: accurate rod rulers; abrupt injection and visible melt; dedicated injection stroke; opening and rear adjustment; eject/drop; full-system power; hot spots; exact visible ENE exterior with L/W/H; independent gravity/load scene; realistic clear distinct models. Existing five-page workflow/readable type/square cards/follow-finger remain.",
+  "requirements_source": "2026-10-27 user8-point update plus explicit no-CAD internal approximation permission",
   "schema_version": 1,
   "storage_policy": {
     "existing_runtime_prefix": "assets",
@@ -30,38 +30,27 @@
     "sensitive_data": "do_not_auto_upload"
   },
   "updated_at": "2026-10-27",
-  "user_acceptance_status": "preview64_home_and_overview_photos_missing_reported;R65_repair_pending_native_user",
+  "user_acceptance_status": "R67_pending_native_user_review",
   "working_branch": "KF",
   "current_feedback_batch": {
     "date": "2026-10-27",
-    "base_remote_head": "09545a999a2cb21ff38abad05573e2e063369cb7",
+    "base_remote_head": "9e5ef6cdb8a81f087d22439e8898bbd3e70b46f3",
+    "preserved_V006": "9e5ef6cdb8a81f087d22439e8898bbd3e70b46f3",
+    "previous_V006": "ef243c9648b1e3136fa01e645406a01a392365e1",
+    "status": "local_implementation_pending_CI",
     "requirements": [
-      "restore_home_product_photographs",
-      "restore_first_configuration_page_photographs",
-      "native_packaged_JPEG_PNG_for_dynamic_images"
+      "compact_wishlist",
+      "contact_then_kN_and_red_load",
+      "no_technical_zoom",
+      "glass_step_and_back_controls",
+      "white_nav_outer_fringe",
+      "FE_electric",
+      "industry_machine_entry",
+      "detailed_interactive_home_assembly_5s_restore"
     ],
-    "status": "new_preview_compiled_QR_saved_pending_native_user",
-    "application_geometry_unchanged": true,
-    "validation": {
-      "UI_suites": 20,
-      "product_image_loads": 12,
-      "actual_WebGL_frames": 78,
-      "runtime_source_files": 139,
-      "runtime_source_bytes": 1958095,
-      "native_WeChat": "pending",
-      "compiler_reserve_bytes": 98304,
-      "previous_CI65": "failed_source_size2062KB_over_2MiB",
-      "upload_zip_bytes": 1801265,
-      "supplemental_layout": "Artifact12671091645_generated_not_newly_inspected;not_native"
-    },
-    "preserved_V006": "ef243c9648b1e3136fa01e645406a01a392365e1",
-    "source_commit": "2c9e358277a28eb22e7590b5177eae663ad6e8a8",
-    "preview_number": 66,
-    "ci_run_id": 40367036275,
-    "ci_job_id": 121727453672,
-    "qr_artifact_id": 12670248994,
-    "qr_library_version": 41,
-    "qr_sha256": "eac9ff84b8199dccdf98c2c447073f7f4c61664ddedb5a2e619097c5e60b758d"
+    "native_WeChat": "pending",
+    "user_acceptance": "pending",
+    "no_CAD_permission": "User explicitly accepts approximate internals; match exterior from photographs"
   },
   "feedback_batch_preview49": {
     "date": "2026-10-23",
@@ -318,14 +307,12 @@
     "legacy_branches": "retained_as_migration_history_not_active"
   },
   "latest_version_snapshot": {
-    "version": "V0.0.5",
-    "branch": "V0.0.5",
-    "previous_sha": "339ff02ce98e3725999f3c13cbf051dc54dd3fbb",
-    "saved_kf_sha": "b8bc14077916b2be09e992fecc574148769b120d",
-    "runtime_commit": "f94663faa7c77842627705c21dd5d0a7bf90b2c3",
-    "saved_tree_sha": "c82af4667e6b74dcef19eff3a69183197d8ea2bb",
-    "saved_at": "2026-10-20",
-    "save_scope": "用户明确认可第43版并要求保存到0.5；沿用已有V0.0.5，非强制快进保存当前完整KF。认可范围为本轮导航效果与当前版本保存，不扩大为全项目逐项功能/设备验收。后续仍在KF。"
+    "version": "V0.0.6",
+    "commit": "9e5ef6cdb8a81f087d22439e8898bbd3e70b46f3",
+    "previous_commit": "ef243c9648b1e3136fa01e645406a01a392365e1",
+    "tree": "7094936673361393e9c9147faab0009afddb1fa2",
+    "date": "2026-10-27",
+    "scope": "Full pre-R67 KF content, explicit user save request, not full visual acceptance"
   },
   "compile_parity_fix": {
     "date": "2026-09-19",
@@ -1278,5 +1265,36 @@
     "qr_library_version": 40,
     "qr_sha256": "3aaa030510cbe6b109ccdd57b5e4b6fad4031f32a6d1c6b37f5da95336950639",
     "build_commit": "05f93137b559f7fbee5007a03d8aca45c835e6ec"
+  },
+  "feedback_batch_before_R67": {
+    "date": "2026-10-27",
+    "base_remote_head": "09545a999a2cb21ff38abad05573e2e063369cb7",
+    "requirements": [
+      "restore_home_product_photographs",
+      "restore_first_configuration_page_photographs",
+      "native_packaged_JPEG_PNG_for_dynamic_images"
+    ],
+    "status": "new_preview_compiled_QR_saved_pending_native_user",
+    "application_geometry_unchanged": true,
+    "validation": {
+      "UI_suites": 20,
+      "product_image_loads": 12,
+      "actual_WebGL_frames": 78,
+      "runtime_source_files": 139,
+      "runtime_source_bytes": 1958095,
+      "native_WeChat": "pending",
+      "compiler_reserve_bytes": 98304,
+      "previous_CI65": "failed_source_size2062KB_over_2MiB",
+      "upload_zip_bytes": 1801265,
+      "supplemental_layout": "Artifact12671091645_generated_not_newly_inspected;not_native"
+    },
+    "preserved_V006": "ef243c9648b1e3136fa01e645406a01a392365e1",
+    "source_commit": "2c9e358277a28eb22e7590b5177eae663ad6e8a8",
+    "preview_number": 66,
+    "ci_run_id": 40367036275,
+    "ci_job_id": 121727453672,
+    "qr_artifact_id": 12670248994,
+    "qr_library_version": 41,
+    "qr_sha256": "eac9ff84b8199dccdf98c2c447073f7f4c61664ddedb5a2e619097c5e60b758d"
   }
 }
