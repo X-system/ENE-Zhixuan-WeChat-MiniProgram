@@ -1,3 +1,11 @@
+## 2026-10-27 · 第4、5点已恢复并编译：preview69
+
+用户否决R67新按钮玻璃与导航白边，已按更新前备份局部恢复；其余六项保留，不整仓回滚。KF运行提交`f8567303a4c2f4b138e76c85fa6a1b20ae76a623`，CI69/run40443995349/job121990766230成功，21套检查与原ci.preview通过，临时私钥清理成功。NAV43全部20个文件与原基线严格一致，按钮/返回相关9个文件与更新前快照原字节一致；首页仅移除新按钮类/导入及恢复导航背景色，紧凑清单与模型交互不变。
+
+源包143文件/1839392B，实际微信上传ZIP1682631B，minify=false/postcss=true。真实新二维码Artifact12706969586，JPEG470×470/46454B，SHA256`4feff4c8a88c0d50c0da3bb37faf6d4f7ab96e9a5ff96452dd3ce40a416619ab`；固定身份保存第43版，按真实MIME内嵌交付。辅助排版实际状态：success;Artifact12707128391_generated_not_newly_downloaded_or_inspected;browser_not_native，不把未目检云图或浏览器近似当作微信真机通过。手机观感待用户扫码。
+
+源码349blob回读核验19变化/330非任务保持；V0.0.6仍为9e5ef6cdb8a81f087d22439e8898bbd3e70b46f3，main及其他版本不变；16份历史参考仅未在本地展开，远端保留。没有正式上传/审核/发布。详见history/R69-CI-RECEIPT.json。
+
 ## 2026-10-27 · R67已编译：preview68，待扫码验收
 
 KF运行提交`84fc4da6e8fdf102114758aa7bac14f690e9aaac`，CI68/run40442277301/job121985162960成功；21套检查、原ci.preview、minify=false/postcss=true及临时私钥清理均通过。源码143文件/1839811B，实际上传ZIP1682765B。更新前完整内容已按用户要求保存到V0.0.6`9e5ef6cdb8a81f087d22439e8898bbd3e70b46f3`，之后仅KF推进；旧0.6提交仍可恢复，main/其他快照保持。
