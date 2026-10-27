@@ -6,7 +6,7 @@
 .nav-item::after {border:0;}
 .accessibility-label {opacity:0;}
 .texture-canvas {position:fixed;left:-4096px;top:0;width:1px;height:1px;pointer-events:none;}
-.fallback {background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.86));border:0;border-radius:34px;box-shadow:0 6px 24px rgba(255,255,255,.12);}
+.fallback {background:linear-gradient(180deg,rgba(246,248,249,.86),rgba(228,233,235,.84));border:0;border-radius:34px;box-shadow:0 6px 24px rgba(20,30,35,.12);}
 .fallback .selected {height:56px;background:#dadada;}
 .nav-icon {width:24px;height:24px;}
 .nav-label {font-size:12px;font-weight:600;color:#202020;margin-top:5px;}

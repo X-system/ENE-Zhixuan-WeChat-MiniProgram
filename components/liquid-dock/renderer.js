@@ -125,7 +125,7 @@ void main() {
     vec2 pixel = vec2(v_uv.x * u_resolution.x, (1.0 - v_uv.y) * u_resolution.y);
     float body = outputMask(pixel);
     float alpha = body + (1.0 - body) * dockShadow(pixel);
-    gl_FragColor = vec4(mix(vec3(1.0), texture2D(u_input, v_uv).rgb, body), alpha);
+    gl_FragColor = vec4(texture2D(u_input, v_uv).rgb * body, alpha);
     return;
   }
   // The background pass maps viewport pixels to the supplied, scrollable page texture.

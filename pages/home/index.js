@@ -119,7 +119,7 @@ Page({
     const src = ''
     const rect = { x: 0, y: -top, width: this.data.layout.windowWidth || 375, height: this.data.heroHeight }
     if (this.data.dockImage !== src) this.setData({ dockImage: src })
-    let dockColor = '#ffffff'
+    let dockColor = '#f5f7fa'
     if (this.data.dockColor !== dockColor) this.setData({ dockColor })
     if (!this._lightChrome && typeof wx.setNavigationBarColor === 'function') {
       this._lightChrome = true
@@ -151,7 +151,7 @@ Page({
           fontWeight:node.fontWeight||node['font-weight'],align:node.textAlign||node['text-align']
         }))
         const dock=this.selectComponent&&this.selectComponent('#homeDock')
-        if(dock&&dock.setPageBand)dock.setPageBand(items,'#ffffff')
+        if(dock&&dock.setPageBand)dock.setPageBand(items,'#f5f7fa')
       })
   },
   selectSeries(e) {

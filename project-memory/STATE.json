@@ -9,15 +9,15 @@
   "bootstrap_branch": "KF",
   "checkpoint_policy": "本技能执行期间新增普通项目素材与确认决策及时归档，结束时核验远端；失败如实标待同步；非后台监控",
   "code_baseline_commit": "84fc4da6e8fdf102114758aa7bac14f690e9aaac",
-  "implementation_status": "KF_R67_eight_updates_preview68_compiled_QR42_saved_pending_native_user",
+  "implementation_status": "KF_R69_revert_rejected_controls_and_nav_fringe_pending_CI",
   "main_baseline_commit": "b2459db55ea8a5d18fb99cf15a853b387a1086f9",
-  "next_action": "User scans preview68: inspect compact wishlist;clamp contact/count/red-load;fixed-scale parameter diagrams;glass controls/white nav fringe;FE and industry entry;home orbit/pinch/pan/5s restore. Native rendering and visual acceptance remain pending.",
+  "next_action": "Compile this KF rollback and deliver new QR. Preserve remaining R67 changes;V0.0.6 remains the pre-R67 backup.",
   "phase": "r6_full_ui_rebuild",
-  "platform_validation": "21_suites_local_and_CI;33_browser_layouts;8_assembly_views;18_clamp_modal_frames;DPR1_2_3_nav_fringe_GL;143files_1839811B_source;1682765B_upload;not_native",
+  "platform_validation": "21local_suites_passed;20_NAV43_files_exact_original_hashes;pending_WeChat_CI",
   "product_version": "V0.0.6-dev",
   "project": "ENE智选微信小程序",
   "repository": "X-system/ENE-Zhixuan-WeChat-MiniProgram",
-  "requirements_source": "2026-10-27 user8-point update plus explicit no-CAD internal approximation permission",
+  "requirements_source": "2026-10-27 user explicitly rejects and asks to revert points4and5 only",
   "schema_version": 1,
   "storage_policy": {
     "existing_runtime_prefix": "assets",
@@ -30,49 +30,28 @@
     "sensitive_data": "do_not_auto_upload"
   },
   "updated_at": "2026-10-27",
-  "user_acceptance_status": "R67_preview68_pending_native_user",
+  "user_acceptance_status": "R67_points4and5_rejected_R69_revert_pending_native_user",
   "working_branch": "KF",
   "current_feedback_batch": {
     "date": "2026-10-27",
-    "base_remote_head": "9e5ef6cdb8a81f087d22439e8898bbd3e70b46f3",
-    "preserved_V006": "9e5ef6cdb8a81f087d22439e8898bbd3e70b46f3",
-    "previous_V006": "ef243c9648b1e3136fa01e645406a01a392365e1",
-    "status": "preview68_compiled_QR42_saved_pending_native_user",
+    "revision": "R69",
+    "base_remote_head": "a377152e12d8561afb8e4002b146b46e8c5b4b01",
+    "restore_reference": "9e5ef6cdb8a81f087d22439e8898bbd3e70b46f3",
     "requirements": [
-      "compact_wishlist",
-      "contact_then_kN_and_red_load",
-      "no_technical_zoom",
-      "glass_step_and_back_controls",
-      "white_nav_outer_fringe",
-      "FE_electric",
-      "industry_machine_entry",
-      "detailed_interactive_home_assembly_5s_restore"
+      "revert_R67_point4_glass_controls",
+      "revert_R67_point5_white_nav_fringe"
     ],
+    "preserve": [
+      "compact_wishlist",
+      "clamp_load_study",
+      "fixed_scale_technical_scenes",
+      "FE_industry_entries",
+      "interactive_home_assembly_and5s_restore"
+    ],
+    "status": "locally_reverted_pending_CI",
+    "ui_suites": 21,
     "native_WeChat": "pending",
-    "user_acceptance": "pending",
-    "no_CAD_permission": "User explicitly accepts approximate internals; match exterior from photographs",
-    "source_commit": "84fc4da6e8fdf102114758aa7bac14f690e9aaac",
-    "preview_number": 68,
-    "ci_run_id": 40442277301,
-    "ci_job_id": 121985162960,
-    "qr_artifact_id": 12706831690,
-    "qr_library_version": 42,
-    "qr_sha256": "26e326e24f59dda69388753ee00eb718a13aff1baec338de72ced6b20f3ce857",
-    "validation": {
-      "ui_suites": 21,
-      "layout_scenes": 33,
-      "clamp_modal_frames": 18,
-      "whole_machine_views": 8,
-      "nav_GL_dpr": [
-        1,
-        2,
-        3
-      ],
-      "runtime_source_files": 143,
-      "runtime_source_bytes": 1839811,
-      "upload_zip_bytes": 1682765,
-      "native": "pending"
-    }
+    "user_acceptance": "pending"
   },
   "feedback_batch_preview49": {
     "date": "2026-10-23",
@@ -1318,5 +1297,47 @@
     "qr_artifact_id": 12670248994,
     "qr_library_version": 41,
     "qr_sha256": "eac9ff84b8199dccdf98c2c447073f7f4c61664ddedb5a2e619097c5e60b758d"
+  },
+  "feedback_batch_R67": {
+    "date": "2026-10-27",
+    "base_remote_head": "9e5ef6cdb8a81f087d22439e8898bbd3e70b46f3",
+    "preserved_V006": "9e5ef6cdb8a81f087d22439e8898bbd3e70b46f3",
+    "previous_V006": "ef243c9648b1e3136fa01e645406a01a392365e1",
+    "status": "preview68_compiled_QR42_saved_pending_native_user",
+    "requirements": [
+      "compact_wishlist",
+      "contact_then_kN_and_red_load",
+      "no_technical_zoom",
+      "glass_step_and_back_controls",
+      "white_nav_outer_fringe",
+      "FE_electric",
+      "industry_machine_entry",
+      "detailed_interactive_home_assembly_5s_restore"
+    ],
+    "native_WeChat": "pending",
+    "user_acceptance": "pending",
+    "no_CAD_permission": "User explicitly accepts approximate internals; match exterior from photographs",
+    "source_commit": "84fc4da6e8fdf102114758aa7bac14f690e9aaac",
+    "preview_number": 68,
+    "ci_run_id": 40442277301,
+    "ci_job_id": 121985162960,
+    "qr_artifact_id": 12706831690,
+    "qr_library_version": 42,
+    "qr_sha256": "26e326e24f59dda69388753ee00eb718a13aff1baec338de72ced6b20f3ce857",
+    "validation": {
+      "ui_suites": 21,
+      "layout_scenes": 33,
+      "clamp_modal_frames": 18,
+      "whole_machine_views": 8,
+      "nav_GL_dpr": [
+        1,
+        2,
+        3
+      ],
+      "runtime_source_files": 143,
+      "runtime_source_bytes": 1839811,
+      "upload_zip_bytes": 1682765,
+      "native": "pending"
+    }
   }
 }

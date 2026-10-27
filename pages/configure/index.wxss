@@ -1,4 +1,3 @@
-@import "../../styles/liquid-controls.wxss";
 page{background:#f0f4f8;color:#172a3f;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
 .r6-config{min-height:100vh;padding-bottom:calc(110px + env(safe-area-inset-bottom));background:#f0f4f8;color:#172a3f;overflow:visible}
 .r6-config view,.r6-config text,.r6-config button,.r6-config image,.r6-config input{box-sizing:border-box}
