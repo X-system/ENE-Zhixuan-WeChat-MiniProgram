@@ -1,0 +1,63 @@
+{
+  "source": "b83c540c1a681d28a519554f124ce89f797278b9",
+  "preview_number": 70,
+  "ci_run_id": 40446325458,
+  "ci_job_id": 121998384767,
+  "ci_conclusion": "success",
+  "qr_artifact_id": 12708382891,
+  "library": {
+    "operation": "replace_library_file",
+    "status": "succeeded",
+    "path": "/ENE软件项目/ENE-latest-preview.png",
+    "file_id": "file_00000000a2c881f59d1f1f111e183593",
+    "library_file_id": "libfile_73a7607277108191b8aea013d23248ee",
+    "file_name": "ENE-latest-preview.png",
+    "current_version_number": 44,
+    "restored_from_version_number": null,
+    "xattrs": [
+      {
+        "name": "user.library-file-version",
+        "value": "44"
+      }
+    ],
+    "directory_id": "6a9ecbf3fe4881918c11ad30ac57f6d7",
+    "mime_type": "image/png",
+    "library_artifact_type": "other",
+    "file_size_bytes": 46939,
+    "external_connectors_accessed": false
+  },
+  "upload_zip_bytes": 1822509,
+  "supplemental_layout": "success;Artifact12708402075_generated_not_newly_downloaded_or_inspected;browser_not_native",
+  "qr": {
+    "bytes": 46939,
+    "sha256": "6a7a5fc542d58bc5ccf27dbf400116300c8e371c41c3c923fcab137d6ce00e71",
+    "format": "JPEG",
+    "dimensions": [
+      470,
+      470
+    ]
+  },
+  "required_suites": 21,
+  "runtime_source_files": 145,
+  "runtime_source_bytes": 1981205,
+  "compiler_reserve_bytes": 98304,
+  "NAV43_files_unchanged": 20,
+  "source_remote_verification": {
+    "blob_count": 353,
+    "authorized_changes": 22,
+    "other_blobs_unchanged": 331
+  },
+  "local_visual_checks": {
+    "photo_model_states": 12,
+    "untouched_live_component_auto_orbits": 6,
+    "widths": [
+      320,
+      393,
+      430
+    ]
+  },
+  "snapshot_V006": "9e5ef6cdb8a81f087d22439e8898bbd3e70b46f3",
+  "native_WeChat": "pending_user_scan",
+  "formal_upload_review_publish": "not_performed",
+  "handoff_check": "Only16 known historical originals not materialized locally;remote original blobs preserved;no other errors"
+}
