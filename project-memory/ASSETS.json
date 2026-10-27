@@ -4282,7 +4282,7 @@
       "id": "R65-NATIVE-HERO-EA-NATIVE",
       "repo_path": "assets/r6/hero-ea-native.jpg",
       "kind": "native_runtime_image_derivative",
-      "purpose": "JPEG/PNG replacement for unsupported packaged WebP; same product/scene composition",
+      "purpose": "Original JPEG home scene restored unchanged;default photo before user activates3D",
       "source": {
         "parent_ids": [
           "R6-HERO-EA"
@@ -4293,7 +4293,7 @@
       "inspection_status": "actual_file_magic_verified;12_product_image_loads;78_WebGL_frames;representative_views_inspected",
       "approval_status": "pending_native_user_review",
       "consumers": [
-        "pages/home"
+        "pages/home/index.wxml"
       ],
       "bytes": 66960,
       "sha256": "009cf1c77ea246b50be90853458bfa0f4e1616e8648bcd4772c9ae351414f6c2",
@@ -4303,13 +4303,13 @@
         1200
       ],
       "phone_393px_PSNR_dB": 44.85699758884504,
-      "runtime_status": "archived_R67_replaced_by_interactive_model;original_bytes_retained"
+      "runtime_status": "R70_restored_as_default_home_photograph;3D_is_explicit_opt_in"
     },
     {
       "id": "R65-NATIVE-HERO-MA-NATIVE",
       "repo_path": "assets/r6/hero-ma-native.jpg",
       "kind": "native_runtime_image_derivative",
-      "purpose": "JPEG/PNG replacement for unsupported packaged WebP; same product/scene composition",
+      "purpose": "Original JPEG home scene restored unchanged;default photo before user activates3D",
       "source": {
         "parent_ids": [
           "R6-HERO-MA"
@@ -4320,7 +4320,7 @@
       "inspection_status": "actual_file_magic_verified;12_product_image_loads;78_WebGL_frames;representative_views_inspected",
       "approval_status": "pending_native_user_review",
       "consumers": [
-        "pages/home"
+        "pages/home/index.wxml"
       ],
       "bytes": 73123,
       "sha256": "e453a7ce9178900ebedea13f36a119f4b18a9f730786beb5ef689e47f95a1b41",
@@ -4330,7 +4330,7 @@
         1200
       ],
       "phone_393px_PSNR_dB": 43.36950492775037,
-      "runtime_status": "archived_R67_replaced_by_interactive_model;original_bytes_retained"
+      "runtime_status": "R70_restored_as_default_home_photograph;3D_is_explicit_opt_in"
     },
     {
       "id": "R65-NATIVE-CLAMP",
@@ -5114,6 +5114,24 @@
       "bytes": 114099,
       "sha256": "333a93d019edc8b4efbe6197f19d5cef85b5cb5d9dedad750a6424c96e4b71c8",
       "git_blob_sha": "076cd5314ecdcfa06294d0ecb819d8af40ad52b9"
+    },
+    {
+      "id": "R70-HOME-MODE-REVIEW",
+      "repo_path": "project-memory/references/r70/HOME-PHOTO-3D.jpg",
+      "kind": "browser_review_contact_sheet",
+      "purpose": "Default original home photograph and active3D state with right-side toggle;production component auto-orbits without any input",
+      "source": {
+        "parent_ids": [
+          "R65-NATIVE-HERO-EA-NATIVE",
+          "R67-ASSEMBLY-VIEWS"
+        ]
+      },
+      "storage_status": "repo_archived",
+      "inspection_status": "actual_image_visually_inspected;12_browser_views_and6_live_auto_orbits;not_native",
+      "approval_status": "pending_native_user_review",
+      "bytes": 102777,
+      "sha256": "9ed2db155c98835a61a33a61071bced0613323671a83b5beaf6f886676e0710c",
+      "git_blob_sha": "816303f2459fd9a8c1d428b483f24213ab733cab"
     }
   ],
   "historical_candidates": [

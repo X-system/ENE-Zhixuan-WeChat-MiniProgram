@@ -1,3 +1,7 @@
+## 2026-10-27 · R70首页图片默认、3D按需显示
+
+原R65-NATIVE-HERO-EA-NATIVE/MA-NATIVE原字节恢复首页使用与显式打包；R70-HOME-MODE-REVIEW记录右侧3D开关的图片/模型两态。没有新增或重绘设备照片，模型几何沿用R67。
+
 ## 2026-10-27 · R67交互整机与锁模新示意
 
 运行整机代码为utils/ene-product.js与utils/machine-3d.js；参考本轮附件SRC-001/SRC-002和当前设备效果图独立原件，旧ZIP不使用。R67-ASSEMBLY-VIEWS、R67-UI-REVIEW记录多角度与流程检查。R65-NATIVE-CLAMP更新为R67闭合受力静态图；旧首页EA/MA照片原字节保留归档，首页改为可操作分件模型，第一页产品图保持。无CAD，用户已授权内部合理示意。

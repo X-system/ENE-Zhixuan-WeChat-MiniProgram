@@ -1,0 +1,395 @@
+{
+  "revision": "R70",
+  "base": "fa6a03eb0c8264b455ddf9a8ff951802a3eed6c9",
+  "ui_suites": [
+    {
+      "suite": "arrows-catalog.test.cjs",
+      "exit": 0
+    },
+    {
+      "suite": "cart.test.cjs",
+      "exit": 0
+    },
+    {
+      "suite": "catalog-motion.test.js",
+      "exit": 0
+    },
+    {
+      "suite": "company-assets.test.cjs",
+      "exit": 0
+    },
+    {
+      "suite": "configure.test.cjs",
+      "exit": 0
+    },
+    {
+      "suite": "home-shell.test.cjs",
+      "exit": 0
+    },
+    {
+      "suite": "ice-glass.test.cjs",
+      "exit": 0
+    },
+    {
+      "suite": "layout.test.cjs",
+      "exit": 0
+    },
+    {
+      "suite": "liquid-dock-component.test.cjs",
+      "exit": 0
+    },
+    {
+      "suite": "liquid-dock-page-band.test.cjs",
+      "exit": 0
+    },
+    {
+      "suite": "liquid-dock-renderer.test.cjs",
+      "exit": 0
+    },
+    {
+      "suite": "machine-3d.test.cjs",
+      "exit": 0
+    },
+    {
+      "suite": "nav-preservation.test.cjs",
+      "exit": 0
+    },
+    {
+      "suite": "package-budget.test.cjs",
+      "exit": 0
+    },
+    {
+      "suite": "product-viewer.test.cjs",
+      "exit": 0
+    },
+    {
+      "suite": "products-motion.test.js",
+      "exit": 0
+    },
+    {
+      "suite": "runtime-images.test.mjs",
+      "exit": 0
+    },
+    {
+      "suite": "settings.test.cjs",
+      "exit": 0
+    },
+    {
+      "suite": "showroom-layout.test.cjs",
+      "exit": 0
+    },
+    {
+      "suite": "startup-diagnostics.test.cjs",
+      "exit": 0
+    },
+    {
+      "suite": "technical-components.test.cjs",
+      "exit": 0
+    }
+  ],
+  "live_component_browser": {
+    "native": false,
+    "report": [
+      {
+        "width": 320,
+        "name": "01-home",
+        "mode": "photo",
+        "pressed": "false",
+        "toggle": {
+          "x": 256,
+          "y": 181,
+          "width": 48,
+          "height": 42,
+          "right": 304
+        },
+        "models": 0,
+        "horizontal": false,
+        "src": "file:///workspace/scratch/4dcafb8e0cf8/r63-project/assets/r6/hero-ea-native.jpg",
+        "w": 900,
+        "h": 1200
+      },
+      {
+        "width": 320,
+        "name": "12-home-ma",
+        "mode": "photo",
+        "pressed": "false",
+        "toggle": {
+          "x": 256,
+          "y": 181,
+          "width": 48,
+          "height": 42,
+          "right": 304
+        },
+        "models": 0,
+        "horizontal": false,
+        "src": "file:///workspace/scratch/4dcafb8e0cf8/r63-project/assets/r6/hero-ma-native.jpg",
+        "w": 900,
+        "h": 1200
+      },
+      {
+        "width": 320,
+        "name": "01b-home-3d",
+        "mode": "model",
+        "pressed": "true",
+        "toggle": {
+          "x": 256,
+          "y": 181,
+          "width": 48,
+          "height": 42,
+          "right": 304
+        },
+        "models": 1,
+        "horizontal": false,
+        "firstView": {
+          "yaw": 0,
+          "pitch": 0,
+          "zoom": 1,
+          "panX": 0,
+          "panY": 0
+        },
+        "laterView": {
+          "yaw": 0.091125,
+          "pitch": 0,
+          "zoom": 1,
+          "panX": 0,
+          "panY": 0
+        },
+        "changedPixels": true,
+        "gl": 0
+      },
+      {
+        "width": 320,
+        "name": "12b-home-ma-3d",
+        "mode": "model",
+        "pressed": "true",
+        "toggle": {
+          "x": 256,
+          "y": 181,
+          "width": 48,
+          "height": 42,
+          "right": 304
+        },
+        "models": 1,
+        "horizontal": false,
+        "firstView": {
+          "yaw": 0,
+          "pitch": 0,
+          "zoom": 1,
+          "panX": 0,
+          "panY": 0
+        },
+        "laterView": {
+          "yaw": 0.09179999999999999,
+          "pitch": 0,
+          "zoom": 1,
+          "panX": 0,
+          "panY": 0
+        },
+        "changedPixels": true,
+        "gl": 0
+      },
+      {
+        "width": 393,
+        "name": "01-home",
+        "mode": "photo",
+        "pressed": "false",
+        "toggle": {
+          "x": 329,
+          "y": 189,
+          "width": 48,
+          "height": 42,
+          "right": 377
+        },
+        "models": 0,
+        "horizontal": false,
+        "src": "file:///workspace/scratch/4dcafb8e0cf8/r63-project/assets/r6/hero-ea-native.jpg",
+        "w": 900,
+        "h": 1200
+      },
+      {
+        "width": 393,
+        "name": "12-home-ma",
+        "mode": "photo",
+        "pressed": "false",
+        "toggle": {
+          "x": 329,
+          "y": 189,
+          "width": 48,
+          "height": 42,
+          "right": 377
+        },
+        "models": 0,
+        "horizontal": false,
+        "src": "file:///workspace/scratch/4dcafb8e0cf8/r63-project/assets/r6/hero-ma-native.jpg",
+        "w": 900,
+        "h": 1200
+      },
+      {
+        "width": 393,
+        "name": "01b-home-3d",
+        "mode": "model",
+        "pressed": "true",
+        "toggle": {
+          "x": 329,
+          "y": 189,
+          "width": 48,
+          "height": 42,
+          "right": 377
+        },
+        "models": 1,
+        "horizontal": false,
+        "firstView": {
+          "yaw": 0,
+          "pitch": 0,
+          "zoom": 1,
+          "panX": 0,
+          "panY": 0
+        },
+        "laterView": {
+          "yaw": 0.09209999999999997,
+          "pitch": 0,
+          "zoom": 1,
+          "panX": 0,
+          "panY": 0
+        },
+        "changedPixels": true,
+        "gl": 0
+      },
+      {
+        "width": 393,
+        "name": "12b-home-ma-3d",
+        "mode": "model",
+        "pressed": "true",
+        "toggle": {
+          "x": 329,
+          "y": 189,
+          "width": 48,
+          "height": 42,
+          "right": 377
+        },
+        "models": 1,
+        "horizontal": false,
+        "firstView": {
+          "yaw": 0,
+          "pitch": 0,
+          "zoom": 1,
+          "panX": 0,
+          "panY": 0
+        },
+        "laterView": {
+          "yaw": 0.09149999999999998,
+          "pitch": 0,
+          "zoom": 1,
+          "panX": 0,
+          "panY": 0
+        },
+        "changedPixels": true,
+        "gl": 0
+      },
+      {
+        "width": 430,
+        "name": "01-home",
+        "mode": "photo",
+        "pressed": "false",
+        "toggle": {
+          "x": 366,
+          "y": 189,
+          "width": 48,
+          "height": 42,
+          "right": 414
+        },
+        "models": 0,
+        "horizontal": false,
+        "src": "file:///workspace/scratch/4dcafb8e0cf8/r63-project/assets/r6/hero-ea-native.jpg",
+        "w": 900,
+        "h": 1200
+      },
+      {
+        "width": 430,
+        "name": "12-home-ma",
+        "mode": "photo",
+        "pressed": "false",
+        "toggle": {
+          "x": 366,
+          "y": 189,
+          "width": 48,
+          "height": 42,
+          "right": 414
+        },
+        "models": 0,
+        "horizontal": false,
+        "src": "file:///workspace/scratch/4dcafb8e0cf8/r63-project/assets/r6/hero-ma-native.jpg",
+        "w": 900,
+        "h": 1200
+      },
+      {
+        "width": 430,
+        "name": "01b-home-3d",
+        "mode": "model",
+        "pressed": "true",
+        "toggle": {
+          "x": 366,
+          "y": 189,
+          "width": 48,
+          "height": 42,
+          "right": 414
+        },
+        "models": 1,
+        "horizontal": false,
+        "firstView": {
+          "yaw": 0,
+          "pitch": 0,
+          "zoom": 1,
+          "panX": 0,
+          "panY": 0
+        },
+        "laterView": {
+          "yaw": 0.092625,
+          "pitch": 0,
+          "zoom": 1,
+          "panX": 0,
+          "panY": 0
+        },
+        "changedPixels": true,
+        "gl": 0
+      },
+      {
+        "width": 430,
+        "name": "12b-home-ma-3d",
+        "mode": "model",
+        "pressed": "true",
+        "toggle": {
+          "x": 366,
+          "y": 189,
+          "width": 48,
+          "height": 42,
+          "right": 414
+        },
+        "models": 1,
+        "horizontal": false,
+        "firstView": {
+          "yaw": 0,
+          "pitch": 0,
+          "zoom": 1,
+          "panX": 0,
+          "panY": 0
+        },
+        "laterView": {
+          "yaw": 0.09165,
+          "pitch": 0,
+          "zoom": 1,
+          "panX": 0,
+          "panY": 0
+        },
+        "changedPixels": true,
+        "gl": 0
+      }
+    ]
+  },
+  "runtime_files": 145,
+  "runtime_source_bytes": 1981205,
+  "compiler_reserve_bytes": 98304,
+  "native_WeChat": false,
+  "restored_NAV43_files": 20,
+  "historical_reference_originals_not_materialized_locally": 16
+}

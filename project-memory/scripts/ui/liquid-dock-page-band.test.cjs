@@ -51,6 +51,6 @@ assert.match(markup,/class="r6-section-title glass-refract-source" data-glass-te
 assert.match(markup,/class="glass-refract-source" data-glass-image="{{scene.image}}"/)
 assert.ok(markup.includes('<product-viewer series="{{scene.id}}"'), 'EA/MA share the dedicated interactive product viewer');
 const {series}=require('../../../utils/showroom')
-assert.equal(series.find(item=>item.id==='EA').hero,'/assets/technical-native/machine-ea.jpg')
-assert.equal(series.find(item=>item.id==='MA').hero,'/assets/technical-native/machine-ma.jpg')
+assert.equal(series.find(item=>item.id==='EA').hero,'/assets/r6/hero-ea-native.jpg')
+assert.equal(series.find(item=>item.id==='MA').hero,'/assets/r6/hero-ma-native.jpg')
 console.log('PASS dock page band: measured viewport layers, image/text alignment, live scene and contrast-gated chromatic lens')

@@ -162,6 +162,12 @@
       {
         "type": "file",
         "value": "assets/r6/barrel.jpg"
+      }
+    ],
+    "include": [
+      {
+        "type": "folder",
+        "value": "assets/technical-native"
       },
       {
         "type": "file",
@@ -170,12 +176,6 @@
       {
         "type": "file",
         "value": "assets/r6/hero-ma-native.jpg"
-      }
-    ],
-    "include": [
-      {
-        "type": "folder",
-        "value": "assets/technical-native"
       }
     ]
   }

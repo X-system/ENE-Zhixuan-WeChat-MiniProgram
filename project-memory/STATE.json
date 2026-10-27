@@ -9,15 +9,15 @@
   "bootstrap_branch": "KF",
   "checkpoint_policy": "本技能执行期间新增普通项目素材与确认决策及时归档，结束时核验远端；失败如实标待同步；非后台监控",
   "code_baseline_commit": "f8567303a4c2f4b138e76c85fa6a1b20ae76a623",
-  "implementation_status": "KF_R69_points4and5_reverted_preview69_compiled_QR43_saved",
+  "implementation_status": "KF_R70_photo_default_3D_toggle_and_first_open_orbit_pending_CI",
   "main_baseline_commit": "b2459db55ea8a5d18fb99cf15a853b387a1086f9",
-  "next_action": "User scans preview69 to check restored original controls and navigation;other R67 features retained.",
+  "next_action": "Compile R70 using existing authorized WeChat preview;deliver new QR;user checks default photos,3D toggle and untouched auto orbit.",
   "phase": "r6_full_ui_rebuild",
-  "platform_validation": "21local_and_CI_suites;20NAV43_exact_original_files;143files_1839392B_source;upload1682631B;native_user_pending",
+  "platform_validation": "21local_suites;12browser_photo_model_views;6untouched_live_component_auto_orbit_cases;NAV43_20_exact;145files_1981205B_source;native_pending",
   "product_version": "V0.0.6-dev",
   "project": "ENE智选微信小程序",
   "repository": "X-system/ENE-Zhixuan-WeChat-MiniProgram",
-  "requirements_source": "2026-10-27 user explicitly rejects and asks to revert points4and5 only",
+  "requirements_source": "2026-10-27 user requests right-side3D toggle with default image and immediate untouched auto-orbit",
   "schema_version": 1,
   "storage_policy": {
     "existing_runtime_prefix": "assets",
@@ -30,35 +30,28 @@
     "sensitive_data": "do_not_auto_upload"
   },
   "updated_at": "2026-10-27",
-  "user_acceptance_status": "R67_points4and5_rejected_R69_revert_pending_native_user",
+  "user_acceptance_status": "R70_pending_native_user;R69_reverted_points4and5_kept",
   "working_branch": "KF",
   "current_feedback_batch": {
     "date": "2026-10-27",
-    "revision": "R69",
-    "base_remote_head": "a377152e12d8561afb8e4002b146b46e8c5b4b01",
-    "restore_reference": "9e5ef6cdb8a81f087d22439e8898bbd3e70b46f3",
+    "revision": "R70",
+    "base_remote_head": "fa6a03eb0c8264b455ddf9a8ff951802a3eed6c9",
+    "preserved_V006": "9e5ef6cdb8a81f087d22439e8898bbd3e70b46f3",
     "requirements": [
-      "revert_R67_point4_glass_controls",
-      "revert_R67_point5_white_nav_fringe"
+      "home_right_side_3D_toggle",
+      "original_photo_by_default",
+      "model_only_when_activated",
+      "auto_orbit_without_first_drag"
     ],
     "preserve": [
-      "compact_wishlist",
-      "clamp_load_study",
-      "fixed_scale_technical_scenes",
-      "FE_industry_entries",
-      "interactive_home_assembly_and5s_restore"
+      "R69_original_controls_and_NAV43",
+      "5s_camera_restore",
+      "other_business_and_R67_geometry"
     ],
-    "status": "compiled_new_QR_saved_pending_native_user",
+    "status": "locally_implemented_pending_CI",
     "ui_suites": 21,
     "native_WeChat": "pending",
-    "user_acceptance": "pending",
-    "source_commit": "f8567303a4c2f4b138e76c85fa6a1b20ae76a623",
-    "preview_number": 69,
-    "ci_run_id": 40443995349,
-    "ci_job_id": 121990766230,
-    "qr_artifact_id": 12706969586,
-    "qr_library_version": 43,
-    "qr_sha256": "4feff4c8a88c0d50c0da3bb37faf6d4f7ab96e9a5ff96452dd3ce40a416619ab"
+    "user_acceptance": "pending"
   },
   "feedback_batch_preview49": {
     "date": "2026-10-23",
@@ -1346,5 +1339,33 @@
       "upload_zip_bytes": 1682765,
       "native": "pending"
     }
+  },
+  "feedback_batch_R69": {
+    "date": "2026-10-27",
+    "revision": "R69",
+    "base_remote_head": "a377152e12d8561afb8e4002b146b46e8c5b4b01",
+    "restore_reference": "9e5ef6cdb8a81f087d22439e8898bbd3e70b46f3",
+    "requirements": [
+      "revert_R67_point4_glass_controls",
+      "revert_R67_point5_white_nav_fringe"
+    ],
+    "preserve": [
+      "compact_wishlist",
+      "clamp_load_study",
+      "fixed_scale_technical_scenes",
+      "FE_industry_entries",
+      "interactive_home_assembly_and5s_restore"
+    ],
+    "status": "compiled_new_QR_saved_pending_native_user",
+    "ui_suites": 21,
+    "native_WeChat": "pending",
+    "user_acceptance": "pending",
+    "source_commit": "f8567303a4c2f4b138e76c85fa6a1b20ae76a623",
+    "preview_number": 69,
+    "ci_run_id": 40443995349,
+    "ci_job_id": 121990766230,
+    "qr_artifact_id": 12706969586,
+    "qr_library_version": 43,
+    "qr_sha256": "4feff4c8a88c0d50c0da3bb37faf6d4f7ab96e9a5ff96452dd3ce40a416619ab"
   }
 }

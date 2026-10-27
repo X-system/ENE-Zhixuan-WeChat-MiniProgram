@@ -95,6 +95,7 @@ function css(file){return fs.readFileSync(file,'utf8').replace(/@import\s+"([^"]
 // Scene overrides and scroll targets are updated with the current showroom contract below.
 const scenes=[
  {name:'01-home',page:'home',data:{activeTab:0}},
+ {name:'01b-home-3d',page:'home',invoke:page=>page.toggleHero3D({currentTarget:{dataset:{value:'EA'}}})},
  {name:'02-accessories',page:'home',data:{activeTab:1}},
  {name:'03-wishlist',page:'home',data:{activeTab:2}},
  {name:'04-mine',page:'home',data:{activeTab:3}},
@@ -108,6 +109,7 @@ const scenes=[
  {name:'10-cart-route',page:'cart'},
  {name:'11-products-route',page:'products'},
  {name:'12-home-ma',page:'home',invoke:page=>page.selectSeries({currentTarget:{dataset:{value:'MA'}}})},
+ {name:'12b-home-ma-3d',page:'home',invoke:page=>{page.selectSeries({currentTarget:{dataset:{value:'MA'}}});page.toggleHero3D({currentTarget:{dataset:{value:'MA'}}})}},
  {name:'13-home-electric',page:'home',invoke:page=>page.selectSeries({currentTarget:{dataset:{value:'FE'}}})},
  {name:'13b-home-industry',page:'home',invoke:page=>page.selectSeries({currentTarget:{dataset:{value:'INDUSTRY'}}})},
  {name:'03b-wishlist-three',page:'home',data:{activeTab:2,cart:[example,{...example,key:'review-2',machine:machines[6],quantity:3},{...example,key:'review-3',materialsText:'PC · PMMA · PA66 · ABS · POM',other:'特定牌号需确认'}]}},
