@@ -1990,5 +1990,28 @@
   "native": false,
   "mobile_fps": "not_measured",
   "user_acceptance": "pending",
-  "handoff_check": "Only16 known historical originals not materialized locally;all remote blobs retained,no other validation errors"
+  "handoff_check": "Only16 known historical originals not materialized locally;all remote blobs retained,no other validation errors",
+  "nav_pixel_check": [
+    {
+      "dpr": 1,
+      "white_fringe_pixels": 8140,
+      "interior_identical": true,
+      "alpha_identical": true,
+      "gl": "Mesa software offscreen,not native WeChat"
+    },
+    {
+      "dpr": 2,
+      "white_fringe_pixels": 33736,
+      "interior_identical": true,
+      "alpha_identical": true,
+      "gl": "Mesa software offscreen,not native WeChat"
+    },
+    {
+      "dpr": 3,
+      "white_fringe_pixels": 73320,
+      "interior_identical": true,
+      "alpha_identical": true,
+      "gl": "Mesa software offscreen,not native WeChat"
+    }
+  ]
 }

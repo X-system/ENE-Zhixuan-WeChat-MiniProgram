@@ -5111,9 +5111,9 @@
       "storage_status": "repo_archived",
       "inspection_status": "actual_image_visually_inspected;browser_approximation_not_native",
       "approval_status": "pending_native_user_review",
-      "bytes": 114086,
-      "sha256": "62ed66961d3bb215dcb8ae3978a3ef6e8efd9d0ff83d72403db17e5349b3bf84",
-      "git_blob_sha": "74a231f2e6569886050540bc53e62ca521506996"
+      "bytes": 114099,
+      "sha256": "333a93d019edc8b4efbe6197f19d5cef85b5cb5d9dedad750a6424c96e4b71c8",
+      "git_blob_sha": "076cd5314ecdcfa06294d0ecb819d8af40ad52b9"
     }
   ],
   "historical_candidates": [

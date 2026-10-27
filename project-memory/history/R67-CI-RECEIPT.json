@@ -1,0 +1,68 @@
+{
+  "revision": "R67",
+  "preview_number": 68,
+  "source_commit": "84fc4da6e8fdf102114758aa7bac14f690e9aaac",
+  "source_tree": "e539e62a450abfde549dbcf739aad31fc65dfec1",
+  "working_branch": "KF",
+  "saved_before_update_V006": "9e5ef6cdb8a81f087d22439e8898bbd3e70b46f3",
+  "ci_run_id": 40442277301,
+  "ci_job_id": 121985162960,
+  "ci_conclusion": "success",
+  "required_suites": 21,
+  "supplemental_layout": {
+    "conclusion": "success",
+    "artifact_id": 12706851153,
+    "status": "generated_not_newly_downloaded_or_inspected;browser_approximation"
+  },
+  "pc_artifact_id": 12706975990,
+  "qr_artifact_id": 12706831690,
+  "QR": {
+    "sha256": "26e326e24f59dda69388753ee00eb718a13aff1baec338de72ced6b20f3ce857",
+    "bytes": 47586,
+    "format": "JPEG",
+    "dimensions": [
+      470,
+      470
+    ]
+  },
+  "qr_library_id": "libfile_73a7607277108191b8aea013d23248ee",
+  "qr_library_version": 42,
+  "qr_file_id": "file_000000004c7081fdbcff1aba6d0c9847",
+  "runtime_source_files": 143,
+  "runtime_source_bytes": 1839811,
+  "upload_zip_bytes": 1682765,
+  "minify": false,
+  "postcss": true,
+  "temporary_key_cleanup": "success",
+  "main_and_other_snapshots": "not_changed",
+  "native_WeChat": "not_tested;user_scan_pending",
+  "no_CAD": "User explicitly accepted approximate internals,visible exterior built from supplied references",
+  "remote_verification": {
+    "source_blobs": 348,
+    "changed_blobs_verified": 52,
+    "non_task_blobs_preserved": 296
+  },
+  "nav_pixel_check": [
+    {
+      "dpr": 1,
+      "white_fringe_pixels": 8140,
+      "interior_identical": true,
+      "alpha_identical": true,
+      "gl": "Mesa software offscreen,not native WeChat"
+    },
+    {
+      "dpr": 2,
+      "white_fringe_pixels": 33736,
+      "interior_identical": true,
+      "alpha_identical": true,
+      "gl": "Mesa software offscreen,not native WeChat"
+    },
+    {
+      "dpr": 3,
+      "white_fringe_pixels": 73320,
+      "interior_identical": true,
+      "alpha_identical": true,
+      "gl": "Mesa software offscreen,not native WeChat"
+    }
+  ]
+}
