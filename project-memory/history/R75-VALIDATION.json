@@ -38,11 +38,12 @@
     "view_state_hold_ms": 5000,
     "reset_ms": 850,
     "native": false,
-    "CJK_glyph_review": "not_evaluated_in_browser_no_CJK_font"
+    "CJK_glyph_review": "not_evaluated_in_browser_no_CJK_font",
+    "failed_package_returns_button_to_3D": true
   },
   "package": {
     "main_files": 143,
-    "main_source_bytes": 1997536,
+    "main_source_bytes": 1997640,
     "each_package_compiler_reserve_bytes": 98304,
     "global_minify": false,
     "postcss": true,
@@ -68,5 +69,6 @@
     "project-memory/references/r63/TECH3D-SCENES.jpg",
     "project-memory/references/r65/PRODUCT-PHOTOS.jpg",
     "project-memory/references/r70/HOME-PHOTO-3D.jpg"
-  ]
+  ],
+  "first_runtime_commit": "3d8e3131a845a712aa81cb849997b8331f7f6e90"
 }

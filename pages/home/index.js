@@ -156,7 +156,7 @@ Page({
   },
   onHero3DReady(e) {
     const d=e.detail||{}
-    if(['EA','MA'].includes(d.series))this.setData({['modelReady.'+d.series]:!!d.ready})
+    if(['EA','MA'].includes(d.series))this.setData({['modelReady.'+d.series]:!!d.ready,...(d.failed?{['modelMode.'+d.series]:false}:{})})
   },
   toggleHero3D(e) {
     const id=e.currentTarget.dataset.value

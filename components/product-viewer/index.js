@@ -11,7 +11,7 @@ Component({
  observers:{prepare:function(){if(!this._mounted)return;if(this.wanted()){if(!this._renderer)this.initialize()}else this.dispose()},active:function(active){if(!this._mounted)return;if(active){if(this._renderer){this._renderer.setView(this._state.reset());this.present(this._epoch);this.frame()}else this.initialize()}else{this.stop();this._touch=null;if(this._renderer)this._renderer.setView(this._state.reset());if(!this.properties.prepare)this.dispose()}},series:function(){if(this._mounted&&this.wanted())this.initialize()},reducedMotion:function(){if(this._renderer){this.stop();this.draw();this.frame()}}},
  methods:{
   wanted(){return !!(this.properties.prepare||this.properties.active)},
-  notify(ready){if(this._notified===ready)return;this._notified=ready;this.triggerEvent('modelready',{series:this.properties.series,ready})},
+  notify(ready,failed=false){if(this._notified===ready&&!failed)return;this._notified=ready;this.triggerEvent('modelready',{series:this.properties.series,ready,failed})},
   initialize(){if(!this._alive||this._hidden||!this.wanted())return;this.dispose();const epoch=++this._epoch;this._state.reset();this.setData({ready:false,failed:false},()=>{
    if(!this._alive||epoch!==this._epoch||!this.wanted())return;
    const mount=cad=>{if(!this._alive||epoch!==this._epoch||!this.wanted())return;this.createSelectorQuery().select('#productCanvas').fields({node:true,size:true}).exec(r=>{if(!this._alive||epoch!==this._epoch||!this.wanted())return;try{const b=r&&r[0];if(!b||!b.node||!b.width||!b.height)throw Error('No canvas');this._canvas=b.node;let dpr=1;try{dpr=(wx.getWindowInfo?wx.getWindowInfo():wx.getSystemInfoSync()).pixelRatio||1}catch(_){}
@@ -26,7 +26,7 @@ Component({
   frame(){if(!this._alive||this._hidden||!this.properties.active||!this.data.ready||!this._renderer||this._timer!=null||this.properties.reducedMotion)return;const epoch=this._epoch;this._timer=setTimeout(()=>{this._timer=null;if(epoch!==this._epoch||!this._alive||this._hidden||!this.properties.active||!this._renderer)return;const now=Date.now(),dt=this._last?now-this._last:40;this._last=now;this._renderer.setView(this._state.tick(now,dt));this.draw();this.frame()},40)},
   stop(){if(this._timer!=null)clearTimeout(this._timer);this._timer=null;this._last=0},
   dispose(){this._epoch++;this.stop();if(this._renderer)this._renderer.dispose();this._renderer=null;this._touch=null;if(this._alive){this.setData({ready:false});this.notify(false)}},
-  contextLost(){this.dispose();if(this._alive)this.setData({failed:true})},
+  contextLost(){this.dispose();if(this._alive){this.setData({failed:true});this.notify(false,true)}},
   retry(){this.initialize()},
   resetView(){if(!this._renderer)return;this._touch=null;this._renderer.setView(this._state.reset());this.draw();this.frame()},
   touchStart(e){if(!this.properties.active||!this.data.ready||!this._renderer||!e.touches||!e.touches.length)return;this._touch=e.touches.length>1?fingers(e.touches):{point:point(e.touches[0])};this._state.input(this._renderer.getView(),Date.now())},

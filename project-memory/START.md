@@ -2,7 +2,7 @@
 
 从KF6118f93a恢复已保存的CAD-002紧凑GLB，校验原hash；原STEP/XT/主GLB未改。EA首页3D已改为真实CAD装配的移动展示网格：1126源网格节点、1130图元全部保留，737684三角面；按照片补白/青绿涂装、玻璃、控制屏和标识，另有照片参考信号塔/隔离开关/安全标贴。源CAD无产品涂装，LOD/量化和R74三处展示补面不扩大为100%工程等价。文件名及内部MA编号不用于改目录参数；只作EA系列代表，MA原模型保持。
 
-七个本地异步分包，无CDN/外部转换；主包143文件1997536B，每个分包均保留2MiB下96KiB编译余量。ci.preview标准useCOS=true支持整包传输，minify=false/postcss=true不变，无新增被拒绝的getCompiledResult诊断。utils/ene-product只去除独立注释腾主包空间，全部几何表达式保持。PC显式打包包含七个分包。
+七个本地异步分包，无CDN/外部转换；主包143文件1997640B，每个分包均保留2MiB下96KiB编译余量。ci.preview标准useCOS=true支持整包传输，minify=false/postcss=true不变，无新增被拒绝的getCompiledResult诊断。utils/ene-product只去除独立注释腾主包空间，全部几何表达式保持。PC显式打包包含七个分包。
 
 图片默认，保留原EA/MA首页与选配第一页照片；完整CAD/贴图/背景帧ready再显示；加载失败保留原图并可重试。首开独立时钟水平慢转、单指旋转、双指缩放/平移、松手5s后850ms复位保留。背景固定；CPU展开数据上传GPU后释放。技术参数模型/禁缩放、业务和NAV43的20文件原字节保持，R69原按钮不改；V0.0.6/main不推进。
 
