@@ -5278,6 +5278,24 @@
       "conversion_status": "blocked_missing_Parasolid_reader;requires_complete_STEP_AP214",
       "inspection_report": "project-memory/references/cad/CAD-001-inspection.json",
       "catalog_mapping": "unverified;filename_EA0180T_tail_mentions_ENE168-EA;not_parameter_evidence"
+    },
+    {
+      "id": "CAD-002",
+      "kind": "original_engineering_CAD",
+      "original_name": "ENE-EA0180T 整机.STEP",
+      "purpose": "User-supplied STEP AP214 source;exact BRep assembly imported for conversion/rendering;final mesh/mobile integration pending",
+      "source": {
+        "library_file_id": "libfile_b2e23cfa464881919700c12e4baee5b6"
+      },
+      "storage_status": "library_original_existing_identity",
+      "bytes": 324670995,
+      "sha256": "9d833994c39f7fdb838fee0ad186c133cab20bd75a9d366fcbf07937b02bf09b",
+      "format": "STEP AP214 AUTOMOTIVE_DESIGN",
+      "inspection_status": "full_ReadFile_and_XCAF_transfer_success;1root_518simple_78assemblies_1203references;units_mm;uniform_CAD_blue",
+      "approval_status": "user_supplied_source;final_conversion_and_UI_pending",
+      "consumers": [],
+      "inspection_report": "project-memory/references/cad/CAD-002-inspection.json",
+      "catalog_mapping": "unverified;no_business_parameter_edits"
     }
   ],
   "historical_candidates": [

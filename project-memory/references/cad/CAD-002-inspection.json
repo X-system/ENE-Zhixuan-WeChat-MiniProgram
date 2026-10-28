@@ -1,0 +1,199 @@
+{
+  "schema_version": 1,
+  "asset_id": "CAD-002",
+  "original_name": "ENE-EA0180T 整机.STEP",
+  "bytes": 324670995,
+  "format": "STEP AP214",
+  "original_modified": false,
+  "external_conversion_service_uploads": false,
+  "stages": [
+    {
+      "phase": "source_scanned",
+      "elapsed_s": 7.33,
+      "max_rss_mib": 230.7,
+      "entities": 3266643,
+      "assembly_links": 1203,
+      "color_definitions": 685
+    },
+    {
+      "phase": "read_started",
+      "elapsed_s": 7.34,
+      "max_rss_mib": 233.1
+    },
+    {
+      "phase": "read_finished",
+      "elapsed_s": 42.75,
+      "max_rss_mib": 1727.1,
+      "status": "IFSelect_ReturnStatus.IFSelect_RetDone"
+    },
+    {
+      "phase": "transfer_started",
+      "elapsed_s": 43.18,
+      "max_rss_mib": 1727.1,
+      "units": {
+        "length": [
+          "millimetre"
+        ],
+        "angle": [
+          "radian"
+        ]
+      }
+    },
+    {
+      "phase": "transfer_finished",
+      "elapsed_s": 235.43,
+      "max_rss_mib": 1822.9
+    },
+    {
+      "phase": "assembly_inspected",
+      "elapsed_s": 237.41,
+      "max_rss_mib": 1825.4,
+      "roots": 1,
+      "simple_definitions": 518,
+      "bounds": {
+        "min": [
+          -582.2281800211798,
+          -80.05043351167954,
+          -145.05043351167703
+        ],
+        "max": [
+          717.2281800211798,
+          1861.5504335205887,
+          4970.4897733398975
+        ],
+        "size": [
+          1299.4563600423596,
+          1941.6008670322683,
+          5115.540206851574
+        ]
+      }
+    },
+    {
+      "phase": "checkpoint_started",
+      "elapsed_s": 237.41,
+      "max_rss_mib": 1825.4
+    },
+    {
+      "phase": "checkpoint_finished",
+      "elapsed_s": 239.05,
+      "max_rss_mib": 1874.3,
+      "status": "PCDM_StoreStatus.PCDM_SS_OK",
+      "bytes": 117792643
+    },
+    {
+      "phase": "done",
+      "elapsed_s": 239.05,
+      "max_rss_mib": 1874.3
+    }
+  ],
+  "sha256": "9d833994c39f7fdb838fee0ad186c133cab20bd75a9d366fcbf07937b02bf09b",
+  "STEP_entity_counts": {
+    "CARTESIAN_POINT": 1389167,
+    "VERTEX_POINT": 135574,
+    "DIRECTION": 335611,
+    "VECTOR": 97715,
+    "ADVANCED_FACE": 78480,
+    "FACE_OUTER_BOUND": 78480,
+    "LINE": 97715,
+    "EDGE_LOOP": 89843,
+    "EDGE_CURVE": 208832,
+    "ORIENTED_EDGE": 417300,
+    "AXIS2_PLACEMENT_3D": 118948,
+    "B_SPLINE_CURVE_WITH_KNOTS": 57707,
+    "PLANE": 36891,
+    "CIRCLE": 49798,
+    "TOROIDAL_SURFACE": 3338,
+    "CONTEXT_DEPENDENT_SHAPE_REPRESENTATION": 1203,
+    "CYLINDRICAL_SURFACE": 21035,
+    "FACE_BOUND": 11363,
+    "B_SPLINE_SURFACE_WITH_KNOTS": 8915,
+    "PRODUCT_CONTEXT": 596,
+    "PRODUCT_DEFINITION": 596,
+    "PRODUCT_RELATED_PRODUCT_CATEGORY": 596,
+    "COLOUR_RGB": 685,
+    "PRESENTATION_STYLE_ASSIGNMENT": 685,
+    "APPLICATION_PROTOCOL_DEFINITION": 1192,
+    "SURFACE_STYLE_FILL_AREA": 685,
+    "CONICAL_SURFACE": 5941,
+    "PRODUCT_DEFINITION_FORMATION_WITH_SPECIFIED_SOURCE": 596,
+    "SHAPE_REPRESENTATION": 596,
+    "PRODUCT_DEFINITION_SHAPE": 1799,
+    "SURFACE_STYLE_USAGE": 685,
+    "STYLED_ITEM": 685,
+    "UNCERTAINTY_MEASURE_WITH_UNIT": 1281,
+    "FILL_AREA_STYLE_COLOUR": 685,
+    "SHAPE_REPRESENTATION_RELATIONSHIP": 518,
+    "ITEM_DEFINED_TRANSFORMATION": 1203,
+    "APPLICATION_CONTEXT": 1192,
+    "SURFACE_SIDE_STYLE": 685,
+    "FILL_AREA_STYLE": 685,
+    "SHAPE_DEFINITION_REPRESENTATION": 596,
+    "MECHANICAL_DESIGN_GEOMETRIC_PRESENTATION_REPRESENTATION": 685,
+    "MANIFOLD_SOLID_BREP": 651,
+    "PRESENTATION_LAYER_ASSIGNMENT": 685,
+    "SPHERICAL_SURFACE": 661,
+    "CLOSED_SHELL": 731,
+    "ADVANCED_BREP_SHAPE_REPRESENTATION": 464,
+    "PRODUCT": 596,
+    "PRODUCT_DEFINITION_CONTEXT": 596,
+    "ORIENTED_CLOSED_SHELL": 46,
+    "OPEN_SHELL": 101,
+    "MANIFOLD_SURFACE_SHAPE_REPRESENTATION": 54,
+    "SHELL_BASED_SURFACE_MODEL": 54,
+    "BREP_WITH_VOIDS": 19,
+    "NEXT_ASSEMBLY_USAGE_OCCURRENCE": 1203
+  },
+  "read_status": "IFSelect_ReturnStatus.IFSelect_RetDone",
+  "file_units": {
+    "length": [
+      "millimetre"
+    ],
+    "angle": [
+      "radian"
+    ]
+  },
+  "roots_for_transfer": 1,
+  "root_count": 1,
+  "roots": [
+    {
+      "id": "0:1:1:1",
+      "name": "ENE-EA0180T 整机",
+      "null": false,
+      "solids": 1270,
+      "faces": 108082
+    }
+  ],
+  "bounds_mm": {
+    "min": [
+      -582.2281800211798,
+      -80.05043351167954,
+      -145.05043351167703
+    ],
+    "max": [
+      717.2281800211798,
+      1861.5504335205887,
+      4970.4897733398975
+    ],
+    "size": [
+      1299.4563600423596,
+      1941.6008670322683,
+      5115.540206851574
+    ]
+  },
+  "definition_count": 596,
+  "simple_definition_count": 518,
+  "assembly_definition_count": 78,
+  "checkpoint_status": "PCDM_StoreStatus.PCDM_SS_OK",
+  "checkpoint_bytes": 117792643,
+  "status": "STEP_imported_exact_BRep;mesh_and_visual_review_pending",
+  "library_file_id": "libfile_b2e23cfa464881919700c12e4baee5b6",
+  "library_file_id_prior_XT": "libfile_1f0fc0256b6481918b21588af4f7c538",
+  "related_XT_equivalence": "unverified;not inferred from matching filename",
+  "catalog_mapping": "unverified;do_not_change_business_parameters",
+  "source_CAD_color_sRGB": [
+    0.792156862745098,
+    0.8196078431372549,
+    0.9333333333333333
+  ],
+  "CAD_color_variants": 1
+}

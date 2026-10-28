@@ -1,3 +1,7 @@
+## 2026-10-28 · CAD-002 STEP整机
+
+原STEP已完整导入，原件身份复用；518简单定义/78装配定义、1203引用、毫米；统一CAD浅蓝色。最终网格补面与渲染交付处理中，当前小程序未替换。见references/cad/CAD-002-import-notes.md。
+
 ## 2026-10-28 · CAD-001
 
 原版ENE-EA0180T整机Parasolid数模，180370846B，原件身份已保留；缺少XT读取器，未转换/未渲染。后续需完整STEP AP214。详见references/cad/CAD-001-import-notes.md。
