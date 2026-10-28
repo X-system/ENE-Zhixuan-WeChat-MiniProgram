@@ -1,3 +1,7 @@
+## 2026-10-29 · R75预览回执
+
+真实QR74复用固定身份第47版；CAD移动分包已微信编译，素材仍待用户视觉验收。详见history/R75-CI-RECEIPT.json。
+
 ## 2026-10-29 · R75
 
 R75-CAD-DATA-0…6为CAD-002-GLB-COMPACT的本地分包移动网格衍生，1130图元/1126节点；取色材质/16样本接触AO。R75-CAD-PRODUCT-REVIEW仅内部真实WebGL前后视图，未手机验收。

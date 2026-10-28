@@ -48,7 +48,8 @@
     "global_minify": false,
     "postcss": true,
     "useCOS": true,
-    "PC_package_roots_verified": true
+    "PC_package_roots_verified": true,
+    "upload_zip_bytes": 20043630
   },
   "preservation": {
     "NAV43_exact_files": 20,
@@ -59,7 +60,7 @@
     "MA": "previous_geometry_unchanged",
     "catalog_data": "unchanged"
   },
-  "WeChat_CI": "pending",
+  "WeChat_CI": "preview74_success",
   "phone_performance": "pending",
   "user_acceptance": "pending",
   "source_geometry_limitations": "Source compact GLB includes16bit quantization andR74 display-only recovery on3 faces. Requested simplification error is a metric target, not engineering equivalence. CAD provides no product paint; photographic materials are a reconstruction.",
@@ -70,5 +71,10 @@
     "project-memory/references/r65/PRODUCT-PHOTOS.jpg",
     "project-memory/references/r70/HOME-PHOTO-3D.jpg"
   ],
-  "first_runtime_commit": "3d8e3131a845a712aa81cb849997b8331f7f6e90"
+  "first_runtime_commit": "3d8e3131a845a712aa81cb849997b8331f7f6e90",
+  "source_commit": "17ba03307330a79050dfd245449c09e0e03d298b",
+  "ci_run_id": 40744312950,
+  "ci_job_id": 123014271727,
+  "qr_artifact_id": 12840339284,
+  "QR_library_version": 47
 }
