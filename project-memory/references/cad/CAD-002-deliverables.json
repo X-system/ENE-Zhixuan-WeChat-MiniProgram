@@ -1,0 +1,60 @@
+{
+  "source_asset_id": "CAD-002",
+  "files": [
+    {
+      "id": "CAD-002-GLB-MASTER",
+      "name": "ENE-EA0180T-CAD.glb",
+      "bytes": 204926732,
+      "sha256": "565a4b6240dbbd886d1bc43a36c032d7183576134c755ca57f81040058175237",
+      "library_file_id": "libfile_4718c6688c148191b7458c78c22b470a",
+      "file_id": "file_00000000fcd081fd9b43743df33bfd5a",
+      "version": 0,
+      "library_path": "/ENE软件项目/ENE-EA0180T-CAD.glb",
+      "local_identity_applied": true
+    },
+    {
+      "id": "CAD-002-GLB-COMPACT",
+      "name": "ENE-EA0180T-CAD-compact.glb",
+      "bytes": 42011280,
+      "sha256": "d021be3cba455446130b8a59be7b1149b148c8019e01424464d374be2933252c",
+      "library_file_id": "libfile_527876777e64819190ff46b5e2093728",
+      "file_id": "file_000000000f24820d8fadc48ff097ea92",
+      "version": 0,
+      "library_path": "/ENE软件项目/ENE-EA0180T-CAD-compact.glb",
+      "local_identity_applied": true
+    },
+    {
+      "id": "CAD-002-INTERACTIVE-VIEWER",
+      "name": "ENE-EA0180T-3D-preview.html",
+      "bytes": 56680874,
+      "sha256": "308524d0be3d13939b9b3f96fc8e4a7e772d6759b77101967158cdc05762b260",
+      "library_file_id": "libfile_86b1d7596ae4819190fa7522fa4630dd",
+      "file_id": "file_00000000a9bc823091d7ffd99a27922d",
+      "version": 0,
+      "library_path": "/ENE软件项目/ENE-EA0180T-3D-preview.html",
+      "local_identity_applied": true
+    },
+    {
+      "id": "CAD-002-RENDER-PREVIEW",
+      "name": "ENE-EA0180T-CAD-preview.jpg",
+      "bytes": 126958,
+      "sha256": "1026b1ce5d4d2a014abe1bf3f561767ff652b44c670fce603649fd3d2fad6cd0",
+      "library_file_id": "libfile_889e16b82e1081918b4c4bf24b2d6b1a",
+      "file_id": "file_00000000bf3481f5aba8b5345a9a176f",
+      "version": 0,
+      "library_path": "/ENE软件项目/ENE-EA0180T-CAD-preview.jpg",
+      "local_identity_applied": true
+    },
+    {
+      "id": "CAD-002-RENDER-SET",
+      "name": "ENE-EA0180T-CAD-renders.zip",
+      "bytes": 1130483,
+      "sha256": "30b4c6a477baec7684b717c8059bbd5d39018119f0041bcb4dc2a60e48025b42",
+      "library_file_id": "libfile_db7522b1be148191b0b4e15d4907b657",
+      "file_id": "file_00000000c4b4822fb6b49dad33afec16",
+      "version": 0,
+      "library_path": "/ENE软件项目/ENE-EA0180T-CAD-renders.zip",
+      "local_identity_applied": true
+    }
+  ]
+}

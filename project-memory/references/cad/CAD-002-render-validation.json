@@ -1,0 +1,281 @@
+{
+  "model": "ENE-EA0180T-CAD.glb",
+  "renderer": "three0.170_local_SwiftShader_CAD_geometry",
+  "errors": [],
+  "results": [
+    {
+      "name": "front-three-quarter",
+      "args": {
+        "yaw": -2.58,
+        "pitch": 0.2,
+        "distance": 10
+      },
+      "state": {
+        "counts": {
+          "meshes": 1130,
+          "vertices": 8204929,
+          "triangles": 10658021,
+          "materialNames": [
+            "mat_0",
+            ""
+          ],
+          "bounds": {
+            "min": [
+              -2.55771966991411,
+              0,
+              -0.6470000000000001
+            ],
+            "max": [
+              2.5577196699141105,
+              1.9415000000124072,
+              0.6470000000000001
+            ],
+            "size": [
+              5.115439339828221,
+              1.9415000000124072,
+              1.2940000000000003
+            ]
+          }
+        },
+        "source": "CAD-002 STEP AP214",
+        "ready": true,
+        "errors": [],
+        "render": {
+          "calls": 1134,
+          "triangles": 10658251,
+          "glError": 0
+        }
+      }
+    },
+    {
+      "name": "rear-three-quarter",
+      "args": {
+        "yaw": 0.55,
+        "pitch": 0.2,
+        "distance": 10
+      },
+      "state": {
+        "counts": {
+          "meshes": 1130,
+          "vertices": 8204929,
+          "triangles": 10658021,
+          "materialNames": [
+            "mat_0",
+            ""
+          ],
+          "bounds": {
+            "min": [
+              -2.55771966991411,
+              0,
+              -0.6470000000000001
+            ],
+            "max": [
+              2.5577196699141105,
+              1.9415000000124072,
+              0.6470000000000001
+            ],
+            "size": [
+              5.115439339828221,
+              1.9415000000124072,
+              1.2940000000000003
+            ]
+          }
+        },
+        "source": "CAD-002 STEP AP214",
+        "ready": true,
+        "errors": [],
+        "render": {
+          "calls": 1134,
+          "triangles": 10658251,
+          "glError": 0
+        }
+      }
+    },
+    {
+      "name": "front-side",
+      "args": {
+        "yaw": 3.141592653589793,
+        "pitch": 0.05,
+        "distance": 10
+      },
+      "state": {
+        "counts": {
+          "meshes": 1130,
+          "vertices": 8204929,
+          "triangles": 10658021,
+          "materialNames": [
+            "mat_0",
+            ""
+          ],
+          "bounds": {
+            "min": [
+              -2.55771966991411,
+              0,
+              -0.6470000000000001
+            ],
+            "max": [
+              2.5577196699141105,
+              1.9415000000124072,
+              0.6470000000000001
+            ],
+            "size": [
+              5.115439339828221,
+              1.9415000000124072,
+              1.2940000000000003
+            ]
+          }
+        },
+        "source": "CAD-002 STEP AP214",
+        "ready": true,
+        "errors": [],
+        "render": {
+          "calls": 1134,
+          "triangles": 10658251,
+          "glError": 0
+        }
+      }
+    },
+    {
+      "name": "rear-side",
+      "args": {
+        "yaw": 0,
+        "pitch": 0.05,
+        "distance": 10
+      },
+      "state": {
+        "counts": {
+          "meshes": 1130,
+          "vertices": 8204929,
+          "triangles": 10658021,
+          "materialNames": [
+            "mat_0",
+            ""
+          ],
+          "bounds": {
+            "min": [
+              -2.55771966991411,
+              0,
+              -0.6470000000000001
+            ],
+            "max": [
+              2.5577196699141105,
+              1.9415000000124072,
+              0.6470000000000001
+            ],
+            "size": [
+              5.115439339828221,
+              1.9415000000124072,
+              1.2940000000000003
+            ]
+          }
+        },
+        "source": "CAD-002 STEP AP214",
+        "ready": true,
+        "errors": [],
+        "render": {
+          "calls": 1134,
+          "triangles": 10658251,
+          "glError": 0
+        }
+      }
+    },
+    {
+      "name": "injection-detail",
+      "args": {
+        "yaw": 0.6,
+        "pitch": 0.2,
+        "distance": 5,
+        "target": [
+          1.35,
+          0.98,
+          0
+        ]
+      },
+      "state": {
+        "counts": {
+          "meshes": 1130,
+          "vertices": 8204929,
+          "triangles": 10658021,
+          "materialNames": [
+            "mat_0",
+            ""
+          ],
+          "bounds": {
+            "min": [
+              -2.55771966991411,
+              0,
+              -0.6470000000000001
+            ],
+            "max": [
+              2.5577196699141105,
+              1.9415000000124072,
+              0.6470000000000001
+            ],
+            "size": [
+              5.115439339828221,
+              1.9415000000124072,
+              1.2940000000000003
+            ]
+          }
+        },
+        "source": "CAD-002 STEP AP214",
+        "ready": true,
+        "errors": [],
+        "render": {
+          "calls": 1126,
+          "triangles": 10468169,
+          "glError": 0
+        }
+      }
+    },
+    {
+      "name": "clamp-detail",
+      "args": {
+        "yaw": -0.6,
+        "pitch": 0.2,
+        "distance": 5,
+        "target": [
+          -1.4,
+          0.95,
+          0
+        ]
+      },
+      "state": {
+        "counts": {
+          "meshes": 1130,
+          "vertices": 8204929,
+          "triangles": 10658021,
+          "materialNames": [
+            "mat_0",
+            ""
+          ],
+          "bounds": {
+            "min": [
+              -2.55771966991411,
+              0,
+              -0.6470000000000001
+            ],
+            "max": [
+              2.5577196699141105,
+              1.9415000000124072,
+              0.6470000000000001
+            ],
+            "size": [
+              5.115439339828221,
+              1.9415000000124072,
+              1.2940000000000003
+            ]
+          }
+        },
+        "source": "CAD-002 STEP AP214",
+        "ready": true,
+        "errors": [],
+        "render": {
+          "calls": 1117,
+          "triangles": 10631855,
+          "glError": 0
+        }
+      }
+    }
+  ]
+}

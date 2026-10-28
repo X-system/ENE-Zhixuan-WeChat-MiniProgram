@@ -1,0 +1,31 @@
+{
+  "source": "CAD-002",
+  "modelBytes": 42011280,
+  "standaloneHTML": true,
+  "externalHTTPRequests": 0,
+  "WebGLErrors": 0,
+  "pageErrors": [],
+  "modelBoundsMetres": {
+    "min": [
+      -2.5577196559070186,
+      0,
+      -0.6470020206750198
+    ],
+    "max": [
+      2.5577196559070186,
+      1.941516779200053,
+      0.6470020206750198
+    ],
+    "size": [
+      5.115439311814037,
+      1.941516779200053,
+      1.2940040413500395
+    ]
+  },
+  "automaticOrbitWithoutTouch": true,
+  "interactionHoldObserved": true,
+  "holdCameraStable": true,
+  "automaticResetAndOrbitResumed": true,
+  "transparentPanelsToggle": true,
+  "nativeWeChatValidated": false
+}

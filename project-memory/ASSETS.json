@@ -5291,11 +5291,136 @@
       "bytes": 324670995,
       "sha256": "9d833994c39f7fdb838fee0ad186c133cab20bd75a9d366fcbf07937b02bf09b",
       "format": "STEP AP214 AUTOMOTIVE_DESIGN",
-      "inspection_status": "full_ReadFile_and_XCAF_transfer_success;1root_518simple_78assemblies_1203references;units_mm;uniform_CAD_blue",
-      "approval_status": "user_supplied_source;final_conversion_and_UI_pending",
+      "inspection_status": "STEP_and_XCAF_full_import_passed;display_mesh_and6renders_delivered;uniform_CAD_blue;3display_surface_recoveries_with_recorded_errors",
+      "approval_status": "user_source_received;structure_preview_delivered;product_materials_runtime_and_user_acceptance_pending",
       "consumers": [],
       "inspection_report": "project-memory/references/cad/CAD-002-inspection.json",
-      "catalog_mapping": "unverified;no_business_parameter_edits"
+      "catalog_mapping": "unverified;no_business_parameter_edits",
+      "conversion_report": "project-memory/references/cad/CAD-002-conversion.json"
+    },
+    {
+      "id": "CAD-002-GLB-MASTER",
+      "kind": "CAD_derived_preview",
+      "original_name": "ENE-EA0180T-CAD.glb",
+      "parent_ids": [
+        "CAD-002"
+      ],
+      "source": {
+        "library_file_id": "libfile_4718c6688c148191b7458c78c22b470a"
+      },
+      "bytes": 204926732,
+      "sha256": "565a4b6240dbbd886d1bc43a36c032d7183576134c755ca57f81040058175237",
+      "storage_status": "library_saved_original_local_identity_applied",
+      "purpose": "Real supplied STEP-derived model or structure preview;not final product materials or mobile release",
+      "approval_status": "generated_and_checked;user_visual_acceptance_pending",
+      "consumers": []
+    },
+    {
+      "id": "CAD-002-GLB-COMPACT",
+      "kind": "CAD_derived_preview",
+      "original_name": "ENE-EA0180T-CAD-compact.glb",
+      "parent_ids": [
+        "CAD-002"
+      ],
+      "source": {
+        "library_file_id": "libfile_527876777e64819190ff46b5e2093728"
+      },
+      "bytes": 42011280,
+      "sha256": "d021be3cba455446130b8a59be7b1149b148c8019e01424464d374be2933252c",
+      "storage_status": "library_saved_original_local_identity_applied",
+      "purpose": "Real supplied STEP-derived model or structure preview;not final product materials or mobile release",
+      "approval_status": "generated_and_checked;user_visual_acceptance_pending",
+      "consumers": []
+    },
+    {
+      "id": "CAD-002-INTERACTIVE-VIEWER",
+      "kind": "CAD_derived_preview",
+      "original_name": "ENE-EA0180T-3D-preview.html",
+      "parent_ids": [
+        "CAD-002"
+      ],
+      "source": {
+        "library_file_id": "libfile_86b1d7596ae4819190fa7522fa4630dd"
+      },
+      "bytes": 56680874,
+      "sha256": "308524d0be3d13939b9b3f96fc8e4a7e772d6759b77101967158cdc05762b260",
+      "storage_status": "library_saved_original_local_identity_applied",
+      "purpose": "Real supplied STEP-derived model or structure preview;not final product materials or mobile release",
+      "approval_status": "generated_and_checked;user_visual_acceptance_pending",
+      "consumers": []
+    },
+    {
+      "id": "CAD-002-RENDER-PREVIEW",
+      "kind": "CAD_derived_preview",
+      "original_name": "ENE-EA0180T-CAD-preview.jpg",
+      "parent_ids": [
+        "CAD-002"
+      ],
+      "source": {
+        "library_file_id": "libfile_889e16b82e1081918b4c4bf24b2d6b1a"
+      },
+      "bytes": 126958,
+      "sha256": "1026b1ce5d4d2a014abe1bf3f561767ff652b44c670fce603649fd3d2fad6cd0",
+      "storage_status": "library_saved_original_local_identity_applied",
+      "purpose": "Real supplied STEP-derived model or structure preview;not final product materials or mobile release",
+      "approval_status": "generated_and_checked;user_visual_acceptance_pending",
+      "consumers": []
+    },
+    {
+      "id": "CAD-002-RENDER-SET",
+      "kind": "CAD_derived_preview",
+      "original_name": "ENE-EA0180T-CAD-renders.zip",
+      "parent_ids": [
+        "CAD-002"
+      ],
+      "source": {
+        "library_file_id": "libfile_db7522b1be148191b0b4e15d4907b657"
+      },
+      "bytes": 1130483,
+      "sha256": "30b4c6a477baec7684b717c8059bbd5d39018119f0041bcb4dc2a60e48025b42",
+      "storage_status": "library_saved_original_local_identity_applied",
+      "purpose": "Real supplied STEP-derived model or structure preview;not final product materials or mobile release",
+      "approval_status": "generated_and_checked;user_visual_acceptance_pending",
+      "consumers": []
+    },
+    {
+      "id": "CAD-002-RECOVERY-1",
+      "kind": "CAD_display_recovery_numeric_buffer",
+      "parent_ids": [
+        "CAD-002"
+      ],
+      "repo_path": "project-memory/references/cad/mesh-recovery/MA0160-02B02-00-0.face-recovery.npz",
+      "bytes": 1414550,
+      "sha256": "a37adbb1ed0bd8c1c4d15570a9c2bfaac2230e12f8903493fd14d721dc4f0e04",
+      "purpose": "Input for bounds-checked display mesh recovery;see manifest and finalizer",
+      "storage_status": "repository",
+      "approval_status": "display_mesh_only;not_engineering_equivalence"
+    },
+    {
+      "id": "CAD-002-RECOVERY-2",
+      "kind": "CAD_display_recovery_numeric_buffer",
+      "parent_ids": [
+        "CAD-002"
+      ],
+      "repo_path": "project-memory/references/cad/mesh-recovery/E0140-01D01-00-0.face-recovery.npz",
+      "bytes": 2530,
+      "sha256": "7fef8db1d86ae2245c36024d9862d576f65db10e1d69279a3aa30840f0e40eac",
+      "purpose": "Input for bounds-checked display mesh recovery;see manifest and finalizer",
+      "storage_status": "repository",
+      "approval_status": "display_mesh_only;not_engineering_equivalence"
+    },
+    {
+      "id": "CAD-002-RECOVERY-3",
+      "kind": "CAD_display_recovery_numeric_buffer",
+      "parent_ids": [
+        "CAD-002"
+      ],
+      "repo_path": "project-memory/references/cad/mesh-recovery/E0180-A170-1-07.2.face-recovery.npz",
+      "bytes": 3135,
+      "sha256": "4926fa47b2fb552d30b61e5b4753ecbade2c4b6e3d0acf114d51cba79f76dff3",
+      "purpose": "Input for bounds-checked display mesh recovery;see manifest and finalizer",
+      "storage_status": "repository",
+      "approval_status": "display_mesh_only;not_engineering_equivalence"
     }
   ],
   "historical_candidates": [

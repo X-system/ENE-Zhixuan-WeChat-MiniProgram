@@ -1,0 +1,26 @@
+{
+  "source": "ENE-EA0180T-CAD.glb",
+  "output": "ENE-EA0180T-CAD-compact.glb",
+  "bytes": 42011280,
+  "sha256": "d021be3cba455446130b8a59be7b1149b148c8019e01424464d374be2933252c",
+  "before": {
+    "nodes": 1205,
+    "meshes": 1126,
+    "materials": 1,
+    "primitives": 1130,
+    "triangles": 10658021
+  },
+  "after": {
+    "nodes": 1205,
+    "meshes": 1126,
+    "materials": 1,
+    "primitives": 1130,
+    "triangles": 10658021
+  },
+  "allNodeNamesAndStructureCountsPreserved": true,
+  "triangleReduction": false,
+  "positionQuantizationBits": 16,
+  "normalQuantizationBits": 16,
+  "compression": "EXT_meshopt_compression;16bit_attribute_quantization;not_lossless",
+  "compressedFileDecodedReadback": true
+}

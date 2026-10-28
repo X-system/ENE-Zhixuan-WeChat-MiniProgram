@@ -1,3 +1,7 @@
+## 2026-10-28 · CAD-002交付
+
+实际STEP衍生展示GLB、meshopt紧凑GLB、独立可旋转HTML、四视图与六张图ZIP已保存，五个身份/大小/hash见references/cad/CAD-002-deliverables.json。源CAD统一浅蓝色，非产品最终涂装；三处展示补面误差/限制见conversion.json。首页未替换，真机未测。
+
 ## 2026-10-28 · CAD-002 STEP整机
 
 原STEP已完整导入，原件身份复用；518简单定义/78装配定义、1203引用、毫米；统一CAD浅蓝色。最终网格补面与渲染交付处理中，当前小程序未替换。见references/cad/CAD-002-import-notes.md。

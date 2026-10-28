@@ -1,0 +1,27 @@
+{
+  "source_asset": "CAD-002",
+  "display_recovery_only": true,
+  "note": "Raw cone recovery buffer includes one invalid triangle;finalize_cached removes it by source-face bounds. Never consume buffers without the finalizer checks.",
+  "files": [
+    {
+      "name": "MA0160-02B02-00-0.face-recovery.npz",
+      "bytes": 1414550,
+      "sha256": "a37adbb1ed0bd8c1c4d15570a9c2bfaac2230e12f8903493fd14d721dc4f0e04"
+    },
+    {
+      "name": "E0140-01D01-00-0.face-recovery.npz",
+      "bytes": 2530,
+      "sha256": "7fef8db1d86ae2245c36024d9862d576f65db10e1d69279a3aa30840f0e40eac"
+    },
+    {
+      "name": "E0180-A170-1-07.2.face-recovery.npz",
+      "bytes": 3135,
+      "sha256": "4926fa47b2fb552d30b61e5b4753ecbade2c4b6e3d0acf114d51cba79f76dff3"
+    },
+    {
+      "name": "assembly-instance-metadata.json",
+      "bytes": 287334,
+      "sha256": "8f75ae5505447e287d320bf1b8acb8a5c75e282e162dd2a53989b7171be51e5e"
+    }
+  ]
+}

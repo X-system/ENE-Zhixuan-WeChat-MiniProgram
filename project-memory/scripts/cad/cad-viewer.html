@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#f4f5f6}canvas{display:block;width:100%;height:100%}</style><script type="importmap">{"imports":{"three":"/vendor/build/three.module.js","three/addons/":"/vendor/examples/jsm/"}}</script></head><body><script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,preserveDrawingBuffer:true,powerPreference:'high-performance'});
+renderer.setPixelRatio(1);renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+renderer.shadowMap.enabled=false;renderer.shadowMap.type=THREE.PCFSoftShadowMap;document.body.appendChild(renderer.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0xf3f4f5);
+const pmrem=new THREE.PMREMGenerator(renderer);scene.environment=pmrem.fromScene(new RoomEnvironment(),.04).texture;scene.environmentIntensity=.65;
+scene.add(new THREE.HemisphereLight(0xffffff,0xa2a6ac,1.1));
+const key=new THREE.DirectionalLight(0xfffbf5,3.1);key.position.set(-3,7,4);key.castShadow=false;key.shadow.mapSize.set(2048,2048);Object.assign(key.shadow.camera,{left:-4,right:4,top:4,bottom:-4,near:.1,far:20});key.shadow.bias=-.00008;key.shadow.normalBias=.003;key.shadow.radius=3;scene.add(key);
+const fill=new THREE.DirectionalLight(0xe6edff,1.2);fill.position.set(4,3,-4);scene.add(fill);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshStandardMaterial({color:0xf3f4f5,roughness:.9,metalness:0}));floor.rotation.x=-Math.PI/2;floor.position.y=-.006;floor.receiveShadow=true;scene.add(floor);
+const camera=new THREE.PerspectiveCamera(30,innerWidth/innerHeight,1,30);camera.position.set(7,3.5,8);const controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,.8,0);controls.minDistance=1;controls.maxDistance=20;controls.update();
+const data=await new GLTFLoader().loadAsync('/model.glb');const machine=data.scene;machine.rotation.y=Math.PI/2;machine.updateMatrixWorld(true);let b=new THREE.Box3().setFromObject(machine);let center=b.getCenter(new THREE.Vector3());machine.position.add(new THREE.Vector3(-center.x,-b.min.y,-center.z));machine.updateMatrixWorld(true);scene.add(machine);
+const counts={meshes:0,vertices:0,triangles:0,materialNames:[]},names=new Set();machine.traverse(o=>{if(o.isMesh){o.castShadow=false;o.receiveShadow=false;counts.meshes++;counts.vertices+=o.geometry.attributes.position.count;counts.triangles+=(o.geometry.index?o.geometry.index.count:o.geometry.attributes.position.count)/3;for(const m of Array.isArray(o.material)?o.material:[o.material]){names.add(m.name);m.envMapIntensity=.65;m.metalness=.08;m.roughness=.48;}}});machine.traverse(o=>{if(o.isMesh&&/有机玻璃/.test(o.userData.sourceProductName||o.name||'')){o.material=new THREE.MeshPhysicalMaterial({color:0x53636b,metalness:0,roughness:.15,transparent:true,opacity:.26,depthWrite:false,side:THREE.DoubleSide});}});counts.materialNames=[...names];
+b=new THREE.Box3().setFromObject(machine);counts.bounds={min:b.min.toArray(),max:b.max.toArray(),size:b.getSize(new THREE.Vector3()).toArray()};
+if(counts.bounds.size[0]<4 || counts.bounds.size[0]>6)throw new Error('CAD unit/bounds mismatch');window.cadState={counts,source:'CAD-002 STEP AP214',ready:true,errors:[]};
+function draw(){renderer.render(scene,camera)}
+window.setCadView=async function({yaw=0.55,pitch=.20,distance=10,target=[0,.95,0],width=1800,height=1100,shadows=false}){renderer.setSize(width,height);camera.aspect=width/height;camera.updateProjectionMatrix();controls.target.fromArray(target);camera.position.set(target[0]+distance*Math.cos(pitch)*Math.sin(yaw),target[1]+distance*Math.sin(pitch),target[2]+distance*Math.cos(pitch)*Math.cos(yaw));camera.lookAt(controls.target);controls.update();key.castShadow=shadows;draw();window.cadState.render={calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,glError:renderer.getContext().getError()};return window.cadState};
+await window.setCadView({yaw:.55,pitch:.20,distance:10});
+controls.addEventListener('change',draw);window.addEventListener('resize',()=>{renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();draw()});
+</script></body></html>
