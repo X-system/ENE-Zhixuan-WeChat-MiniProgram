@@ -1,5 +1,67 @@
 {
-  "pages": ["pages/home/index", "pages/products/index", "pages/configure/index", "pages/cart/index", "pages/settings/index"],
-  "window": { "navigationStyle": "custom", "navigationBarTextStyle": "black", "backgroundColor": "#f3f5f8", "backgroundTextStyle": "dark" },
-  "sitemapLocation": "sitemap.json"
+  "pages": [
+    "pages/home/index",
+    "pages/products/index",
+    "pages/configure/index",
+    "pages/cart/index",
+    "pages/settings/index"
+  ],
+  "window": {
+    "navigationStyle": "custom",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f3f5f8",
+    "backgroundTextStyle": "dark"
+  },
+  "sitemapLocation": "sitemap.json",
+  "subPackages": [
+    {
+      "root": "cad-ea-0",
+      "name": "cadEA0",
+      "pages": [
+        "entry/index"
+      ]
+    },
+    {
+      "root": "cad-ea-1",
+      "name": "cadEA1",
+      "pages": [
+        "entry/index"
+      ]
+    },
+    {
+      "root": "cad-ea-2",
+      "name": "cadEA2",
+      "pages": [
+        "entry/index"
+      ]
+    },
+    {
+      "root": "cad-ea-3",
+      "name": "cadEA3",
+      "pages": [
+        "entry/index"
+      ]
+    },
+    {
+      "root": "cad-ea-4",
+      "name": "cadEA4",
+      "pages": [
+        "entry/index"
+      ]
+    },
+    {
+      "root": "cad-ea-5",
+      "name": "cadEA5",
+      "pages": [
+        "entry/index"
+      ]
+    },
+    {
+      "root": "cad-ea-6",
+      "name": "cadEA6",
+      "pages": [
+        "entry/index"
+      ]
+    }
+  ]
 }

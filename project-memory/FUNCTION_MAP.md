@@ -1,3 +1,7 @@
+## 2026-10-29 · R75
+
+EA product-viewer使用相对require.async加载cad-ea-0…6；CAD options注入共享renderer，MA/技术默认路径保留。完整帧ready才隐藏原照片；失败/重试/epoch清理保留。
+
 ## 2026-10-28 · R72
 
 product-viewer新增prepare预备与modelready事件；首页modelMode为用户意图/modelReady为完整帧状态；照片保留至ready；背景独立透明合成。product-stage保存两系列照片相机。仅当前可见系列预备，后台/离屏清理。

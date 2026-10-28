@@ -77,6 +77,7 @@ if (mode === 'preview') {
     desc: description,
     setting,
     robot,
+    useCOS: true,
     qrcodeFormat: 'image',
     qrcodeOutputDest
   });

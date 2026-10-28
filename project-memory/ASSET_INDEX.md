@@ -1,3 +1,7 @@
+## 2026-10-29 · R75
+
+R75-CAD-DATA-0…6为CAD-002-GLB-COMPACT的本地分包移动网格衍生，1130图元/1126节点；取色材质/16样本接触AO。R75-CAD-PRODUCT-REVIEW仅内部真实WebGL前后视图，未手机验收。
+
 ## 2026-10-28 · CAD-002交付
 
 实际STEP衍生展示GLB、meshopt紧凑GLB、独立可旋转HTML、四视图与六张图ZIP已保存，五个身份/大小/hash见references/cad/CAD-002-deliverables.json。源CAD统一浅蓝色，非产品最终涂装；三处展示补面误差/限制见conversion.json。首页未替换，真机未测。

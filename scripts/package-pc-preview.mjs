@@ -10,7 +10,9 @@ const name = 'ENE-V006-PC-Preview';
 const target = path.join(output, name);
 fs.mkdirSync(target, { recursive: true });
 // Explicit runtime allowlist: excludes CI private keys, checkout metadata and customer storage.
-for (const entry of ['app.js','app.json','app.wxss','sitemap.json','project.config.json','pages','components','utils','styles','assets']) {
+const cadRoots=(JSON.parse(fs.readFileSync(path.join(root,'app.json'),'utf8')).subPackages||[]).map(s=>s.root);
+if(cadRoots.some(r=>!/^cad-ea-[0-9]+$/.test(r)))throw Error('Unexpected runtime subpackage');
+for (const entry of [...cadRoots,'app.js','app.json','app.wxss','sitemap.json','project.config.json','pages','components','utils','styles','assets']) {
   fs.cpSync(path.join(root,entry),path.join(target,entry),{ recursive: true });
 }
 const config = JSON.parse(fs.readFileSync(path.join(target,'project.config.json'),'utf8'));

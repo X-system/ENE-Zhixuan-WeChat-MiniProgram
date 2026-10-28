@@ -36,6 +36,7 @@ on:
       - "components/**"
       - "pages/**"
       - "utils/**"
+      - "cad-ea-*/**"
       - "styles/**"
       - "assets/**"
       - "project-memory/scripts/ui/**"

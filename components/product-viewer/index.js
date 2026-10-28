@@ -14,9 +14,10 @@ Component({
   notify(ready){if(this._notified===ready)return;this._notified=ready;this.triggerEvent('modelready',{series:this.properties.series,ready})},
   initialize(){if(!this._alive||this._hidden||!this.wanted())return;this.dispose();const epoch=++this._epoch;this._state.reset();this.setData({ready:false,failed:false},()=>{
    if(!this._alive||epoch!==this._epoch||!this.wanted())return;
-   this.createSelectorQuery().select('#productCanvas').fields({node:true,size:true}).exec(r=>{if(!this._alive||epoch!==this._epoch||!this.wanted())return;try{const b=r&&r[0];if(!b||!b.node||!b.width||!b.height)throw Error('No canvas');this._canvas=b.node;let dpr=1;try{dpr=(wx.getWindowInfo?wx.getWindowInfo():wx.getSystemInfoSync()).pixelRatio||1}catch(_){}
-    this._renderer=createMachineRenderer(b.node,{width:b.width,height:b.height,dpr,resolutionScale:1.25,freeView:true,photoStage:true,transparent:true,onAssetReady:()=>this.present(epoch),onAssetError:()=>{if(epoch===this._epoch)this.contextLost()}});this.present(epoch);
-   }catch(_){this.contextLost()}})
+   const mount=cad=>{if(!this._alive||epoch!==this._epoch||!this.wanted())return;this.createSelectorQuery().select('#productCanvas').fields({node:true,size:true}).exec(r=>{if(!this._alive||epoch!==this._epoch||!this.wanted())return;try{const b=r&&r[0];if(!b||!b.node||!b.width||!b.height)throw Error('No canvas');this._canvas=b.node;let dpr=1;try{dpr=(wx.getWindowInfo?wx.getWindowInfo():wx.getSystemInfoSync()).pixelRatio||1}catch(_){}
+    this._renderer=createMachineRenderer(b.node,{width:b.width,height:b.height,dpr,resolutionScale:1.25,freeView:true,photoStage:true,transparent:true,...cad,onAssetReady:()=>this.present(epoch),onAssetError:()=>{if(epoch===this._epoch)this.contextLost()}});this.present(epoch);
+   }catch(_){this.contextLost()}})};
+   if(this.properties.series==='EA'){if(typeof require.async!=='function'){this.contextLost();return}require.async('../../cad-ea-0/model.js').then(m=>m.load()).then(m=>{if(this._alive&&epoch===this._epoch&&this.wanted())mount(m.createOptions())}).catch(()=>{if(epoch===this._epoch)this.contextLost()})}else mount({});
   })},
   backdropLoaded(){this._backdropLoaded=true;this.present(this._epoch)},
   present(epoch){if(epoch!==this._epoch||!this._renderer||!this._alive||this._hidden)return;this.draw();if(!this._renderer||!this._backdropLoaded||!this._renderer.getStats().texturesReady||this.data.ready)return;this.setData({ready:true},()=>{if(epoch!==this._epoch||!this._renderer)return;this.draw();this.notify(true);this.frame()})},

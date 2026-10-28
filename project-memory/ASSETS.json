@@ -5421,6 +5421,134 @@
       "purpose": "Input for bounds-checked display mesh recovery;see manifest and finalizer",
       "storage_status": "repository",
       "approval_status": "display_mesh_only;not_engineering_equivalence"
+    },
+    {
+      "id": "R75-CAD-DATA-0",
+      "original_name": "data.js",
+      "repo_path": "cad-ea-0/data.js",
+      "bytes": 1850019,
+      "sha256": "444e10877aef230f500a6b725f01b039339f088eaea355344bfb83308e324b8b",
+      "git_blob_sha": "567b8daf6a8a00acbb21d4063d347b86be318210",
+      "purpose": "Local subpackage of authentic EA CAD mobile display geometry, with product materials and baked contact occlusion; all1126 source mesh parts retained.",
+      "parent_id": "CAD-002-GLB-COMPACT",
+      "consumers": [
+        "components/product-viewer/index.js"
+      ],
+      "inspection_status": "decoded_actual_geometry_and_WebGL_checked",
+      "storage_status": "repo_archived",
+      "approval_status": "pending_user_review"
+    },
+    {
+      "id": "R75-CAD-DATA-1",
+      "original_name": "data.js",
+      "repo_path": "cad-ea-1/data.js",
+      "bytes": 1850019,
+      "sha256": "b1869625ee470634bac0226b091c22594d3d6b23d15a0e066afbde06ce7b4b4a",
+      "git_blob_sha": "5dd6e233d5bf7d6271957e7a4417bee34c1e7298",
+      "purpose": "Local subpackage of authentic EA CAD mobile display geometry, with product materials and baked contact occlusion; all1126 source mesh parts retained.",
+      "parent_id": "CAD-002-GLB-COMPACT",
+      "consumers": [
+        "components/product-viewer/index.js"
+      ],
+      "inspection_status": "decoded_actual_geometry_and_WebGL_checked",
+      "storage_status": "repo_archived",
+      "approval_status": "pending_user_review"
+    },
+    {
+      "id": "R75-CAD-DATA-2",
+      "original_name": "data.js",
+      "repo_path": "cad-ea-2/data.js",
+      "bytes": 1850019,
+      "sha256": "ed056f7f80f81909387630114fbcaec1bd5804ee325d53d84714f22cdbbefe63",
+      "git_blob_sha": "398575fa16bfc17f6d7c504bfa95fc04bc35a931",
+      "purpose": "Local subpackage of authentic EA CAD mobile display geometry, with product materials and baked contact occlusion; all1126 source mesh parts retained.",
+      "parent_id": "CAD-002-GLB-COMPACT",
+      "consumers": [
+        "components/product-viewer/index.js"
+      ],
+      "inspection_status": "decoded_actual_geometry_and_WebGL_checked",
+      "storage_status": "repo_archived",
+      "approval_status": "pending_user_review"
+    },
+    {
+      "id": "R75-CAD-DATA-3",
+      "original_name": "data.js",
+      "repo_path": "cad-ea-3/data.js",
+      "bytes": 1850019,
+      "sha256": "4ecfe922d32b02e7550adec05e5a8401015379347bda381c8af416f8c1c72b35",
+      "git_blob_sha": "fbf03809e9d94b32a0f36e809d8c766256c8b6ca",
+      "purpose": "Local subpackage of authentic EA CAD mobile display geometry, with product materials and baked contact occlusion; all1126 source mesh parts retained.",
+      "parent_id": "CAD-002-GLB-COMPACT",
+      "consumers": [
+        "components/product-viewer/index.js"
+      ],
+      "inspection_status": "decoded_actual_geometry_and_WebGL_checked",
+      "storage_status": "repo_archived",
+      "approval_status": "pending_user_review"
+    },
+    {
+      "id": "R75-CAD-DATA-4",
+      "original_name": "data.js",
+      "repo_path": "cad-ea-4/data.js",
+      "bytes": 1850019,
+      "sha256": "ab3346423b7cb2e1e1d5c72f00af6df2c5dbef338faf23dfb50da742a1123af8",
+      "git_blob_sha": "a3432a22fc9884c63ac52a748dd5270cf182cde6",
+      "purpose": "Local subpackage of authentic EA CAD mobile display geometry, with product materials and baked contact occlusion; all1126 source mesh parts retained.",
+      "parent_id": "CAD-002-GLB-COMPACT",
+      "consumers": [
+        "components/product-viewer/index.js"
+      ],
+      "inspection_status": "decoded_actual_geometry_and_WebGL_checked",
+      "storage_status": "repo_archived",
+      "approval_status": "pending_user_review"
+    },
+    {
+      "id": "R75-CAD-DATA-5",
+      "original_name": "data.js",
+      "repo_path": "cad-ea-5/data.js",
+      "bytes": 1850019,
+      "sha256": "1185046c6fd1521b03dc5112e082e46e074ea685c1e7147bd1cc3ef1c6f2e4a4",
+      "git_blob_sha": "897a2032f5bd413993b5adf3441550468bd43cf2",
+      "purpose": "Local subpackage of authentic EA CAD mobile display geometry, with product materials and baked contact occlusion; all1126 source mesh parts retained.",
+      "parent_id": "CAD-002-GLB-COMPACT",
+      "consumers": [
+        "components/product-viewer/index.js"
+      ],
+      "inspection_status": "decoded_actual_geometry_and_WebGL_checked",
+      "storage_status": "repo_archived",
+      "approval_status": "pending_user_review"
+    },
+    {
+      "id": "R75-CAD-DATA-6",
+      "original_name": "data.js",
+      "repo_path": "cad-ea-6/data.js",
+      "bytes": 972951,
+      "sha256": "a1c44c55121e083c5ffb75afa7dcb18d07ea651122923fbf9c43de1abb801216",
+      "git_blob_sha": "c96bd261fd7fc291aa9d35bb7b57f82ca290e376",
+      "purpose": "Local subpackage of authentic EA CAD mobile display geometry, with product materials and baked contact occlusion; all1126 source mesh parts retained.",
+      "parent_id": "CAD-002-GLB-COMPACT",
+      "consumers": [
+        "components/product-viewer/index.js"
+      ],
+      "inspection_status": "decoded_actual_geometry_and_WebGL_checked",
+      "storage_status": "repo_archived",
+      "approval_status": "pending_user_review"
+    },
+    {
+      "id": "R75-CAD-PRODUCT-REVIEW",
+      "original_name": "product-review.jpg",
+      "repo_path": "project-memory/references/cad/mobile-r75/product-review.jpg",
+      "bytes": 124661,
+      "sha256": "7d0af9a1a6d516a53553b5160a5158036242fb33134f933979c6ef71eb1bd12c",
+      "git_blob_sha": "307ffe21b75ec8b3c62e48409946fa86ac5f16d6",
+      "purpose": "Internal front/rear actual WebGL contact sheet over fixed room; not phone or user acceptance.",
+      "parent_id": "CAD-002-GLB-COMPACT",
+      "consumers": [
+        "components/product-viewer/index.js"
+      ],
+      "inspection_status": "decoded_actual_geometry_and_WebGL_checked",
+      "storage_status": "repo_archived",
+      "approval_status": "pending_user_review"
     }
   ],
   "historical_candidates": [

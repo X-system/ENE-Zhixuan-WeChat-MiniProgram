@@ -9,15 +9,15 @@
   "bootstrap_branch": "KF",
   "checkpoint_policy": "本技能执行期间新增普通项目素材与确认决策及时归档，结束时核验远端；失败如实标待同步；非后台监控",
   "code_baseline_commit": "7552a71089de19474f6f27c30f642421292620cf",
-  "implementation_status": "R72_runtime_unchanged;CAD002_display_conversion6renders_and_standalone3D_preview_delivered",
+  "implementation_status": "R75_authentic_CAD_EA_mobile_integrated_local_checks_passed_pending_WeChat_CI",
   "main_baseline_commit": "b2459db55ea8a5d18fb99cf15a853b387a1086f9",
-  "next_action": "Review CAD002 actual structure preview;then reproduce product paint/labels,prepare mobile LOD/package strategy and verify model/catalog mapping before runtime integration. R72 native acceptance remains pending.",
+  "next_action": "Run matching WeChat preview, save/display new QR, then native phone performance and visual acceptance.",
   "phase": "r6_full_ui_rebuild",
-  "platform_validation": "23local_and_CI_suites;6live_component_handoffs;78technical+6stage_frames;20NAV43_exact;143files_1997908B_source;upload1851821B;native_pending",
+  "platform_validation": "24 local suites;6 live component handoffs;4 CAD stage+78 technical WebGL frames;20 NAV43 exact; native pending",
   "product_version": "V0.0.6-dev",
   "project": "ENE智选微信小程序",
   "repository": "X-system/ENE-Zhixuan-WeChat-MiniProgram",
-  "requirements_source": "2026-10-28 IMG_5709 screenshot:fixed background,matching colors,more detail,photo-aligned first view,no alternate loading photo",
+  "requirements_source": "Original engineering CAD conversion and continuing R72 homepage photo/room/color/pose requirements",
   "schema_version": 1,
   "storage_policy": {
     "existing_runtime_prefix": "assets",
@@ -29,34 +29,19 @@
     "readonly_requests": "no_external_writes",
     "sensitive_data": "do_not_auto_upload"
   },
-  "updated_at": "2026-10-28",
-  "user_acceptance_status": "R72_pending;R71_user_requests_fixed_reference_room_color_pose_and_loading_fix",
+  "updated_at": "2026-10-29",
+  "user_acceptance_status": "R75_pending_new_preview_and_native_review",
   "working_branch": "KF",
   "current_feedback_batch": {
-    "revision": "R72",
-    "date": "2026-10-28",
-    "base_remote_head": "c65960222f82232a3ba3667d53e6a87aac23bf4c",
-    "status": "compiled_new_QR_saved_pending_native_user",
-    "source_reference": "R72-HOME-REFERENCE",
-    "requirements": [
-      "fixed_reference_room",
-      "photo_sampled_colors",
-      "higher_render_density_and_detail",
-      "photo_aligned_first_camera",
-      "remove_1s_alternate_loading_photo"
-    ],
+    "revision": "R75",
+    "date": "2026-10-29",
+    "base_remote_head": "6118f93a7b3a5dc7145b731f3c262d58d82e0df2",
+    "status": "local_validated_pending_WeChat_CI",
+    "validation": "project-memory/history/R75-VALIDATION.json",
+    "source_reference": "CAD-002",
     "preserved_V006": "9e5ef6cdb8a81f087d22439e8898bbd3e70b46f3",
-    "ui_suites": 23,
     "native_WeChat": "pending",
-    "user_acceptance": "pending",
-    "validation": "project-memory/history/R72-VALIDATION.json",
-    "source_commit": "7552a71089de19474f6f27c30f642421292620cf",
-    "preview_number": 72,
-    "ci_run_id": 40646138475,
-    "ci_job_id": 122675280633,
-    "qr_artifact_id": 12798406285,
-    "qr_library_version": 46,
-    "qr_sha256": "de8b5aedf2aac1a734f388be13edf94305ac055fe0fbc5534544cc1ae0a524e1"
+    "user_acceptance": "pending"
   },
   "feedback_batch_preview49": {
     "date": "2026-10-23",
@@ -1474,5 +1459,77 @@
     "GLB_validation_warnings": 0,
     "browser_validation": "6actual_render_views;compressed_decode_and_offline_camera_controls_passed;not_native_or_fps_acceptance",
     "surface_recovery_limitations": "see CAD-002-conversion.json;display_mesh_not_certified_BRep_equivalence"
+  },
+  "cad_mobile_r75": {
+    "revision": "R75",
+    "date": "2026-10-29",
+    "base_commit": "6118f93a7b3a5dc7145b731f3c262d58d82e0df2",
+    "ui_suites": 24,
+    "ui_status": "passed",
+    "CAD": {
+      "parts": 1126,
+      "primitives": 1130,
+      "triangles": 737684,
+      "quantized_source": "CAD-002-GLB-COMPACT",
+      "source_retained": true,
+      "normal_recovery_fallback_corners": 69143,
+      "ao_samples": 16,
+      "AO_radius_mm": 80,
+      "subpackage_count": 7,
+      "compressed_data_bytes": 9054698,
+      "render_drawcalls": 21,
+      "geometry_GPU_buffers": 15
+    },
+    "browser": {
+      "real_component_cases": 6,
+      "widths": [
+        320,
+        393,
+        430
+      ],
+      "EA_CAD_cases": 3,
+      "MA_legacy_cases": 3,
+      "prewarm_photo_handoff": true,
+      "automatic_orbit_without_touch": true,
+      "fixed_background_transform": "none",
+      "transparent_corner_alpha": 0,
+      "production_CAD_views": 4,
+      "GL_errors": 0,
+      "technical_animation_frames": 78,
+      "technical_GL_errors": 0,
+      "view_state_hold_ms": 5000,
+      "reset_ms": 850,
+      "native": false,
+      "CJK_glyph_review": "not_evaluated_in_browser_no_CJK_font"
+    },
+    "package": {
+      "main_files": 143,
+      "main_source_bytes": 1997536,
+      "each_package_compiler_reserve_bytes": 98304,
+      "global_minify": false,
+      "postcss": true,
+      "useCOS": true,
+      "PC_package_roots_verified": true
+    },
+    "preservation": {
+      "NAV43_exact_files": 20,
+      "V006": "9e5ef6cdb8a81f087d22439e8898bbd3e70b46f3",
+      "main": "b2459db55ea8a5d18fb99cf15a853b387a1086f9",
+      "home_and_configure_photos": "unchanged",
+      "technical_zoom": "still_disabled",
+      "MA": "previous_geometry_unchanged",
+      "catalog_data": "unchanged"
+    },
+    "WeChat_CI": "pending",
+    "phone_performance": "pending",
+    "user_acceptance": "pending",
+    "source_geometry_limitations": "Source compact GLB includes16bit quantization andR74 display-only recovery on3 faces. Requested simplification error is a metric target, not engineering equivalence. CAD provides no product paint; photographic materials are a reconstruction.",
+    "unmaterialized_history": [
+      "project-memory/references/FB-010-spec-details.jpeg",
+      "project-memory/references/cad/mesh-recovery/MA0160-02B02-00-0.face-recovery.npz",
+      "project-memory/references/r63/TECH3D-SCENES.jpg",
+      "project-memory/references/r65/PRODUCT-PHOTOS.jpg",
+      "project-memory/references/r70/HOME-PHOTO-3D.jpg"
+    ]
   }
 }
