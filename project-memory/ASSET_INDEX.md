@@ -1,3 +1,7 @@
+## 2026-10-28 · CAD-001
+
+原版ENE-EA0180T整机Parasolid数模，180370846B，原件身份已保留；缺少XT读取器，未转换/未渲染。后续需完整STEP AP214。详见references/cad/CAD-001-import-notes.md。
+
 ## 2026-10-28 · R72
 
 R72-HOME-REFERENCE = IMG_5709.png原图、libfile_94aff9ff00708191924d690d4bea524a，参考背景/首帧/颜色；R72-SHOWROOM-PLATE为去设备固定展厅衍生图；R72-FIRST-FRAME-REVIEW为内部浏览器比较，均不代表真机批准。生成提示与配方见references/r72/background-prompt.md。

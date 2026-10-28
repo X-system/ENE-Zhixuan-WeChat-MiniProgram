@@ -1,3 +1,9 @@
+## 2026-10-28 · CAD-001原版整机数模已接收，转换受格式支持阻塞
+
+用户在前述转换/渲染请求后上传ENE-EA0180T 整机.x_t。实际180370846B，原件hash已核并复用上传身份libfile_1f0fc0256b6481918b21588af4f7c538；不重复上传，不把大型CAD写入Git/前端。头部Parasolid35.1/SOLIDWORKS2024，头尾可读；尚无完整BRep/零件解析证据。当前OCCT/CadQuery无Parasolid扩展，实际DE导入False/空Shape；简单STEP本地读写对照通过，不混作整机转换。需要用户从SolidWorks导出完整STEP AP214，保留颜色与零件/子装配信息后继续。没有生成真实CAD网格/渲染，没有替换现有模型。文件名与内部型号字符串对应待确认，不用其推改业务参数。
+
+本轮仅KF素材登记和交接，不改运行代码/素材、不触发新微信预览；R72/preview72和已交付QR46沿用。V0.0.6/main及原NAV43/按钮保持。未向外部转换网站上传原工程、未购买SDK或绕过导出限制。检查报告及官方格式依据见references/cad/CAD-001-inspection.json与CAD-001-import-notes.md。
+
 ## 2026-10-28 · 固定展厅与原图首帧切换已编译：preview72
 
 KF运行提交`7552a71089de19474f6f27c30f642421292620cf`，CI72/run40646138475/job122675280633成功；23套检查、原ci.preview、minify=false/postcss=true及临时私钥清理通过。143运行文件/1997908B，实际微信上传ZIP1851821B；96KiB余量门禁不变。

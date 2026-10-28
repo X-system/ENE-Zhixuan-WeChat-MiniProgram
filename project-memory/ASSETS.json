@@ -5259,6 +5259,25 @@
       "bytes": 155870,
       "sha256": "005597a2827191414863007cd72b17776a3863b3e40edbeac77837495fba823b",
       "git_blob_sha": "55cd222e56f43879375e5d15c1f60b81e5934551"
+    },
+    {
+      "id": "CAD-001",
+      "kind": "original_engineering_CAD",
+      "original_name": "ENE-EA0180T 整机.x_t",
+      "purpose": "Authoritative supplied machine geometry for future conversion/rendering;not yet readable or mapped to catalog model",
+      "source": {
+        "library_file_id": "libfile_1f0fc0256b6481918b21588af4f7c538"
+      },
+      "storage_status": "library_original_existing_identity",
+      "bytes": 180370846,
+      "sha256": "1b2756ed3aa0353710485eec2ff63eaa3435241a08b061eabb366a200bfedfca",
+      "format": "Parasolid X_T text35.1",
+      "inspection_status": "local_hash_header_tail_verified;DE_import_returned_false;BRep_integrity_unverified",
+      "approval_status": "user_supplied_source;converted_model_and_UI_pending",
+      "consumers": [],
+      "conversion_status": "blocked_missing_Parasolid_reader;requires_complete_STEP_AP214",
+      "inspection_report": "project-memory/references/cad/CAD-001-inspection.json",
+      "catalog_mapping": "unverified;filename_EA0180T_tail_mentions_ENE168-EA;not_parameter_evidence"
     }
   ],
   "historical_candidates": [

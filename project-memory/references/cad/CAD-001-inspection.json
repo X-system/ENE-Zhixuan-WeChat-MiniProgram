@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "asset_id": "CAD-001",
+  "original_name": "ENE-EA0180T 整机.x_t",
+  "library_file_id": "libfile_1f0fc0256b6481918b21588af4f7c538",
+  "bytes": 180370846,
+  "sha256": "1b2756ed3aa0353710485eec2ff63eaa3435241a08b061eabb366a200bfedfca",
+  "format": "Parasolid text transmit X_T",
+  "parasolid_version": "35.1 build210",
+  "export_application": "SOLIDWORKS2024",
+  "export_date_from_header": "2025-07-18",
+  "filename_model_label": "ENE-EA0180T",
+  "catalog_mapping": "unverified;do_not_infer_technical_parameters_from_filename",
+  "original_modified": false,
+  "header_and_tail_readable": true,
+  "topology_integrity": "not_verified_without_XT_reader",
+  "conversion_attempt": {
+    "reader": "installed OCCT DE_Wrapper",
+    "returned": false,
+    "shape_is_null": true
+  },
+  "STEP_local_positive_control": {
+    "local_generated_probe_only": true,
+    "STEP_write_OK": true,
+    "STEP_read_OK": true,
+    "roots_transferred": 1,
+    "shape_is_null": false
+  },
+  "converted_mesh": null,
+  "rendered_from_CAD": false,
+  "status": "blocked_missing_Parasolid_reader",
+  "needed_input": "complete assembly STEP AP214 with color/names/parts where available",
+  "external_conversion_service_uploads": false
+}

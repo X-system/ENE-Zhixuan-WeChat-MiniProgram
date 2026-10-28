@@ -9,9 +9,9 @@
   "bootstrap_branch": "KF",
   "checkpoint_policy": "本技能执行期间新增普通项目素材与确认决策及时归档，结束时核验远端；失败如实标待同步；非后台监控",
   "code_baseline_commit": "7552a71089de19474f6f27c30f642421292620cf",
-  "implementation_status": "KF_R72_fixed_room_photo_aligned_model_handoff_preview72_compiled_QR46_saved",
+  "implementation_status": "R72_runtime_unchanged;CAD001_received_conversion_blocked_XT_reader",
   "main_baseline_commit": "b2459db55ea8a5d18fb99cf15a853b387a1086f9",
-  "next_action": "User scans preview72: fixed showroom while orbiting,photo-aligned first frame,reference colors,clarity and no alternate loading image; native cold start/performance and user acceptance pending.",
+  "next_action": "User supplies complete STEP AP214 export from SOLIDWORKS;then validate real assembly/colors/units,mesh and render. Do not claim CAD conversion completed.",
   "phase": "r6_full_ui_rebuild",
   "platform_validation": "23local_and_CI_suites;6live_component_handoffs;78technical+6stage_frames;20NAV43_exact;143files_1997908B_source;upload1851821B;native_pending",
   "product_version": "V0.0.6-dev",
@@ -1450,5 +1450,18 @@
     "qr_artifact_id": 12790754594,
     "qr_library_version": 45,
     "qr_sha256": "6a093d1fbe32688558f4d2a9453d83f3f4715f0b3d45b3884c85a2f0a59f5055"
+  },
+  "cad_source": {
+    "asset_id": "CAD-001",
+    "library_file_id": "libfile_1f0fc0256b6481918b21588af4f7c538",
+    "original_name": "ENE-EA0180T 整机.x_t",
+    "bytes": 180370846,
+    "sha256": "1b2756ed3aa0353710485eec2ff63eaa3435241a08b061eabb366a200bfedfca",
+    "format": "Parasolid_text35.1",
+    "status": "blocked_missing_Parasolid_reader",
+    "CAD_rendered": false,
+    "next_input": "complete_STEP_AP214_with_colors_and_assembly",
+    "catalog_mapping": "unverified",
+    "report": "project-memory/references/cad/CAD-001-inspection.json"
   }
 }
