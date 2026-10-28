@@ -1,0 +1,222 @@
+{
+  "native": false,
+  "report": [
+    {
+      "rev": "before",
+      "name": "ea",
+      "stats": {
+        "meshCount": 19,
+        "triangles": 37504,
+        "textureCount": 2,
+        "texturesReady": true,
+        "disposed": false
+      },
+      "glError": 0,
+      "cpuMs": 3
+    },
+    {
+      "rev": "before",
+      "name": "ma",
+      "stats": {
+        "meshCount": 37,
+        "triangles": 75230,
+        "textureCount": 3,
+        "texturesReady": true,
+        "disposed": false
+      },
+      "glError": 0,
+      "cpuMs": 3.099999999627471
+    },
+    {
+      "rev": "before",
+      "name": "ea-rear",
+      "stats": {
+        "meshCount": 37,
+        "triangles": 75230,
+        "textureCount": 3,
+        "texturesReady": true,
+        "disposed": false
+      },
+      "glError": 0,
+      "cpuMs": 0.7000000001862645
+    },
+    {
+      "rev": "before",
+      "name": "ma-rear",
+      "stats": {
+        "meshCount": 37,
+        "triangles": 75230,
+        "textureCount": 3,
+        "texturesReady": true,
+        "disposed": false
+      },
+      "glError": 0,
+      "cpuMs": 0.7999999998137355
+    },
+    {
+      "rev": "before",
+      "name": "ea-zoom",
+      "stats": {
+        "meshCount": 37,
+        "triangles": 75230,
+        "textureCount": 3,
+        "texturesReady": true,
+        "disposed": false
+      },
+      "glError": 0,
+      "cpuMs": 1.2000000001862645
+    },
+    {
+      "rev": "before",
+      "name": "screw-zoom",
+      "stats": {
+        "meshCount": 43,
+        "triangles": 78458,
+        "textureCount": 3,
+        "texturesReady": true,
+        "disposed": false
+      },
+      "glError": 0,
+      "cpuMs": 1.7999999998137355
+    },
+    {
+      "rev": "before",
+      "name": "clamp",
+      "stats": {
+        "meshCount": 45,
+        "triangles": 79130,
+        "textureCount": 3,
+        "texturesReady": true,
+        "disposed": false
+      },
+      "glError": 0,
+      "cpuMs": 5
+    },
+    {
+      "rev": "after",
+      "name": "ea",
+      "stats": {
+        "canvasWidth": 1800,
+        "canvasHeight": 1200,
+        "edgeResolve": true,
+        "renderWidth": 2121,
+        "renderHeight": 1414,
+        "meshCount": 17,
+        "triangles": 80962,
+        "textureCount": 2,
+        "texturesReady": true,
+        "disposed": false
+      },
+      "glError": 0,
+      "cpuMs": 2.6000000000931323
+    },
+    {
+      "rev": "after",
+      "name": "ma",
+      "stats": {
+        "canvasWidth": 1800,
+        "canvasHeight": 1200,
+        "edgeResolve": true,
+        "renderWidth": 2121,
+        "renderHeight": 1414,
+        "meshCount": 32,
+        "triangles": 161002,
+        "textureCount": 2,
+        "texturesReady": true,
+        "disposed": false
+      },
+      "glError": 0,
+      "cpuMs": 2.099999999627471
+    },
+    {
+      "rev": "after",
+      "name": "ea-rear",
+      "stats": {
+        "canvasWidth": 1800,
+        "canvasHeight": 1200,
+        "edgeResolve": true,
+        "renderWidth": 2121,
+        "renderHeight": 1414,
+        "meshCount": 32,
+        "triangles": 161002,
+        "textureCount": 2,
+        "texturesReady": true,
+        "disposed": false
+      },
+      "glError": 0,
+      "cpuMs": 0.6999999997206032
+    },
+    {
+      "rev": "after",
+      "name": "ma-rear",
+      "stats": {
+        "canvasWidth": 1800,
+        "canvasHeight": 1200,
+        "edgeResolve": true,
+        "renderWidth": 2121,
+        "renderHeight": 1414,
+        "meshCount": 32,
+        "triangles": 161002,
+        "textureCount": 2,
+        "texturesReady": true,
+        "disposed": false
+      },
+      "glError": 0,
+      "cpuMs": 1.1000000000931323
+    },
+    {
+      "rev": "after",
+      "name": "ea-zoom",
+      "stats": {
+        "canvasWidth": 1800,
+        "canvasHeight": 1200,
+        "edgeResolve": true,
+        "renderWidth": 2121,
+        "renderHeight": 1414,
+        "meshCount": 32,
+        "triangles": 161002,
+        "textureCount": 2,
+        "texturesReady": true,
+        "disposed": false
+      },
+      "glError": 0,
+      "cpuMs": 0.7000000001862645
+    },
+    {
+      "rev": "after",
+      "name": "screw-zoom",
+      "stats": {
+        "canvasWidth": 1800,
+        "canvasHeight": 1200,
+        "edgeResolve": true,
+        "renderWidth": 2121,
+        "renderHeight": 1414,
+        "meshCount": 38,
+        "triangles": 170346,
+        "textureCount": 2,
+        "texturesReady": true,
+        "disposed": false
+      },
+      "glError": 0,
+      "cpuMs": 5.2000000001862645
+    },
+    {
+      "rev": "after",
+      "name": "clamp",
+      "stats": {
+        "canvasWidth": 1800,
+        "canvasHeight": 1200,
+        "edgeResolve": true,
+        "renderWidth": 2121,
+        "renderHeight": 1414,
+        "meshCount": 40,
+        "triangles": 171754,
+        "textureCount": 2,
+        "texturesReady": true,
+        "disposed": false
+      },
+      "glError": 0,
+      "cpuMs": 1.2000000001862645
+    }
+  ]
+}

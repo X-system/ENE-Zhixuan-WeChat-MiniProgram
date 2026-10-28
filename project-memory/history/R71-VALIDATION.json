@@ -1,0 +1,153 @@
+{
+  "revision": "R71",
+  "date": "2026-10-28",
+  "base_head": "dde0feceece1077463cf7fcdef3a97f1ce63fd06",
+  "local_suites": [
+    {
+      "suite": "arrows-catalog.test.cjs",
+      "exit": 0
+    },
+    {
+      "suite": "cart.test.cjs",
+      "exit": 0
+    },
+    {
+      "suite": "catalog-motion.test.js",
+      "exit": 0
+    },
+    {
+      "suite": "company-assets.test.cjs",
+      "exit": 0
+    },
+    {
+      "suite": "configure.test.cjs",
+      "exit": 0
+    },
+    {
+      "suite": "home-shell.test.cjs",
+      "exit": 0
+    },
+    {
+      "suite": "ice-glass.test.cjs",
+      "exit": 0
+    },
+    {
+      "suite": "layout.test.cjs",
+      "exit": 0
+    },
+    {
+      "suite": "liquid-dock-component.test.cjs",
+      "exit": 0
+    },
+    {
+      "suite": "liquid-dock-page-band.test.cjs",
+      "exit": 0
+    },
+    {
+      "suite": "liquid-dock-renderer.test.cjs",
+      "exit": 0
+    },
+    {
+      "suite": "machine-3d.test.cjs",
+      "exit": 0
+    },
+    {
+      "suite": "nav-preservation.test.cjs",
+      "exit": 0
+    },
+    {
+      "suite": "package-budget.test.cjs",
+      "exit": 0
+    },
+    {
+      "suite": "product-viewer.test.cjs",
+      "exit": 0
+    },
+    {
+      "suite": "products-motion.test.js",
+      "exit": 0
+    },
+    {
+      "suite": "render-quality.test.cjs",
+      "exit": 0
+    },
+    {
+      "suite": "runtime-images.test.mjs",
+      "exit": 0
+    },
+    {
+      "suite": "settings.test.cjs",
+      "exit": 0
+    },
+    {
+      "suite": "showroom-layout.test.cjs",
+      "exit": 0
+    },
+    {
+      "suite": "startup-diagnostics.test.cjs",
+      "exit": 0
+    },
+    {
+      "suite": "technical-components.test.cjs",
+      "exit": 0
+    }
+  ],
+  "native_WeChat": "pending",
+  "user_acceptance": "pending",
+  "production_WebGL_frames": 78,
+  "comparison_frames": 14,
+  "gl_errors": 0,
+  "browser": "Chromium153 SwiftShader;not mobile performance",
+  "DPR3_600x400": {
+    "before_canvas": [
+      1200,
+      800
+    ],
+    "after_canvas": [
+      1800,
+      1200
+    ],
+    "scene_target": [
+      2121,
+      1414
+    ]
+  },
+  "fallback_posters": {
+    "count": 23,
+    "before": [
+      300,
+      200
+    ],
+    "after": [
+      360,
+      240
+    ],
+    "quality": 72
+  },
+  "runtime_source": {
+    "files": 144,
+    "bytes": 1989930,
+    "reserve_gate_bytes": 98304
+  },
+  "preserved_NAV43_files": 20,
+  "existing_controls_and_photo_mode": "unchanged",
+  "source_references": [
+    "SRC-001",
+    "SRC-002",
+    "CORP-IMG-017",
+    "project-memory/references/DEVICE_SOURCES.json"
+  ],
+  "evidence": [
+    "references/r71/comparison.jpg",
+    "references/r71/detail.jpg",
+    "references/r71/all-scenes.json",
+    "references/r71/render-comparison.json"
+  ],
+  "limits": [
+    "No CAD;exterior photo-calibrated;internals conceptual as authorized",
+    "Browser frames and CI do not prove phone GPU speed/native composition/user visual acceptance",
+    "GPU failure uses static JPEG;not live 3D",
+    "Historical local QA originals missing but complete remote base tree preserved"
+  ],
+  "historical_local_missing_originals": 25
+}

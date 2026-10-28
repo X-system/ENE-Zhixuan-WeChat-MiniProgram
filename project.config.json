@@ -162,13 +162,21 @@
       {
         "type": "file",
         "value": "assets/r6/barrel.jpg"
+      },
+      {
+        "type": "file",
+        "value": "assets/technical-native/ene-ea-atlas.jpg"
+      },
+      {
+        "type": "file",
+        "value": "assets/technical-native/ene-ma-atlas.jpg"
+      },
+      {
+        "type": "file",
+        "value": "styles/liquid-controls.wxss"
       }
     ],
     "include": [
-      {
-        "type": "folder",
-        "value": "assets/technical-native"
-      },
       {
         "type": "file",
         "value": "assets/r6/hero-ea-native.jpg"
@@ -176,6 +184,114 @@
       {
         "type": "file",
         "value": "assets/r6/hero-ma-native.jpg"
+      },
+      {
+        "type": "file",
+        "value": "assets/technical-native/application-0.jpg"
+      },
+      {
+        "type": "file",
+        "value": "assets/technical-native/application-1.jpg"
+      },
+      {
+        "type": "file",
+        "value": "assets/technical-native/application-2.jpg"
+      },
+      {
+        "type": "file",
+        "value": "assets/technical-native/application-3.jpg"
+      },
+      {
+        "type": "file",
+        "value": "assets/technical-native/application-4.jpg"
+      },
+      {
+        "type": "file",
+        "value": "assets/technical-native/application-5.jpg"
+      },
+      {
+        "type": "file",
+        "value": "assets/technical-native/clamp-stroke.jpg"
+      },
+      {
+        "type": "file",
+        "value": "assets/technical-native/clamp.jpg"
+      },
+      {
+        "type": "file",
+        "value": "assets/technical-native/diameter.jpg"
+      },
+      {
+        "type": "file",
+        "value": "assets/technical-native/dimension-ma.jpg"
+      },
+      {
+        "type": "file",
+        "value": "assets/technical-native/dimension.jpg"
+      },
+      {
+        "type": "file",
+        "value": "assets/technical-native/ejector.jpg"
+      },
+      {
+        "type": "file",
+        "value": "assets/technical-native/ene-detail-atlas.png"
+      },
+      {
+        "type": "file",
+        "value": "assets/technical-native/ene-mark.png"
+      },
+      {
+        "type": "file",
+        "value": "assets/technical-native/heat.jpg"
+      },
+      {
+        "type": "file",
+        "value": "assets/technical-native/machine-ea.jpg"
+      },
+      {
+        "type": "file",
+        "value": "assets/technical-native/machine-ma.jpg"
+      },
+      {
+        "type": "file",
+        "value": "assets/technical-native/material.jpg"
+      },
+      {
+        "type": "file",
+        "value": "assets/technical-native/mold.jpg"
+      },
+      {
+        "type": "file",
+        "value": "assets/technical-native/power-ma.jpg"
+      },
+      {
+        "type": "file",
+        "value": "assets/technical-native/power.jpg"
+      },
+      {
+        "type": "file",
+        "value": "assets/technical-native/spacing.jpg"
+      },
+      {
+        "type": "file",
+        "value": "assets/technical-native/speed-ma.jpg"
+      },
+      {
+        "type": "file",
+        "value": "assets/technical-native/speed.jpg"
+      },
+      {
+        "type": "file",
+        "value": "assets/technical-native/stroke.jpg"
+      },
+      {
+        "type": "file",
+        "value": "assets/technical-native/weight-ma.jpg"
+      },
+      {
+        "type": "file",
+        "value": "assets/technical-native/weight.jpg"
       }
     ]
   }

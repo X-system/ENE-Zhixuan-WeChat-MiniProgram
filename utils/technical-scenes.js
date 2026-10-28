@@ -1,6 +1,6 @@
 const {productNodes}=require('./ene-product');
 const PI=Math.PI,TAU=PI*2;
-const C={silver:[.64,.7,.76],bright:[.86,.91,.95],dark:[.14,.19,.24],black:[.045,.065,.085],teal:[0,.57,.54],white:[.91,.94,.96],blue:[.035,.43,.91],cyan:[.05,.7,.88],warm:[1,.36,.055],gold:[.72,.53,.23],purple:[.53,.32,.82]};
+const C={silver:[.68,.7,.72],bright:[.88,.9,.92],dark:[.18,.19,.2],black:[.045,.05,.055],teal:[0,.65,.63],white:[.95,.955,.96],blue:[.035,.43,.91],cyan:[.05,.7,.88],warm:[1,.36,.055],gold:[.72,.53,.23],purple:[.53,.32,.82]};
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ease=v=>{v=clamp(v);return v*v*(3-2*v)},mix=(a,b,t)=>a+(b-a)*t;
 function kit(){const nodes=[],pins=[],rulers=[],metrics=[];
  function add(mesh,x,y,z,sx,sy,sz,c='silver',rot=[0,0,0],tag=''){const n={mesh,pos:[x,y,z],scale:[sx,sy,sz],color:C[c]||c,rot:rot||[0,0,0],metal:1,tag};nodes.push(n);return n}

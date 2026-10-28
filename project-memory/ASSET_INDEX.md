@@ -1,3 +1,7 @@
+## 2026-10-28 · R71
+
+R71-DETAIL-ATLAS：系统原件CORP-IMG-017提取HMI/小警示；1024图集，see references/r71/texture-recipe.json。R71-REVIEW-COMPARISON/DETAIL为生产WebGL前后对比，非手机验收。23个R65-NATIVE备用图身份更新；旧整图纹理原字节保留但不再运行。
+
 ## 2026-10-27 · R70首页图片默认、3D按需显示
 
 原R65-NATIVE-HERO-EA-NATIVE/MA-NATIVE原字节恢复首页使用与显式打包；R70-HOME-MODE-REVIEW记录右侧3D开关的图片/模型两态。没有新增或重绘设备照片，模型几何沿用R67。

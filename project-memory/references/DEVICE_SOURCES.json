@@ -11,7 +11,7 @@
       "verified_sha256": "981311c19d06a609c4f410d58b6c1ff447e7caf94a7782954d23d1ba720e6f98",
       "verified_bytes": 1479506,
       "read_this_revision": true,
-      "last_read_revision": "R63"
+      "last_read_revision": "R71"
     },
     {
       "original_name": "双缸尾板 拷贝.jpg",
@@ -112,13 +112,17 @@
       "original_name": "MA正 拷贝.jpg",
       "library_file_id": "libfile_f1b78ecd4fb481919bc8a605784a0e7c",
       "library_path": "/ENE软件项目/设备效果图/MA正 拷贝.jpg",
-      "bytes": 639480
+      "bytes": 639480,
+      "last_read_revision": "R71",
+      "read_this_revision": true
     },
     {
       "original_name": "MA右侧.1 拷贝.jpg",
       "library_file_id": "libfile_aebd29234c4c8191a52224c1bfdba868",
       "library_path": "/ENE软件项目/设备效果图/MA右侧.1 拷贝.jpg",
-      "bytes": 746126
+      "bytes": 746126,
+      "last_read_revision": "R71",
+      "read_this_revision": true
     },
     {
       "original_name": "EA左侧.1 拷贝.jpg",
@@ -160,7 +164,8 @@
       "bytes": 795336,
       "verified_sha256": "3347886b9a36006e5a36f3c0956da92b92ca5d4ddae7d6341e688976ee0c1b1f",
       "verified_bytes": 795336,
-      "read_this_revision": true
+      "read_this_revision": true,
+      "last_read_revision": "R71"
     },
     {
       "original_name": "EA正 拷贝.jpg",

@@ -245,9 +245,9 @@
       "inspection_status": "20_file_metadata_index;15_individual_originals_hash_verified_and_visually_inspected",
       "approval_status": "company_supplied_reference_not_CAD_or_model_specific",
       "repo_path": "project-memory/references/DEVICE_SOURCES.json",
-      "bytes": 7445,
-      "sha256": "6dc67dffb9ae86751f9accd24e9b066b585e4fd0737ad18a24f8a027fbd66179",
-      "git_blob_sha": "881187640eb049b2b38786a25d56f64b30a9b0b4"
+      "bytes": 7618,
+      "sha256": "090eab1efbf48f93c59d902ae671228891ce16e993ea51de6a1ae207ac990488",
+      "git_blob_sha": "9fc67e560258cdf72340fdf4335b67af74ad5435"
     },
     {
       "repo_path": "project-memory/references/series-wordmarks-r50.svg",
@@ -1503,7 +1503,7 @@
         "library_path": "/ENE软件项目/设备效果图/EA右侧.1 拷贝.jpg"
       },
       "storage_status": "library_individual_original",
-      "inspection_status": "current_individual_file_metadata_verified",
+      "inspection_status": "R71_original_recovered_and_hash_verified;system_MAfront_EAright_visually_inspected",
       "approval_status": "company_supplied_source_not_model_specific",
       "historical_source": {
         "library_file_id": "libfile_242d1c23856c819181d544f6aafa350a",
@@ -1609,7 +1609,7 @@
         "library_path": "/ENE软件项目/设备效果图/MA右侧.1 拷贝.jpg"
       },
       "storage_status": "library_individual_original",
-      "inspection_status": "current_individual_file_metadata_verified",
+      "inspection_status": "R71_original_recovered_and_hash_verified;system_MAfront_EAright_visually_inspected",
       "approval_status": "company_supplied_source_not_model_specific",
       "historical_source": {
         "library_file_id": "libfile_242d1c23856c819181d544f6aafa350a",
@@ -1672,7 +1672,7 @@
         "library_path": "/ENE软件项目/设备效果图/MA正 拷贝.jpg"
       },
       "storage_status": "library_individual_original",
-      "inspection_status": "current_individual_file_metadata_verified",
+      "inspection_status": "R71_original_recovered_and_hash_verified;system_MAfront_EAright_visually_inspected",
       "approval_status": "company_supplied_source_not_model_specific",
       "historical_source": {
         "library_file_id": "libfile_242d1c23856c819181d544f6aafa350a",
@@ -1825,7 +1825,7 @@
         "library_path": "/ENE软件项目/设备效果图/系统 拷贝.jpg"
       },
       "storage_status": "library_individual_original",
-      "inspection_status": "individual_original_downloaded_hash_verified_and_visually_inspected_20261026_R63",
+      "inspection_status": "R71_original_recovered_and_hash_verified;system_MAfront_EAright_visually_inspected",
       "approval_status": "company_supplied_source_not_model_specific",
       "historical_source": {
         "library_file_id": "libfile_242d1c23856c819181d544f6aafa350a",
@@ -4336,575 +4336,575 @@
       "id": "R65-NATIVE-CLAMP",
       "repo_path": "assets/technical-native/clamp.jpg",
       "kind": "native_runtime_image_derivative",
-      "purpose": "R67 static fallback for the new closed-and-loaded clamp study",
+      "purpose": "R71 same-geometry fallback with neutral materials and larger image; not the live 3D render",
       "source": {
         "parent_ids": [
           "TECH3D-R61-CLAMP"
         ],
-        "recipe": "Exact production R67 clamp geometry, t=2.8s, white-to-red load state, no synthetic photograph"
+        "recipe": "Exact production R71 frame 1,360x240,Lanczos,JPEG72; original old fallback recoverable from base dde0fece"
       },
       "storage_status": "repo_archived",
-      "inspection_status": "actual_WebGL_frame_verified;native_user_pending",
-      "approval_status": "pending_native_user_review",
+      "inspection_status": "production_WebGL_render_checked;native_pending",
+      "approval_status": "R71_pending_native_user_review",
       "consumers": [
         "components/machine-demo"
       ],
-      "bytes": 6091,
-      "sha256": "fa3f089248c7285866b3fc4d3764e1416bdd734e7f57cec533b79f3f3f1350d5",
-      "git_blob_sha": "5b00a4044f6cff11dba849f4034c2fd33707c9b7",
+      "bytes": 6039,
+      "sha256": "6174a2923a286741bcef4ffdcfffa0b10e70f36fb7a966d0cb7a2fdf0d06e576",
+      "git_blob_sha": "d03cd37e9b5b3170025799ca5386a79b7af7e5af",
       "dimensions": [
-        300,
-        200
+        360,
+        240
       ]
     },
     {
       "id": "R65-NATIVE-SPACING",
       "repo_path": "assets/technical-native/spacing.jpg",
       "kind": "native_runtime_image_derivative",
-      "purpose": "JPEG/PNG replacement for unsupported packaged WebP; same product/scene composition",
+      "purpose": "R71 same-geometry fallback with neutral materials and larger image; not the live 3D render",
       "source": {
         "parent_ids": [
           "TECH3D-R61-SPACING"
         ],
-        "recipe": "Same production rendered pose,from original PNG where retained;300x200 JPEG65;GPU/static fallback only"
+        "recipe": "Exact production R71 frame 1,360x240,Lanczos,JPEG72; original old fallback recoverable from base dde0fece"
       },
       "storage_status": "repo_archived",
-      "inspection_status": "actual_file_magic_verified;12_product_image_loads;78_WebGL_frames;representative_views_inspected",
-      "approval_status": "pending_native_user_review",
+      "inspection_status": "production_WebGL_render_checked;native_pending",
+      "approval_status": "R71_pending_native_user_review",
       "consumers": [
         "components/machine-demo"
       ],
-      "bytes": 3058,
-      "sha256": "42a5d3b1339c454b8412743693784df7376eecc182f17bf0877e5309983f55f6",
-      "git_blob_sha": "6180d65710722de53d8d63bba0262682cddac058",
+      "bytes": 3340,
+      "sha256": "9a18e09a93728e3673b281183e517b8414f7a56b413626da144a254cd17b4617",
+      "git_blob_sha": "e97d37d28ee9c8188d571e1b49da2413ba8d3057",
       "dimensions": [
-        300,
-        200
+        360,
+        240
       ]
     },
     {
       "id": "R65-NATIVE-SPEED",
       "repo_path": "assets/technical-native/speed.jpg",
       "kind": "native_runtime_image_derivative",
-      "purpose": "JPEG/PNG replacement for unsupported packaged WebP; same product/scene composition",
+      "purpose": "R71 same-geometry fallback with neutral materials and larger image; not the live 3D render",
       "source": {
         "parent_ids": [
           "TECH3D-R63-SPEED"
         ],
-        "recipe": "Same production rendered pose,from original PNG where retained;300x200 JPEG65;GPU/static fallback only"
+        "recipe": "Exact production R71 frame 1,360x240,Lanczos,JPEG72; original old fallback recoverable from base dde0fece"
       },
       "storage_status": "repo_archived",
-      "inspection_status": "actual_file_magic_verified;12_product_image_loads;78_WebGL_frames;representative_views_inspected",
-      "approval_status": "pending_native_user_review",
+      "inspection_status": "production_WebGL_render_checked;native_pending",
+      "approval_status": "R71_pending_native_user_review",
       "consumers": [
         "components/machine-demo"
       ],
-      "bytes": 3852,
-      "sha256": "59884768726eff9f6f2a77ede9ddeef8ce403a3205de587e26e5fadc42206c7d",
-      "git_blob_sha": "7531508a7dd483466cffafc99701893b5ebce002",
+      "bytes": 3859,
+      "sha256": "4892eb4e05a271e923e652c671f456c93ff037ee84d4edc2af38d027d733041f",
+      "git_blob_sha": "eb67b78a24f309c813c04ca23e91d138d6cb3a58",
       "dimensions": [
-        300,
-        200
+        360,
+        240
       ]
     },
     {
       "id": "R65-NATIVE-STROKE",
       "repo_path": "assets/technical-native/stroke.jpg",
       "kind": "native_runtime_image_derivative",
-      "purpose": "JPEG/PNG replacement for unsupported packaged WebP; same product/scene composition",
+      "purpose": "R71 same-geometry fallback with neutral materials and larger image; not the live 3D render",
       "source": {
         "parent_ids": [
           "TECH3D-R63-STROKE"
         ],
-        "recipe": "Same production rendered pose,from original PNG where retained;300x200 JPEG65;GPU/static fallback only"
+        "recipe": "Exact production R71 frame 1,360x240,Lanczos,JPEG72; original old fallback recoverable from base dde0fece"
       },
       "storage_status": "repo_archived",
-      "inspection_status": "actual_file_magic_verified;12_product_image_loads;78_WebGL_frames;representative_views_inspected",
-      "approval_status": "pending_native_user_review",
+      "inspection_status": "production_WebGL_render_checked;native_pending",
+      "approval_status": "R71_pending_native_user_review",
       "consumers": [
         "components/machine-demo"
       ],
-      "bytes": 3846,
-      "sha256": "f687d76e10b050c1ca0da25a8082d834a3877da94bd3c12bc85e361fbbd64638",
-      "git_blob_sha": "8c0953a4d9e1b3d45491dba3df457a8f7e265ed6",
+      "bytes": 4206,
+      "sha256": "74742a656fc0ff503bbc2c9f6b176296d67c648e8a571e49281ed30c5c14684a",
+      "git_blob_sha": "713cfe881ed2396134843552b96e7197520de975",
       "dimensions": [
-        300,
-        200
+        360,
+        240
       ]
     },
     {
       "id": "R65-NATIVE-CLAMP-STROKE",
       "repo_path": "assets/technical-native/clamp-stroke.jpg",
       "kind": "native_runtime_image_derivative",
-      "purpose": "JPEG/PNG replacement for unsupported packaged WebP; same product/scene composition",
+      "purpose": "R71 same-geometry fallback with neutral materials and larger image; not the live 3D render",
       "source": {
         "parent_ids": [
           "TECH3D-R63-CLAMP-STROKE"
         ],
-        "recipe": "Same production rendered pose,from original PNG where retained;300x200 JPEG65;GPU/static fallback only"
+        "recipe": "Exact production R71 frame 1,360x240,Lanczos,JPEG72; original old fallback recoverable from base dde0fece"
       },
       "storage_status": "repo_archived",
-      "inspection_status": "actual_file_magic_verified;12_product_image_loads;78_WebGL_frames;representative_views_inspected",
-      "approval_status": "pending_native_user_review",
+      "inspection_status": "production_WebGL_render_checked;native_pending",
+      "approval_status": "R71_pending_native_user_review",
       "consumers": [
         "components/machine-demo"
       ],
-      "bytes": 6359,
-      "sha256": "c37d54f282273571cee16838666d3c2c7a56502ef95cf043ece65af07353d6c6",
-      "git_blob_sha": "c19e49006bee2abf7c5b8b90a39d8d6da0317616",
+      "bytes": 7323,
+      "sha256": "4842190c3801d0b09f048d2b349870b1c730532810f1a8c55721b01a5b679c25",
+      "git_blob_sha": "da382f3c6329bca168d6af81dac7ca3e6a3723a5",
       "dimensions": [
-        300,
-        200
+        360,
+        240
       ]
     },
     {
       "id": "R65-NATIVE-MOLD",
       "repo_path": "assets/technical-native/mold.jpg",
       "kind": "native_runtime_image_derivative",
-      "purpose": "JPEG/PNG replacement for unsupported packaged WebP; same product/scene composition",
+      "purpose": "R71 same-geometry fallback with neutral materials and larger image; not the live 3D render",
       "source": {
         "parent_ids": [
           "TECH3D-R61-MOLD"
         ],
-        "recipe": "Same production rendered pose,from original PNG where retained;300x200 JPEG65;GPU/static fallback only"
+        "recipe": "Exact production R71 frame 1,360x240,Lanczos,JPEG72; original old fallback recoverable from base dde0fece"
       },
       "storage_status": "repo_archived",
-      "inspection_status": "actual_file_magic_verified;12_product_image_loads;78_WebGL_frames;representative_views_inspected",
-      "approval_status": "pending_native_user_review",
+      "inspection_status": "production_WebGL_render_checked;native_pending",
+      "approval_status": "R71_pending_native_user_review",
       "consumers": [
         "components/machine-demo"
       ],
-      "bytes": 3850,
-      "sha256": "a7774e3f45fca9febfb9f6b49f4b9baac8ecb0a6c3f6aa6a8e55bab0b229fca7",
-      "git_blob_sha": "051c0336267e78c35dfae32f221644ab121f283b",
+      "bytes": 3923,
+      "sha256": "6230de402e65ba0eac72d6d7ddd5f989ddd4a8be6b7c23beac592dfa2e9ef13f",
+      "git_blob_sha": "eaa8aa8abbe45acfe0d94ab1459de375d3822f09",
       "dimensions": [
-        300,
-        200
+        360,
+        240
       ]
     },
     {
       "id": "R65-NATIVE-EJECTOR",
       "repo_path": "assets/technical-native/ejector.jpg",
       "kind": "native_runtime_image_derivative",
-      "purpose": "JPEG/PNG replacement for unsupported packaged WebP; same product/scene composition",
+      "purpose": "R71 same-geometry fallback with neutral materials and larger image; not the live 3D render",
       "source": {
         "parent_ids": [
           "TECH3D-R61-EJECTOR"
         ],
-        "recipe": "Same production rendered pose,from original PNG where retained;300x200 JPEG65;GPU/static fallback only"
+        "recipe": "Exact production R71 frame 1,360x240,Lanczos,JPEG72; original old fallback recoverable from base dde0fece"
       },
       "storage_status": "repo_archived",
-      "inspection_status": "actual_file_magic_verified;12_product_image_loads;78_WebGL_frames;representative_views_inspected",
-      "approval_status": "pending_native_user_review",
+      "inspection_status": "production_WebGL_render_checked;native_pending",
+      "approval_status": "R71_pending_native_user_review",
       "consumers": [
         "components/machine-demo"
       ],
-      "bytes": 4459,
-      "sha256": "31fe80cf5a86bb04b25e75e9bcd853aaeff0de220dbd5a6d709ec89599089705",
-      "git_blob_sha": "610a605ca3dad0511474508caee12494671f633c",
+      "bytes": 4610,
+      "sha256": "e58ad5d3d5649e7c2b70ac97ac4aa34ff48a9e8fb6e91875482c7a15003f9029",
+      "git_blob_sha": "3e3292cb7ca250a57983f536987a603d518a58b5",
       "dimensions": [
-        300,
-        200
+        360,
+        240
       ]
     },
     {
       "id": "R65-NATIVE-POWER",
       "repo_path": "assets/technical-native/power.jpg",
       "kind": "native_runtime_image_derivative",
-      "purpose": "JPEG/PNG replacement for unsupported packaged WebP; same product/scene composition",
+      "purpose": "R71 same-geometry fallback with neutral materials and larger image; not the live 3D render",
       "source": {
         "parent_ids": [
           "TECH3D-R61-POWER"
         ],
-        "recipe": "Same production rendered pose,from original PNG where retained;300x200 JPEG65;GPU/static fallback only"
+        "recipe": "Exact production R71 frame 1,360x240,Lanczos,JPEG72; original old fallback recoverable from base dde0fece"
       },
       "storage_status": "repo_archived",
-      "inspection_status": "actual_file_magic_verified;12_product_image_loads;78_WebGL_frames;representative_views_inspected",
-      "approval_status": "pending_native_user_review",
+      "inspection_status": "production_WebGL_render_checked;native_pending",
+      "approval_status": "R71_pending_native_user_review",
       "consumers": [
         "components/machine-demo"
       ],
-      "bytes": 5907,
-      "sha256": "acbc896611d121281874b0e9eb8e38ca5f4e98b88b675920a01a39c9db2feee0",
-      "git_blob_sha": "fe242612076e9cbc22de23fc607ec6eae58e9bda",
+      "bytes": 6471,
+      "sha256": "945b1900b151cf064db96e4274321e67de94880ec980f9363245ae9c79820897",
+      "git_blob_sha": "1f785e4e7f4d674c7a50c21b7c7f27830c9903d6",
       "dimensions": [
-        300,
-        200
+        360,
+        240
       ]
     },
     {
       "id": "R65-NATIVE-HEAT",
       "repo_path": "assets/technical-native/heat.jpg",
       "kind": "native_runtime_image_derivative",
-      "purpose": "JPEG/PNG replacement for unsupported packaged WebP; same product/scene composition",
+      "purpose": "R71 same-geometry fallback with neutral materials and larger image; not the live 3D render",
       "source": {
         "parent_ids": [
           "TECH3D-R61-HEAT"
         ],
-        "recipe": "Same production rendered pose,from original PNG where retained;300x200 JPEG65;GPU/static fallback only"
+        "recipe": "Exact production R71 frame 1,360x240,Lanczos,JPEG72; original old fallback recoverable from base dde0fece"
       },
       "storage_status": "repo_archived",
-      "inspection_status": "actual_file_magic_verified;12_product_image_loads;78_WebGL_frames;representative_views_inspected",
-      "approval_status": "pending_native_user_review",
+      "inspection_status": "production_WebGL_render_checked;native_pending",
+      "approval_status": "R71_pending_native_user_review",
       "consumers": [
         "components/machine-demo"
       ],
-      "bytes": 4848,
-      "sha256": "6560dc5cf99bc24b940a7b9c2a7dddee9776cf1de03b1ca706a8f0330aeddf07",
-      "git_blob_sha": "ecfedb1aa81a35bee6aff0bd9b29fc87bd2001be",
+      "bytes": 5373,
+      "sha256": "047c28a0b80dce66689c45b9e44d13193d9cf1a5a4013e856c0f94b1d907cee2",
+      "git_blob_sha": "43a62a0db9b76c43c8c9a869711dfa8af4b7e63b",
       "dimensions": [
-        300,
-        200
+        360,
+        240
       ]
     },
     {
       "id": "R65-NATIVE-DIMENSION",
       "repo_path": "assets/technical-native/dimension.jpg",
       "kind": "native_runtime_image_derivative",
-      "purpose": "JPEG/PNG replacement for unsupported packaged WebP; same product/scene composition",
+      "purpose": "R71 same-geometry fallback with neutral materials and larger image; not the live 3D render",
       "source": {
         "parent_ids": [
           "TECH3D-R61-DIMENSION"
         ],
-        "recipe": "Same production rendered pose,from original PNG where retained;300x200 JPEG65;GPU/static fallback only"
+        "recipe": "Exact production R71 frame 1,360x240,Lanczos,JPEG72; original old fallback recoverable from base dde0fece"
       },
       "storage_status": "repo_archived",
-      "inspection_status": "actual_file_magic_verified;12_product_image_loads;78_WebGL_frames;representative_views_inspected",
-      "approval_status": "pending_native_user_review",
+      "inspection_status": "production_WebGL_render_checked;native_pending",
+      "approval_status": "R71_pending_native_user_review",
       "consumers": [
         "components/machine-demo"
       ],
-      "bytes": 6482,
-      "sha256": "ac1d93c3d43c03dc660d7b40b48a7ded72f22f17a0998ae1212702899aee864d",
-      "git_blob_sha": "b9ed7bef338df77ca1f4f3c8fdecdd899f6388bc",
+      "bytes": 7307,
+      "sha256": "fecc690d49c8d8782f1ee878706966ccb2e6cd95c03801b2909ef705aacd6c9f",
+      "git_blob_sha": "4decae99c9dd50ec33e6ae7f62cfb44c8836d044",
       "dimensions": [
-        300,
-        200
+        360,
+        240
       ]
     },
     {
       "id": "R65-NATIVE-WEIGHT",
       "repo_path": "assets/technical-native/weight.jpg",
       "kind": "native_runtime_image_derivative",
-      "purpose": "JPEG/PNG replacement for unsupported packaged WebP; same product/scene composition",
+      "purpose": "R71 same-geometry fallback with neutral materials and larger image; not the live 3D render",
       "source": {
         "parent_ids": [
           "TECH3D-R63-WEIGHT"
         ],
-        "recipe": "Same production rendered pose,from original PNG where retained;300x200 JPEG65;GPU/static fallback only"
+        "recipe": "Exact production R71 frame 1,360x240,Lanczos,JPEG72; original old fallback recoverable from base dde0fece"
       },
       "storage_status": "repo_archived",
-      "inspection_status": "actual_file_magic_verified;12_product_image_loads;78_WebGL_frames;representative_views_inspected",
-      "approval_status": "pending_native_user_review",
+      "inspection_status": "production_WebGL_render_checked;native_pending",
+      "approval_status": "R71_pending_native_user_review",
       "consumers": [
         "components/machine-demo"
       ],
-      "bytes": 6739,
-      "sha256": "9278aff80b761e4ad80df5d9479fc768950746d720cce30f665495722bed2bff",
-      "git_blob_sha": "5e75cef3465ca8e0a2fb9473d7c84e7ef3e67c44",
+      "bytes": 7926,
+      "sha256": "ed0e463c096bb314b59664bc32fa6c7e3846c2acafae4fbde36108916f406b3d",
+      "git_blob_sha": "dadc1d802e482e3023406c14708fcaff1f2057f2",
       "dimensions": [
-        300,
-        200
+        360,
+        240
       ]
     },
     {
       "id": "R65-NATIVE-MATERIAL",
       "repo_path": "assets/technical-native/material.jpg",
       "kind": "native_runtime_image_derivative",
-      "purpose": "JPEG/PNG replacement for unsupported packaged WebP; same product/scene composition",
+      "purpose": "R71 same-geometry fallback with neutral materials and larger image; not the live 3D render",
       "source": {
         "parent_ids": [
           "TECH3D-R63-MATERIAL"
         ],
-        "recipe": "Same production rendered pose,from original PNG where retained;300x200 JPEG65;GPU/static fallback only"
+        "recipe": "Exact production R71 frame 1,360x240,Lanczos,JPEG72; original old fallback recoverable from base dde0fece"
       },
       "storage_status": "repo_archived",
-      "inspection_status": "actual_file_magic_verified;12_product_image_loads;78_WebGL_frames;representative_views_inspected",
-      "approval_status": "pending_native_user_review",
+      "inspection_status": "production_WebGL_render_checked;native_pending",
+      "approval_status": "R71_pending_native_user_review",
       "consumers": [
         "components/machine-demo"
       ],
-      "bytes": 4509,
-      "sha256": "e9505b99ce2d3879b07b8761a065ef264c3ddc454fff26b6089506edf616f005",
-      "git_blob_sha": "9ba81119afa387d8c6a0721a52c42e9a88ec5305",
+      "bytes": 4575,
+      "sha256": "70556f86cb768e8400058cd8d0419db4fa940bd317e07c3067782439d9eb9fa2",
+      "git_blob_sha": "a672ef35e3e4481f91c73d0f4e58afa64775c64b",
       "dimensions": [
-        300,
-        200
+        360,
+        240
       ]
     },
     {
       "id": "R65-NATIVE-DIAMETER",
       "repo_path": "assets/technical-native/diameter.jpg",
       "kind": "native_runtime_image_derivative",
-      "purpose": "JPEG/PNG replacement for unsupported packaged WebP; same product/scene composition",
+      "purpose": "R71 same-geometry fallback with neutral materials and larger image; not the live 3D render",
       "source": {
         "parent_ids": [
           "TECH3D-R61-DIAMETER"
         ],
-        "recipe": "Same production rendered pose,from original PNG where retained;300x200 JPEG65;GPU/static fallback only"
+        "recipe": "Exact production R71 frame 1,360x240,Lanczos,JPEG72; original old fallback recoverable from base dde0fece"
       },
       "storage_status": "repo_archived",
-      "inspection_status": "actual_file_magic_verified;12_product_image_loads;78_WebGL_frames;representative_views_inspected",
-      "approval_status": "pending_native_user_review",
+      "inspection_status": "production_WebGL_render_checked;native_pending",
+      "approval_status": "R71_pending_native_user_review",
       "consumers": [
         "components/machine-demo"
       ],
-      "bytes": 4077,
-      "sha256": "284011f3ca21cba3256dc053b823fe8539e63bc6975ebbca473914d7d26fcd0d",
-      "git_blob_sha": "9bc8f9caabdfdb0cd46059e6805744b568294619",
+      "bytes": 3994,
+      "sha256": "4552692903edd125d7a6546fe006231d3649474a071e93c8eaa490dc8518061a",
+      "git_blob_sha": "0e1090a5de0f693537ea32131b96e87626c1eff2",
       "dimensions": [
-        300,
-        200
+        360,
+        240
       ]
     },
     {
       "id": "R65-NATIVE-APPLICATION-0",
       "repo_path": "assets/technical-native/application-0.jpg",
       "kind": "native_runtime_image_derivative",
-      "purpose": "JPEG/PNG replacement for unsupported packaged WebP; same product/scene composition",
+      "purpose": "R71 same-geometry fallback with neutral materials and larger image; not the live 3D render",
       "source": {
         "parent_ids": [
           "TECH3D-R61-APPLICATION-0"
         ],
-        "recipe": "Same production rendered pose,from original PNG where retained;300x200 JPEG65;GPU/static fallback only"
+        "recipe": "Exact production R71 frame 1,360x240,Lanczos,JPEG72; original old fallback recoverable from base dde0fece"
       },
       "storage_status": "repo_archived",
-      "inspection_status": "actual_file_magic_verified;12_product_image_loads;78_WebGL_frames;representative_views_inspected",
-      "approval_status": "pending_native_user_review",
+      "inspection_status": "production_WebGL_render_checked;native_pending",
+      "approval_status": "R71_pending_native_user_review",
       "consumers": [
         "components/machine-demo"
       ],
-      "bytes": 3307,
-      "sha256": "1cf6c6f4dc0a76300e68ff020f72bb404058606692d8a40fc207b4b01e915ad2",
-      "git_blob_sha": "87098d27c2514f3aadd78c6f93db36f14bc766ef",
+      "bytes": 3207,
+      "sha256": "79bf357a1345349514fcf984b4d7fa3bbc78de73c971d97f42207afdf6a48d8c",
+      "git_blob_sha": "fa38fd14436eedd0723a1c01e5e1cf5ef60e05c9",
       "dimensions": [
-        300,
-        200
+        360,
+        240
       ]
     },
     {
       "id": "R65-NATIVE-APPLICATION-1",
       "repo_path": "assets/technical-native/application-1.jpg",
       "kind": "native_runtime_image_derivative",
-      "purpose": "JPEG/PNG replacement for unsupported packaged WebP; same product/scene composition",
+      "purpose": "R71 same-geometry fallback with neutral materials and larger image; not the live 3D render",
       "source": {
         "parent_ids": [
           "TECH3D-R61-APPLICATION-1"
         ],
-        "recipe": "Same production rendered pose,from original PNG where retained;300x200 JPEG65;GPU/static fallback only"
+        "recipe": "Exact production R71 frame 1,360x240,Lanczos,JPEG72; original old fallback recoverable from base dde0fece"
       },
       "storage_status": "repo_archived",
-      "inspection_status": "actual_file_magic_verified;12_product_image_loads;78_WebGL_frames;representative_views_inspected",
-      "approval_status": "pending_native_user_review",
+      "inspection_status": "production_WebGL_render_checked;native_pending",
+      "approval_status": "R71_pending_native_user_review",
       "consumers": [
         "components/machine-demo"
       ],
-      "bytes": 4632,
-      "sha256": "8845813729dbe5d97a8956dde94c1faeb1f3dd2203157bb1c7f753a2aa0198ac",
-      "git_blob_sha": "9d6a4927a3b13d94acd937ce84113374047a4d5b",
+      "bytes": 4867,
+      "sha256": "d79d6bf4d15b7074a525d568af8f2a7ccce71daed5ce369ae05cc37c41eefe60",
+      "git_blob_sha": "e0d9420a9a7e57bb1843911ab1077bba5e582504",
       "dimensions": [
-        300,
-        200
+        360,
+        240
       ]
     },
     {
       "id": "R65-NATIVE-APPLICATION-2",
       "repo_path": "assets/technical-native/application-2.jpg",
       "kind": "native_runtime_image_derivative",
-      "purpose": "JPEG/PNG replacement for unsupported packaged WebP; same product/scene composition",
+      "purpose": "R71 same-geometry fallback with neutral materials and larger image; not the live 3D render",
       "source": {
         "parent_ids": [
           "TECH3D-R61-APPLICATION-2"
         ],
-        "recipe": "Same production rendered pose,from original PNG where retained;300x200 JPEG65;GPU/static fallback only"
+        "recipe": "Exact production R71 frame 1,360x240,Lanczos,JPEG72; original old fallback recoverable from base dde0fece"
       },
       "storage_status": "repo_archived",
-      "inspection_status": "actual_file_magic_verified;12_product_image_loads;78_WebGL_frames;representative_views_inspected",
-      "approval_status": "pending_native_user_review",
+      "inspection_status": "production_WebGL_render_checked;native_pending",
+      "approval_status": "R71_pending_native_user_review",
       "consumers": [
         "components/machine-demo"
       ],
-      "bytes": 3283,
-      "sha256": "2f6b1f00bdab9f2cd2a1ee1ec1dc4ff32f66ffe0aabd68394b34ba22fea6e9ed",
-      "git_blob_sha": "416fe1307c0f157de05bd662e5b7b66ad2c3c757",
+      "bytes": 3215,
+      "sha256": "1f029e456f5b63249dd5a78307ca5239dbd1b0758f4f4d44695debcbfe5fb7ea",
+      "git_blob_sha": "be40bd10ff3665a9d5cd406019f607e183fb61ab",
       "dimensions": [
-        300,
-        200
+        360,
+        240
       ]
     },
     {
       "id": "R65-NATIVE-APPLICATION-3",
       "repo_path": "assets/technical-native/application-3.jpg",
       "kind": "native_runtime_image_derivative",
-      "purpose": "JPEG/PNG replacement for unsupported packaged WebP; same product/scene composition",
+      "purpose": "R71 same-geometry fallback with neutral materials and larger image; not the live 3D render",
       "source": {
         "parent_ids": [
           "TECH3D-R61-APPLICATION-3"
         ],
-        "recipe": "Same production rendered pose,from original PNG where retained;300x200 JPEG65;GPU/static fallback only"
+        "recipe": "Exact production R71 frame 1,360x240,Lanczos,JPEG72; original old fallback recoverable from base dde0fece"
       },
       "storage_status": "repo_archived",
-      "inspection_status": "actual_file_magic_verified;12_product_image_loads;78_WebGL_frames;representative_views_inspected",
-      "approval_status": "pending_native_user_review",
+      "inspection_status": "production_WebGL_render_checked;native_pending",
+      "approval_status": "R71_pending_native_user_review",
       "consumers": [
         "components/machine-demo"
       ],
-      "bytes": 3515,
-      "sha256": "40a375ab2b6f2293eecd64442b5d3e5c08ba19157557631f324354f9679516c0",
-      "git_blob_sha": "d7cff7fd2bc1732b08f051ca9e4c773d5676e607",
+      "bytes": 3494,
+      "sha256": "8abc99f6fabb02a1d457b36d9a6a442944bdb34f74480771477b65d024d8d2be",
+      "git_blob_sha": "157e57587435449f19724e01978efd816343b19b",
       "dimensions": [
-        300,
-        200
+        360,
+        240
       ]
     },
     {
       "id": "R65-NATIVE-APPLICATION-4",
       "repo_path": "assets/technical-native/application-4.jpg",
       "kind": "native_runtime_image_derivative",
-      "purpose": "JPEG/PNG replacement for unsupported packaged WebP; same product/scene composition",
+      "purpose": "R71 same-geometry fallback with neutral materials and larger image; not the live 3D render",
       "source": {
         "parent_ids": [
           "TECH3D-R61-APPLICATION-4"
         ],
-        "recipe": "Same production rendered pose,from original PNG where retained;300x200 JPEG65;GPU/static fallback only"
+        "recipe": "Exact production R71 frame 1,360x240,Lanczos,JPEG72; original old fallback recoverable from base dde0fece"
       },
       "storage_status": "repo_archived",
-      "inspection_status": "actual_file_magic_verified;12_product_image_loads;78_WebGL_frames;representative_views_inspected",
-      "approval_status": "pending_native_user_review",
+      "inspection_status": "production_WebGL_render_checked;native_pending",
+      "approval_status": "R71_pending_native_user_review",
       "consumers": [
         "components/machine-demo"
       ],
-      "bytes": 4245,
-      "sha256": "2780c4b63f9aedf6092cdb2904c44f896c171c52dcce3fb4d6a6372d7528d040",
-      "git_blob_sha": "124167d713790e89c433196e38734528480222aa",
+      "bytes": 3725,
+      "sha256": "172a63f6abb6979abe5896b801975bd13b6f52c657c2db6d9ff41cea5062ba02",
+      "git_blob_sha": "fcadb763137ec38c615dddea003f3eaedac9268b",
       "dimensions": [
-        300,
-        200
+        360,
+        240
       ]
     },
     {
       "id": "R65-NATIVE-APPLICATION-5",
       "repo_path": "assets/technical-native/application-5.jpg",
       "kind": "native_runtime_image_derivative",
-      "purpose": "JPEG/PNG replacement for unsupported packaged WebP; same product/scene composition",
+      "purpose": "R71 same-geometry fallback with neutral materials and larger image; not the live 3D render",
       "source": {
         "parent_ids": [
           "TECH3D-R61-APPLICATION-5"
         ],
-        "recipe": "Same production rendered pose,from original PNG where retained;300x200 JPEG65;GPU/static fallback only"
+        "recipe": "Exact production R71 frame 1,360x240,Lanczos,JPEG72; original old fallback recoverable from base dde0fece"
       },
       "storage_status": "repo_archived",
-      "inspection_status": "actual_file_magic_verified;12_product_image_loads;78_WebGL_frames;representative_views_inspected",
-      "approval_status": "pending_native_user_review",
+      "inspection_status": "production_WebGL_render_checked;native_pending",
+      "approval_status": "R71_pending_native_user_review",
       "consumers": [
         "components/machine-demo"
       ],
-      "bytes": 3188,
-      "sha256": "5042763eecd6694853adf17020af1eea19e6d3df0311b757004dab4d37053e36",
-      "git_blob_sha": "d2bb66500e168e8f0777de3488c309eb0ef74012",
+      "bytes": 2980,
+      "sha256": "a18919d6ffed7c724a829067ddc774cd691876a531d0d32940f584bfca923647",
+      "git_blob_sha": "0b060136b4fc0e748633374031e3e750b7fd655f",
       "dimensions": [
-        300,
-        200
+        360,
+        240
       ]
     },
     {
       "id": "R65-NATIVE-SPEED-MA",
       "repo_path": "assets/technical-native/speed-ma.jpg",
       "kind": "native_runtime_image_derivative",
-      "purpose": "JPEG/PNG replacement for unsupported packaged WebP; same product/scene composition",
+      "purpose": "R71 same-geometry fallback with neutral materials and larger image; not the live 3D render",
       "source": {
         "parent_ids": [
           "TECH3D-R63-SPEED-MA"
         ],
-        "recipe": "Same production rendered pose,from original PNG where retained;300x200 JPEG65;GPU/static fallback only"
+        "recipe": "Exact production R71 frame 1,360x240,Lanczos,JPEG72; original old fallback recoverable from base dde0fece"
       },
       "storage_status": "repo_archived",
-      "inspection_status": "actual_file_magic_verified;12_product_image_loads;78_WebGL_frames;representative_views_inspected",
-      "approval_status": "pending_native_user_review",
+      "inspection_status": "production_WebGL_render_checked;native_pending",
+      "approval_status": "R71_pending_native_user_review",
       "consumers": [
         "components/machine-demo"
       ],
-      "bytes": 3871,
-      "sha256": "bb54ba0356c393f36a488593235eeb94434c30da2a3ff7c5eaca0c8f05c03f3d",
-      "git_blob_sha": "825fa0b64432ba63d5fea1152454ce8f586ab9ab",
+      "bytes": 3870,
+      "sha256": "b88cdfe082ee6872dcf18e82408022b1a3c57e7d5120fcf9bac20210c2240473",
+      "git_blob_sha": "5bb3d612d0093acf7cfa41c6cedc45069e28b5fe",
       "dimensions": [
-        300,
-        200
+        360,
+        240
       ]
     },
     {
       "id": "R65-NATIVE-POWER-MA",
       "repo_path": "assets/technical-native/power-ma.jpg",
       "kind": "native_runtime_image_derivative",
-      "purpose": "JPEG/PNG replacement for unsupported packaged WebP; same product/scene composition",
+      "purpose": "R71 same-geometry fallback with neutral materials and larger image; not the live 3D render",
       "source": {
         "parent_ids": [
           "TECH3D-R61-POWER-MA"
         ],
-        "recipe": "Same production rendered pose,from original PNG where retained;300x200 JPEG65;GPU/static fallback only"
+        "recipe": "Exact production R71 frame 1,360x240,Lanczos,JPEG72; original old fallback recoverable from base dde0fece"
       },
       "storage_status": "repo_archived",
-      "inspection_status": "actual_file_magic_verified;12_product_image_loads;78_WebGL_frames;representative_views_inspected",
-      "approval_status": "pending_native_user_review",
+      "inspection_status": "production_WebGL_render_checked;native_pending",
+      "approval_status": "R71_pending_native_user_review",
       "consumers": [
         "components/machine-demo"
       ],
-      "bytes": 5825,
-      "sha256": "7ca37a79d20db8709aa4ae6432241a6a01d2f4a7aacdc5ca0c49a9c4f6dc1ed9",
-      "git_blob_sha": "5a2e782ad21f981f82241dcc51773efba9cd3f00",
+      "bytes": 6291,
+      "sha256": "5343c46a87ce2922f950d677e7969af5a4e87d59f9e2cffdfa1307e337dcf76d",
+      "git_blob_sha": "2368abb6fc9d4e0605da58058da76c35b50c98c6",
       "dimensions": [
-        300,
-        200
+        360,
+        240
       ]
     },
     {
       "id": "R65-NATIVE-DIMENSION-MA",
       "repo_path": "assets/technical-native/dimension-ma.jpg",
       "kind": "native_runtime_image_derivative",
-      "purpose": "JPEG/PNG replacement for unsupported packaged WebP; same product/scene composition",
+      "purpose": "R71 same-geometry fallback with neutral materials and larger image; not the live 3D render",
       "source": {
         "parent_ids": [
           "TECH3D-R63-DIMENSION-MA"
         ],
-        "recipe": "Same production rendered pose,from original PNG where retained;300x200 JPEG65;GPU/static fallback only"
+        "recipe": "Exact production R71 frame 1,360x240,Lanczos,JPEG72; original old fallback recoverable from base dde0fece"
       },
       "storage_status": "repo_archived",
-      "inspection_status": "actual_file_magic_verified;12_product_image_loads;78_WebGL_frames;representative_views_inspected",
-      "approval_status": "pending_native_user_review",
+      "inspection_status": "production_WebGL_render_checked;native_pending",
+      "approval_status": "R71_pending_native_user_review",
       "consumers": [
         "components/machine-demo"
       ],
-      "bytes": 6360,
-      "sha256": "a718662cfbe409929fdb782a8e6642cb8dbf27a132adec01126801d1e93b2114",
-      "git_blob_sha": "4983885a832e9f5ebd30d948512a96b32ad814d5",
+      "bytes": 7376,
+      "sha256": "116b8c433447bee337f5c393e43721b808444d53807cec4a71c2ad62e35c718e",
+      "git_blob_sha": "a312efb1f4fa4c300934a2a7a5dfadfa4a39f17a",
       "dimensions": [
-        300,
-        200
+        360,
+        240
       ]
     },
     {
       "id": "R65-NATIVE-WEIGHT-MA",
       "repo_path": "assets/technical-native/weight-ma.jpg",
       "kind": "native_runtime_image_derivative",
-      "purpose": "JPEG/PNG replacement for unsupported packaged WebP; same product/scene composition",
+      "purpose": "R71 same-geometry fallback with neutral materials and larger image; not the live 3D render",
       "source": {
         "parent_ids": [
           "TECH3D-R63-WEIGHT-MA"
         ],
-        "recipe": "Same production rendered pose,from original PNG where retained;300x200 JPEG65;GPU/static fallback only"
+        "recipe": "Exact production R71 frame 1,360x240,Lanczos,JPEG72; original old fallback recoverable from base dde0fece"
       },
       "storage_status": "repo_archived",
-      "inspection_status": "actual_file_magic_verified;12_product_image_loads;78_WebGL_frames;representative_views_inspected",
-      "approval_status": "pending_native_user_review",
+      "inspection_status": "production_WebGL_render_checked;native_pending",
+      "approval_status": "R71_pending_native_user_review",
       "consumers": [
         "components/machine-demo"
       ],
-      "bytes": 6685,
-      "sha256": "5b7067339ba429a36bf867a26d33c64f5e611ca3e160b6b0f3dc492c84fb49c1",
-      "git_blob_sha": "67e02eb380b647d7f05164595f6416a91a73670d",
+      "bytes": 8380,
+      "sha256": "abdfcf37d96ceef26c7f3cd6415fcae477a739f400c45fa9f5a34defc89789c7",
+      "git_blob_sha": "97ae515483635f7750114f6afea5d2cc56939277",
       "dimensions": [
-        300,
-        200
+        360,
+        240
       ]
     },
     {
@@ -4971,16 +4971,15 @@
       "storage_status": "repo_archived",
       "inspection_status": "actual_file_magic_verified;12_product_image_loads;78_WebGL_frames;representative_views_inspected",
       "approval_status": "pending_native_user_review",
-      "consumers": [
-        "utils/machine-3d.js"
-      ],
+      "consumers": [],
       "bytes": 40725,
       "sha256": "faae32523d7d4f56b2fde08ff636c1eb4f4ea89a52a1fd31bdf7e9cd43c99334",
       "git_blob_sha": "f54927f03d908c804a74df442fa33194406430da",
       "dimensions": [
         1000,
         424
-      ]
+      ],
+      "runtime_status": "original_bytes_retained;excluded_R71_replaced_by_clean_geometry_and_detail_atlas"
     },
     {
       "id": "R65-NATIVE-ENE-MA-ATLAS",
@@ -4996,16 +4995,15 @@
       "storage_status": "repo_archived",
       "inspection_status": "actual_file_magic_verified;12_product_image_loads;78_WebGL_frames;representative_views_inspected",
       "approval_status": "pending_native_user_review",
-      "consumers": [
-        "utils/machine-3d.js"
-      ],
+      "consumers": [],
       "bytes": 33554,
       "sha256": "c7c09aba8888e7411462edfa818fd3cf3bb02fae4445b857108cb4778505dc09",
       "git_blob_sha": "e94256b740bea4fd36b354b41959b5b803f92332",
       "dimensions": [
         900,
         900
-      ]
+      ],
+      "runtime_status": "original_bytes_retained;excluded_R71_replaced_by_clean_geometry_and_detail_atlas"
     },
     {
       "id": "R65-NATIVE-ENE-MARK",
@@ -5132,6 +5130,66 @@
       "bytes": 102777,
       "sha256": "9ed2db155c98835a61a33a61071bced0613323671a83b5beaf6f886676e0710c",
       "git_blob_sha": "816303f2459fd9a8c1d428b483f24213ab733cab"
+    },
+    {
+      "id": "R71-DETAIL-ATLAS",
+      "repo_path": "assets/technical-native/ene-detail-atlas.png",
+      "kind": "source_detail_derivative",
+      "purpose": "Actual HMI detail and small safety label; clean generated existing model lettering; no whole-photo body shading",
+      "source": {
+        "parent_ids": [
+          "CORP-IMG-017"
+        ],
+        "recipe": "project-memory/references/r71/texture-recipe.json"
+      },
+      "storage_status": "repo_archived",
+      "inspection_status": "actual_source_and_runtime_render_inspected",
+      "approval_status": "R71_pending_native_user_review",
+      "consumers": [
+        "utils/machine-3d.js",
+        "utils/ene-product.js"
+      ],
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "bytes": 65802,
+      "sha256": "a0fb2c1c65797d25bc104d46c8e451b437164896aaeb7bc6ad6c94681b12b1da",
+      "git_blob_sha": "7baee5ed305fc135c2f2d6024675d4c73b1edf04"
+    },
+    {
+      "id": "R71-REVIEW-COMPARISON",
+      "repo_path": "project-memory/references/r71/comparison.jpg",
+      "kind": "internal_browser_render_comparison",
+      "purpose": "Same-camera before/after material and edge comparison; browser evidence not native acceptance",
+      "source": {
+        "parent_ids": [
+          "R71-DETAIL-ATLAS"
+        ]
+      },
+      "storage_status": "repo_archived",
+      "inspection_status": "rendered_and_inspected",
+      "approval_status": "pending_native_user_review",
+      "bytes": 129211,
+      "sha256": "1c02f87682f997835c306d285342b546ff6d0ffc94898e0611e6e47382112773",
+      "git_blob_sha": "1774aa17be8a6a6f5f7394915976d82b713418e6"
+    },
+    {
+      "id": "R71-REVIEW-DETAIL",
+      "repo_path": "project-memory/references/r71/detail.jpg",
+      "kind": "internal_browser_render_comparison",
+      "purpose": "Same-camera before/after material and edge comparison; browser evidence not native acceptance",
+      "source": {
+        "parent_ids": [
+          "R71-DETAIL-ATLAS"
+        ]
+      },
+      "storage_status": "repo_archived",
+      "inspection_status": "rendered_and_inspected",
+      "approval_status": "pending_native_user_review",
+      "bytes": 116712,
+      "sha256": "79de83b0eb163ed8e8568602e9c5e68bd665ec4810e566373b83ff2eec4e4c48",
+      "git_blob_sha": "e96e7e4e00618fb42a61bac17458f59622a915f0"
     }
   ],
   "historical_candidates": [
@@ -5209,5 +5267,5 @@
   "inventory_scope": "包含当前运行资源、本轮全新首页衍生图与导航资源，以及已登记的历史参考；不声称穷尽所有旧聊天素材。",
   "repository": "X-system/ENE-Zhixuan-WeChat-MiniProgram",
   "schema_version": 1,
-  "updated_at": "2026-10-27"
+  "updated_at": "2026-10-28"
 }

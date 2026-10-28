@@ -1,0 +1,55 @@
+{
+  "source_id": "libfile_ec72bb98c7288191af75510bfb6386d7",
+  "source_sha256": "981311c19d06a609c4f410d58b6c1ff447e7caf94a7782954d23d1ba720e6f98",
+  "hmi_quad_source_1000": [
+    [
+      397,
+      221
+    ],
+    [
+      390,
+      788
+    ],
+    [
+      706,
+      778
+    ],
+    [
+      697,
+      189
+    ]
+  ],
+  "atlas": {
+    "size": [
+      1024,
+      1024
+    ],
+    "hmi_rect": [
+      0,
+      0,
+      352,
+      704
+    ],
+    "EA_rect": [
+      512,
+      0,
+      1024,
+      110
+    ],
+    "MA_rect": [
+      512,
+      128,
+      1024,
+      238
+    ],
+    "warning_rect": [
+      512,
+      320,
+      832,
+      476
+    ]
+  },
+  "nameplates": "Code-drawn readable existing model names,not a new factory specification",
+  "encoding": "PNG1024 RGBA indexed256,POT mipmaps,anisotropic<=8",
+  "hmi_cleanup": "Neutralized outside-LCD metalgrain, actual buttons/screen retained; model names existing EA168/MA138; nameplate white transparent"
+}

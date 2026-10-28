@@ -23,9 +23,9 @@ export function checkRuntimeImages(root=process.cwd()) {
  for(const rel of images){const b=fs.readFileSync(path.join(root,rel));assert.ok(b.length>0,'Empty image '+rel);if(/\.jpe?g$/i.test(rel))assert.ok(b[0]===255&&b[1]===216&&b.at(-2)===255&&b.at(-1)===217,'JPEG extension does not match image bytes '+rel);if(rel.endsWith('.png'))assert.equal(b.subarray(0,8).toString('hex'),'89504e470d0a1a0a','PNG extension does not match image bytes '+rel)}
  for(const rel of critical){assert.ok(images.includes(rel),'Missing or excluded product photo '+rel);assert.ok(forced(rel),'Dynamic product photo is not explicitly included '+rel)}
  const native=images.filter(p=>p.startsWith('assets/technical-native/'));
- assert.equal(native.length,28,'All dedicated scene posters and3textures must be packaged');
+ assert.equal(native.length,27,'Dedicated posters/product fallbacks plus sharp detail atlas and logo must be packaged');
  for(const rel of native)assert.ok(forced(rel),'Dynamic technical image not explicitly included '+rel);
- console.log(`Runtime image preflight: ${images.length} valid JPEG/PNG/GIF/SVG files;4 product photos and28 technical resources explicitly included`);
+ console.log(`Runtime image preflight: ${images.length} valid JPEG/PNG/GIF/SVG files;4 product photos and27 technical resources explicitly included`);
  return {images,critical,native};
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===new URL(import.meta.url).pathname)checkRuntimeImages();

@@ -8,16 +8,16 @@
   ],
   "bootstrap_branch": "KF",
   "checkpoint_policy": "本技能执行期间新增普通项目素材与确认决策及时归档，结束时核验远端；失败如实标待同步；非后台监控",
-  "code_baseline_commit": "b83c540c1a681d28a519554f124ce89f797278b9",
-  "implementation_status": "KF_R70_photo_default_3D_toggle_and_untouched_orbit_preview70_compiled_QR44_saved",
+  "code_baseline_commit": "dde0feceece1077463cf7fcdef3a97f1ce63fd06",
+  "implementation_status": "KF_R71_model_quality_implemented_pending_WeChat_preview",
   "main_baseline_commit": "b2459db55ea8a5d18fb99cf15a853b387a1086f9",
-  "next_action": "User scans preview70: default original photos;right-side3D toggle;immediate untouched model orbit;return to photo;5s restore. Native composition/performance and user acceptance pending.",
+  "next_action": "Save R71 on KF, wait existing ci.preview, deliver actual new QR; native user evaluates zoom clarity and colors.",
   "phase": "r6_full_ui_rebuild",
-  "platform_validation": "21local_and_CI_suites;12photo_model_browser_views;6untouched_live_auto_orbits;20NAV43_unchanged;145files_1981205B_source;upload1822509B;native_pending",
+  "platform_validation": "22 local suites;78 production WebGL frames plus14 matched before/after;20 NAV43 exact;native pending",
   "product_version": "V0.0.6-dev",
   "project": "ENE智选微信小程序",
   "repository": "X-system/ENE-Zhixuan-WeChat-MiniProgram",
-  "requirements_source": "2026-10-27 user requests right-side3D toggle with default image and immediate untouched auto-orbit",
+  "requirements_source": "User rejects blurry jagged low-quality models and inaccurate colors; focus on model quality",
   "schema_version": 1,
   "storage_policy": {
     "existing_runtime_prefix": "assets",
@@ -29,36 +29,31 @@
     "readonly_requests": "no_external_writes",
     "sensitive_data": "do_not_auto_upload"
   },
-  "updated_at": "2026-10-27",
-  "user_acceptance_status": "R70_pending_native_user;R69_reverted_points4and5_kept",
+  "updated_at": "2026-10-28",
+  "user_acceptance_status": "R71_pending;R70_quality_rejected;R69_controls_revert_preserved",
   "working_branch": "KF",
   "current_feedback_batch": {
-    "date": "2026-10-27",
-    "revision": "R70",
-    "base_remote_head": "fa6a03eb0c8264b455ddf9a8ff951802a3eed6c9",
+    "date": "2026-10-28",
+    "revision": "R71",
+    "base_remote_head": "dde0feceece1077463cf7fcdef3a97f1ce63fd06",
     "preserved_V006": "9e5ef6cdb8a81f087d22439e8898bbd3e70b46f3",
     "requirements": [
-      "home_right_side_3D_toggle",
-      "original_photo_by_default",
-      "model_only_when_activated",
-      "auto_orbit_without_first_drag"
+      "reduce_jaggies_and_blur",
+      "improve_home_colors_and_closeup_model_detail",
+      "repair_geometry_artifacts"
     ],
     "preserve": [
-      "R69_original_controls_and_NAV43",
-      "5s_camera_restore",
-      "other_business_and_R67_geometry"
+      "photo_default_3D_toggle",
+      "immediate_auto_orbit_5s_restore",
+      "technical_diagrams_no_zoom",
+      "R69_original_controls_NAV43",
+      "business_flow_and_original_photos"
     ],
-    "status": "compiled_new_QR_saved_pending_native_user",
-    "ui_suites": 21,
+    "status": "implemented_pending_CI_and_user",
+    "ui_suites": 22,
     "native_WeChat": "pending",
     "user_acceptance": "pending",
-    "source_commit": "b83c540c1a681d28a519554f124ce89f797278b9",
-    "preview_number": 70,
-    "ci_run_id": 40446325458,
-    "ci_job_id": 121998384767,
-    "qr_artifact_id": 12708382891,
-    "qr_library_version": 44,
-    "qr_sha256": "6a7a5fc542d58bc5ccf27dbf400116300c8e371c41c3c923fcab137d6ce00e71"
+    "validation": "project-memory/history/R71-VALIDATION.json"
   },
   "feedback_batch_preview49": {
     "date": "2026-10-23",
@@ -1374,5 +1369,33 @@
     "qr_artifact_id": 12706969586,
     "qr_library_version": 43,
     "qr_sha256": "4feff4c8a88c0d50c0da3bb37faf6d4f7ab96e9a5ff96452dd3ce40a416619ab"
+  },
+  "feedback_batch_R70": {
+    "date": "2026-10-27",
+    "revision": "R70",
+    "base_remote_head": "fa6a03eb0c8264b455ddf9a8ff951802a3eed6c9",
+    "preserved_V006": "9e5ef6cdb8a81f087d22439e8898bbd3e70b46f3",
+    "requirements": [
+      "home_right_side_3D_toggle",
+      "original_photo_by_default",
+      "model_only_when_activated",
+      "auto_orbit_without_first_drag"
+    ],
+    "preserve": [
+      "R69_original_controls_and_NAV43",
+      "5s_camera_restore",
+      "other_business_and_R67_geometry"
+    ],
+    "status": "compiled_new_QR_saved_pending_native_user",
+    "ui_suites": 21,
+    "native_WeChat": "pending",
+    "user_acceptance": "pending",
+    "source_commit": "b83c540c1a681d28a519554f124ce89f797278b9",
+    "preview_number": 70,
+    "ci_run_id": 40446325458,
+    "ci_job_id": 121998384767,
+    "qr_artifact_id": 12708382891,
+    "qr_library_version": 44,
+    "qr_sha256": "6a7a5fc542d58bc5ccf27dbf400116300c8e371c41c3c923fcab137d6ce00e71"
   }
 }
