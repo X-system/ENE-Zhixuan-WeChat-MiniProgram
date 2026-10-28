@@ -30,3 +30,7 @@ page{background:#f5f7fa;color:#172338}.r6-home{position:fixed;inset:0;background
 .r6-wishlist-content>.r6-title-row{margin-bottom:10px}.r6-wish-copy .r6-wish-name .r6-link{min-height:36px;padding-top:6px;padding-bottom:6px}.r6-wishlist-content .r6-empty{margin-top:18px}
 
 .hero-3d-toggle{position:absolute;z-index:5;right:16px;width:48px;height:42px;line-height:40px;padding:0;margin:0;border-radius:21px;background:#fff;color:#274961;border:1px solid #c8d5e0;box-shadow:0 3px 10px #223c5510;font:600 15px/40px Arial,sans-serif;text-align:center}.hero-3d-toggle:after{border:0}.hero-3d-toggle.is-active{background:#0d7ddd;border-color:#0d7ddd;color:#fff}.hero-3d-toggle:active{opacity:.8}
+
+.r6-hero-model{top:0}.r6-hero-image.photo-hidden{opacity:0}.r6-photo-fade{z-index:3;pointer-events:none}.r6-hero-heading{z-index:4}
+
+.r6-hero-model{z-index:0}.r6-hero-image{z-index:1}.r6-hero-model.model-visible{z-index:2}

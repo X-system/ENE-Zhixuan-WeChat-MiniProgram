@@ -9,12 +9,12 @@ function createAntialias(gl){
  const vertex='attribute vec2 p;varying vec2 uv;void main(){uv=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
  const fragment=`precision highp float;uniform sampler2D image;uniform vec2 stepPx;varying vec2 uv;
  float lum(vec3 c){return dot(c,vec3(.299,.587,.114));}
- void main(){vec3 c=texture2D(image,uv).rgb,nw=texture2D(image,uv+vec2(-1.,1.)*stepPx).rgb,ne=texture2D(image,uv+stepPx).rgb,sw=texture2D(image,uv-stepPx).rgb,se=texture2D(image,uv+vec2(1.,-1.)*stepPx).rgb;
- float l=lum(c),a=lum(nw),b=lum(ne),d=lum(sw),e=lum(se),lo=min(l,min(min(a,b),min(d,e))),hi=max(l,max(max(a,b),max(d,e)));
- if(hi-lo<max(.018,hi*.09)){gl_FragColor=vec4(c,1.);return;}
+ void main(){vec4 c=texture2D(image,uv),nw=texture2D(image,uv+vec2(-1.,1.)*stepPx),ne=texture2D(image,uv+stepPx),sw=texture2D(image,uv-stepPx),se=texture2D(image,uv+vec2(1.,-1.)*stepPx);
+ float l=lum(c.rgb),a=lum(nw.rgb),b=lum(ne.rgb),d=lum(sw.rgb),e=lum(se.rgb),lo=min(l,min(min(a,b),min(d,e))),hi=max(l,max(max(a,b),max(d,e)));
+ if(hi-lo<max(.018,hi*.09)){gl_FragColor=c;return;}
  vec2 direction=vec2(-((a+b)-(d+e)),(a+d)-(b+e));float reduce=max((a+b+d+e)*.03125,.0078125);direction=clamp(direction/(min(abs(direction.x),abs(direction.y))+reduce),vec2(-6.),vec2(6.))*stepPx;
- vec3 inner=.5*(texture2D(image,uv+direction*(-1./6.)).rgb+texture2D(image,uv+direction*(1./6.)).rgb);
- vec3 outer=inner*.5+.25*(texture2D(image,uv-direction*.5).rgb+texture2D(image,uv+direction*.5).rgb);float v=lum(outer);gl_FragColor=vec4(v<lo||v>hi?inner:outer,1.);}`;
+ vec4 inner=.5*(texture2D(image,uv+direction*(-1./6.))+texture2D(image,uv+direction*(1./6.)));
+ vec4 outer=inner*.5+.25*(texture2D(image,uv-direction*.5)+texture2D(image,uv+direction*.5));float v=lum(outer.rgb);gl_FragColor=v<lo||v>hi?inner:outer;}`;
  function releaseTarget(){if(target)gl.deleteFramebuffer(target);if(texture)gl.deleteTexture(texture);if(depth)gl.deleteRenderbuffer(depth);target=texture=depth=null;}
  function dispose(){releaseTarget();if(buffer)gl.deleteBuffer(buffer);if(program)gl.deleteProgram(program);for(const s of shaders)gl.deleteShader(s);buffer=program=null;shaders=[];}
  try{

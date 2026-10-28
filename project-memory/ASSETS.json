@@ -5014,21 +5014,26 @@
         "parent_ids": [
           "TECH3D-R63-LOGO"
         ],
-        "recipe": "Lossless PNG of same supplied-logo512px alpha crop;original unchanged"
+        "recipe": "Same512x159 alpha logo;PNG256palette;source original unchanged. Optimized derived texture for fixed-room budget,not a lossless claim."
       },
       "storage_status": "repo_archived",
-      "inspection_status": "actual_file_magic_verified;12_product_image_loads;78_WebGL_frames;representative_views_inspected",
-      "approval_status": "pending_native_user_review",
+      "inspection_status": "R72_actual_3D_render_checked",
+      "approval_status": "R72_pending_native_user",
       "consumers": [
         "utils/machine-3d.js"
       ],
-      "bytes": 18816,
-      "sha256": "acd1386a27e61ddc4e1e3dcf7a09e777fd3e7b09d042d33fc38a1ca1f23aacbd",
-      "git_blob_sha": "a7aba2bf6a097f31b507b2ef953e84e8f1ca3af1",
+      "bytes": 5048,
+      "sha256": "e5e0a0b2a586f3547c75e830cc18858c3c242676e6ae66865b89e912b36e3ef6",
+      "git_blob_sha": "b4ff636f9aff1d496ccbe225ad38b966595acb4f",
       "dimensions": [
         512,
         159
-      ]
+      ],
+      "previous_runtime_hash": {
+        "bytes": 18816,
+        "sha256": "acd1386a27e61ddc4e1e3dcf7a09e777fd3e7b09d042d33fc38a1ca1f23aacbd",
+        "git_blob_sha": "a7aba2bf6a097f31b507b2ef953e84e8f1ca3af1"
+      }
     },
     {
       "id": "R65-PRODUCT-PHOTO-REVIEW",
@@ -5190,6 +5195,70 @@
       "bytes": 116712,
       "sha256": "79de83b0eb163ed8e8568602e9c5e68bd665ec4810e566373b83ff2eec4e4c48",
       "git_blob_sha": "e96e7e4e00618fb42a61bac17458f59622a915f0"
+    },
+    {
+      "id": "R72-HOME-REFERENCE",
+      "repo_path": "project-memory/references/r72/IMG-5709-home-reference.png",
+      "kind": "user_feedback_screenshot",
+      "purpose": "User reference for fixed showroom background, initial photo angle and colors;not engineering CAD",
+      "source": {
+        "parent_ids": [],
+        "library_file_id": "libfile_94aff9ff00708191924d690d4bea524a",
+        "original_name": "IMG_5709.png"
+      },
+      "storage_status": "repo_archived",
+      "inspection_status": "actual_file_and_corresponding_render_inspected",
+      "approval_status": "user_reference_only;R72_implementation_pending_native_user",
+      "bytes": 1391396,
+      "sha256": "5f9e43d7fec8bb338a52b1d6180050056e0abaeaf0c4f310be6b0c37e608665f",
+      "git_blob_sha": "ba4144b9656f799d9e6bb655aefbc764d1796ca2",
+      "dimensions": [
+        944,
+        2048
+      ]
+    },
+    {
+      "id": "R72-SHOWROOM-PLATE",
+      "repo_path": "assets/r6/scene-empty-native.jpg",
+      "kind": "imagegen_background_derivative",
+      "purpose": "Fixed 2D empty showroom,independent from transparent rotating product",
+      "source": {
+        "parent_ids": [
+          "R65-NATIVE-HERO-EA-NATIVE"
+        ],
+        "recipe": "project-memory/references/r72/background-prompt.md"
+      },
+      "storage_status": "repo_archived",
+      "inspection_status": "actual_file_and_corresponding_render_inspected",
+      "approval_status": "user_reference_only;R72_implementation_pending_native_user",
+      "bytes": 28658,
+      "sha256": "02dcc576a43a417f3749f396a644fee7fe4dcff9e456a6560e8290aa63306e1f",
+      "git_blob_sha": "f0b1955b6d5b8176abfbe2748b4c72d9aaaaf789",
+      "dimensions": [
+        720,
+        960
+      ],
+      "consumers": [
+        "components/product-viewer/index.wxml"
+      ]
+    },
+    {
+      "id": "R72-FIRST-FRAME-REVIEW",
+      "repo_path": "project-memory/references/r72/first-frame-comparison.jpg",
+      "kind": "internal_browser_render_comparison",
+      "purpose": "Homepage original photo vs calibrated first 3D frame;not native acceptance",
+      "source": {
+        "parent_ids": [
+          "R72-HOME-REFERENCE",
+          "R72-SHOWROOM-PLATE"
+        ]
+      },
+      "storage_status": "repo_archived",
+      "inspection_status": "actual_file_and_corresponding_render_inspected",
+      "approval_status": "user_reference_only;R72_implementation_pending_native_user",
+      "bytes": 155870,
+      "sha256": "005597a2827191414863007cd72b17776a3863b3e40edbeac77837495fba823b",
+      "git_blob_sha": "55cd222e56f43879375e5d15c1f60b81e5934551"
     }
   ],
   "historical_candidates": [

@@ -1,0 +1,153 @@
+{
+  "revision": "R72",
+  "base_head": "c65960222f82232a3ba3667d53e6a87aac23bf4c",
+  "requirements": [
+    "fixed_reference_room",
+    "photo_sampled_colors",
+    "higher_render_density_and_detail",
+    "photo_aligned_first_camera",
+    "remove_1s_alternate_loading_photo"
+  ],
+  "local_suites": [
+    {
+      "suite": "arrows-catalog.test.cjs",
+      "exit": 0
+    },
+    {
+      "suite": "cart.test.cjs",
+      "exit": 0
+    },
+    {
+      "suite": "catalog-motion.test.js",
+      "exit": 0
+    },
+    {
+      "suite": "company-assets.test.cjs",
+      "exit": 0
+    },
+    {
+      "suite": "configure.test.cjs",
+      "exit": 0
+    },
+    {
+      "suite": "home-shell.test.cjs",
+      "exit": 0
+    },
+    {
+      "suite": "ice-glass.test.cjs",
+      "exit": 0
+    },
+    {
+      "suite": "layout.test.cjs",
+      "exit": 0
+    },
+    {
+      "suite": "liquid-dock-component.test.cjs",
+      "exit": 0
+    },
+    {
+      "suite": "liquid-dock-page-band.test.cjs",
+      "exit": 0
+    },
+    {
+      "suite": "liquid-dock-renderer.test.cjs",
+      "exit": 0
+    },
+    {
+      "suite": "machine-3d.test.cjs",
+      "exit": 0
+    },
+    {
+      "suite": "nav-preservation.test.cjs",
+      "exit": 0
+    },
+    {
+      "suite": "package-budget.test.cjs",
+      "exit": 0
+    },
+    {
+      "suite": "product-stage.test.cjs",
+      "exit": 0
+    },
+    {
+      "suite": "product-viewer.test.cjs",
+      "exit": 0
+    },
+    {
+      "suite": "products-motion.test.js",
+      "exit": 0
+    },
+    {
+      "suite": "render-quality.test.cjs",
+      "exit": 0
+    },
+    {
+      "suite": "runtime-images.test.mjs",
+      "exit": 0
+    },
+    {
+      "suite": "settings.test.cjs",
+      "exit": 0
+    },
+    {
+      "suite": "showroom-layout.test.cjs",
+      "exit": 0
+    },
+    {
+      "suite": "startup-diagnostics.test.cjs",
+      "exit": 0
+    },
+    {
+      "suite": "technical-components.test.cjs",
+      "exit": 0
+    }
+  ],
+  "live_component_handoffs": 6,
+  "rendered_technical_frames": 78,
+  "rendered_stage_views": 6,
+  "gl_errors": 0,
+  "background_stability": [
+    {
+      "series": "EA",
+      "room_ROI": "top270pxof1800",
+      "max_channel_rounding_delta": 1,
+      "nonidentical_pixels": 1,
+      "DOM_background_transform": "none"
+    },
+    {
+      "series": "MA",
+      "room_ROI": "top270pxof1800",
+      "max_channel_rounding_delta": 0,
+      "nonidentical_pixels": 0,
+      "DOM_background_transform": "none"
+    }
+  ],
+  "color_sampling": "references/r72/color-check.json;selected EA front teal/white RGB medians match;gray1leveldifference;not100percent_all_pixels_all_angles",
+  "camera_fit_RMS_source_px": {
+    "EA": 4.832152736825081,
+    "MA": 7.182621927330321
+  },
+  "photo_stage_reference": [
+    900,
+    1200
+  ],
+  "resolution_scale": 1.25,
+  "canvas_limits": "nativeDPR*1.25,<=4xDPR/4Mpixel/4096/GPUlimit",
+  "runtime_source": {
+    "files": 143,
+    "bytes": 1997908,
+    "reserve_gate_bytes": 98304
+  },
+  "NAV43_preserved_files": 20,
+  "original_home_config_photos": "original_bytes_preserved",
+  "originals_local_missing_historical": 25,
+  "native_WeChat": "pending",
+  "user_acceptance": "pending",
+  "limits": [
+    "No CAD;conceptual internals as authorized",
+    "Selected color patches/camera landmarks do not prove all-angle 100percent optical identity",
+    "Browser timing not native phone performance",
+    "Current photo stays until complete cold frame;no alternate image or arbitrary1s timer",
+    "Generated room is reconstructed,not pixel-identical untouched photo"
+  ]
+}

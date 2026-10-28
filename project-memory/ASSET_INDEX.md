@@ -1,3 +1,7 @@
+## 2026-10-28 · R72
+
+R72-HOME-REFERENCE = IMG_5709.png原图、libfile_94aff9ff00708191924d690d4bea524a，参考背景/首帧/颜色；R72-SHOWROOM-PLATE为去设备固定展厅衍生图；R72-FIRST-FRAME-REVIEW为内部浏览器比较，均不代表真机批准。生成提示与配方见references/r72/background-prompt.md。
+
 ## 2026-10-28 · R71
 
 R71-DETAIL-ATLAS：系统原件CORP-IMG-017提取HMI/小警示；1024图集，see references/r71/texture-recipe.json。R71-REVIEW-COMPARISON/DETAIL为生产WebGL前后对比，非手机验收。23个R65-NATIVE备用图身份更新；旧整图纹理原字节保留但不再运行。

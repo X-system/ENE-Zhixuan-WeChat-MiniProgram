@@ -9,15 +9,15 @@
   "bootstrap_branch": "KF",
   "checkpoint_policy": "本技能执行期间新增普通项目素材与确认决策及时归档，结束时核验远端；失败如实标待同步；非后台监控",
   "code_baseline_commit": "3aaad2d2b279c670e94be96fb58313e5586c7dd6",
-  "implementation_status": "KF_R71_model_quality_preview71_compiled_QR45_saved",
+  "implementation_status": "KF_R72_fixed_showroom_and_photo_camera_handoff_pending_CI",
   "main_baseline_commit": "b2459db55ea8a5d18fb99cf15a853b387a1086f9",
-  "next_action": "User scans preview71 and checks live home EA/MA3D close-ups, neutral paint/metal and technical models; native phone performance/acceptance pending.",
+  "next_action": "Save KF R72,wait existing WeChat ci.preview,deliver actual new QR;native quality and first cold activation pending user scan.",
   "phase": "r6_full_ui_rebuild",
-  "platform_validation": "22local_and_CI_suites;78production_WebGL_frames_plus14comparison_frames;20NAV43_exact;144files_1989930B_source;upload1836538B;native_pending",
+  "platform_validation": "23local_suites;6live_component_warm_handoffs_three_widths;78technical_frames+6stage_views;NAV43exact20;native_pending",
   "product_version": "V0.0.6-dev",
   "project": "ENE智选微信小程序",
   "repository": "X-system/ENE-Zhixuan-WeChat-MiniProgram",
-  "requirements_source": "User rejects blurry jagged low-quality models and inaccurate colors; focus on model quality",
+  "requirements_source": "2026-10-28 IMG_5709 screenshot:fixed background,matching colors,more detail,photo-aligned first view,no alternate loading photo",
   "schema_version": 1,
   "storage_policy": {
     "existing_runtime_prefix": "assets",
@@ -30,37 +30,26 @@
     "sensitive_data": "do_not_auto_upload"
   },
   "updated_at": "2026-10-28",
-  "user_acceptance_status": "R71_pending;R70_quality_rejected;R69_controls_revert_preserved",
+  "user_acceptance_status": "R72_pending;R71_user_requests_fixed_reference_room_color_pose_and_loading_fix",
   "working_branch": "KF",
   "current_feedback_batch": {
+    "revision": "R72",
     "date": "2026-10-28",
-    "revision": "R71",
-    "base_remote_head": "dde0feceece1077463cf7fcdef3a97f1ce63fd06",
-    "preserved_V006": "9e5ef6cdb8a81f087d22439e8898bbd3e70b46f3",
+    "base_remote_head": "c65960222f82232a3ba3667d53e6a87aac23bf4c",
+    "status": "implemented_pending_CI_and_user",
+    "source_reference": "R72-HOME-REFERENCE",
     "requirements": [
-      "reduce_jaggies_and_blur",
-      "improve_home_colors_and_closeup_model_detail",
-      "repair_geometry_artifacts"
+      "fixed_reference_room",
+      "photo_sampled_colors",
+      "higher_render_density_and_detail",
+      "photo_aligned_first_camera",
+      "remove_1s_alternate_loading_photo"
     ],
-    "preserve": [
-      "photo_default_3D_toggle",
-      "immediate_auto_orbit_5s_restore",
-      "technical_diagrams_no_zoom",
-      "R69_original_controls_NAV43",
-      "business_flow_and_original_photos"
-    ],
-    "status": "compiled_new_QR_saved_pending_native_user",
-    "ui_suites": 22,
+    "preserved_V006": "9e5ef6cdb8a81f087d22439e8898bbd3e70b46f3",
+    "ui_suites": 23,
     "native_WeChat": "pending",
     "user_acceptance": "pending",
-    "validation": "project-memory/history/R71-VALIDATION.json",
-    "source_commit": "3aaad2d2b279c670e94be96fb58313e5586c7dd6",
-    "preview_number": 71,
-    "ci_run_id": 40630297754,
-    "ci_job_id": 122624859724,
-    "qr_artifact_id": 12790754594,
-    "qr_library_version": 45,
-    "qr_sha256": "6a093d1fbe32688558f4d2a9453d83f3f4715f0b3d45b3884c85a2f0a59f5055"
+    "validation": "project-memory/history/R72-VALIDATION.json"
   },
   "feedback_batch_preview49": {
     "date": "2026-10-23",
@@ -1423,5 +1412,35 @@
     "qr_artifact_id": 12708382891,
     "qr_library_version": 44,
     "qr_sha256": "6a7a5fc542d58bc5ccf27dbf400116300c8e371c41c3c923fcab137d6ce00e71"
+  },
+  "feedback_batch_R71": {
+    "date": "2026-10-28",
+    "revision": "R71",
+    "base_remote_head": "dde0feceece1077463cf7fcdef3a97f1ce63fd06",
+    "preserved_V006": "9e5ef6cdb8a81f087d22439e8898bbd3e70b46f3",
+    "requirements": [
+      "reduce_jaggies_and_blur",
+      "improve_home_colors_and_closeup_model_detail",
+      "repair_geometry_artifacts"
+    ],
+    "preserve": [
+      "photo_default_3D_toggle",
+      "immediate_auto_orbit_5s_restore",
+      "technical_diagrams_no_zoom",
+      "R69_original_controls_NAV43",
+      "business_flow_and_original_photos"
+    ],
+    "status": "compiled_new_QR_saved_pending_native_user",
+    "ui_suites": 22,
+    "native_WeChat": "pending",
+    "user_acceptance": "pending",
+    "validation": "project-memory/history/R71-VALIDATION.json",
+    "source_commit": "3aaad2d2b279c670e94be96fb58313e5586c7dd6",
+    "preview_number": 71,
+    "ci_run_id": 40630297754,
+    "ci_job_id": 122624859724,
+    "qr_artifact_id": 12790754594,
+    "qr_library_version": 45,
+    "qr_sha256": "6a093d1fbe32688558f4d2a9453d83f3f4715f0b3d45b3884c85a2f0a59f5055"
   }
 }

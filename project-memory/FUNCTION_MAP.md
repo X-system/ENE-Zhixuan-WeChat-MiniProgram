@@ -1,3 +1,7 @@
+## 2026-10-28 · R72
+
+product-viewer新增prepare预备与modelready事件；首页modelMode为用户意图/modelReady为完整帧状态；照片保留至ready；背景独立透明合成。product-stage保存两系列照片相机。仅当前可见系列预备，后台/离屏清理。
+
 ## 2026-10-28 · R71
 
 R71共享utils/render-quality.js管理DPR和有界超采样/边缘处理；machine-3d统一供首页与参数模型，后者仍禁缩放；ene-product实体外壳与细节图集，失败保留真实静态备用图。

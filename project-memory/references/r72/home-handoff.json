@@ -1,0 +1,407 @@
+{
+  "native": false,
+  "report": [
+    {
+      "width": 320,
+      "height": 640,
+      "series": "EA",
+      "photo": {
+        "src": "file:///workspace/scratch/4dcafb8e0cf8/r71-project/assets/r6/hero-ea-native.jpg",
+        "photoVisible": true,
+        "view": {
+          "yaw": 0,
+          "pitch": 0,
+          "zoom": 1,
+          "panX": 0,
+          "panY": 0
+        },
+        "timer": null,
+        "models": 0
+      },
+      "first": {
+        "activationMs": 0.6999999999534339,
+        "reused": true,
+        "view": {
+          "yaw": 0,
+          "pitch": 0,
+          "zoom": 1,
+          "panX": 0,
+          "panY": 0
+        },
+        "photoHidden": true,
+        "stats": {
+          "canvasWidth": 1200,
+          "canvasHeight": 1594,
+          "edgeResolve": true,
+          "renderWidth": 1503,
+          "renderHeight": 1996,
+          "meshCount": 18,
+          "triangles": 128840,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        },
+        "bgTransform": "none"
+      },
+      "later": {
+        "view": {
+          "yaw": 0.30727499999999974,
+          "pitch": 0,
+          "zoom": 1,
+          "panX": 0,
+          "panY": 0
+        },
+        "gl": 0,
+        "alpha": 0,
+        "bgTransform": "none",
+        "bounds": {
+          "x": 256,
+          "y": 181,
+          "width": 48,
+          "height": 42,
+          "top": 181,
+          "right": 304,
+          "bottom": 223,
+          "left": 256
+        },
+        "overflow": false
+      },
+      "native": false
+    },
+    {
+      "width": 320,
+      "height": 640,
+      "series": "MA",
+      "photo": {
+        "src": "file:///workspace/scratch/4dcafb8e0cf8/r71-project/assets/r6/hero-ma-native.jpg",
+        "photoVisible": true,
+        "view": {
+          "yaw": 0,
+          "pitch": 0,
+          "zoom": 1,
+          "panX": 0,
+          "panY": 0
+        },
+        "timer": null,
+        "models": 0
+      },
+      "first": {
+        "activationMs": 0.6000000000931323,
+        "reused": true,
+        "view": {
+          "yaw": 0,
+          "pitch": 0,
+          "zoom": 1,
+          "panX": 0,
+          "panY": 0
+        },
+        "photoHidden": true,
+        "stats": {
+          "canvasWidth": 1200,
+          "canvasHeight": 1594,
+          "edgeResolve": true,
+          "renderWidth": 1503,
+          "renderHeight": 1996,
+          "meshCount": 18,
+          "triangles": 128108,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        },
+        "bgTransform": "none"
+      },
+      "later": {
+        "view": {
+          "yaw": 0.14789999999999995,
+          "pitch": 0,
+          "zoom": 1,
+          "panX": 0,
+          "panY": 0
+        },
+        "gl": 0,
+        "alpha": 0,
+        "bgTransform": "none",
+        "bounds": {
+          "x": 256,
+          "y": 181,
+          "width": 48,
+          "height": 42,
+          "top": 181,
+          "right": 304,
+          "bottom": 223,
+          "left": 256
+        },
+        "overflow": false
+      },
+      "native": false
+    },
+    {
+      "width": 393,
+      "height": 852,
+      "series": "EA",
+      "photo": {
+        "src": "file:///workspace/scratch/4dcafb8e0cf8/r71-project/assets/r6/hero-ea-native.jpg",
+        "photoVisible": true,
+        "view": {
+          "yaw": 0,
+          "pitch": 0,
+          "zoom": 1,
+          "panX": 0,
+          "panY": 0
+        },
+        "timer": null,
+        "models": 0
+      },
+      "first": {
+        "activationMs": 0.5999999998603016,
+        "reused": true,
+        "view": {
+          "yaw": 0,
+          "pitch": 0,
+          "zoom": 1,
+          "panX": 0,
+          "panY": 0
+        },
+        "photoHidden": true,
+        "stats": {
+          "canvasWidth": 1474,
+          "canvasHeight": 1961,
+          "edgeResolve": true,
+          "renderWidth": 1502,
+          "renderHeight": 1998,
+          "meshCount": 18,
+          "triangles": 128840,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        },
+        "bgTransform": "none"
+      },
+      "later": {
+        "view": {
+          "yaw": 0.1858499999999999,
+          "pitch": 0,
+          "zoom": 1,
+          "panX": 0,
+          "panY": 0
+        },
+        "gl": 0,
+        "alpha": 0,
+        "bgTransform": "none",
+        "bounds": {
+          "x": 329,
+          "y": 189,
+          "width": 48,
+          "height": 42,
+          "top": 189,
+          "right": 377,
+          "bottom": 231,
+          "left": 329
+        },
+        "overflow": false
+      },
+      "native": false
+    },
+    {
+      "width": 393,
+      "height": 852,
+      "series": "MA",
+      "photo": {
+        "src": "file:///workspace/scratch/4dcafb8e0cf8/r71-project/assets/r6/hero-ma-native.jpg",
+        "photoVisible": true,
+        "view": {
+          "yaw": 0,
+          "pitch": 0,
+          "zoom": 1,
+          "panX": 0,
+          "panY": 0
+        },
+        "timer": null,
+        "models": 0
+      },
+      "first": {
+        "activationMs": 0.5,
+        "reused": true,
+        "view": {
+          "yaw": 0,
+          "pitch": 0,
+          "zoom": 1,
+          "panX": 0,
+          "panY": 0
+        },
+        "photoHidden": true,
+        "stats": {
+          "canvasWidth": 1474,
+          "canvasHeight": 1961,
+          "edgeResolve": true,
+          "renderWidth": 1502,
+          "renderHeight": 1998,
+          "meshCount": 18,
+          "triangles": 128108,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        },
+        "bgTransform": "none"
+      },
+      "later": {
+        "view": {
+          "yaw": 0.19514999999999993,
+          "pitch": 0,
+          "zoom": 1,
+          "panX": 0,
+          "panY": 0
+        },
+        "gl": 0,
+        "alpha": 0,
+        "bgTransform": "none",
+        "bounds": {
+          "x": 329,
+          "y": 189,
+          "width": 48,
+          "height": 42,
+          "top": 189,
+          "right": 377,
+          "bottom": 231,
+          "left": 329
+        },
+        "overflow": false
+      },
+      "native": false
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "series": "EA",
+      "photo": {
+        "src": "file:///workspace/scratch/4dcafb8e0cf8/r71-project/assets/r6/hero-ea-native.jpg",
+        "photoVisible": true,
+        "view": {
+          "yaw": 0,
+          "pitch": 0,
+          "zoom": 1,
+          "panX": 0,
+          "panY": 0
+        },
+        "timer": null,
+        "models": 0
+      },
+      "first": {
+        "activationMs": 4.899999999906868,
+        "reused": true,
+        "view": {
+          "yaw": 0,
+          "pitch": 0,
+          "zoom": 1,
+          "panX": 0,
+          "panY": 0
+        },
+        "photoHidden": true,
+        "stats": {
+          "canvasWidth": 1613,
+          "canvasHeight": 2149,
+          "edgeResolve": true,
+          "renderWidth": 1613,
+          "renderHeight": 2149,
+          "meshCount": 18,
+          "triangles": 128840,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        },
+        "bgTransform": "none"
+      },
+      "later": {
+        "view": {
+          "yaw": 0.18142499999999995,
+          "pitch": 0,
+          "zoom": 1,
+          "panX": 0,
+          "panY": 0
+        },
+        "gl": 0,
+        "alpha": 0,
+        "bgTransform": "none",
+        "bounds": {
+          "x": 366,
+          "y": 189,
+          "width": 48,
+          "height": 42,
+          "top": 189,
+          "right": 414,
+          "bottom": 231,
+          "left": 366
+        },
+        "overflow": false
+      },
+      "native": false
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "series": "MA",
+      "photo": {
+        "src": "file:///workspace/scratch/4dcafb8e0cf8/r71-project/assets/r6/hero-ma-native.jpg",
+        "photoVisible": true,
+        "view": {
+          "yaw": 0,
+          "pitch": 0,
+          "zoom": 1,
+          "panX": 0,
+          "panY": 0
+        },
+        "timer": null,
+        "models": 0
+      },
+      "first": {
+        "activationMs": 1.1999999999534339,
+        "reused": true,
+        "view": {
+          "yaw": 0,
+          "pitch": 0,
+          "zoom": 1,
+          "panX": 0,
+          "panY": 0
+        },
+        "photoHidden": true,
+        "stats": {
+          "canvasWidth": 1613,
+          "canvasHeight": 2149,
+          "edgeResolve": true,
+          "renderWidth": 1613,
+          "renderHeight": 2149,
+          "meshCount": 18,
+          "triangles": 128108,
+          "textureCount": 2,
+          "texturesReady": true,
+          "disposed": false
+        },
+        "bgTransform": "none"
+      },
+      "later": {
+        "view": {
+          "yaw": 0.2111999999999999,
+          "pitch": 0,
+          "zoom": 1,
+          "panX": 0,
+          "panY": 0
+        },
+        "gl": 0,
+        "alpha": 0,
+        "bgTransform": "none",
+        "bounds": {
+          "x": 366,
+          "y": 189,
+          "width": 48,
+          "height": 42,
+          "top": 189,
+          "right": 414,
+          "bottom": 231,
+          "left": 366
+        },
+        "overflow": false
+      },
+      "native": false
+    }
+  ]
+}

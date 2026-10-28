@@ -1,5 +1,7 @@
-<view class="product-viewer">
-  <image wx:if="{{!ready}}" class="product-fallback" src="/assets/technical-native/machine-{{series==='MA'?'ma':'ea'}}.jpg" mode="aspectFit"/>
-  <canvas wx:if="{{active}}" type="webgl" id="productCanvas" class="product-canvas {{ready?'ready':''}}" catchtouchstart="touchStart" catchtouchmove="touchMove" bindtouchend="touchEnd" bindtouchcancel="touchEnd" bindwebglcontextlost="contextLost" bindwebglcontextrestored="retry" binderror="contextLost" aria-label="ENE整机三维模型，单指旋转，双指缩放和平移"/>
-  <view class="viewer-tools"><text>{{failed?'设备外观图':'单指旋转 · 双指缩放 / 平移'}}</text><button wx:if="{{!failed}}" bindtap="resetView" aria-label="复位模型视角">复位</button><button wx:else bindtap="retry">重试 3D</button></view>
+<view class="product-viewer {{active && ready?'is-visible':''}}">
+  <image class="product-stage-backdrop" src="/assets/r6/scene-empty-native.jpg" mode="aspectFill" bindload="backdropLoaded" binderror="contextLost"/>
+  <view class="product-ground-shadow"></view>
+  <canvas wx:if="{{prepare || active}}" type="webgl" id="productCanvas" class="product-canvas" catchtouchstart="touchStart" catchtouchmove="touchMove" bindtouchend="touchEnd" bindtouchcancel="touchEnd" bindwebglcontextlost="contextLost" bindwebglcontextrestored="retry" binderror="contextLost" aria-label="ENE整机三维模型，展厅背景固定，单指旋转，双指缩放和平移"/>
+  <view wx:if="{{active && ready}}" class="viewer-tools"><text>单指旋转 · 双指缩放 / 平移</text><button bindtap="resetView" aria-label="复位模型视角">复位</button></view>
 </view>
+<view wx:if="{{active && failed}}" class="viewer-failed"><button bindtap="retry">重试 3D</button></view>

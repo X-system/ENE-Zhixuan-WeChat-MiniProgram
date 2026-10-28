@@ -37,7 +37,7 @@ const technicalInfo={
 };
 for(const [id,info]of Object.entries(technicalInfo))info.minHeight=['power','dimension','weight'].includes(id)?6.4:3.5;
 function technicalSceneAt(id,t=0,series='EA',ctx={}){
- if(id==='showroom'){if(!showroomCache[series]){const h=kit();productNodes(h,series,'showroom');h.ground(12.4,4.7,-1.43);showroomCache[series]={nodes:h.nodes,pins:[],phase:0,progress:0,info:{title:'ENE 整机',phases:['整机展示'],parts:[],view:11.8,minHeight:4.8,camera:camera(-.42,.15,[0,.63,0])}}}return showroomCache[series];}
+ if(id==='showroom'){if(!showroomCache[series]){const h=kit();productNodes(h,series,'showroom');showroomCache[series]={nodes:h.nodes,pins:[],phase:0,progress:0,info:{title:'ENE 整机',phases:['整机展示'],parts:[],view:11.8,minHeight:4.8,camera:camera(-.42,.15,[0,.63,0])}}}return showroomCache[series];}
  if(!technicalInfo[id])return null;const h=kit(),period=id==='speed'?3.4:id==='ejector'?5.8:id==='clamp-stroke'?9.6:7.2,seconds=((t%period)+period)%period,m=seconds/period,wave=.5-.5*Math.cos(m*TAU);let phase=Math.min(2,Math.floor(m*3)),phaseLabel='',annotation='',note='',info=technicalInfo[id];
  const numbers=String(ctx.specValue||'').match(/\d+(?:\.\d+)?/g)||[],v=(i,unit,fallback)=>numbers[i]?numbers[i]+' '+unit:fallback;
  const metric=(label,value,tone='blue')=>h.metrics.push({label,value,tone});

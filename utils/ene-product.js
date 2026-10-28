@@ -4,7 +4,7 @@
 const PI=Math.PI;
 const paint=[.95,.955,.96],teal=[0,.65,.63],cabinet=[.43,.44,.45];
 const profiles={
- EA:{size:[1312,556],origin:[20,530],scale:125,cover:[20,98,438,372],chamfer:65,door:[438,118,750,355],console:[755,151,830,325],hood:[960,132,1200,292],base:[225,350,1270,528],hopper:[882,10,981,134],depth:2.64,chute:[508,408,700,475]},
+ EA:{size:[1312,556],origin:[20,530],scale:125,cover:[20,98,438,372],chamfer:65,door:[438,118,750,355],console:[755,151,830,325],hood:[960,132,1200,292],base:[225,350,1248,528],hopper:[905,0,1004,124],depth:2.64,chute:[508,408,700,475]},
  MA:{size:[1000,1000],origin:[50,674],scale:89,cover:[50,368,346,563],chamfer:47,door:[346,383,563,548],console:[567,404,628,511],hood:[698,431,908,508],base:[205,544,938,672],hopper:[687,294,759,384],depth:2.64,chute:[399,588,536,634]}
 };
 function productNodes(h,series='EA',mode='exterior',time=0){
@@ -76,10 +76,16 @@ function productNodes(h,series='EA',mode='exterior',time=0){
  const lightX=X(c[0]+32),roof=Y(c[1]);h.cyl(lightX,roof+.24,0,.42,.025,'silver',[0,0,PI/2]);for(let j=0;j<3;j++)h.cyl(lightX,roof+.4+j*.09,0,.085,.055,j===0?'teal':j===1?'gold':'warm',[0,0,PI/2]);
  const mark=h.add('panel',X(c[0]+65),Y(c[1]+52),zf+.045,.75,.235,1,'white');mark.texture='logo';mark.uv=[0,0,1,1];mark.unlit=1;mark.opacity=1;mark.color=[1,1,1];mark.tag='ENE-mark';
  if(mode==='showroom')detailAssembly(h,p,series,{X,Y,zf,axisY,hx,hy});
+ if(mode==='showroom'){
+  const q=p.chute,cx=(X(q[0])+X(q[2]))/2,cy=(Y(q[1])+Y(q[3]))/2,w=(q[2]-q[0])/s,hh=(q[3]-q[1])/s;
+  const tray=h.add('panel',cx,cy,1.04,w-.08,hh-.07,1,[.36,.39,.43]);tray.material='steel';tray.roughness=.23;tray.tag='takeout-tray-back';
+  for(const sign of [-1,1]){const fold=h.add('panel',cx+sign*w*.32,cy,1.07,w*.27,hh-.08,1,[.61,.64,.68],[0,sign*.48,sign*.18]);fold.material='steel';fold.tag='takeout-tray-fold';}
+  h.box(cx,Y(q[3])+.065,1.13,w-.04,.04,.10,'bright',null,'takeout-tray-lip');
+ }
  // Cabinet leaves are physical panels; no pre-lit whole-photo billboards.
  const whiteStart=series==='MA'?p.console[2]+8:p.console[2]-52,end=p.base[2]-120;for(let i=0;i<3;i++){const x1=whiteStart+(end-whiteStart)*i/3+1,x2=whiteStart+(end-whiteStart)*(i+1)/3-1;surface([x1,p.base[1]+9,x2,p.base[3]-13],zf*.91+.035,'panel','electrical-cabinet-door');}
  decal([whiteStart+8,p.base[1]+12,whiteStart+46,p.base[1]+32],zf*.91+.041,[512,320,832,476],'cabinet-safety-label');
- for(const n of h.nodes){n.machine=true;if(!n.texture&&[paint,teal,cabinet].includes(n.color)){n.material='paint';n.roughness=.34;}if(n.tag==='cover-fastener')n.roughness=.26;}
+ for(const n of h.nodes){n.machine=true;if(!n.texture&&[paint,teal,cabinet].includes(n.color)){n.material='paint';n.roughness=.34;}if(mode==='showroom'){if(n.color===paint)n.color=[.95,.954,.974];else if(n.color===teal)n.color=[.008,.72,.747];else if(n.color===cabinet)n.color=[.411,.428,.462];}if(n.tag==='cover-fastener')n.roughness=.26;}
  return {supports,bounds:{min:[-5,-1.21,-depth/2],max:[5,top+.023,depth/2+.27]},electrical:[(X(console[0])+X(console[2]))/2,(Y(console[1])+Y(console[3]))/2,zf+.29],powerInlet:[X(base[2]-60),Y(base[1]+47),zf*.91+.02],injection:[hx,axisY+.25,.83],heat:[hx-.56,axisY,.8],base:[.4,-.7,1.35],feet:[3.8,-1.16,1.02],hopper:[cx,top+.023,0],profile:p};
 }
 // Independent cabinet skins, service doors, mold bay and injection assembly.
@@ -88,7 +94,7 @@ function detailAssembly(h,p,series,{X,Y,zf,axisY,hx,hy}){
  const {box,cyl,ring,line}=h,s=p.scale,b=p.base,c=p.cover,d=p.door,hh=p.hood;
  const tag=(n,t)=>{n.tag=t;return n};
  // Replace photographed window/interior with a true transparent glazing panel.
- for(const n of h.nodes)if(n.tag==='glass-window'){n.color=[.26,.3,.32];n.opacity=.16;n.tag='front-safety-glass';}
+ for(const n of h.nodes)if(n.tag==='glass-window'){n.color=[.26,.3,.32];n.opacity=.48;n.color=[.075,.09,.11];n.tag='front-safety-glass';}
  const xl=X(c[0]),xr=X(c[2]),yt=Y(c[1]),yb=Y(c[3]),doorL=X(d[0]),doorR=X(d[2]),doorTop=Y(d[1]),doorBot=Y(d[3]);
  // Rear service cover mirrors the cabinet boundary, with louvres and latches.
  // The main white and chamfered teal solids already close the rear silhouette.

@@ -1,0 +1,140 @@
+[
+  {
+    "series": "EA",
+    "name": "first",
+    "stats": {
+      "canvasWidth": 1688,
+      "canvasHeight": 2250,
+      "edgeResolve": true,
+      "renderWidth": 1688,
+      "renderHeight": 2250,
+      "meshCount": 18,
+      "triangles": 128840,
+      "textureCount": 2,
+      "texturesReady": true,
+      "disposed": false
+    },
+    "gl": 0,
+    "corner": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "series": "EA",
+    "name": "side",
+    "stats": {
+      "canvasWidth": 1688,
+      "canvasHeight": 2250,
+      "edgeResolve": true,
+      "renderWidth": 1688,
+      "renderHeight": 2250,
+      "meshCount": 18,
+      "triangles": 128840,
+      "textureCount": 2,
+      "texturesReady": true,
+      "disposed": false
+    },
+    "gl": 0,
+    "corner": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "series": "EA",
+    "name": "zoom",
+    "stats": {
+      "canvasWidth": 1688,
+      "canvasHeight": 2250,
+      "edgeResolve": true,
+      "renderWidth": 1688,
+      "renderHeight": 2250,
+      "meshCount": 18,
+      "triangles": 128840,
+      "textureCount": 2,
+      "texturesReady": true,
+      "disposed": false
+    },
+    "gl": 0,
+    "corner": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "series": "MA",
+    "name": "first",
+    "stats": {
+      "canvasWidth": 1688,
+      "canvasHeight": 2250,
+      "edgeResolve": true,
+      "renderWidth": 1688,
+      "renderHeight": 2250,
+      "meshCount": 34,
+      "triangles": 256886,
+      "textureCount": 2,
+      "texturesReady": true,
+      "disposed": false
+    },
+    "gl": 0,
+    "corner": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "series": "MA",
+    "name": "side",
+    "stats": {
+      "canvasWidth": 1688,
+      "canvasHeight": 2250,
+      "edgeResolve": true,
+      "renderWidth": 1688,
+      "renderHeight": 2250,
+      "meshCount": 34,
+      "triangles": 256886,
+      "textureCount": 2,
+      "texturesReady": true,
+      "disposed": false
+    },
+    "gl": 0,
+    "corner": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "series": "MA",
+    "name": "zoom",
+    "stats": {
+      "canvasWidth": 1688,
+      "canvasHeight": 2250,
+      "edgeResolve": true,
+      "renderWidth": 1688,
+      "renderHeight": 2250,
+      "meshCount": 34,
+      "triangles": 256886,
+      "textureCount": 2,
+      "texturesReady": true,
+      "disposed": false
+    },
+    "gl": 0,
+    "corner": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+]
