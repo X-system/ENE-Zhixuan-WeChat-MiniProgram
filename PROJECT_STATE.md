@@ -1,3 +1,7 @@
+## 2026-10-29 · R76实机参数替换继续中，执行环境暂不可用
+
+用户已明确授权自主完成真实CAD技术参数部件替换、验证及新二维码交付。本轮仅保存恢复检查点：[R76-WORK-IN-PROGRESS.md](project-memory/history/R76-WORK-IN-PROGRESS.md)。工作区命令/图片读取反复返回“No usable execution environment is available”；不能读取先前未提交实现、运行渲染/检查/编译。本轮不把R76记为已完成；运行仍为R75/preview74，没有本次新二维码。恢复后先核未提交改动，完成实际机构联动、静态备用图、回归、KF保存和对应新CI。V0.0.6/main、NAV43/R69原按钮和原照片保持。资料检查脚本本轮未能运行。
+
 ## 2026-10-29 · R75 CAD首页已编译：preview74
 
 KF运行提交`17ba03307330a79050dfd245449c09e0e03d298b`，CI74/run40744312950/job123014271727成功；24套检查及原ci.preview通过，minify=false/postcss=true、useCOS=true，临时私钥清理成功。主包143文件1997640B、七个CAD分包均通过96KiB余量门禁；实际微信上传ZIP20043630B。preview73在前置阶段被更新的加载失败处理提交替代取消，未生成QR。
