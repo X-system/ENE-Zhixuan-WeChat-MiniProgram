@@ -6,7 +6,7 @@ export const BUILD = 'PC-DIAG-02';
 export const FILTER = 'ENE-' + BUILD;
 const MAX_EVENTS = 200;
 const MAX_BODY = 512 * 1024;
-const stages = new Set(['app:module','app:layout-ready','app:launch','app:launch-ready','app:show','app:error','app:rejection','app:environment','home:load','home:show','home:layout-ready','home:ready','dock:ready','dock:error','startup:watchdog','cad:download','cad:module','cad:decode','cad:mesh','cad:ready','cad:failed','cad:viewer','cad:parameter']);
+const stages = new Set(['app:module','app:layout-ready','app:launch','app:launch-ready','app:show','app:error','app:rejection','app:environment','home:load','home:show','home:layout-ready','home:ready','dock:ready','dock:error','startup:watchdog','cad:package','cad:download','cad:module','cad:decode','cad:mesh','cad:ready','cad:failed','cad:viewer','cad:parameter']);
 
 function clean(value, max = 160) {
   return String(value ?? '').split(/[\r\n]/)[0]

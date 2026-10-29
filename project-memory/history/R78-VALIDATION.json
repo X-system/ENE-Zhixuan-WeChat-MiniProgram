@@ -96,5 +96,16 @@
   "asset_reviews": [
     "project-memory/references/cad/loading-r78/loading-review.jpg",
     "project-memory/references/cad/loading-r78/render-review.jpg"
-  ]
+  ],
+  "ci79_superseded": {
+    "run_id": 40867721157,
+    "job_id": 123426612820,
+    "source": "f2041f72bebd5ab0512b809abf8c97d022914b0a",
+    "status": "success",
+    "SDK_ms": 24109,
+    "upload_zip_bytes": 7171385,
+    "reason": "Narrow screen load detail could overlap hero facts;hide facts during loading and restore with complete frame;new preview required",
+    "qr_delivered": false
+  },
+  "narrow_loading_detail_clear_of_actions": true
 }
