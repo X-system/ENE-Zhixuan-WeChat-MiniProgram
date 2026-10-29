@@ -72,12 +72,14 @@ console.log(`微信 CI 编译设置：minify=${shouldMinify}, postcss=${setting.
 
 if (mode === 'preview') {
   const qrcodeOutputDest = path.join(outputDir, 'preview.png');
+  console.log('微信预览上传通道：standard (useCOS=false)');
   await ci.preview({
     project,
     desc: description,
     setting,
     robot,
-    useCOS: true,
+    // Standard preview transport avoids the observed 400s COS upload restart.
+    useCOS: false,
     qrcodeFormat: 'image',
     qrcodeOutputDest
   });
