@@ -1,0 +1,49 @@
+{
+  "revision": "R77",
+  "base_head": "1921a3a1c991511fc8c6a91f8b9f96085e30ed8b",
+  "native_WeChat": "pending; no phone timing available",
+  "user_feedback": "R76 all models eventually load after minutes; slow cold load and incomplete Logo/exterior rejected; R77 is a new candidate",
+  "local_suites": 28,
+  "local_failures": 0,
+  "cad_source_primitives": 1130,
+  "cad_source_triangles": 737684,
+  "binary_packet_bytes": 5228754,
+  "binary_packet_sha256": "76cdb08a2d96364d7c13bb2033e7c77e37112854896cd14e9de6d922ed1346c5",
+  "payload_precision": "unchanged R76 canonical position/normal/AO streams; sparse Float32 outputs equal previous dense decoder",
+  "presentation_exceptions": {
+    "overlaid_alternative_source_ids": [
+      520,
+      789
+    ],
+    "count": 270,
+    "replaced_cutout_letters": [
+      1128,
+      1129
+    ],
+    "all_retained_in_packet": true,
+    "visible_source_primitives": 858,
+    "added_finish": "photo-derived presentation,not certified engineering details"
+  },
+  "GPU": {
+    "technical_frames": 78,
+    "final_whole_frames": 18,
+    "native_components_in_browser": 12,
+    "home_views": 4,
+    "gl_errors": 0
+  },
+  "checks": [
+    "native download/read timeouts and cancellation",
+    "three-package concurrency, cache/retry/progress",
+    "missing/truncated binary failure",
+    "Promise/callback module import",
+    "native texture decode/upload exception handling",
+    "texture native path retry and timeout",
+    "complete full-aspect logos",
+    "original data/catalog/navigation/CTA/photo preservation"
+  ],
+  "preserved": {
+    "V0.0.6": "9e5ef6cdb8a81f087d22439e8898bbd3e70b46f3",
+    "main": "b2459db55ea8a5d18fb99cf15a853b387a1086f9"
+  },
+  "CI": "pending; old preview75 must not be delivered as new"
+}

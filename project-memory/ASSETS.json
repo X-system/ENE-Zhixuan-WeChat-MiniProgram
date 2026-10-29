@@ -4511,26 +4511,31 @@
       "id": "R65-NATIVE-POWER",
       "repo_path": "assets/technical-native/power.jpg",
       "kind": "native_runtime_image_derivative",
-      "purpose": "R76 authentic CAD parameter-scene static fallback,360x240; industry product examples and home photos preserved",
+      "purpose": "R77 actual whole-machine CAD scene fallback; same instructional layout and real model parameters",
       "source": {
         "parent_ids": [
           "CAD-002-GLB-COMPACT"
         ],
-        "recipe": "Exact production CAD scene frame; Lanczos360x240,JPEG76. See technical-r76 scripts/provenance; original prior fallback preserved in Git history."
+        "recipe": "Exact R77 production whole CAD scene with full decals and photo finish; Lanczos360x240,JPEG76; original prior fallback preserved in Git history."
       },
       "storage_status": "repo_archived",
-      "inspection_status": "R76 actual_CAD_WebGL_and_three_widths_checked;native_pending",
-      "approval_status": "R76_pending_native_user_review",
+      "inspection_status": "R77_binary_integrity_and_actual_WebGL_checked;native_pending",
+      "approval_status": "R77_implementation_pending_native_user_review",
       "consumers": [
         "components/machine-demo"
       ],
-      "bytes": 5946,
-      "sha256": "7c575b2470aa34919d429cdd8cee37a99fedfdfd9527fa2e9a46a9421bfa81df",
-      "git_blob_sha": "fcc18466ec76ce42637ed8b1064fec1eff94dfdc",
+      "bytes": 6550,
+      "sha256": "4f507cbd46afe426fef97f6536a830f203b13e9299d90c73d76c5bf0193d7ef7",
+      "git_blob_sha": "7f008203328d3f02c3977242bc336cff63fa207c",
       "dimensions": [
         360,
         240
-      ]
+      ],
+      "previous_R76_runtime_hash": {
+        "bytes": 5946,
+        "sha256": "7c575b2470aa34919d429cdd8cee37a99fedfdfd9527fa2e9a46a9421bfa81df",
+        "git_blob_sha": "fcc18466ec76ce42637ed8b1064fec1eff94dfdc"
+      }
     },
     {
       "id": "R65-NATIVE-HEAT",
@@ -4561,51 +4566,61 @@
       "id": "R65-NATIVE-DIMENSION",
       "repo_path": "assets/technical-native/dimension.jpg",
       "kind": "native_runtime_image_derivative",
-      "purpose": "R76 authentic CAD parameter-scene static fallback,360x240; industry product examples and home photos preserved",
+      "purpose": "R77 actual whole-machine CAD scene fallback; same instructional layout and real model parameters",
       "source": {
         "parent_ids": [
           "CAD-002-GLB-COMPACT"
         ],
-        "recipe": "Exact production CAD scene frame; Lanczos360x240,JPEG76. See technical-r76 scripts/provenance; original prior fallback preserved in Git history."
+        "recipe": "Exact R77 production whole CAD scene with full decals and photo finish; Lanczos360x240,JPEG76; original prior fallback preserved in Git history."
       },
       "storage_status": "repo_archived",
-      "inspection_status": "R76 actual_CAD_WebGL_and_three_widths_checked;native_pending",
-      "approval_status": "R76_pending_native_user_review",
+      "inspection_status": "R77_binary_integrity_and_actual_WebGL_checked;native_pending",
+      "approval_status": "R77_implementation_pending_native_user_review",
       "consumers": [
         "components/machine-demo"
       ],
-      "bytes": 6489,
-      "sha256": "5f355be06faf81743a8d0f2a68ef8e03862cf4f8da8bb2ddfc1c7963c914e9af",
-      "git_blob_sha": "5966d108fb6c9a067b288669adeeed90ecd68894",
+      "bytes": 7132,
+      "sha256": "0c90dab4f9f5dd63848148c69dc8e40bf8f62f079d39927d2d4ea7e364e2523e",
+      "git_blob_sha": "607e274019398b0ec6517b4ad30ee3b0611edd99",
       "dimensions": [
         360,
         240
-      ]
+      ],
+      "previous_R76_runtime_hash": {
+        "bytes": 6489,
+        "sha256": "5f355be06faf81743a8d0f2a68ef8e03862cf4f8da8bb2ddfc1c7963c914e9af",
+        "git_blob_sha": "5966d108fb6c9a067b288669adeeed90ecd68894"
+      }
     },
     {
       "id": "R65-NATIVE-WEIGHT",
       "repo_path": "assets/technical-native/weight.jpg",
       "kind": "native_runtime_image_derivative",
-      "purpose": "R76 authentic CAD parameter-scene static fallback,360x240; industry product examples and home photos preserved",
+      "purpose": "R77 actual whole-machine CAD scene fallback; same instructional layout and real model parameters",
       "source": {
         "parent_ids": [
           "CAD-002-GLB-COMPACT"
         ],
-        "recipe": "Exact production CAD scene frame; Lanczos360x240,JPEG76. See technical-r76 scripts/provenance; original prior fallback preserved in Git history."
+        "recipe": "Exact R77 production whole CAD scene with full decals and photo finish; Lanczos360x240,JPEG76; original prior fallback preserved in Git history."
       },
       "storage_status": "repo_archived",
-      "inspection_status": "R76 actual_CAD_WebGL_and_three_widths_checked;native_pending",
-      "approval_status": "R76_pending_native_user_review",
+      "inspection_status": "R77_binary_integrity_and_actual_WebGL_checked;native_pending",
+      "approval_status": "R77_implementation_pending_native_user_review",
       "consumers": [
         "components/machine-demo"
       ],
-      "bytes": 7010,
-      "sha256": "b53eda5ed6098b130d19c9ec38642bd29bb9ce23de8eaf9c4ce1d7d3fb6fe9ce",
-      "git_blob_sha": "17c4a660871a0491894ca41fb25c20a7553189a9",
+      "bytes": 7781,
+      "sha256": "630205574506928f2920fa96470076e2cd4659fa983fbb13058735c780dfcabf",
+      "git_blob_sha": "b717b2068238be75d21dfd6119f9db3815071229",
       "dimensions": [
         360,
         240
-      ]
+      ],
+      "previous_R76_runtime_hash": {
+        "bytes": 7010,
+        "sha256": "b53eda5ed6098b130d19c9ec38642bd29bb9ce23de8eaf9c4ce1d7d3fb6fe9ce",
+        "git_blob_sha": "17c4a660871a0491894ca41fb25c20a7553189a9"
+      }
     },
     {
       "id": "R65-NATIVE-MATERIAL",
@@ -4836,76 +4851,91 @@
       "id": "R65-NATIVE-POWER-MA",
       "repo_path": "assets/technical-native/power-ma.jpg",
       "kind": "native_runtime_image_derivative",
-      "purpose": "R76 authentic CAD parameter-scene static fallback,360x240; industry product examples and home photos preserved",
+      "purpose": "R77 actual whole-machine CAD scene fallback; same instructional layout and real model parameters",
       "source": {
         "parent_ids": [
           "CAD-002-GLB-COMPACT"
         ],
-        "recipe": "Exact production CAD scene frame; Lanczos360x240,JPEG76. See technical-r76 scripts/provenance; original prior fallback preserved in Git history."
+        "recipe": "Exact R77 production whole CAD scene with full decals and photo finish; Lanczos360x240,JPEG76; original prior fallback preserved in Git history."
       },
       "storage_status": "repo_archived",
-      "inspection_status": "R76 actual_CAD_WebGL_and_three_widths_checked;native_pending",
-      "approval_status": "R76_pending_native_user_review",
+      "inspection_status": "R77_binary_integrity_and_actual_WebGL_checked;native_pending",
+      "approval_status": "R77_implementation_pending_native_user_review",
       "consumers": [
         "components/machine-demo"
       ],
-      "bytes": 5946,
-      "sha256": "7c575b2470aa34919d429cdd8cee37a99fedfdfd9527fa2e9a46a9421bfa81df",
-      "git_blob_sha": "fcc18466ec76ce42637ed8b1064fec1eff94dfdc",
+      "bytes": 6550,
+      "sha256": "4f507cbd46afe426fef97f6536a830f203b13e9299d90c73d76c5bf0193d7ef7",
+      "git_blob_sha": "7f008203328d3f02c3977242bc336cff63fa207c",
       "dimensions": [
         360,
         240
-      ]
+      ],
+      "previous_R76_runtime_hash": {
+        "bytes": 5946,
+        "sha256": "7c575b2470aa34919d429cdd8cee37a99fedfdfd9527fa2e9a46a9421bfa81df",
+        "git_blob_sha": "fcc18466ec76ce42637ed8b1064fec1eff94dfdc"
+      }
     },
     {
       "id": "R65-NATIVE-DIMENSION-MA",
       "repo_path": "assets/technical-native/dimension-ma.jpg",
       "kind": "native_runtime_image_derivative",
-      "purpose": "R76 authentic CAD parameter-scene static fallback,360x240; industry product examples and home photos preserved",
+      "purpose": "R77 actual whole-machine CAD scene fallback; same instructional layout and real model parameters",
       "source": {
         "parent_ids": [
           "CAD-002-GLB-COMPACT"
         ],
-        "recipe": "Exact production CAD scene frame; Lanczos360x240,JPEG76. See technical-r76 scripts/provenance; original prior fallback preserved in Git history."
+        "recipe": "Exact R77 production whole CAD scene with full decals and photo finish; Lanczos360x240,JPEG76; original prior fallback preserved in Git history."
       },
       "storage_status": "repo_archived",
-      "inspection_status": "R76 actual_CAD_WebGL_and_three_widths_checked;native_pending",
-      "approval_status": "R76_pending_native_user_review",
+      "inspection_status": "R77_binary_integrity_and_actual_WebGL_checked;native_pending",
+      "approval_status": "R77_implementation_pending_native_user_review",
       "consumers": [
         "components/machine-demo"
       ],
-      "bytes": 6489,
-      "sha256": "5f355be06faf81743a8d0f2a68ef8e03862cf4f8da8bb2ddfc1c7963c914e9af",
-      "git_blob_sha": "5966d108fb6c9a067b288669adeeed90ecd68894",
+      "bytes": 7132,
+      "sha256": "0c90dab4f9f5dd63848148c69dc8e40bf8f62f079d39927d2d4ea7e364e2523e",
+      "git_blob_sha": "607e274019398b0ec6517b4ad30ee3b0611edd99",
       "dimensions": [
         360,
         240
-      ]
+      ],
+      "previous_R76_runtime_hash": {
+        "bytes": 6489,
+        "sha256": "5f355be06faf81743a8d0f2a68ef8e03862cf4f8da8bb2ddfc1c7963c914e9af",
+        "git_blob_sha": "5966d108fb6c9a067b288669adeeed90ecd68894"
+      }
     },
     {
       "id": "R65-NATIVE-WEIGHT-MA",
       "repo_path": "assets/technical-native/weight-ma.jpg",
       "kind": "native_runtime_image_derivative",
-      "purpose": "R76 authentic CAD parameter-scene static fallback,360x240; industry product examples and home photos preserved",
+      "purpose": "R77 actual whole-machine CAD scene fallback; same instructional layout and real model parameters",
       "source": {
         "parent_ids": [
           "CAD-002-GLB-COMPACT"
         ],
-        "recipe": "Exact production CAD scene frame; Lanczos360x240,JPEG76. See technical-r76 scripts/provenance; original prior fallback preserved in Git history."
+        "recipe": "Exact R77 production whole CAD scene with full decals and photo finish; Lanczos360x240,JPEG76; original prior fallback preserved in Git history."
       },
       "storage_status": "repo_archived",
-      "inspection_status": "R76 actual_CAD_WebGL_and_three_widths_checked;native_pending",
-      "approval_status": "R76_pending_native_user_review",
+      "inspection_status": "R77_binary_integrity_and_actual_WebGL_checked;native_pending",
+      "approval_status": "R77_implementation_pending_native_user_review",
       "consumers": [
         "components/machine-demo"
       ],
-      "bytes": 7010,
-      "sha256": "b53eda5ed6098b130d19c9ec38642bd29bb9ce23de8eaf9c4ce1d7d3fb6fe9ce",
-      "git_blob_sha": "17c4a660871a0491894ca41fb25c20a7553189a9",
+      "bytes": 7781,
+      "sha256": "630205574506928f2920fa96470076e2cd4659fa983fbb13058735c780dfcabf",
+      "git_blob_sha": "b717b2068238be75d21dfd6119f9db3815071229",
       "dimensions": [
         360,
         240
-      ]
+      ],
+      "previous_R76_runtime_hash": {
+        "bytes": 7010,
+        "sha256": "b53eda5ed6098b130d19c9ec38642bd29bb9ce23de8eaf9c4ce1d7d3fb6fe9ce",
+        "git_blob_sha": "17c4a660871a0491894ca41fb25c20a7553189a9"
+      }
     },
     {
       "id": "R65-NATIVE-MACHINE-EA",
@@ -5407,7 +5437,9 @@
       "sha256": "7fef8db1d86ae2245c36024d9862d576f65db10e1d69279a3aa30840f0e40eac",
       "purpose": "Input for bounds-checked display mesh recovery;see manifest and finalizer",
       "storage_status": "repository",
-      "approval_status": "display_mesh_only;not_engineering_equivalence"
+      "approval_status": "R77_implementation_pending_native_user_review",
+      "git_blob_sha": "abea5f424c48fde4f977354ad84fc11ecfe8e1bc",
+      "inspection_status": "R77_binary_integrity_and_actual_WebGL_checked;native_pending"
     },
     {
       "id": "CAD-002-RECOVERY-3",
@@ -5420,133 +5452,212 @@
       "sha256": "4926fa47b2fb552d30b61e5b4753ecbade2c4b6e3d0acf114d51cba79f76dff3",
       "purpose": "Input for bounds-checked display mesh recovery;see manifest and finalizer",
       "storage_status": "repository",
-      "approval_status": "display_mesh_only;not_engineering_equivalence"
+      "approval_status": "R77_implementation_pending_native_user_review",
+      "git_blob_sha": "f4f2aa480310387c926cd352a1bdfd1aca860a77",
+      "inspection_status": "R77_binary_integrity_and_actual_WebGL_checked;native_pending"
     },
     {
       "id": "R75-CAD-DATA-0",
-      "original_name": "data.js",
-      "repo_path": "cad-ea-0/data.js",
-      "bytes": 995975,
-      "sha256": "b2b4cde71ce7bc5c40777996c88f8846fcd8e71433c23f07784d0690dee12a63",
-      "git_blob_sha": "3e731d105f40c172f7b33c5464f95ba82e2923d2",
-      "purpose": "R76 local authentic EA CAD packet v2: lossless first-use prediction/byte-plane packing with actual-primitive selection; all1126 meshes/1130 primitives/737684 triangles preserved",
+      "original_name": "mesh.bin",
+      "repo_path": "cad-ea-0/mesh.bin",
+      "bytes": 746965,
+      "sha256": "508a0eb953c8061ea15725ed36cce5631249eb56e76206474068f3077f22ab21",
+      "git_blob_sha": "732379b1ae07ea997534025365ffb7e2db827f19",
+      "purpose": "R77 unchanged R76 authentic CAD/AO bytes, native binary chunk; avoids importing/evaluating large base64 JS strings",
       "parent_id": "CAD-002-GLB-COMPACT",
       "consumers": [
-        "components/product-viewer/index.js",
-        "components/machine-demo/index.js"
+        "cad-ea-0/native-data.js"
       ],
-      "inspection_status": "canonical_quantized_and_expandedFloat32_R75_streams_bit_exact;actual_CAD_WebGL_checked",
+      "inspection_status": "R77_binary_integrity_and_actual_WebGL_checked;native_pending",
       "storage_status": "repo_archived",
-      "approval_status": "R76_pending_native_user_review",
-      "derivative_revision": "R76"
+      "approval_status": "R77_implementation_pending_native_user_review",
+      "derivative_revision": "R77",
+      "historical_runtime": {
+        "revision": "R76",
+        "repo_path": "cad-ea-0/data.js",
+        "bytes": 995975,
+        "sha256": "b2b4cde71ce7bc5c40777996c88f8846fcd8e71433c23f07784d0690dee12a63",
+        "git_blob_sha": "3e731d105f40c172f7b33c5464f95ba82e2923d2"
+      },
+      "previous_R76_runtime_hash": {
+        "bytes": 995975,
+        "sha256": "b2b4cde71ce7bc5c40777996c88f8846fcd8e71433c23f07784d0690dee12a63",
+        "git_blob_sha": "3e731d105f40c172f7b33c5464f95ba82e2923d2"
+      }
     },
     {
       "id": "R75-CAD-DATA-1",
-      "original_name": "data.js",
-      "repo_path": "cad-ea-1/data.js",
-      "bytes": 995975,
-      "sha256": "d7a7c6cc304ec74350986e779e9600df252219ff0c3e2a0ae2c542860218fd20",
-      "git_blob_sha": "39cc1b1945d80da1a94ffe79a5d726c1dd54f40e",
-      "purpose": "R76 local authentic EA CAD packet v2: lossless first-use prediction/byte-plane packing with actual-primitive selection; all1126 meshes/1130 primitives/737684 triangles preserved",
+      "original_name": "mesh.bin",
+      "repo_path": "cad-ea-1/mesh.bin",
+      "bytes": 746965,
+      "sha256": "7f17b9c967f134aca295a4f49335c0c15e3361d3bd4c0b764381bcbc9482bbd8",
+      "git_blob_sha": "7cc3aa8ae7d72ccb7082b430dd16e7bb84c394df",
+      "purpose": "R77 unchanged R76 authentic CAD/AO bytes, native binary chunk; avoids importing/evaluating large base64 JS strings",
       "parent_id": "CAD-002-GLB-COMPACT",
       "consumers": [
-        "components/product-viewer/index.js",
-        "components/machine-demo/index.js"
+        "cad-ea-0/native-data.js"
       ],
-      "inspection_status": "canonical_quantized_and_expandedFloat32_R75_streams_bit_exact;actual_CAD_WebGL_checked",
+      "inspection_status": "R77_binary_integrity_and_actual_WebGL_checked;native_pending",
       "storage_status": "repo_archived",
-      "approval_status": "R76_pending_native_user_review",
-      "derivative_revision": "R76"
+      "approval_status": "R77_implementation_pending_native_user_review",
+      "derivative_revision": "R77",
+      "historical_runtime": {
+        "revision": "R76",
+        "repo_path": "cad-ea-1/data.js",
+        "bytes": 995975,
+        "sha256": "d7a7c6cc304ec74350986e779e9600df252219ff0c3e2a0ae2c542860218fd20",
+        "git_blob_sha": "39cc1b1945d80da1a94ffe79a5d726c1dd54f40e"
+      },
+      "previous_R76_runtime_hash": {
+        "bytes": 995975,
+        "sha256": "d7a7c6cc304ec74350986e779e9600df252219ff0c3e2a0ae2c542860218fd20",
+        "git_blob_sha": "39cc1b1945d80da1a94ffe79a5d726c1dd54f40e"
+      }
     },
     {
       "id": "R75-CAD-DATA-2",
-      "original_name": "data.js",
-      "repo_path": "cad-ea-2/data.js",
-      "bytes": 995975,
-      "sha256": "1aefbab48fef4284adeb739870b3ac38073e77379713e044c620365606147faf",
-      "git_blob_sha": "c6b99341a9eb55135c3e63482d5032fac22e76d6",
-      "purpose": "R76 local authentic EA CAD packet v2: lossless first-use prediction/byte-plane packing with actual-primitive selection; all1126 meshes/1130 primitives/737684 triangles preserved",
+      "original_name": "mesh.bin",
+      "repo_path": "cad-ea-2/mesh.bin",
+      "bytes": 746965,
+      "sha256": "94e3548a3a3a1da319644ca703831214d3991516a49f24668b9d037222d54731",
+      "git_blob_sha": "1bf8859e410354d7f07f12bba776ff981c4f79db",
+      "purpose": "R77 unchanged R76 authentic CAD/AO bytes, native binary chunk; avoids importing/evaluating large base64 JS strings",
       "parent_id": "CAD-002-GLB-COMPACT",
       "consumers": [
-        "components/product-viewer/index.js",
-        "components/machine-demo/index.js"
+        "cad-ea-0/native-data.js"
       ],
-      "inspection_status": "canonical_quantized_and_expandedFloat32_R75_streams_bit_exact;actual_CAD_WebGL_checked",
+      "inspection_status": "R77_binary_integrity_and_actual_WebGL_checked;native_pending",
       "storage_status": "repo_archived",
-      "approval_status": "R76_pending_native_user_review",
-      "derivative_revision": "R76"
+      "approval_status": "R77_implementation_pending_native_user_review",
+      "derivative_revision": "R77",
+      "historical_runtime": {
+        "revision": "R76",
+        "repo_path": "cad-ea-2/data.js",
+        "bytes": 995975,
+        "sha256": "1aefbab48fef4284adeb739870b3ac38073e77379713e044c620365606147faf",
+        "git_blob_sha": "c6b99341a9eb55135c3e63482d5032fac22e76d6"
+      },
+      "previous_R76_runtime_hash": {
+        "bytes": 995975,
+        "sha256": "1aefbab48fef4284adeb739870b3ac38073e77379713e044c620365606147faf",
+        "git_blob_sha": "c6b99341a9eb55135c3e63482d5032fac22e76d6"
+      }
     },
     {
       "id": "R75-CAD-DATA-3",
-      "original_name": "data.js",
-      "repo_path": "cad-ea-3/data.js",
-      "bytes": 995975,
-      "sha256": "ca900bd57fbdb57accb27164b92c04cf518e2e0becbec91efa27cc1d2caa5fc1",
-      "git_blob_sha": "8508f889a833501011f76802969f7a4ed8b2ad4c",
-      "purpose": "R76 local authentic EA CAD packet v2: lossless first-use prediction/byte-plane packing with actual-primitive selection; all1126 meshes/1130 primitives/737684 triangles preserved",
+      "original_name": "mesh.bin",
+      "repo_path": "cad-ea-3/mesh.bin",
+      "bytes": 746965,
+      "sha256": "c70d64fcf10ca4b8b0a4254ad6dc4ab5b01ef37985a88aa17f8fec9abcfcb1a1",
+      "git_blob_sha": "7cfe134759f9033fb7ba13ef76dbce10be44d679",
+      "purpose": "R77 unchanged R76 authentic CAD/AO bytes, native binary chunk; avoids importing/evaluating large base64 JS strings",
       "parent_id": "CAD-002-GLB-COMPACT",
       "consumers": [
-        "components/product-viewer/index.js",
-        "components/machine-demo/index.js"
+        "cad-ea-0/native-data.js"
       ],
-      "inspection_status": "canonical_quantized_and_expandedFloat32_R75_streams_bit_exact;actual_CAD_WebGL_checked",
+      "inspection_status": "R77_binary_integrity_and_actual_WebGL_checked;native_pending",
       "storage_status": "repo_archived",
-      "approval_status": "R76_pending_native_user_review",
-      "derivative_revision": "R76"
+      "approval_status": "R77_implementation_pending_native_user_review",
+      "derivative_revision": "R77",
+      "historical_runtime": {
+        "revision": "R76",
+        "repo_path": "cad-ea-3/data.js",
+        "bytes": 995975,
+        "sha256": "ca900bd57fbdb57accb27164b92c04cf518e2e0becbec91efa27cc1d2caa5fc1",
+        "git_blob_sha": "8508f889a833501011f76802969f7a4ed8b2ad4c"
+      },
+      "previous_R76_runtime_hash": {
+        "bytes": 995975,
+        "sha256": "ca900bd57fbdb57accb27164b92c04cf518e2e0becbec91efa27cc1d2caa5fc1",
+        "git_blob_sha": "8508f889a833501011f76802969f7a4ed8b2ad4c"
+      }
     },
     {
       "id": "R75-CAD-DATA-4",
-      "original_name": "data.js",
-      "repo_path": "cad-ea-4/data.js",
-      "bytes": 995975,
-      "sha256": "8755aa5339628bd9458611c74a1b67e41f1707c9ed1d2770143ac9075d7a604c",
-      "git_blob_sha": "1d2c2b051dbc5bdd5c33fdaef66397f0ff2a8bd7",
-      "purpose": "R76 local authentic EA CAD packet v2: lossless first-use prediction/byte-plane packing with actual-primitive selection; all1126 meshes/1130 primitives/737684 triangles preserved",
+      "original_name": "mesh.bin",
+      "repo_path": "cad-ea-4/mesh.bin",
+      "bytes": 746965,
+      "sha256": "3ec0bec368a6a4f1c60747752f77fa917207f183cecdcbdac4a29f304cb87ced",
+      "git_blob_sha": "ed1f1beda7dfb7261536417c81f197dab6460a01",
+      "purpose": "R77 unchanged R76 authentic CAD/AO bytes, native binary chunk; avoids importing/evaluating large base64 JS strings",
       "parent_id": "CAD-002-GLB-COMPACT",
       "consumers": [
-        "components/product-viewer/index.js",
-        "components/machine-demo/index.js"
+        "cad-ea-0/native-data.js"
       ],
-      "inspection_status": "canonical_quantized_and_expandedFloat32_R75_streams_bit_exact;actual_CAD_WebGL_checked",
+      "inspection_status": "R77_binary_integrity_and_actual_WebGL_checked;native_pending",
       "storage_status": "repo_archived",
-      "approval_status": "R76_pending_native_user_review",
-      "derivative_revision": "R76"
+      "approval_status": "R77_implementation_pending_native_user_review",
+      "derivative_revision": "R77",
+      "historical_runtime": {
+        "revision": "R76",
+        "repo_path": "cad-ea-4/data.js",
+        "bytes": 995975,
+        "sha256": "8755aa5339628bd9458611c74a1b67e41f1707c9ed1d2770143ac9075d7a604c",
+        "git_blob_sha": "1d2c2b051dbc5bdd5c33fdaef66397f0ff2a8bd7"
+      },
+      "previous_R76_runtime_hash": {
+        "bytes": 995975,
+        "sha256": "8755aa5339628bd9458611c74a1b67e41f1707c9ed1d2770143ac9075d7a604c",
+        "git_blob_sha": "1d2c2b051dbc5bdd5c33fdaef66397f0ff2a8bd7"
+      }
     },
     {
       "id": "R75-CAD-DATA-5",
-      "original_name": "data.js",
-      "repo_path": "cad-ea-5/data.js",
-      "bytes": 995975,
-      "sha256": "c81320247fddcb8f9c111ddbba750229321ac0bfe53be3409ad890c139426eea",
-      "git_blob_sha": "f8d44e85f904da9500fda4a1501853b1b5517a21",
-      "purpose": "R76 local authentic EA CAD packet v2: lossless first-use prediction/byte-plane packing with actual-primitive selection; all1126 meshes/1130 primitives/737684 triangles preserved",
+      "original_name": "mesh.bin",
+      "repo_path": "cad-ea-5/mesh.bin",
+      "bytes": 746965,
+      "sha256": "ac0111e1f85b79002808fadc19678872ee2e1d9b590365a3ca4a230d4e3abb8d",
+      "git_blob_sha": "af6a47638999f6e8beeadef8702a4b8690b8039d",
+      "purpose": "R77 unchanged R76 authentic CAD/AO bytes, native binary chunk; avoids importing/evaluating large base64 JS strings",
       "parent_id": "CAD-002-GLB-COMPACT",
       "consumers": [
-        "components/product-viewer/index.js",
-        "components/machine-demo/index.js"
+        "cad-ea-0/native-data.js"
       ],
-      "inspection_status": "canonical_quantized_and_expandedFloat32_R75_streams_bit_exact;actual_CAD_WebGL_checked",
+      "inspection_status": "R77_binary_integrity_and_actual_WebGL_checked;native_pending",
       "storage_status": "repo_archived",
-      "approval_status": "R76_pending_native_user_review",
-      "derivative_revision": "R76"
+      "approval_status": "R77_implementation_pending_native_user_review",
+      "derivative_revision": "R77",
+      "historical_runtime": {
+        "revision": "R76",
+        "repo_path": "cad-ea-5/data.js",
+        "bytes": 995975,
+        "sha256": "c81320247fddcb8f9c111ddbba750229321ac0bfe53be3409ad890c139426eea",
+        "git_blob_sha": "f8d44e85f904da9500fda4a1501853b1b5517a21"
+      },
+      "previous_R76_runtime_hash": {
+        "bytes": 995975,
+        "sha256": "c81320247fddcb8f9c111ddbba750229321ac0bfe53be3409ad890c139426eea",
+        "git_blob_sha": "f8d44e85f904da9500fda4a1501853b1b5517a21"
+      }
     },
     {
       "id": "R75-CAD-DATA-6",
-      "original_name": "data.js",
-      "repo_path": "cad-ea-6/data.js",
-      "bytes": 995955,
-      "sha256": "07d2a5dea27d75fa6957e87bb5b3c980eadf0d34d0f2c7d730767da706d728ec",
-      "git_blob_sha": "0b4f47e0bd95f297e7a8616ba6ebd44169b560ba",
-      "purpose": "R76 local authentic EA CAD packet v2: lossless first-use prediction/byte-plane packing with actual-primitive selection; all1126 meshes/1130 primitives/737684 triangles preserved",
+      "original_name": "mesh.bin",
+      "repo_path": "cad-ea-6/mesh.bin",
+      "bytes": 746964,
+      "sha256": "bc5bdf993d7540036c91af71deee7267e1421a9e68b5ff4f5eb9ca36ba794534",
+      "git_blob_sha": "a19e471b7b56bee2f1c6d1d036d4ba8b6ac8ba37",
+      "purpose": "R77 unchanged R76 authentic CAD/AO bytes, native binary chunk; avoids importing/evaluating large base64 JS strings",
       "parent_id": "CAD-002-GLB-COMPACT",
       "consumers": [
-        "components/product-viewer/index.js",
-        "components/machine-demo/index.js"
+        "cad-ea-0/native-data.js"
       ],
-      "inspection_status": "canonical_quantized_and_expandedFloat32_R75_streams_bit_exact;actual_CAD_WebGL_checked",
+      "inspection_status": "R77_binary_integrity_and_actual_WebGL_checked;native_pending",
       "storage_status": "repo_archived",
-      "approval_status": "R76_pending_native_user_review",
-      "derivative_revision": "R76"
+      "approval_status": "R77_implementation_pending_native_user_review",
+      "derivative_revision": "R77",
+      "historical_runtime": {
+        "revision": "R76",
+        "repo_path": "cad-ea-6/data.js",
+        "bytes": 995955,
+        "sha256": "07d2a5dea27d75fa6957e87bb5b3c980eadf0d34d0f2c7d730767da706d728ec",
+        "git_blob_sha": "0b4f47e0bd95f297e7a8616ba6ebd44169b560ba"
+      },
+      "previous_R76_runtime_hash": {
+        "bytes": 995955,
+        "sha256": "07d2a5dea27d75fa6957e87bb5b3c980eadf0d34d0f2c7d730767da706d728ec",
+        "git_blob_sha": "0b4f47e0bd95f297e7a8616ba6ebd44169b560ba"
+      }
     },
     {
       "id": "R75-CAD-PRODUCT-REVIEW",
@@ -5606,6 +5717,89 @@
       "storage_status": "repo_archived",
       "inspection_status": "four_cloud_static_screens_inspected",
       "approval_status": "pending_native_and_user_review"
+    },
+    {
+      "id": "R77-CAD-FULL-LOGO",
+      "repo_path": "cad-ea-0/ene-mark.png",
+      "purpose": "Complete supplied company ENE logo,1024px alpha; full rectangular UV without clipping",
+      "kind": "runtime_derivative",
+      "source": {
+        "parent_ids": [
+          "CORP-IMG-012"
+        ]
+      },
+      "storage_status": "repo_archived",
+      "inspection_status": "actual_file_and_render_visually_inspected",
+      "approval_status": "R77_pending_native_user",
+      "bytes": 38095,
+      "sha256": "183f78ca55013ad434f3b4cd1a3960d0ba3cfcd56850724c2a4ee600f6e1e627",
+      "git_blob_sha": "bb20dcfbef61e988a047e4dbcf279c61ca4dcca1",
+      "dimensions": [
+        1024,
+        318
+      ]
+    },
+    {
+      "id": "R77-CAD-FINISH-ATLAS",
+      "repo_path": "cad-ea-0/ene-cad-finish.png",
+      "purpose": "Gauge faces and literal photographed wordmark/model text; visual reconstruction,not measured dial data",
+      "kind": "runtime_derivative",
+      "source": {
+        "parent_ids": [
+          "CORP-IMG-006",
+          "CORP-IMG-007"
+        ]
+      },
+      "storage_status": "repo_archived",
+      "inspection_status": "actual_file_and_render_visually_inspected",
+      "approval_status": "R77_pending_native_user",
+      "bytes": 79341,
+      "sha256": "625a894a3bd4a77547dee05a76d727b055cdbc624c853184aa53e83e089cc4a1",
+      "git_blob_sha": "be88cb1b3a9f12d548073b06dfe16c2218d0595c",
+      "dimensions": [
+        1024,
+        512
+      ]
+    },
+    {
+      "id": "R77-CAD-STUDIO-ENV",
+      "repo_path": "cad-ea-0/studio-env.jpg",
+      "purpose": "Mathematically generated neutral studio reflection map; background photograph remains fixed",
+      "kind": "runtime_derivative",
+      "source": {
+        "parent_ids": []
+      },
+      "storage_status": "repo_archived",
+      "inspection_status": "actual_file_and_render_visually_inspected",
+      "approval_status": "R77_pending_native_user",
+      "bytes": 27164,
+      "sha256": "4a15b9e9fe716ce7de0b114e5800bcbcc1de87a0b82bb1267126a47c9471236a",
+      "git_blob_sha": "2da864c91622f0574800cb03a882039cc3e7a234",
+      "dimensions": [
+        1024,
+        512
+      ]
+    },
+    {
+      "id": "R77-CAD-APPEARANCE-REVIEW",
+      "repo_path": "project-memory/references/cad/finish-r77/appearance-review.jpg",
+      "purpose": "Browser-rendered front/rear/zoom and whole parameter review; no native/CJK acceptance claim",
+      "kind": "browser_QA_reference",
+      "source": {
+        "parent_ids": [
+          "CAD-002-GLB-COMPACT"
+        ]
+      },
+      "storage_status": "repo_archived",
+      "inspection_status": "actual_file_and_render_visually_inspected",
+      "approval_status": "R77_pending_native_user",
+      "bytes": 186299,
+      "sha256": "b5f21a4e95c238567f3c1faf5e374fa43e704f28fc6479a59b68444d53fb6e6d",
+      "git_blob_sha": "0ea8c3b54082d0f8987c773be7c87e83216c9d71",
+      "dimensions": [
+        1500,
+        1100
+      ]
     }
   ],
   "historical_candidates": [

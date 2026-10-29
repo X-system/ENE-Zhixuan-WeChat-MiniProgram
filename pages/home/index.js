@@ -15,7 +15,7 @@ Page({
     applications, heroHeight: 780, heroMediaHeight: 330, showroomContentTop: 96, seriesGap: 12, seriesWidths: [78,78,62,72], seriesOffsets: [0,84,168,236], seriesTextInset: 6, seriesLabelFontSize: 12, seriesSignatureFontSize: 22, compactHero: false, dockColor: '#ffffff', scrollTop: 0, scrollAnchor: '', headerDense: false,
     cart: [], user: null, draft: null, loginOpen: false, phone: '', code: '',
     partDetail: null, catalogOpen: false, modelDetail: null, specDetail: null, demoPaused: true, configTransition: false,
-    dockImage: '', dockRect: { x: 0, y: 0, width: 375, height: 780 }, pageVisible: true, heroInView: true, modelMode: {EA:false, MA:false}, modelReady: {EA:false, MA:false}
+    dockImage: '', dockRect: { x: 0, y: 0, width: 375, height: 780 }, pageVisible: true, heroInView: true, modelMode: {EA:false, MA:false}, modelReady: {EA:false, MA:false}, modelProgress:{EA:0,MA:0}
   },
   onLoad(query = {}) {
     startup.mark('home:load')
@@ -154,6 +154,7 @@ Page({
         if(dock&&dock.setPageBand)dock.setPageBand(items,'#f5f7fa')
       })
   },
+  onHero3DProgress(e){const d=e.detail||{};if(['EA','MA'].includes(d.series))this.setData({['modelProgress.'+d.series]:Math.max(0,Math.min(100,Number(d.progress)||0))})},
   onHero3DReady(e) {
     const d=e.detail||{}
     if(['EA','MA'].includes(d.series))this.setData({['modelReady.'+d.series]:!!d.ready,...(d.failed?{['modelMode.'+d.series]:false}:{})})

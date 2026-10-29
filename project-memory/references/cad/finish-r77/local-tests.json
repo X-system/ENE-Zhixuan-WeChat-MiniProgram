@@ -1,0 +1,170 @@
+[
+  {
+    "test": "arrows-catalog.test.cjs",
+    "exit": 0,
+    "seconds": 0.054,
+    "tail": "PASS preserved arrow geometry and rebuilt native catalog identity, action and reduced-motion guards\n"
+  },
+  {
+    "test": "cad-appearance.test.cjs",
+    "exit": 0,
+    "seconds": 2.189,
+    "tail": "PASS full ENE front/rear decals without clipping/mirroring, original CAD retained, coherent assembly, actual body finish and shared whole-machine appearance\n"
+  },
+  {
+    "test": "cad-native-loader.test.cjs",
+    "exit": 0,
+    "seconds": 0.08,
+    "tail": "PASS binary order/SHA, three-transfer bound, monotonic progress, missing/truncated/stalled files, timeout cleanup, retry, shared cold/warm cache, Promise and callback-only code import\n"
+  },
+  {
+    "test": "cad-product.test.cjs",
+    "exit": 0,
+    "seconds": 4.816,
+    "tail": "PASS authentic CAD packet, 1126 parts / 1130 primitives, geometry bounds, normals/AO, material roles, async cache and calibrated camera\n"
+  },
+  {
+    "test": "cad-technical.test.cjs",
+    "exit": 0,
+    "seconds": 3.829,
+    "tail": "PASS 13 authentic CAD scenes; 190 rigid-joint poses; force after contact, inner rod tangents,160ms injection/no nozzle crossing,fixed A/B,rear adjustment,actual ejector/drop-floor,13 real heaters,whole power/LWH/gravity,MA reference disclosure\n"
+  },
+  {
+    "test": "cad-textures.test.cjs",
+    "exit": 0,
+    "seconds": 0.087,
+    "tail": "PASS native texture ready gate, path-resolution recovery, decode/upload exceptions, stalled decode timeout, stale callbacks and disposal cleanup\n"
+  },
+  {
+    "test": "cart.test.cjs",
+    "exit": 0,
+    "seconds": 0.054,
+    "tail": "3 cart replay scenarios passed: stale taps, route locking, hide/return/failure.\n"
+  },
+  {
+    "test": "catalog-motion.test.js",
+    "exit": 0,
+    "seconds": 0.089,
+    "tail": "RTUP] {\"stage\":\"home:load\",\"ms\":12}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":12}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":12}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":12}\nPASS configure completion supports query tab and global shellTab return\n[ENE_STARTUP] {\"stage\":\"home:load\",\"ms\":14}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":14}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":14}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":14}\nPASS machine double tap opens exactly one real configure route\n[ENE_STARTUP] {\"stage\":\"home:load\",\"ms\":16}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":16}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":16}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":16}\nPASS late failure from an earlier route cannot cancel a retry\n[ENE_STARTUP] {\"stage\":\"home:load\",\"ms\":19}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":19}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":19}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":19}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":19}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":19}\nPASS hidden page ignores navigation and stale failure, returns without losing series\n[ENE_STARTUP] {\"stage\":\"home:load\",\"ms\":21}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":21}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":21}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":21}\nPASS settings keeps selected machine, invalid product IDs do not route\n[ENE_STARTUP] {\"stage\":\"home:load\",\"ms\":23}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":23}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":23}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":23}\nPASS separate EA photography never leaks beyond the R6 light surface or into other tabs\nPASS retired flight overlay cannot overlap the rebuilt homepage\n10 showroom navigation and lifecycle scenarios passed.\n"
+  },
+  {
+    "test": "company-assets.test.cjs",
+    "exit": 0,
+    "seconds": 0.054,
+    "tail": "company/showroom assets: all 16 original machine identities/specs, mapped series/parts and honest empty electric catalog verified\n"
+  },
+  {
+    "test": "configure.test.cjs",
+    "exit": 0,
+    "seconds": 0.117,
+    "tail": "PASS new selection starts with full device overview and three genuine pending choices\nPASS five pages confirm gray to blue to green without treating default values as chosen\nPASS empty materials block both advance and final save; valid custom materials are retained\nPASS old four-step drafts migrate to five-step locations without losing selected options\nPASS schema2 drafts restore exact step and new catalog starts overview independently\nPASS invalid draft indexes and foreign material codes cannot leak into display or save\nPASS all 176 technical detail values come from the selected model and close preserves configuration\nPASS completed choices show read-only details before explicit bottom reconfiguration\nPASS selected screw and industry are passed to their own 3D scene for every model\nPASS returning to screw retains industry/materials, changing industry clears only materials\nPASS screw focus replays without changing base image and stale timers cannot erase latest focus\nPASS screw guide follows exact photograph aspect and geometry callbacks cannot outlive the page\nPASS hidden and unloaded pages cancel transitions, highlights and delayed state writes\nPASS choice handlers reject invalid events, hidden pages and events for another step\nPASS material search preserves multi-select while expanding and filtering candidate list\nPASS cart saves remain idempotent and a successful new selection cannot resurrect its draft\nPASS editing preserves quantity, original draft and stable merge semantics\nPASS back from 3D closes it first; reduced motion pauses geometry, completion returns to wishlist\nPASS page layout has no full-width action background, nested industry scroll or configuration navigation\n19 five-page configuration flow, migration, detail and persistence scenarios passed.\n"
+  },
+  {
+    "test": "home-shell.test.cjs",
+    "exit": 0,
+    "seconds": 0.1,
+    "tail": "el catalog\n[ENE_STARTUP] {\"stage\":\"home:load\",\"ms\":30}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":31}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":31}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":31}\nPASS rapid series taps keep the latest destination despite late native change and finish events\n[ENE_STARTUP] {\"stage\":\"home:load\",\"ms\":32}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":33}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":33}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":33}\nPASS native gestures switch full pages and each outgoing scroll event retains its true owner\n[ENE_STARTUP] {\"stage\":\"home:load\",\"ms\":34}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":34}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":35}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":35}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":35}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":35}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":35}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":35}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":35}\nPASS series gesture guard releases on missing finish, hide, resize, tab change and reduced motion\n[ENE_STARTUP] {\"stage\":\"home:load\",\"ms\":37}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":37}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":37}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":37}\nPASS a series change invalidates old dock measurements and queries only the selected native page\n[ENE_STARTUP] {\"stage\":\"home:load\",\"ms\":38}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":39}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":39}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":39}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":39}\nPASS ordinary readable series names remain real text and all labels survive narrow capsule geometry\n16 rebuilt home shell behavior scenarios passed.\n"
+  },
+  {
+    "test": "ice-glass.test.cjs",
+    "exit": 0,
+    "seconds": 0.066,
+    "tail": "PASS R6 native WXML, light chrome, bounded press/reduced motion, device fallback and original NAV43 integration\n"
+  },
+  {
+    "test": "layout.test.cjs",
+    "exit": 0,
+    "seconds": 0.07,
+    "tail": "7 header layout boundary scenarios passed; no real-device rendering is claimed.\n"
+  },
+  {
+    "test": "liquid-dock-component.test.cjs",
+    "exit": 0,
+    "seconds": 0.064,
+    "tail": "PASS component: native DPR, safe inset, press/drag/cancel, event once, no texture upload on scroll, hide/resume/dispose, functional fallback, cached auto tone, image-region clipping, dynamic color\n"
+  },
+  {
+    "test": "liquid-dock-page-band.test.cjs",
+    "exit": 0,
+    "seconds": 0.066,
+    "tail": "PASS dock page band: measured viewport layers, image/text alignment, live scene and contrast-gated chromatic lens\n"
+  },
+  {
+    "test": "liquid-dock-renderer.test.cjs",
+    "exit": 0,
+    "seconds": 0.066,
+    "tail": "PASS renderer lifecycle/cache/resource checks\n"
+  },
+  {
+    "test": "machine-3d.test.cjs",
+    "exit": 0,
+    "seconds": 0.118,
+    "tail": "PASS shared effect meshes and six industry products; authentic-CAD async component handoff,texture gate,independent clock,pause/replay/reduced motion,hide/detach/stale callbacks,failed package/GPU retry,kind change,correct orbit inputs and no pinch zoom\n"
+  },
+  {
+    "test": "nav-preservation.test.cjs",
+    "exit": 0,
+    "seconds": 0.051,
+    "tail": "PASS 20 accepted NAV43 component/icon files match the frozen V0.0.5 baseline byte for byte\n"
+  },
+  {
+    "test": "package-budget.test.cjs",
+    "exit": 0,
+    "seconds": 0.069,
+    "tail": "PASS package budgets {\"main\":{\"bytes\":1980239,\"count\":144},\"cad-ea-0\":{\"bytes\":945062,\"count\":15},\"cad-ea-1\":{\"bytes\":746986,\"count\":4},\"cad-ea-2\":{\"bytes\":746986,\"count\":4},\"cad-ea-3\":{\"bytes\":746986,\"count\":4},\"cad-ea-4\":{\"bytes\":746986,\"count\":4},\"cad-ea-5\":{\"bytes\":746986,\"count\":4},\"cad-ea-6\":{\"bytes\":746985,\"count\":4}} actual WeChat compilation still required\n"
+  },
+  {
+    "test": "product-stage.test.cjs",
+    "exit": 0,
+    "seconds": 0.062,
+    "tail": "PASS photo-relative perspective, stable room layer, complete-frame handoff and no alternate loading photo\n"
+  },
+  {
+    "test": "product-viewer.test.cjs",
+    "exit": 0,
+    "seconds": 0.078,
+    "tail": "[ENE_STARTUP] {\"stage\":\"home:load\",\"ms\":2}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":3}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":4}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":4}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":4}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":4}\nPASS complete warm frame before reveal; no alternate fallback; same-camera activation; immediate visible orbit; single clock; gestures/5s restore; cleanup and stale callback guards; default photos and series modes\n"
+  },
+  {
+    "test": "products-motion.test.js",
+    "exit": 0,
+    "seconds": 0.068,
+    "tail": "PASS fromSeries opens the filtered list without intermediate overlay or timer\nPASS machine double tap routes once; failure restores selection and retry\nPASS hide or unload cancels queued bottom navigation\nPASS return preserves filters and refreshes responsive header\nPASS invalid machine or series cannot break the catalog\nPASS tab failure restores selected nav and late failure after hide is ignored\nPASS every model parameter opens the exact current value without routing or choosing a machine\nPASS invalid, hidden and leaving parameter entries remain inert\nPASS parameter back closes detail before navigation and hide clears paused state\nPASS manual reduced motion keeps catalog parameter animation paused and locks the native background\n10 standalone product route scenarios passed.\n"
+  },
+  {
+    "test": "render-quality.test.cjs",
+    "exit": 0,
+    "seconds": 0.052,
+    "tail": "PASS native DPR, bounded render allocation, edge resolve, failure fallback and GPU cleanup\n"
+  },
+  {
+    "test": "runtime-images.test.mjs",
+    "exit": 0,
+    "seconds": 0.06,
+    "tail": "Runtime image preflight: 70 valid JPEG/PNG/GIF/SVG files;4 product photos and27 technical resources explicitly included\nPASS runtime image guard catches unsupported image format and missing product photographs before preview\n"
+  },
+  {
+    "test": "settings.test.cjs",
+    "exit": 0,
+    "seconds": 0.061,
+    "tail": "PASS settings independent touch/motion storage, information dialogs, guarded back/dock routing and failure recovery\n"
+  },
+  {
+    "test": "showroom-layout.test.cjs",
+    "exit": 0,
+    "seconds": 0.052,
+    "tail": "PASS R6 shell: balanced native WXML, four persistent panes, one unchanged external NAV43, same-band series, distinct content/actions and final clearance\n"
+  },
+  {
+    "test": "startup-diagnostics.test.cjs",
+    "exit": 0,
+    "seconds": 0.07,
+    "tail": "PASS local/native startup diagnostics: bounded redacted events, deferred bridge calls, no failure loops, unverified delivery and preserved business state\n"
+  },
+  {
+    "test": "technical-components.test.cjs",
+    "exit": 0,
+    "seconds": 0.12,
+    "tail": "\"stage\":\"home:load\",\"ms\":24}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":24}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":24}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":24}\n[ENE_STARTUP] {\"stage\":\"home:load\",\"ms\":25}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":25}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":26}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":26}\n[ENE_STARTUP] {\"stage\":\"home:load\",\"ms\":27}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":27}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":27}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":27}\n[ENE_STARTUP] {\"stage\":\"home:load\",\"ms\":29}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":29}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":29}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":30}\n[ENE_STARTUP] {\"stage\":\"home:load\",\"ms\":31}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":31}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":31}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":31}\n[ENE_STARTUP] {\"stage\":\"home:load\",\"ms\":33}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":33}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":33}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":33}\nPASS all home model parameters open exact values without routing or replacing the selected model\n[ENE_STARTUP] {\"stage\":\"home:load\",\"ms\":35}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":35}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":35}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":35}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":35}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":35}\nPASS home parameter overlay closes on hide, model close and tab changes; reduced motion stays paused\nPASS detail content has explicit readable sizing, full native modal clearance and pause/reduced-motion contracts\n9 shared technical component and model-detail scenarios passed.\n"
+  }
+]

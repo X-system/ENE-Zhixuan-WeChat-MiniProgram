@@ -1,0 +1,105 @@
+{
+  "errors": [],
+  "report": [
+    {
+      "name": "first",
+      "view": {},
+      "gl": 0,
+      "stats": {
+        "cad": {
+          "partCount": 1126,
+          "primitiveCount": 1130,
+          "triangles": 737684,
+          "sourceStepSHA256": "9d833994c39f7fdb838fee0ad186c133cab20bd75a9d366fcbf07937b02bf09b"
+        },
+        "canvasWidth": 1125,
+        "canvasHeight": 1500,
+        "edgeResolve": true,
+        "renderWidth": 1500,
+        "renderHeight": 2000,
+        "meshCount": 20,
+        "triangles": 557614,
+        "textureCount": 4,
+        "texturesReady": true,
+        "disposed": false
+      }
+    },
+    {
+      "name": "side",
+      "view": {
+        "yaw": 1.1
+      },
+      "gl": 0,
+      "stats": {
+        "cad": {
+          "partCount": 1126,
+          "primitiveCount": 1130,
+          "triangles": 737684,
+          "sourceStepSHA256": "9d833994c39f7fdb838fee0ad186c133cab20bd75a9d366fcbf07937b02bf09b"
+        },
+        "canvasWidth": 1125,
+        "canvasHeight": 1500,
+        "edgeResolve": true,
+        "renderWidth": 1500,
+        "renderHeight": 2000,
+        "meshCount": 20,
+        "triangles": 557614,
+        "textureCount": 4,
+        "texturesReady": true,
+        "disposed": false
+      }
+    },
+    {
+      "name": "rear",
+      "view": {
+        "yaw": 3.141592653589793
+      },
+      "gl": 0,
+      "stats": {
+        "cad": {
+          "partCount": 1126,
+          "primitiveCount": 1130,
+          "triangles": 737684,
+          "sourceStepSHA256": "9d833994c39f7fdb838fee0ad186c133cab20bd75a9d366fcbf07937b02bf09b"
+        },
+        "canvasWidth": 1125,
+        "canvasHeight": 1500,
+        "edgeResolve": true,
+        "renderWidth": 1500,
+        "renderHeight": 2000,
+        "meshCount": 20,
+        "triangles": 557614,
+        "textureCount": 4,
+        "texturesReady": true,
+        "disposed": false
+      }
+    },
+    {
+      "name": "zoom",
+      "view": {
+        "zoom": 3,
+        "panX": -1.9,
+        "panY": 0.6
+      },
+      "gl": 0,
+      "stats": {
+        "cad": {
+          "partCount": 1126,
+          "primitiveCount": 1130,
+          "triangles": 737684,
+          "sourceStepSHA256": "9d833994c39f7fdb838fee0ad186c133cab20bd75a9d366fcbf07937b02bf09b"
+        },
+        "canvasWidth": 1125,
+        "canvasHeight": 1500,
+        "edgeResolve": true,
+        "renderWidth": 1500,
+        "renderHeight": 2000,
+        "meshCount": 20,
+        "triangles": 557614,
+        "textureCount": 4,
+        "texturesReady": true,
+        "disposed": false
+      }
+    }
+  ]
+}

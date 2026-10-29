@@ -186,6 +186,34 @@
       {
         "type": "file",
         "value": "styles/catalog.wxss"
+      },
+      {
+        "type": "file",
+        "value": "cad-ea-0/data.js"
+      },
+      {
+        "type": "file",
+        "value": "cad-ea-1/data.js"
+      },
+      {
+        "type": "file",
+        "value": "cad-ea-2/data.js"
+      },
+      {
+        "type": "file",
+        "value": "cad-ea-3/data.js"
+      },
+      {
+        "type": "file",
+        "value": "cad-ea-4/data.js"
+      },
+      {
+        "type": "file",
+        "value": "cad-ea-5/data.js"
+      },
+      {
+        "type": "file",
+        "value": "cad-ea-6/data.js"
       }
     ],
     "include": [
@@ -308,6 +336,46 @@
       {
         "type": "file",
         "value": "assets/r6/scene-empty-native.jpg"
+      },
+      {
+        "type": "file",
+        "value": "cad-ea-0/mesh.bin"
+      },
+      {
+        "type": "file",
+        "value": "cad-ea-1/mesh.bin"
+      },
+      {
+        "type": "file",
+        "value": "cad-ea-2/mesh.bin"
+      },
+      {
+        "type": "file",
+        "value": "cad-ea-3/mesh.bin"
+      },
+      {
+        "type": "file",
+        "value": "cad-ea-4/mesh.bin"
+      },
+      {
+        "type": "file",
+        "value": "cad-ea-5/mesh.bin"
+      },
+      {
+        "type": "file",
+        "value": "cad-ea-6/mesh.bin"
+      },
+      {
+        "type": "file",
+        "value": "cad-ea-0/ene-mark.png"
+      },
+      {
+        "type": "file",
+        "value": "cad-ea-0/ene-cad-finish.png"
+      },
+      {
+        "type": "file",
+        "value": "cad-ea-0/studio-env.jpg"
       }
     ]
   }

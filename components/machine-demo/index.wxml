@@ -4,7 +4,7 @@
     <canvas type="webgl" id="machineCanvas" class="machine-canvas {{ready?'is-ready':''}}" bindtouchstart="touchStart" catchtouchmove="touchMove" bindtouchend="touchEnd" bindtouchcancel="touchEnd" binderror="contextLost" bindwebglcontextlost="contextLost" bindwebglcontextrestored="contextRestored" aria-label="可拖动查看的注塑机部件3D模型"/>
     <text wx:if="{{annotation}}" class="demo-annotation">{{annotation}}</text>
     <text wx:for="{{labels}}" wx:key="text" class="demo-pin {{item.kind}} tone-{{item.tone}}" style="left:{{item.x}}%;top:{{item.y}}%">{{item.text}}</text>
-    <text class="demo-view-note">{{failed?(kind==='application'?'制品示例静态预览':'实机结构静态预览'):ready?'拖动旋转 · 固定比例':kind==='application'?'正在加载制品示例':'正在加载实机结构'}}</text>
+    <text class="demo-view-note">{{failed?(kind==='application'?'制品示例静态预览':'实机结构静态预览'):ready?'拖动旋转 · 固定比例':kind==='application'?'正在加载制品示例':'准备实机模型 '+loadProgress+'%'}}</text>
     <button wx:if="{{failed}}" class="demo-retry" bindtap="retry">重新加载 3D</button>
   </view>
   <view wx:if="{{metrics.length}}" class="demo-metrics"><view wx:for="{{metrics}}" wx:key="label" wx:if="{{ready || (item.label!=='当前位移' && item.label!=='当前锁模力')}}" class="metric-item tone-{{item.tone}}"><text>{{item.label}}</text><text class="metric-value">{{item.value}}</text></view></view>
