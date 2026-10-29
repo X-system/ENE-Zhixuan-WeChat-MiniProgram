@@ -24,9 +24,9 @@ export function checkRuntimeImages(root=process.cwd()) {
  for(const rel of critical){assert.ok(images.includes(rel),'Missing or excluded product photo '+rel);assert.ok(forced(rel),'Dynamic product photo is not explicitly included '+rel)}
  const room='assets/r6/scene-empty-native.jpg';assert.ok(images.includes(room)&&forced(room),'Fixed 3D showroom plate must be packaged');
  const native=images.filter(p=>p.startsWith('assets/technical-native/'));
- assert.equal(native.length,27,'Dedicated posters/product fallbacks plus sharp detail atlas and logo must be packaged');
+ assert.equal(native.length,4,'Only the two configuration photos and shared detail atlas/logo remain; loading areas have no machine posters');
  for(const rel of native)assert.ok(forced(rel),'Dynamic technical image not explicitly included '+rel);
- console.log(`Runtime image preflight: ${images.length} valid JPEG/PNG/GIF/SVG files;4 product photos and27 technical resources explicitly included`);
+ console.log(`Runtime image preflight: ${images.length} valid JPEG/PNG/GIF/SVG files;4 product photos and4 technical resources explicitly included`);
  return {images,critical,native};
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===new URL(import.meta.url).pathname)checkRuntimeImages();

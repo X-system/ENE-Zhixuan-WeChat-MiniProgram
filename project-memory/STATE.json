@@ -9,15 +9,15 @@
   "bootstrap_branch": "KF",
   "checkpoint_policy": "本技能执行期间新增普通项目素材与确认决策及时归档，结束时核验远端；失败如实标待同步；非后台监控",
   "code_baseline_commit": "505b8a761b61b08565fd0b72886badc23ff20b56",
-  "implementation_status": "R78_native_loading_failure_investigation_and_white_progress_UI_in_progress",
+  "implementation_status": "R78_white_progress_and_loading_retry_implemented_pending_CI",
   "main_baseline_commit": "b2459db55ea8a5d18fb99cf15a853b387a1086f9",
-  "next_action": "Read bounded CAD load diagnostics when configured; implement white percentage/spinner with exact Chinese loading message and retry,investigate build durations,compile and deliver fresh QR.",
+  "next_action": "Complete current R78 real WeChat preview,download actual fresh QR,replace stable QR identity and deliver inline;native user scan pending",
   "phase": "r6_full_ui_rebuild",
-  "platform_validation": "28local_and_CI_suites;78WebGL+18final_whole_frames;12real_components;4home_views;4cloud_CJK_static_views;native_pending",
+  "platform_validation": "29_local_suites_pass;R78_production_browser_components_and_CAD_GPU_in_progress;native_pending",
   "product_version": "V0.0.6-dev",
   "project": "ENE智选微信小程序",
   "repository": "X-system/ENE-Zhixuan-WeChat-MiniProgram",
-  "requirements_source": "User clarifies all models load after minutes; optimize without losing realism,focus full whole-machine exterior/logo against current device renders.",
+  "requirements_source": "Latest user R78: white loading page,rotating circle0to100percent,exact Chinese copy,explicit retry,no pending/static posters;measure and optimize build time",
   "schema_version": 1,
   "storage_policy": {
     "existing_runtime_prefix": "assets",
@@ -35,7 +35,7 @@
   "current_feedback_batch": {
     "revision": "R78",
     "base_remote_head": "718beaa21a36be782fe5d45f1d84f461c64aeebf",
-    "status": "diagnostic_checkpoint_in_progress",
+    "status": "implemented_local_checks_pass_pending_CI",
     "requirements": [
       "Home3D click flashes and exits;must stay in explicit load/retry state",
       "Home and parameter model area white while loading;no static machine fallback",
@@ -43,7 +43,15 @@
       "Exact text 正在加载3D模型，请稍后...;premium clean visual",
       "Measure and optimize preview build duration;deliver actual new QR"
     ],
-    "native_WeChat": "user_reported_failure;root_cause_not_yet_confirmed"
+    "native_WeChat": "user_reported_failure;bounded_log_query_configuration_required;no_native_root_cause_claim",
+    "diagnostic": {
+      "run_id": 40861096296,
+      "job_id": 123404227803,
+      "status": "configuration_required",
+      "event_count": 0,
+      "enabled_after_query": false
+    },
+    "validation": "history/R78-VALIDATION.json"
   },
   "feedback_batch_preview49": {
     "date": "2026-10-23",

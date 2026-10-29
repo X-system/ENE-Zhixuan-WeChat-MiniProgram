@@ -1,5 +1,5 @@
 name: 微信小程序 CI
-# R77 preview: standard SDK transport after observed slow COS uploads restarted near400s; app runtime unchanged.
+# R78: measured standard upload retained; required checks precede preview, auxiliary reviews run independently.
 
 on:
   workflow_dispatch:
@@ -77,33 +77,6 @@ jobs:
             node "$test_file"
           done
 
-      - name: 辅助页面排版检查（浏览器近似，非微信真机）
-        # Supplemental screenshots must not hold the QR preview behind a
-        # stalled font install or browser. Functional tests and WeChat build
-        # remain required; the screenshot outcome stays visible in Actions.
-        timeout-minutes: 3
-        continue-on-error: true
-        shell: bash
-        run: |
-          if ! fc-list :lang=zh | head -1 | grep -q .; then
-            sudo apt-get update -qq
-            sudo apt-get install -y fonts-noto-cjk
-          fi
-          export CHROME_BIN="$(command -v google-chrome || command -v chromium || true)"
-          test -n "$CHROME_BIN"
-          node project-memory/scripts/render-layout-review.cjs "$RUNNER_TEMP/layout-review/393"
-          REVIEW_WIDTH=320 REVIEW_HEIGHT=740 node project-memory/scripts/render-layout-review.cjs "$RUNNER_TEMP/layout-review/320"
-          REVIEW_WIDTH=320 REVIEW_HEIGHT=640 REVIEW_SCENES=01-home,12-home-ma,13-home-electric node project-memory/scripts/render-layout-review.cjs "$RUNNER_TEMP/layout-review/320-short"
-
-      - name: 保存排版检查图
-        uses: actions/upload-artifact@v4
-        with:
-          name: ENE-layout-review-${{ github.run_number }}
-          path: |
-            ${{ runner.temp }}/layout-review/**/*.png
-            ${{ runner.temp }}/layout-review/**/REVIEW-NOTES.txt
-          retention-days: 2
-
       - name: 检查微信 CI 配置
         shell: bash
         run: |
@@ -117,17 +90,6 @@ jobs:
             exit 1
           fi
 
-      - name: 打包电脑版开发者工具预览项目
-        run: node scripts/package-pc-preview.mjs "$RUNNER_TEMP/pc-preview"
-
-      - name: 保存电脑版预览项目
-        uses: actions/upload-artifact@v4
-        with:
-          name: ENE-PC-preview-project-${{ github.run_number }}
-          path: ${{ runner.temp }}/pc-preview/ENE-V006-PC-Preview.zip
-          if-no-files-found: error
-          retention-days: 7
-
       - name: 写入临时私钥
         shell: bash
         run: |
@@ -135,10 +97,16 @@ jobs:
           printf '%s\n' "$WECHAT_CI_PRIVATE_KEY" > "$RUNNER_TEMP/wechat-ci.key"
           test -s "$RUNNER_TEMP/wechat-ci.key"
 
+      - name: 缓存微信CI依赖
+        uses: actions/cache@v4
+        with:
+          path: ~/.npm
+          key: ${{ runner.os }}-ene-wechat-ci-2.1.31-v1
+
       - name: 安装微信 CI
         shell: bash
         run: |
-          npm install --no-save --ignore-scripts miniprogram-ci@2.1.31
+          npm install --no-save --ignore-scripts --prefer-offline --no-audit --no-fund miniprogram-ci@2.1.31
           npm list miniprogram-ci --depth=0
 
       - name: 生成预览或上传代码
@@ -178,3 +146,66 @@ jobs:
         shell: bash
         run: rm -f "$RUNNER_TEMP/wechat-ci.key"
 
+
+  layout-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: 缓存中文检查字体
+        uses: actions/cache@v4
+        with:
+          path: ~/.local/share/fonts/ene-cjk
+          key: ${{ runner.os }}-ene-cjk-v1
+      - name: 辅助页面排版检查（浏览器近似，非微信真机）
+        timeout-minutes: 3
+        continue-on-error: true
+        shell: bash
+        run: |
+          mkdir -p "$HOME/.local/share/fonts/ene-cjk"
+          fc-cache -f "$HOME/.local/share/fonts/ene-cjk"
+          available_fonts="$(fc-list :lang=zh)"
+          if [ -z "$available_fonts" ]; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+            cp /usr/share/fonts/opentype/noto/NotoSansCJK-*.ttc "$HOME/.local/share/fonts/ene-cjk/"
+            fc-cache -f "$HOME/.local/share/fonts/ene-cjk"
+          fi
+          export CHROME_BIN="$(command -v google-chrome || command -v chromium || true)"
+          test -n "$CHROME_BIN"
+          export REVIEW_SCENES=01-home,01b-home-3d,00-device-overview,23-spec-clamp,30-spec-power,32-spec-dimension
+          node project-memory/scripts/render-layout-review.cjs "$RUNNER_TEMP/layout-review/393"
+          REVIEW_WIDTH=320 REVIEW_HEIGHT=740 node project-memory/scripts/render-layout-review.cjs "$RUNNER_TEMP/layout-review/320"
+      - name: 保存排版检查图
+        uses: actions/upload-artifact@v4
+        with:
+          name: ENE-layout-review-${{ github.run_number }}
+          path: |
+            ${{ runner.temp }}/layout-review/**/*.png
+            ${{ runner.temp }}/layout-review/**/REVIEW-NOTES.txt
+          retention-days: 2
+
+  pc-preview-project:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: 打包电脑版开发者工具预览项目
+        run: node scripts/package-pc-preview.mjs "$RUNNER_TEMP/pc-preview"
+      - name: 保存电脑版预览项目
+        uses: actions/upload-artifact@v4
+        with:
+          name: ENE-PC-preview-project-${{ github.run_number }}
+          path: ${{ runner.temp }}/pc-preview/ENE-V006-PC-Preview.zip
+          if-no-files-found: error
+          retention-days: 7

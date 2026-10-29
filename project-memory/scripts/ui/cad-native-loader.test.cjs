@@ -1,30 +1,20 @@
-// Protocol tests use real native-file API shapes; independent CAD tests cover geometry.
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),crypto=require('node:crypto');
-const root=path.resolve(__dirname,'../../..'),flush=async()=>{for(let i=0;i<50;i++)await Promise.resolve()};
-function clock(){let id=0;const jobs=new Map();return {setTimeout(fn,ms){jobs.set(++id,{fn,ms});return id},clearTimeout(id){jobs.delete(id)},fire(ms){for(const [id,j]of [...jobs])if(j.ms===ms){jobs.delete(id);j.fn()}},jobs}}
-function moduleAt(file,wx,require,t){const m={exports:{}};vm.runInNewContext('(function(module,exports,require){'+fs.readFileSync(root+'/'+file,'utf8')+'\n})',{wx,Promise,Uint8Array,Math,Error,...t})(m,m.exports,require);return m.exports}
-async function dataCases(){
- for(const mode of ['ok','missing','stalled','short']){
-  const c=clock(),progress=[],seen=[],files=[];let active=0,max=0;
-  const wx={loadSubpackage(o){seen.push(o.name);max=Math.max(max,++active);if(mode==='stalled')return;queueMicrotask(()=>{active--;o.success({})});return {onProgressUpdate(fn){fn({progress:50})}}},getFileSystemManager(){return {readFile(o){files.push(o.filePath);queueMicrotask(()=>{if(mode==='missing'&&o.filePath.includes('cad-ea-2'))return o.fail({errMsg:'file missing'});let b=fs.readFileSync(root+'/'+o.filePath);if(mode==='short'&&o.filePath.includes('cad-ea-2'))b=b.subarray(1);o.success({data:b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength)})})}}}};
-  const native=moduleAt('cad-ea-0/native-data.js',wx,()=>{},c),promise=native.read(p=>progress.push(p.progress));let error;
-  const observed=promise.catch(e=>{error=e;return null});await flush();if(mode==='stalled'){c.fire(25000);await flush()}
-  const bytes=await observed;
-  assert.ok(max<=3,'at most three package transfers in flight');assert.equal(c.jobs.size,0,'all watchdogs cleared');
-  if(mode==='ok'){assert.equal(bytes.length,5228754);assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),'76cdb08a2d96364d7c13bb2033e7c77e37112854896cd14e9de6d922ed1346c5');assert.equal(files.length,7);assert.equal(new Set(seen).size,6);assert.ok(progress.every((n,i)=>!i||n>=progress[i-1]));}
-  else {assert.ok(error);assert.match(error.message,mode==='missing'?/missing/:mode==='stalled'?/timeout/:/Incomplete/);const before=progress.length;await flush();assert.equal(progress.length,before,'failed generation stops progress');}
- }
+const root=path.resolve(__dirname,'../../..'),flush=async()=>{for(let i=0;i<100;i++)await Promise.resolve()};
+function clock(){let id=0,now=0;const jobs=new Map();return {jobs,now:()=>now,setTimeout(fn,ms){jobs.set(++id,{fn,at:now+ms});return id},clearTimeout(id){jobs.delete(id)},advance(ms){const end=now+ms;for(;;){const e=[...jobs].sort((a,b)=>a[1].at-b[1].at)[0];if(!e||e[1].at>end)break;now=e[1].at;jobs.delete(e[0]);e[1].fn()}now=end}}}
+function runtime({mode='ok',callbackOnly=false,code}={}){
+ const c=clock(),available=new Set([0]),packages=[],files=[],cache={};let active=0,max=0;
+ const wx={loadSubpackage(o){packages.push(o.name);max=Math.max(max,++active);const i=Number(o.name.match(/\d+$/)[0]);if(mode==='stalled')return;queueMicrotask(()=>{active--;if(mode==='unsupported')o.fail({errMsg:'native package API unavailable'});else {available.add(i);o.success({})}});return{onProgressUpdate(fn){fn({progress:50,totalBytesWritten:32768,totalBytesExpectedToWrite:747000})}}},getFileSystemManager(){return{readFile(o){files.push(o.filePath);queueMicrotask(()=>{const i=Number(o.filePath.match(/cad-ea-(\d+)/)[1]);if(!available.has(i)||(mode==='missing'&&i===2)||(mode==='absolute_only'&&!o.filePath.startsWith('/'))||(mode==='relative_only'&&o.filePath.startsWith('/')))return o.fail({errMsg:'fixture file missing'});let b=fs.readFileSync(path.join(root,o.filePath));if(mode==='short'&&i===2)b=b.subarray(1);o.success({data:b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength)})})}}}};
+ function importCode(id){if(id==='cad-ea-0/model.js'&&code)return code();if(/cad-ea-[1-6]\/ready.js/.test(id)){if(mode==='stalled')return new Promise(()=>{});available.add(Number(id.match(/cad-ea-(\d+)/)[1]));return Promise.resolve({ready:true})}return Promise.reject(Error('Unexpected async fixture '+id))}
+ function load(id){if(cache[id])return cache[id].exports;if(id==='utils/startup-diagnostics.js')return{mark(){},error(){}};const m={exports:{}};cache[id]=m;const resolve=p=>path.posix.normalize(path.posix.join(path.posix.dirname(id),p.endsWith('.js')?p:p+'.js'));const req=(p,ok,bad)=>{const target=resolve(p);if(ok){importCode(target).then(ok,bad);return}return load(target)};if(!callbackOnly)req.async=p=>importCode(resolve(p));vm.runInNewContext('(function(module,exports,require){'+fs.readFileSync(root+'/'+id,'utf8')+'\n})',{...c,wx,Date:{now:c.now},Uint8Array,Math,Promise,Error})(m,m.exports,req);return m.exports}
+ return{c,load,packages,files,get max(){return max}};
 }
-async function importCases(){
- for(const callbackOnly of [false,true]){
-  const c=clock(),events=[],marks=[];let fail=false,requests=0,loads=0;const model={header:{primitiveCount:1130}};
-  const module={load:async cb=>{loads++;cb({stage:'decode',progress:90});return model}};
-  const wx={loadSubpackage(o){requests++;queueMicrotask(()=>fail?o.fail({errMsg:'offline'}):o.success({}));return {onProgressUpdate(fn){fn({progress:100})}}}};
-  function req(id,ok,bad){if(id==='./startup-diagnostics')return {mark:s=>marks.push(s),error:s=>marks.push(s)};assert.equal(id,'../cad-ea-0/model.js');queueMicrotask(()=>ok(module))}
-  if(!callbackOnly)req.async=async id=>{assert.equal(id,'../cad-ea-0/model.js');return module};
-  const api=moduleAt('utils/cad-loader.js',wx,req,c);fail=true;await assert.rejects(api.loadCAD(p=>events.push(p)),/offline/);assert.equal(c.jobs.size,0);fail=false;
-  const a=[],b=[],p=api.loadCAD(x=>a.push(x)),q=api.loadCAD(x=>b.push(x));assert.equal(p,q,'one shared in-flight load');assert.equal(await p,model);assert.equal(await q,model);assert.equal(loads,1);assert.equal(requests,2);assert.equal(await api.loadCAD(),model);assert.equal(requests,2,'warm cache has no network/code repeat');assert.equal(a.at(-1).progress,100);assert.ok(a.every((x,i)=>!i||x.progress>=a[i-1].progress));assert.ok(a.some(x=>x.progress===0),'retry resets progress');assert.equal(c.jobs.size,0);
- }
- const c=clock();const req=id=>({mark(){},error(){}}),wx={loadSubpackage(){}};req.async=async()=>({});const api=moduleAt('utils/cad-loader.js',wx,req,c),p=api.loadCAD();const rejection=assert.rejects(p,/timeout/);c.fire(25000);await rejection;assert.equal(c.jobs.size,0);
-}
-(async()=>{await dataCases();await importCases();console.log('PASS binary order/SHA, three-transfer bound, monotonic progress, missing/truncated/stalled files, timeout cleanup, retry, shared cold/warm cache, Promise and callback-only code import');})().catch(e=>{console.error(e);process.exitCode=1});
+async function dataCases(){for(const mode of ['ok','missing','short','absolute_only','relative_only','unsupported','stalled']){
+ const r=runtime({mode}),progress=[],p=r.load('cad-ea-0/native-data.js').read(x=>progress.push(x.progress));let failure;const done=p.catch(e=>{failure=e;return null});await flush();if(mode==='stalled'){r.c.advance(90000);await flush();r.c.advance(120000);await flush()}const data=await done;assert.ok(r.max<=3,'three native package requests at most');assert.equal(r.c.jobs.size,0,'no watchdog leaks');
+ if(['missing','short','stalled'].includes(mode)){assert.ok(failure);assert.match(failure.message,mode==='missing'?/missing/:mode==='short'?/Incomplete/:/timeout/)}else{assert.equal(data.length,5228754);assert.equal(crypto.createHash('sha256').update(data).digest('hex'),'76cdb08a2d96364d7c13bb2033e7c77e37112854896cd14e9de6d922ed1346c5');assert.equal(new Set(r.packages).size,6);assert.ok(progress.every((p,i)=>!i||p>=progress[i-1]));if(mode==='relative_only')assert.equal(r.files.length,14,'absolute path failure recovers to supported root path');}
+ }}
+async function importCases(){for(const callbackOnly of [false,true])for(const mode of ['ok','unsupported']){
+ let fail=true,calls=0,loads=0,r;const model={header:{primitiveCount:1130}},module={load:async cb=>{loads++;r.c.advance(350);cb({stage:'download',progress:85,downloadedBytes:1048576});cb({stage:'decode',progress:90});return model}};
+ r=runtime({mode,callbackOnly,code:()=>{calls++;return fail?Promise.reject(Error('code fixture offline')):Promise.resolve(module)}});const api=r.load('utils/cad-loader.js');await assert.rejects(api.loadCAD(),/code fixture offline/);assert.equal(r.c.jobs.size,0);fail=false;const a=[],b=[],p=api.loadCAD(x=>a.push(x)),q=api.loadCAD(x=>b.push(x));assert.equal(p,q);assert.equal(await p,model);assert.equal(await q,model);assert.equal(loads,1);assert.equal(calls,2);const count=r.packages.length;assert.equal(await api.loadCAD(),model);assert.equal(r.packages.length,count,'warm model does not redownload');assert.equal(a[0].progress,0);assert.equal(a.at(-1).progress,100);assert.ok(a.some(x=>x.downloadedBytes>=1048576));assert.ok(a.every((x,i)=>!i||x.progress>=a[i-1].progress));assert.equal(r.c.jobs.size,0);
+ }}
+const keepAlive=setTimeout(()=>{console.error('Native loader tests did not complete');process.exitCode=1},3000);
+(async()=>{try{await dataCases();await importCases();console.log('PASS native binary order/SHA,root path compatibility,three-transfer bound,missing/truncated/stalled reads,module fallback,callback/Promise import,shared cache/retry and measured transfer fields')}finally{clearTimeout(keepAlive)}})().catch(e=>{console.error(e);process.exitCode=1});

@@ -7,5 +7,5 @@ for(const series of ['EA','MA']){
  const model=sceneAt('showroom',0,series);assert.ok(model.nodes.every(n=>!n.fx),'no rotating room, plinth or ground-shadow mesh in product scene');
 }
 const component=fs.readFileSync(root+'/components/product-viewer/index.wxml','utf8');assert.ok(!component.includes('product-fallback'));assert.ok(!component.includes('machine-{{'));assert.ok(component.includes('product-stage-backdrop')&&component.includes('bindload="backdropLoaded"'));
-const home=fs.readFileSync(root+'/pages/home/index.wxml','utf8');assert.ok(home.includes('modelMode[scene.id] && modelReady[scene.id]'));assert.ok(home.includes('prepare="{{activeTab===0 && seriesId===scene.id'));assert.ok(!home.includes('top:{{heroHeadingTop + 85}}px;height:'));
+const home=fs.readFileSync(root+'/pages/home/index.wxml','utf8');assert.ok(home.includes("modelMode[scene.id]?'photo-hidden'"),'3D intent hides photo before readiness');assert.ok(component.includes('model-loading')&&component.includes("active && !ready"));assert.ok(home.includes('prepare="{{activeTab===0 && seriesId===scene.id'));assert.ok(!home.includes('top:{{heroHeadingTop + 85}}px;height:'));
 console.log('PASS photo-relative perspective, stable room layer, complete-frame handoff and no alternate loading photo');

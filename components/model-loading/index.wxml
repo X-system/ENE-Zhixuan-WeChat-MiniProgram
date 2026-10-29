@@ -1,0 +1,12 @@
+<view class="model-loading {{compact?'is-compact':''}} {{hero?'is-hero':''}} {{failed?'has-failed':''}} {{reducedMotion?'is-static':''}}" aria-live="polite">
+  <view class="loading-content">
+    <text class="loading-signature">ENE · 三维视界</text>
+    <view class="loading-orbit" aria-role="progressbar" aria-label="3D模型加载进度" aria-valuenow="{{value}}" aria-valuemin="0" aria-valuemax="100">
+      <view class="loading-halo"></view><view class="loading-track"></view><view class="loading-ring"></view>
+      <view class="loading-value"><text>{{value}}</text><text class="loading-percent">%</text></view>
+    </view>
+    <text class="loading-label">{{failed?'模型加载未完成':'正在加载3D模型，请稍后...'}}</text>
+    <text class="loading-detail">{{failed?(detail||'点击重试，继续查看模型'):detail}}</text>
+    <button wx:if="{{failed}}" class="loading-retry" bindtap="retry" aria-label="重新加载3D模型">重新加载 <text>↗</text></button>
+  </view>
+</view>

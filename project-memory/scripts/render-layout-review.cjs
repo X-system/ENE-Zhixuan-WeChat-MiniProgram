@@ -63,9 +63,10 @@ function component(name,props){
  if(!fs.existsSync(base+'.js'))throw Error('Unregistered component '+name);
  if(!componentCache.has(name)){let def;vm.runInNewContext(fs.readFileSync(base+'.js','utf8'),{Component:d=>{def=d},require:p=>require(path.resolve(path.dirname(base),p)),Number,String,Boolean,Object,Array,console});componentCache.set(name,{def,nodes:parse(fs.readFileSync(base+'.wxml','utf8'))});}
  const{def,nodes}=componentCache.get(name),data={...structuredClone(def.data)};
- for(const[k,v]of Object.entries(def.properties||{}))data[k]=props[k]??v.value;
- Object.assign(data,props);
+ for(const[k,v]of Object.entries(def.properties||{}))data[k]=props[k]===''&&v.type===Boolean?true:props[k]??v.value;
+ for(const[k,v]of Object.entries(props))data[k]=v===''&&def.properties?.[k]?.type===Boolean?true:v;
  if(name==='machine-demo'){def.observers['kind,series,diameter,industryIndex,specValue,machineName'].call({...def.methods,properties:data,setData:patch=>Object.assign(data,patch)});}
+ if(name==='model-loading')def.observers.progress.call({setData:patch=>Object.assign(data,patch)},data.progress);
  if(name==='technical-grid')def.observers.specs.call({setData:patch=>Object.assign(data,patch)},data.specs);
  if(name==='liquid-dock'){
   data.ready=false;data.selected=props.active||0;data.canvasBottom=2;
@@ -81,7 +82,7 @@ function render(n,d){
  for(const[k,v]of Object.entries(n.attrs)){if(/^(wx:|bind|catch|hover|scroll|enhanced|indicator)/.test(k))continue;const actual=value(v,d);if(k==='hidden'){isHidden=!!actual;continue}attrs[k]=actual}
  if(isHidden)attrs.style=(attrs.style||'')+';display:none';
  if(n.tag==='page-meta')return `<style data-review-page-meta>body{${attrs['page-style']||''}}</style>`;
- if(['liquid-dock','technical-grid','spec-detail','machine-demo','product-viewer'].includes(n.tag))return component(n.tag,Object.fromEntries(Object.entries(attrs).map(([key,val])=>[key.replace(/-([a-z])/g,(_,c)=>c.toUpperCase()),val])));
+ if(['liquid-dock','technical-grid','spec-detail','machine-demo','product-viewer','model-loading'].includes(n.tag)){const html=component(n.tag,Object.fromEntries(Object.entries(attrs).map(([key,val])=>[key.replace(/-([a-z])/g,(_,c)=>c.toUpperCase()),val])));return n.tag==='model-loading'?'<div class="'+escape(attrs.class||'')+'" style="width:100%;height:100%">'+html+'</div>':html;}
  if(n.tag==='image'&&/^\/(?:assets|components)\//.test(attrs.src)){const asset=root+attrs.src;if(!fs.existsSync(asset))throw Error('Missing layout asset '+attrs.src);attrs.src='file://'+asset}
  if(n.tag==='image')attrs.style=(attrs.style||'')+';object-fit:'+(attrs.mode==='aspectFill'?'cover':'contain');
  if(n.tag==='scroll-view'){attrs.style=(attrs.style||'')+('scroll-y'in n.attrs?';overflow-y:auto':';overflow-x:auto');attrs['data-review-scroll']='true';}
@@ -132,7 +133,7 @@ for(const scene of selectedScenes){
  const {name,page}=scene,data=state(page,scene.data,scene.invoke),html=children(parse(fs.readFileSync(path.join(root,`pages/${page}/index.wxml`),'utf8')),data);
  const usesDock=JSON.parse(fs.readFileSync(path.join(root,`pages/${page}/index.json`),'utf8')).usingComponents?.['liquid-dock'];
  const dockCss=(usesDock?css(path.join(root,'components/liquid-dock/index.wxss')):'')+['technical-grid','spec-detail','product-viewer'].filter(name=>JSON.parse(fs.readFileSync(path.join(root,'pages',page,'index.json'),'utf8')).usingComponents?.[name]).map(name=>css(path.join(root,'components',name,'index.wxss'))).join('');
- const style=css(path.join(root,'components/machine-demo/index.wxss'))+css(path.join(root,'app.wxss'))+css(path.join(root,`pages/${page}/index.wxss`))+dockCss,target=path.join(out,name+'.html');
+ const style=css(path.join(root,'components/model-loading/index.wxss'))+css(path.join(root,'components/machine-demo/index.wxss'))+css(path.join(root,'app.wxss'))+css(path.join(root,`pages/${page}/index.wxss`))+dockCss,target=path.join(out,name+'.html');
  const scrollScript=scene.scroll?scene.scroll.page?`<script>const anchor=document.querySelector(${JSON.stringify(scene.scroll.anchor)});if(anchor)window.scrollTo(0,anchor.getBoundingClientRect().top+scrollY-100);</script>`:`<script>const scroller=document.querySelector(${JSON.stringify(scene.scroll.selector)});${scene.scroll.bottom?'if(scroller)scroller.scrollTop=scroller.scrollHeight;':`const anchor=document.querySelector(${JSON.stringify(scene.scroll.anchor)});if(scroller&&anchor)scroller.scrollTop=anchor.getBoundingClientRect().top-scroller.getBoundingClientRect().top+scroller.scrollTop;`}</script>`:'';
  const swiperScript='<script>document.querySelectorAll(".review-swiper").forEach(el=>Array.from(el.children).forEach((child,index)=>child.style.display=index===Number(el.dataset.reviewCurrent)?"":"none"));</script>';
  const lightHeader=false; // The native capsule stays light over every backdrop.

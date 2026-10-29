@@ -4346,16 +4346,15 @@
       "storage_status": "repo_archived",
       "inspection_status": "R76 actual_CAD_WebGL_and_three_widths_checked;native_pending",
       "approval_status": "R76_pending_native_user_review",
-      "consumers": [
-        "components/machine-demo"
-      ],
+      "consumers": [],
       "bytes": 7573,
       "sha256": "19c2d286795b3e34f00c6c805469fd00cc75bb7997bfc214abeedcc7ea18e3f4",
       "git_blob_sha": "cadc9f7e939e16087d71b411df15d9519da0a6f5",
       "dimensions": [
         360,
         240
-      ]
+      ],
+      "runtime_status": "R78_archived_original_bytes;excluded_from_package;white_progress_UI_replaces_loading_and_failure_posters"
     },
     {
       "id": "R65-NATIVE-SPACING",
@@ -4371,16 +4370,15 @@
       "storage_status": "repo_archived",
       "inspection_status": "R76 actual_CAD_WebGL_and_three_widths_checked;native_pending",
       "approval_status": "R76_pending_native_user_review",
-      "consumers": [
-        "components/machine-demo"
-      ],
+      "consumers": [],
       "bytes": 3409,
       "sha256": "0e938f3504d531ed8f1ff7566e0d8584da8a096dc2bc27901d638bdd7c1895e4",
       "git_blob_sha": "4fb4e2796307d614cf7173dd64fd071233631395",
       "dimensions": [
         360,
         240
-      ]
+      ],
+      "runtime_status": "R78_archived_original_bytes;excluded_from_package;white_progress_UI_replaces_loading_and_failure_posters"
     },
     {
       "id": "R65-NATIVE-SPEED",
@@ -4396,16 +4394,15 @@
       "storage_status": "repo_archived",
       "inspection_status": "R76 actual_CAD_WebGL_and_three_widths_checked;native_pending",
       "approval_status": "R76_pending_native_user_review",
-      "consumers": [
-        "components/machine-demo"
-      ],
+      "consumers": [],
       "bytes": 4351,
       "sha256": "ca3534e1d5daffc00c841fe334e1830090c75cf3dcbf67c081f1b1171cbd1ab0",
       "git_blob_sha": "34e07c3ab6720c3c695da5c213c68e7d18ee58c9",
       "dimensions": [
         360,
         240
-      ]
+      ],
+      "runtime_status": "R78_archived_original_bytes;excluded_from_package;white_progress_UI_replaces_loading_and_failure_posters"
     },
     {
       "id": "R65-NATIVE-STROKE",
@@ -4421,16 +4418,15 @@
       "storage_status": "repo_archived",
       "inspection_status": "R76 actual_CAD_WebGL_and_three_widths_checked;native_pending",
       "approval_status": "R76_pending_native_user_review",
-      "consumers": [
-        "components/machine-demo"
-      ],
+      "consumers": [],
       "bytes": 4690,
       "sha256": "a15f8cf0c9e383352d96a52d9e2c87c8e71da992cb960e59fc684ed6bda3327c",
       "git_blob_sha": "de00e28f99809091d7f6d0f980213f388237b615",
       "dimensions": [
         360,
         240
-      ]
+      ],
+      "runtime_status": "R78_archived_original_bytes;excluded_from_package;white_progress_UI_replaces_loading_and_failure_posters"
     },
     {
       "id": "R65-NATIVE-CLAMP-STROKE",
@@ -4446,16 +4442,15 @@
       "storage_status": "repo_archived",
       "inspection_status": "R76 actual_CAD_WebGL_and_three_widths_checked;native_pending",
       "approval_status": "R76_pending_native_user_review",
-      "consumers": [
-        "components/machine-demo"
-      ],
+      "consumers": [],
       "bytes": 6061,
       "sha256": "ddce09a0232fed68a7f8d0cb38b8fc265e58beb932aee932696af3d41ad14047",
       "git_blob_sha": "e8288689269328ecdd0a55e6817a0510e8f5428b",
       "dimensions": [
         360,
         240
-      ]
+      ],
+      "runtime_status": "R78_archived_original_bytes;excluded_from_package;white_progress_UI_replaces_loading_and_failure_posters"
     },
     {
       "id": "R65-NATIVE-MOLD",
@@ -4471,16 +4466,15 @@
       "storage_status": "repo_archived",
       "inspection_status": "R76 actual_CAD_WebGL_and_three_widths_checked;native_pending",
       "approval_status": "R76_pending_native_user_review",
-      "consumers": [
-        "components/machine-demo"
-      ],
+      "consumers": [],
       "bytes": 3844,
       "sha256": "90d333dcc265bd270492bb497fb7bde91a5b56dac94721733a79bffdc72197ea",
       "git_blob_sha": "e9998865d178785968783a018d65944bf0ca98af",
       "dimensions": [
         360,
         240
-      ]
+      ],
+      "runtime_status": "R78_archived_original_bytes;excluded_from_package;white_progress_UI_replaces_loading_and_failure_posters"
     },
     {
       "id": "R65-NATIVE-EJECTOR",
@@ -4496,16 +4490,15 @@
       "storage_status": "repo_archived",
       "inspection_status": "R76 actual_CAD_WebGL_and_three_widths_checked;native_pending",
       "approval_status": "R76_pending_native_user_review",
-      "consumers": [
-        "components/machine-demo"
-      ],
+      "consumers": [],
       "bytes": 3563,
       "sha256": "ec2302f57bb22bb3680c1833c906d5bf3ab6da34e652a1d6c3438b25a1aa5b19",
       "git_blob_sha": "d16a898b79618c648616032bc36e8ff0f964f1fe",
       "dimensions": [
         360,
         240
-      ]
+      ],
+      "runtime_status": "R78_archived_original_bytes;excluded_from_package;white_progress_UI_replaces_loading_and_failure_posters"
     },
     {
       "id": "R65-NATIVE-POWER",
@@ -4521,9 +4514,7 @@
       "storage_status": "repo_archived",
       "inspection_status": "R77_binary_integrity_and_actual_WebGL_checked;native_pending",
       "approval_status": "R77_implementation_pending_native_user_review",
-      "consumers": [
-        "components/machine-demo"
-      ],
+      "consumers": [],
       "bytes": 6550,
       "sha256": "4f507cbd46afe426fef97f6536a830f203b13e9299d90c73d76c5bf0193d7ef7",
       "git_blob_sha": "7f008203328d3f02c3977242bc336cff63fa207c",
@@ -4535,7 +4526,8 @@
         "bytes": 5946,
         "sha256": "7c575b2470aa34919d429cdd8cee37a99fedfdfd9527fa2e9a46a9421bfa81df",
         "git_blob_sha": "fcc18466ec76ce42637ed8b1064fec1eff94dfdc"
-      }
+      },
+      "runtime_status": "R78_archived_original_bytes;excluded_from_package;white_progress_UI_replaces_loading_and_failure_posters"
     },
     {
       "id": "R65-NATIVE-HEAT",
@@ -4551,16 +4543,15 @@
       "storage_status": "repo_archived",
       "inspection_status": "R76 actual_CAD_WebGL_and_three_widths_checked;native_pending",
       "approval_status": "R76_pending_native_user_review",
-      "consumers": [
-        "components/machine-demo"
-      ],
+      "consumers": [],
       "bytes": 3469,
       "sha256": "73b2c150c64089f128e99c3c90c332f59ccef4a2d2a4e7b1f4da5e27c3fc9266",
       "git_blob_sha": "4a4efaf78e9e72a0ed34719963e263e56aaf6249",
       "dimensions": [
         360,
         240
-      ]
+      ],
+      "runtime_status": "R78_archived_original_bytes;excluded_from_package;white_progress_UI_replaces_loading_and_failure_posters"
     },
     {
       "id": "R65-NATIVE-DIMENSION",
@@ -4576,9 +4567,7 @@
       "storage_status": "repo_archived",
       "inspection_status": "R77_binary_integrity_and_actual_WebGL_checked;native_pending",
       "approval_status": "R77_implementation_pending_native_user_review",
-      "consumers": [
-        "components/machine-demo"
-      ],
+      "consumers": [],
       "bytes": 7132,
       "sha256": "0c90dab4f9f5dd63848148c69dc8e40bf8f62f079d39927d2d4ea7e364e2523e",
       "git_blob_sha": "607e274019398b0ec6517b4ad30ee3b0611edd99",
@@ -4590,7 +4579,8 @@
         "bytes": 6489,
         "sha256": "5f355be06faf81743a8d0f2a68ef8e03862cf4f8da8bb2ddfc1c7963c914e9af",
         "git_blob_sha": "5966d108fb6c9a067b288669adeeed90ecd68894"
-      }
+      },
+      "runtime_status": "R78_archived_original_bytes;excluded_from_package;white_progress_UI_replaces_loading_and_failure_posters"
     },
     {
       "id": "R65-NATIVE-WEIGHT",
@@ -4606,9 +4596,7 @@
       "storage_status": "repo_archived",
       "inspection_status": "R77_binary_integrity_and_actual_WebGL_checked;native_pending",
       "approval_status": "R77_implementation_pending_native_user_review",
-      "consumers": [
-        "components/machine-demo"
-      ],
+      "consumers": [],
       "bytes": 7781,
       "sha256": "630205574506928f2920fa96470076e2cd4659fa983fbb13058735c780dfcabf",
       "git_blob_sha": "b717b2068238be75d21dfd6119f9db3815071229",
@@ -4620,7 +4608,8 @@
         "bytes": 7010,
         "sha256": "b53eda5ed6098b130d19c9ec38642bd29bb9ce23de8eaf9c4ce1d7d3fb6fe9ce",
         "git_blob_sha": "17c4a660871a0491894ca41fb25c20a7553189a9"
-      }
+      },
+      "runtime_status": "R78_archived_original_bytes;excluded_from_package;white_progress_UI_replaces_loading_and_failure_posters"
     },
     {
       "id": "R65-NATIVE-MATERIAL",
@@ -4636,16 +4625,15 @@
       "storage_status": "repo_archived",
       "inspection_status": "R76 actual_CAD_WebGL_and_three_widths_checked;native_pending",
       "approval_status": "R76_pending_native_user_review",
-      "consumers": [
-        "components/machine-demo"
-      ],
+      "consumers": [],
       "bytes": 3807,
       "sha256": "71d9487b4074257ffab0721705d0f5e84c801a62fe22ec68f6a5c2558f557b18",
       "git_blob_sha": "20fdcff2c3f87d86929a48d268f317850d57b91c",
       "dimensions": [
         360,
         240
-      ]
+      ],
+      "runtime_status": "R78_archived_original_bytes;excluded_from_package;white_progress_UI_replaces_loading_and_failure_posters"
     },
     {
       "id": "R65-NATIVE-DIAMETER",
@@ -4661,16 +4649,15 @@
       "storage_status": "repo_archived",
       "inspection_status": "R76 actual_CAD_WebGL_and_three_widths_checked;native_pending",
       "approval_status": "R76_pending_native_user_review",
-      "consumers": [
-        "components/machine-demo"
-      ],
+      "consumers": [],
       "bytes": 2780,
       "sha256": "ccae0c2f82b3f15a16b200366d87933ac5f61b43582ff98983c8078f53df0dea",
       "git_blob_sha": "17d51daa53662d189632a5509997e59dc2294375",
       "dimensions": [
         360,
         240
-      ]
+      ],
+      "runtime_status": "R78_archived_original_bytes;excluded_from_package;white_progress_UI_replaces_loading_and_failure_posters"
     },
     {
       "id": "R65-NATIVE-APPLICATION-0",
@@ -4686,16 +4673,15 @@
       "storage_status": "repo_archived",
       "inspection_status": "production_WebGL_render_checked;native_pending",
       "approval_status": "R71_pending_native_user_review",
-      "consumers": [
-        "components/machine-demo"
-      ],
+      "consumers": [],
       "bytes": 3207,
       "sha256": "79bf357a1345349514fcf984b4d7fa3bbc78de73c971d97f42207afdf6a48d8c",
       "git_blob_sha": "fa38fd14436eedd0723a1c01e5e1cf5ef60e05c9",
       "dimensions": [
         360,
         240
-      ]
+      ],
+      "runtime_status": "R78_archived_original_bytes;excluded_from_package;white_progress_UI_replaces_loading_and_failure_posters"
     },
     {
       "id": "R65-NATIVE-APPLICATION-1",
@@ -4711,16 +4697,15 @@
       "storage_status": "repo_archived",
       "inspection_status": "production_WebGL_render_checked;native_pending",
       "approval_status": "R71_pending_native_user_review",
-      "consumers": [
-        "components/machine-demo"
-      ],
+      "consumers": [],
       "bytes": 4867,
       "sha256": "d79d6bf4d15b7074a525d568af8f2a7ccce71daed5ce369ae05cc37c41eefe60",
       "git_blob_sha": "e0d9420a9a7e57bb1843911ab1077bba5e582504",
       "dimensions": [
         360,
         240
-      ]
+      ],
+      "runtime_status": "R78_archived_original_bytes;excluded_from_package;white_progress_UI_replaces_loading_and_failure_posters"
     },
     {
       "id": "R65-NATIVE-APPLICATION-2",
@@ -4736,16 +4721,15 @@
       "storage_status": "repo_archived",
       "inspection_status": "production_WebGL_render_checked;native_pending",
       "approval_status": "R71_pending_native_user_review",
-      "consumers": [
-        "components/machine-demo"
-      ],
+      "consumers": [],
       "bytes": 3215,
       "sha256": "1f029e456f5b63249dd5a78307ca5239dbd1b0758f4f4d44695debcbfe5fb7ea",
       "git_blob_sha": "be40bd10ff3665a9d5cd406019f607e183fb61ab",
       "dimensions": [
         360,
         240
-      ]
+      ],
+      "runtime_status": "R78_archived_original_bytes;excluded_from_package;white_progress_UI_replaces_loading_and_failure_posters"
     },
     {
       "id": "R65-NATIVE-APPLICATION-3",
@@ -4761,16 +4745,15 @@
       "storage_status": "repo_archived",
       "inspection_status": "production_WebGL_render_checked;native_pending",
       "approval_status": "R71_pending_native_user_review",
-      "consumers": [
-        "components/machine-demo"
-      ],
+      "consumers": [],
       "bytes": 3494,
       "sha256": "8abc99f6fabb02a1d457b36d9a6a442944bdb34f74480771477b65d024d8d2be",
       "git_blob_sha": "157e57587435449f19724e01978efd816343b19b",
       "dimensions": [
         360,
         240
-      ]
+      ],
+      "runtime_status": "R78_archived_original_bytes;excluded_from_package;white_progress_UI_replaces_loading_and_failure_posters"
     },
     {
       "id": "R65-NATIVE-APPLICATION-4",
@@ -4786,16 +4769,15 @@
       "storage_status": "repo_archived",
       "inspection_status": "production_WebGL_render_checked;native_pending",
       "approval_status": "R71_pending_native_user_review",
-      "consumers": [
-        "components/machine-demo"
-      ],
+      "consumers": [],
       "bytes": 3725,
       "sha256": "172a63f6abb6979abe5896b801975bd13b6f52c657c2db6d9ff41cea5062ba02",
       "git_blob_sha": "fcadb763137ec38c615dddea003f3eaedac9268b",
       "dimensions": [
         360,
         240
-      ]
+      ],
+      "runtime_status": "R78_archived_original_bytes;excluded_from_package;white_progress_UI_replaces_loading_and_failure_posters"
     },
     {
       "id": "R65-NATIVE-APPLICATION-5",
@@ -4811,16 +4793,15 @@
       "storage_status": "repo_archived",
       "inspection_status": "production_WebGL_render_checked;native_pending",
       "approval_status": "R71_pending_native_user_review",
-      "consumers": [
-        "components/machine-demo"
-      ],
+      "consumers": [],
       "bytes": 2980,
       "sha256": "a18919d6ffed7c724a829067ddc774cd691876a531d0d32940f584bfca923647",
       "git_blob_sha": "0b060136b4fc0e748633374031e3e750b7fd655f",
       "dimensions": [
         360,
         240
-      ]
+      ],
+      "runtime_status": "R78_archived_original_bytes;excluded_from_package;white_progress_UI_replaces_loading_and_failure_posters"
     },
     {
       "id": "R65-NATIVE-SPEED-MA",
@@ -4836,16 +4817,15 @@
       "storage_status": "repo_archived",
       "inspection_status": "R76 actual_CAD_WebGL_and_three_widths_checked;native_pending",
       "approval_status": "R76_pending_native_user_review",
-      "consumers": [
-        "components/machine-demo"
-      ],
+      "consumers": [],
       "bytes": 4351,
       "sha256": "ca3534e1d5daffc00c841fe334e1830090c75cf3dcbf67c081f1b1171cbd1ab0",
       "git_blob_sha": "34e07c3ab6720c3c695da5c213c68e7d18ee58c9",
       "dimensions": [
         360,
         240
-      ]
+      ],
+      "runtime_status": "R78_archived_original_bytes;excluded_from_package;white_progress_UI_replaces_loading_and_failure_posters"
     },
     {
       "id": "R65-NATIVE-POWER-MA",
@@ -4861,9 +4841,7 @@
       "storage_status": "repo_archived",
       "inspection_status": "R77_binary_integrity_and_actual_WebGL_checked;native_pending",
       "approval_status": "R77_implementation_pending_native_user_review",
-      "consumers": [
-        "components/machine-demo"
-      ],
+      "consumers": [],
       "bytes": 6550,
       "sha256": "4f507cbd46afe426fef97f6536a830f203b13e9299d90c73d76c5bf0193d7ef7",
       "git_blob_sha": "7f008203328d3f02c3977242bc336cff63fa207c",
@@ -4875,7 +4853,8 @@
         "bytes": 5946,
         "sha256": "7c575b2470aa34919d429cdd8cee37a99fedfdfd9527fa2e9a46a9421bfa81df",
         "git_blob_sha": "fcc18466ec76ce42637ed8b1064fec1eff94dfdc"
-      }
+      },
+      "runtime_status": "R78_archived_original_bytes;excluded_from_package;white_progress_UI_replaces_loading_and_failure_posters"
     },
     {
       "id": "R65-NATIVE-DIMENSION-MA",
@@ -4891,9 +4870,7 @@
       "storage_status": "repo_archived",
       "inspection_status": "R77_binary_integrity_and_actual_WebGL_checked;native_pending",
       "approval_status": "R77_implementation_pending_native_user_review",
-      "consumers": [
-        "components/machine-demo"
-      ],
+      "consumers": [],
       "bytes": 7132,
       "sha256": "0c90dab4f9f5dd63848148c69dc8e40bf8f62f079d39927d2d4ea7e364e2523e",
       "git_blob_sha": "607e274019398b0ec6517b4ad30ee3b0611edd99",
@@ -4905,7 +4882,8 @@
         "bytes": 6489,
         "sha256": "5f355be06faf81743a8d0f2a68ef8e03862cf4f8da8bb2ddfc1c7963c914e9af",
         "git_blob_sha": "5966d108fb6c9a067b288669adeeed90ecd68894"
-      }
+      },
+      "runtime_status": "R78_archived_original_bytes;excluded_from_package;white_progress_UI_replaces_loading_and_failure_posters"
     },
     {
       "id": "R65-NATIVE-WEIGHT-MA",
@@ -4921,9 +4899,7 @@
       "storage_status": "repo_archived",
       "inspection_status": "R77_binary_integrity_and_actual_WebGL_checked;native_pending",
       "approval_status": "R77_implementation_pending_native_user_review",
-      "consumers": [
-        "components/machine-demo"
-      ],
+      "consumers": [],
       "bytes": 7781,
       "sha256": "630205574506928f2920fa96470076e2cd4659fa983fbb13058735c780dfcabf",
       "git_blob_sha": "b717b2068238be75d21dfd6119f9db3815071229",
@@ -4935,7 +4911,8 @@
         "bytes": 7010,
         "sha256": "b53eda5ed6098b130d19c9ec38642bd29bb9ce23de8eaf9c4ce1d7d3fb6fe9ce",
         "git_blob_sha": "17c4a660871a0491894ca41fb25c20a7553189a9"
-      }
+      },
+      "runtime_status": "R78_archived_original_bytes;excluded_from_package;white_progress_UI_replaces_loading_and_failure_posters"
     },
     {
       "id": "R65-NATIVE-MACHINE-EA",
@@ -5009,7 +4986,7 @@
         1000,
         424
       ],
-      "runtime_status": "original_bytes_retained;excluded_R71_replaced_by_clean_geometry_and_detail_atlas"
+      "runtime_status": "R78_archived_original_bytes;excluded_from_package;white_progress_UI_replaces_loading_and_failure_posters"
     },
     {
       "id": "R65-NATIVE-ENE-MA-ATLAS",
@@ -5033,7 +5010,7 @@
         900,
         900
       ],
-      "runtime_status": "original_bytes_retained;excluded_R71_replaced_by_clean_geometry_and_detail_atlas"
+      "runtime_status": "R78_archived_original_bytes;excluded_from_package;white_progress_UI_replaces_loading_and_failure_posters"
     },
     {
       "id": "R65-NATIVE-ENE-MARK",
@@ -5814,6 +5791,38 @@
       "bytes": 228377,
       "sha256": "e5e0d208ca416feb311b97502f2f7b3cf2a3c6df8037810a3367b70cc6f83a30",
       "git_blob_sha": "3a925a639862220e2efead3c5f0f350b925cc23d"
+    },
+    {
+      "id": "R78-LOADING-REVIEW",
+      "kind": "internal_browser_QA_contact_sheet",
+      "repo_path": "project-memory/references/cad/loading-r78/loading-review.jpg",
+      "bytes": 83031,
+      "sha256": "2029b63cb46c9099999e3274fb12f3c2bd702831eb1e7b02ae9f52feefcb970b",
+      "git_blob_sha": "64bdf5174a9e7f6ef2ff2c07f3e3ac2565b5f5c3",
+      "storage_status": "repo_archived",
+      "inspection_status": "local_browser_approximation_missing_CJK_font;not_native",
+      "approval_status": "pending_user_phone_scan",
+      "purpose": "R78 white progress/failure UI and exact production CAD component QA;not engineering or device acceptance",
+      "source": {
+        "generator": "project-memory/scripts/cad/loading-r78/component-qa.cjs",
+        "parent_revision": "R77"
+      }
+    },
+    {
+      "id": "R78-RENDER-REVIEW",
+      "kind": "internal_browser_QA_contact_sheet",
+      "repo_path": "project-memory/references/cad/loading-r78/render-review.jpg",
+      "bytes": 67316,
+      "sha256": "98a6eed6ae00bb712746bdfb7843d25a19a600a6deca6ff148e347bb65c6a9be",
+      "git_blob_sha": "79b806e6936107a3d75aa0445467b5413def651c",
+      "storage_status": "repo_archived",
+      "inspection_status": "local_browser_approximation_missing_CJK_font;not_native",
+      "approval_status": "pending_user_phone_scan",
+      "purpose": "R78 white progress/failure UI and exact production CAD component QA;not engineering or device acceptance",
+      "source": {
+        "generator": "project-memory/scripts/cad/loading-r78/component-qa.cjs",
+        "parent_revision": "R77"
+      }
     }
   ],
   "historical_candidates": [

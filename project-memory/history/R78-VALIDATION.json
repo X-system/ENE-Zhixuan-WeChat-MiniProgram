@@ -1,0 +1,100 @@
+{
+  "revision": "R78",
+  "date": "2026-10-29",
+  "base": "718beaa21a36be782fe5d45f1d84f461c64aeebf",
+  "diagnostic_checkpoint": "70346659f0643fad52da4261ca25db438b834b5e",
+  "local_suites": 29,
+  "passed": 29,
+  "binary_packet_bytes": 5228754,
+  "binary_packet_SHA256": "76cdb08a2d96364d7c13bb2033e7c77e37112854896cd14e9de6d922ed1346c5",
+  "geometry_unchanged": true,
+  "previous_CI78_sdk_ms": 24442,
+  "build_changes": [
+    "auxiliary review and PC package independent jobs",
+    "npm cache,pinned miniprogram-ci2.1.31",
+    "CJK font cache",
+    "unused poster exclusion",
+    "standard preview result/timing only"
+  ],
+  "native_diagnostics": "configuration_required;no phone root cause confirmed",
+  "query_disabled": true,
+  "new_preview": "pending",
+  "native_acceptance": "pending",
+  "browser_component_validation": {
+    "native": false,
+    "note": "Production components/helpers/CAD decoder/WebGL; simulated wx file/package callbacks; native performance and CJK acceptance pending",
+    "report": [
+      {
+        "width": 320,
+        "homeReady": true,
+        "firstOpenAutoRotation": true,
+        "homeFailedIntentPreserved": true,
+        "homeRetry": true,
+        "parameterReady": true,
+        "parameterRetry": true,
+        "parameterPinchBlocked": true,
+        "loadingRingRotates": true,
+        "glError": 0,
+        "parts": 1126
+      },
+      {
+        "width": 393,
+        "homeReady": true,
+        "firstOpenAutoRotation": true,
+        "homeFailedIntentPreserved": true,
+        "homeRetry": true,
+        "parameterReady": true,
+        "parameterRetry": true,
+        "parameterPinchBlocked": true,
+        "loadingRingRotates": true,
+        "glError": 0,
+        "parts": 1126
+      },
+      {
+        "width": 430,
+        "homeReady": true,
+        "firstOpenAutoRotation": true,
+        "homeFailedIntentPreserved": true,
+        "homeRetry": true,
+        "parameterReady": true,
+        "parameterRetry": true,
+        "parameterPinchBlocked": true,
+        "loadingRingRotates": true,
+        "glError": 0,
+        "parts": 1126
+      }
+    ]
+  },
+  "package_source_budget": {
+    "main": {
+      "bytes": 1880343,
+      "files": 128
+    },
+    "cad-ea-0": {
+      "bytes": 947368,
+      "files": 16
+    },
+    "cad-ea-1..5": {
+      "bytes": 747015,
+      "files": 5
+    },
+    "cad-ea-6": {
+      "bytes": 747014,
+      "files": 5
+    }
+  },
+  "loading_layouts": {
+    "widths": [
+      320,
+      393,
+      430
+    ],
+    "local_CJK_font": false,
+    "not_native": true
+  },
+  "retired_posters": 25,
+  "asset_reviews": [
+    "project-memory/references/cad/loading-r78/loading-review.jpg",
+    "project-memory/references/cad/loading-r78/render-review.jpg"
+  ]
+}

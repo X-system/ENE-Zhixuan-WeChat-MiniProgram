@@ -5,6 +5,7 @@ import {checkRuntimeImages} from './check-runtime-images.mjs';
 
 const require = createRequire(import.meta.url);
 const ci = require('miniprogram-ci');
+const scriptStartedAt=Date.now();
 checkRuntimeImages();
 
 function required(name) {
@@ -73,7 +74,8 @@ console.log(`微信 CI 编译设置：minify=${shouldMinify}, postcss=${setting.
 if (mode === 'preview') {
   const qrcodeOutputDest = path.join(outputDir, 'preview.png');
   console.log('微信预览上传通道：standard (useCOS=false)');
-  await ci.preview({
+  const previewStartedAt=Date.now();
+  const result=await ci.preview({
     project,
     desc: description,
     setting,
@@ -86,6 +88,9 @@ if (mode === 'preview') {
   if (!fs.existsSync(qrcodeOutputDest) || fs.statSync(qrcodeOutputDest).size === 0) {
     throw new Error('微信 CI 未生成预览二维码');
   }
+  const metrics={mode:'preview',transport:'standard',sdk:'2.1.31',previewElapsedMs:Date.now()-previewStartedAt,scriptElapsedMs:Date.now()-scriptStartedAt,subPackageInfo:(Array.isArray(result?.subPackageInfo)?result.subPackageInfo:[]).filter(x=>/^(__FULL__|__APP__|cad-ea-[0-6])$/.test(x.name)).map(x=>({name:x.name,bytes:Number(x.size)||0}))};
+  fs.writeFileSync(path.join(outputDir,'build-metrics.json'),JSON.stringify(metrics,null,2)+'\n');
+  console.log('[ENE_CI_TIMING] '+JSON.stringify(metrics));
   console.log(`微信预览生成成功：robot=${robot}, qrcode=preview.png`);
 } else if (mode === 'upload') {
   const version = required('WECHAT_CI_VERSION');

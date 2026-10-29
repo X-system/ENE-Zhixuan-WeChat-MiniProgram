@@ -6,3 +6,4 @@
 
 .demo-pin.force{width:auto;height:auto;min-width:125px;padding:7px 12px;border-radius:13px;background:#fffffff2;font:650 27px/1.2 Arial,sans-serif;color:#bc2418;border:1px solid #efb1a6;box-shadow:0 4px 18px #9f2a1917}.kind-clamp .demo-stage{height:300px}
 .demo-pin.force{white-space:nowrap;min-width:0;max-width:none}
+.machine-demo,.demo-stage{background:#fff}.machine-canvas{opacity:1}.demo-loading{position:absolute;inset:0;z-index:10;display:block;background:#fff}.is-loading{border-color:#e3edeb}
