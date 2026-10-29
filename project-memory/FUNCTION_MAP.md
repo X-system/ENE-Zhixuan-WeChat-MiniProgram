@@ -1,3 +1,9 @@
+## R77 · 原生模型数据流（2026-10-29）
+
+首页 product-viewer 与参数 machine-demo 共同调用 utils/cad-loader：wx.loadSubpackage(cadEA0) → 导入小型 model 模块 → native-data 三路下载其余6包并用文件系统读取7个 mesh.bin → 原R76数据解包 → 整机或所需真实分件 → Canvas/GPU/贴图就绪后显示。成功解码共用缓存；下载/代码/文件/贴图有超时和重试，UI进度只在完整首帧后完成。原来7个大data.js仅保留在Git，不进入运行包；没有模型外部服务器。
+
+整机首页与系统功率/尺寸/重量共享 appearance.js 外观：完整Logo与字标、照片校准材质及补充表面细节。原CAD保持，整机展示隐藏重叠备选装配而不删除源数据；近景联动不变。固定展厅/相机、照片默认与按需3D、5秒复位、技术场景禁缩放、原业务和NAV43/R69保持。MA首页旧模型保留；MA技术视图继续明示EA结构参考。
+
 ## 2026-10-29 · R76
 
 machine-demo对13种设备场景用相对require.async加载cad-ea-0/model.js，再由createTechnicalOptions选择原CAD图元/刚性分组；application保留六种产品示例。七包共享v2无损量化流，首页createOptions与R75展开网格/相机/材质严格相同。就绪交接/独立时钟/epoch清理/失败重试与禁缩放在真实组件检查中通过。

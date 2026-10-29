@@ -45,5 +45,33 @@
     "V0.0.6": "9e5ef6cdb8a81f087d22439e8898bbd3e70b46f3",
     "main": "b2459db55ea8a5d18fb99cf15a853b387a1086f9"
   },
-  "CI": "pending; old preview75 must not be delivered as new"
+  "CI": {
+    "run": 40836769001,
+    "preview": 78,
+    "source_commit": "505b8a761b61b08565fd0b72886badc23ff20b56",
+    "conclusion": "success",
+    "ui_suites": 28,
+    "upload_zip_bytes": 7237249,
+    "useCOS": false
+  },
+  "cloud_CJK_static_views_inspected": 4,
+  "qr_saved_version": 49,
+  "CI_upload_network_issue": {
+    "cancelledByRetry": true,
+    "zipBytes": 7237289,
+    "progressLast": 66,
+    "phonePerformance": "not_measured",
+    "throughputEvidence": [
+      "2026-10-29T07:19:30.2482848Z SHA256 digest of uploaded artifact zip is b366bc965196b63492a3f0c5a7ee87933c8f79ed6f60bc7fc9444bb62c7de4f3",
+      "2026-10-29T07:19:30.7220089Z Artifact ENE-layout-review-76.zip successfully finalized. Artifact ID 12879833707",
+      "2026-10-29T07:19:31.1989091Z {\"directory\":\"/home/runner/work/_temp/pc-preview/ENE-V006-PC-Preview\",\"zip\":\"/home/runner/work/_temp/pc-preview/ENE-V006-PC-Preview.zip\",\"bytes\":13379453,\"appid\":\"wx0746535729cda551\"}",
+      "2026-10-29T07:19:31.2090496Z   path: /home/runner/work/_temp/pc-preview/ENE-V006-PC-Preview.zip",
+      "2026-10-29T07:19:32.6314401Z SHA256 digest of uploaded artifact zip is 5dd76955f90413e446fdd07554e550dbbe40ad377ee05378bccfb33be402c507",
+      "2026-10-29T07:19:33.1406543Z Artifact ENE-PC-preview-project-76.zip successfully finalized. Artifact ID 12879544380",
+      "2026-10-29T07:33:11.1958005Z [log] [upload by cos multi version] percent: 63% loaded: 4587520bytes total: 7237289bytes",
+      "2026-10-29T07:33:15.9193668Z [log] [upload by cos multi version] percent: 64% loaded: 4653056bytes total: 7237289bytes",
+      "2026-10-29T07:33:20.7986370Z [log] [upload by cos multi version] percent: 65% loaded: 4718592bytes total: 7237289bytes",
+      "2026-10-29T07:33:27.0369424Z [log] [upload by cos multi version] percent: 66% loaded: 4784128bytes total: 7237289bytes"
+    ]
+  }
 }

@@ -8,12 +8,12 @@
   ],
   "bootstrap_branch": "KF",
   "checkpoint_policy": "本技能执行期间新增普通项目素材与确认决策及时归档，结束时核验远端；失败如实标待同步；非后台监控",
-  "code_baseline_commit": "e3285bdebaa5d23901fcb342c8dbd1ecfc46951d",
-  "implementation_status": "R77_binary_native_loading_and_EA_exterior_local_checked_awaiting_new_preview",
+  "code_baseline_commit": "505b8a761b61b08565fd0b72886badc23ff20b56",
+  "implementation_status": "R77_binary_loading_and_EA_exterior_compiled_preview78_QR_saved49_pending_native_user",
   "main_baseline_commit": "b2459db55ea8a5d18fb99cf15a853b387a1086f9",
-  "next_action": "Complete R77 WeChat preview CI, retrieve actual new QR and replace existing QR identity, then user reviews native cold-load and exterior.",
+  "next_action": "User scans preview78 to assess native cold/warm loading and refined EA exterior/full Logo;phone timings and all-angle100percent equivalence not claimed.",
   "phase": "r6_full_ui_rebuild",
-  "platform_validation": "28local_suites;78WebGL_frames+18final_whole_frames;12real_components;4home_views;native_pending",
+  "platform_validation": "28local_and_CI_suites;78WebGL+18final_whole_frames;12real_components;4home_views;4cloud_CJK_static_views;native_pending",
   "product_version": "V0.0.6-dev",
   "project": "ENE智选微信小程序",
   "repository": "X-system/ENE-Zhixuan-WeChat-MiniProgram",
@@ -30,19 +30,22 @@
     "sensitive_data": "do_not_auto_upload"
   },
   "updated_at": "2026-10-29",
-  "user_acceptance_status": "R76_slow_loading_and_exterior_rejected;R77_new_candidate_pending_native_user",
+  "user_acceptance_status": "R76_slow_loading_exterior_feedback_recorded;R77_preview78_pending_native_user",
   "working_branch": "KF",
   "current_feedback_batch": {
     "revision": "R77",
     "date": "2026-10-29",
     "base_remote_head": "1921a3a1c991511fc8c6a91f8b9f96085e30ed8b",
-    "status": "local_checked_new_preview_pending",
+    "status": "compiled_preview78_new_QR_saved49_pending_native_user",
     "validation": "project-memory/history/R77-VALIDATION.json",
     "source_reference": "CAD-002 + current 设备效果图20 independent originals",
     "preserved_V006": "9e5ef6cdb8a81f087d22439e8898bbd3e70b46f3",
     "native_WeChat": "pending",
     "user_acceptance": "pending",
-    "ui_suites": 28
+    "ui_suites": 28,
+    "source_commit": "505b8a761b61b08565fd0b72886badc23ff20b56",
+    "ci_receipt": "project-memory/history/R77-CI-RECEIPT.json",
+    "preview": 78
   },
   "feedback_batch_preview49": {
     "date": "2026-10-23",
@@ -248,8 +251,8 @@
     "miniprogram_ci_version": "2.1.31",
     "verified_run_id": 40802488255,
     "verified_commit": "e3285bdebaa5d23901fcb342c8dbd1ecfc46951d",
-    "verified_artifact_id": 12866707990,
-    "verified_artifact_name": "ENE微信预览二维码-75",
+    "verified_artifact_id": 12881316313,
+    "verified_artifact_name": "ENE微信预览二维码-78",
     "verified_at": "2026-10-29",
     "artifact_policy": "keep_latest_preview_only_max_7_days",
     "chat_delivery": "automatic_after_runtime_change_same_work_turn; also_on_request",
@@ -259,23 +262,26 @@
     "audit_and_release": "manual_explicit_user_authorization_required",
     "compile_settings_source": "project.config.json",
     "minify": false,
-    "upload_zip_bytes": 12348900,
-    "preflight": "CI75_25suites;main143files_1973948B;7CAD_subpackages;preview_success;reserve96KiB_unchanged",
+    "upload_zip_bytes": 7237249,
+    "preflight": "CI78_28suites;main144files_1984529B;7binary_CAD_subpackages;reserve96KiB;preview_success",
     "latest_qr_library_file_id": "libfile_73a7607277108191b8aea013d23248ee",
-    "latest_qr_library_version": 48,
+    "latest_qr_library_version": 49,
     "latest_qr_file_name": "ENE-latest-preview.png",
-    "latest_qr_library_runtime_commit": "e3285bdebaa5d23901fcb342c8dbd1ecfc46951d",
-    "latest_qr_library_update_status": "KF_preview75_saved_v48_original_JPEG_bytes_identity_written_inline_ready",
-    "latest_qr_sha256": "fd18eec04d0856540f6458ae5f9d6018618300084b4c2b7c34043603cf82f3f2",
-    "pc_preview_project_artifact_id": 12866254101,
+    "latest_qr_library_runtime_commit": "505b8a761b61b08565fd0b72886badc23ff20b56",
+    "latest_qr_library_update_status": "KF_preview78_saved_v49_original_JPEG_bytes_identity_written_inline_ready",
+    "latest_qr_sha256": "f214badc4bd31566481fbb0aef4cbc6be8eddd6019c8d35533e4aa16568d49dc",
+    "pc_preview_project_artifact_id": 12881495616,
     "supplemental_layout": {
-      "timeout_minutes": 3,
-      "continue_on_error": true,
-      "latest_result": "success;4cloud_static_fallback_CJK_views_inspected;not_native",
-      "artifact_id": 12866403404,
-      "mandatory_checks": "25functional_suites_and_WeChat_preview_compilation_passed",
-      "local_review": "87modal_frames,12live_component_cases,78WebGLframes;browser_not_native"
-    }
+      "successful78_artifact_id": 12880573696,
+      "successful78_digest": "894d35ad1ce4e2587fd6e97148e3e91670abc364eac88fa7dd938c17d90758d9",
+      "inspected76_artifact_id": 12879833707,
+      "inspected76_digest": "b366bc965196b63492a3f0c5a7ee87933c8f79ed6f60bc7fc9444bb62c7de4f3",
+      "same_app_runtime": true,
+      "four_static_CJK_views_inspected": true,
+      "native": false
+    },
+    "postcss": true,
+    "useCOS": false
   },
   "branch_model": "KF is the current daily development and handoff branch. V0.0.6 retained at ef243c9648b1e3136fa01e645406a01a392365e1; V0.0.5 and other snapshots unchanged.",
   "version_snapshot_policy": "KF daily development; V0.0.6 and other snapshots preserved unless user explicitly authorizes saving.",
@@ -1663,5 +1669,83 @@
     "qr_artifact_id": 12866707990,
     "QR_sha256": "fd18eec04d0856540f6458ae5f9d6018618300084b4c2b7c34043603cf82f3f2",
     "QR_Library_version": 48
+  },
+  "r77_preview": {
+    "revision": "R77",
+    "date": "2026-10-29",
+    "branch": "KF",
+    "source_commit": "505b8a761b61b08565fd0b72886badc23ff20b56",
+    "implementation_commit": "befa2fcfdb74d06614f0048440fa49443c3b6656",
+    "source_tree": "89383b5494bea838bec187df56d6beb4a17e1260",
+    "ci_run_id": 40836769001,
+    "ci_job_id": 123323344030,
+    "preview_number": 78,
+    "CI_conclusion": "success",
+    "mode": "preview",
+    "ui_suites": 28,
+    "upload_zip_bytes": 7237249,
+    "previous_R76_upload_zip_bytes": 12348900,
+    "upload_reduction_percent": 41.39,
+    "minify": false,
+    "postcss": true,
+    "useCOS": false,
+    "transport": "standard official ci.preview",
+    "temporary_key_cleanup": "success",
+    "qr": {
+      "artifact_id": 12881316313,
+      "artifact_sha256": "814649fc52fb630184cdded5b7ee0807cf73c29dfd727de1ae28d4522d50b8e0",
+      "sha256": "f214badc4bd31566481fbb0aef4cbc6be8eddd6019c8d35533e4aa16568d49dc",
+      "bytes": 46775,
+      "mime": "image/jpeg",
+      "size": [
+        470,
+        470
+      ],
+      "library_file_id": "libfile_73a7607277108191b8aea013d23248ee",
+      "library_version": 49,
+      "library_file_id_current": "file_00000000cdf88207ab297f65df2952ad",
+      "original_bytes_preserved": true,
+      "local_identity_written": true,
+      "inline_fragment": "prepared_with_actual_JPEG_bytes"
+    },
+    "prior_attempts": [
+      {
+        "run": 40834433622,
+        "preview": 76,
+        "status": "cancelled_by_retry",
+        "observed": "slow COS upload,first progress reset at71pct after about400s,second partial66pct cancelled;not application compilation failure;cleanup succeeded"
+      },
+      {
+        "run": 40836167709,
+        "preview": 77,
+        "status": "cancelled_when_applying_evidence_based_standard_transport"
+      }
+    ],
+    "cloud_layout": {
+      "successful78_artifact_id": 12880573696,
+      "successful78_digest": "894d35ad1ce4e2587fd6e97148e3e91670abc364eac88fa7dd938c17d90758d9",
+      "inspected76_artifact_id": 12879833707,
+      "inspected76_digest": "b366bc965196b63492a3f0c5a7ee87933c8f79ed6f60bc7fc9444bb62c7de4f3",
+      "same_app_runtime": true,
+      "four_static_CJK_views_inspected": true,
+      "native": false
+    },
+    "PC_preview_artifact_id": 12881495616,
+    "runtime_tree_validation": {
+      "source_blobs": 523,
+      "initial_base_blobs": 489,
+      "initial_changes": 66,
+      "other_base_blobs_exact": 457,
+      "NAV43_exact_files": 20,
+      "partial_checkout_historical_blobs_retained": 5
+    },
+    "limitations": {
+      "native_phone_cold_load_FPS": "not_measured;user_scan_pending",
+      "engineering_equivalence": "not certified;source CAD retained,render-derived cosmetics documented",
+      "MA": "legacy home unchanged;technical EA reference disclosed",
+      "customer_mold_product": "not supplied;teaching overlays retained",
+      "user_acceptance": "pending"
+    },
+    "formal_upload_audit_release": "not_performed"
   }
 }

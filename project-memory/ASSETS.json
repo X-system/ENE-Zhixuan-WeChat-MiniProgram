@@ -5746,9 +5746,10 @@
       "kind": "runtime_derivative",
       "source": {
         "parent_ids": [
-          "CORP-IMG-006",
-          "CORP-IMG-007"
-        ]
+          "CORP-IMG-004",
+          "CORP-IMG-005"
+        ],
+        "recipe": "Pillow-rendered literal EA wordmark/model label from CORP-IMG-004/005; gauge ticks follow supplied CAD25MPa body, needle is a visual reference only, not a live reading."
       },
       "storage_status": "repo_archived",
       "inspection_status": "actual_file_and_render_visually_inspected",
@@ -5800,6 +5801,19 @@
         1500,
         1100
       ]
+    },
+    {
+      "id": "R77-CLOUD-STATIC-REVIEW",
+      "repo_path": "project-memory/references/cad/finish-r77/cloud-static-review.jpg",
+      "kind": "browser_QA_reference",
+      "purpose": "Four actual cloud CJK fallback/layout views from CI76; same app runtime as successfulCI78,not native/performance proof",
+      "parent_id": "R77-CAD-APPEARANCE-REVIEW",
+      "storage_status": "repo_archived",
+      "inspection_status": "four_views_visually_inspected",
+      "approval_status": "R77_pending_native_user",
+      "bytes": 228377,
+      "sha256": "e5e0d208ca416feb311b97502f2f7b3cf2a3c6df8037810a3367b70cc6f83a30",
+      "git_blob_sha": "3a925a639862220e2efead3c5f0f350b925cc23d"
     }
   ],
   "historical_candidates": [

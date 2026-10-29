@@ -1,7 +1,8 @@
+import sys
 from PIL import Image,ImageDraw,ImageFont
 from pathlib import Path
 import math
-root=Path('r71-project/cad-ea-0')
+root=Path(sys.argv[1] if len(sys.argv)>1 else 'r71-project/cad-ea-0')
 im=Image.new('RGBA',(1024,512));d=ImageDraw.Draw(im)
 font='/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
 bold='/usr/share/fonts/opentype/urw-base35/NimbusSansNarrow-Bold.otf'
@@ -24,5 +25,5 @@ condensed('EraNew Energy',(12,147,1012,248),(0,143,134,255),.7)
 condensed('ENE-168 EA',(520,12,1015,100),(0,146,139,255),.8)
 im.alpha_composite(face.resize((512,256),Image.Resampling.LANCZOS),(0,256));im.save(root/'ene-cad-finish.png',optimize=True)
 # Full-resolution source identity; no redrawing of the company logo.
-logo=Image.open('r77-reference/ENE软件项目/设备效果图/公司logo.png');logo.thumbnail((1024,512),Image.Resampling.LANCZOS);logo.save(root/'ene-mark.png',optimize=True)
+logo=Image.open(sys.argv[2] if len(sys.argv)>2 else 'r77-reference/ENE软件项目/设备效果图/公司logo.png');logo.thumbnail((1024,512),Image.Resampling.LANCZOS);logo.save(root/'ene-mark.png',optimize=True)
 print('finish', (root/'ene-cad-finish.png').stat().st_size,'logo',(root/'ene-mark.png').stat().st_size)

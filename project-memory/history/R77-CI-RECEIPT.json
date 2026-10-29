@@ -1,0 +1,78 @@
+{
+  "revision": "R77",
+  "date": "2026-10-29",
+  "branch": "KF",
+  "source_commit": "505b8a761b61b08565fd0b72886badc23ff20b56",
+  "implementation_commit": "befa2fcfdb74d06614f0048440fa49443c3b6656",
+  "source_tree": "89383b5494bea838bec187df56d6beb4a17e1260",
+  "ci_run_id": 40836769001,
+  "ci_job_id": 123323344030,
+  "preview_number": 78,
+  "CI_conclusion": "success",
+  "mode": "preview",
+  "ui_suites": 28,
+  "upload_zip_bytes": 7237249,
+  "previous_R76_upload_zip_bytes": 12348900,
+  "upload_reduction_percent": 41.39,
+  "minify": false,
+  "postcss": true,
+  "useCOS": false,
+  "transport": "standard official ci.preview",
+  "temporary_key_cleanup": "success",
+  "qr": {
+    "artifact_id": 12881316313,
+    "artifact_sha256": "814649fc52fb630184cdded5b7ee0807cf73c29dfd727de1ae28d4522d50b8e0",
+    "sha256": "f214badc4bd31566481fbb0aef4cbc6be8eddd6019c8d35533e4aa16568d49dc",
+    "bytes": 46775,
+    "mime": "image/jpeg",
+    "size": [
+      470,
+      470
+    ],
+    "library_file_id": "libfile_73a7607277108191b8aea013d23248ee",
+    "library_version": 49,
+    "library_file_id_current": "file_00000000cdf88207ab297f65df2952ad",
+    "original_bytes_preserved": true,
+    "local_identity_written": true,
+    "inline_fragment": "prepared_with_actual_JPEG_bytes"
+  },
+  "prior_attempts": [
+    {
+      "run": 40834433622,
+      "preview": 76,
+      "status": "cancelled_by_retry",
+      "observed": "slow COS upload,first progress reset at71pct after about400s,second partial66pct cancelled;not application compilation failure;cleanup succeeded"
+    },
+    {
+      "run": 40836167709,
+      "preview": 77,
+      "status": "cancelled_when_applying_evidence_based_standard_transport"
+    }
+  ],
+  "cloud_layout": {
+    "successful78_artifact_id": 12880573696,
+    "successful78_digest": "894d35ad1ce4e2587fd6e97148e3e91670abc364eac88fa7dd938c17d90758d9",
+    "inspected76_artifact_id": 12879833707,
+    "inspected76_digest": "b366bc965196b63492a3f0c5a7ee87933c8f79ed6f60bc7fc9444bb62c7de4f3",
+    "same_app_runtime": true,
+    "four_static_CJK_views_inspected": true,
+    "native": false
+  },
+  "PC_preview_artifact_id": 12881495616,
+  "runtime_tree_validation": {
+    "source_blobs": 523,
+    "initial_base_blobs": 489,
+    "initial_changes": 66,
+    "other_base_blobs_exact": 457,
+    "NAV43_exact_files": 20,
+    "partial_checkout_historical_blobs_retained": 5
+  },
+  "limitations": {
+    "native_phone_cold_load_FPS": "not_measured;user_scan_pending",
+    "engineering_equivalence": "not certified;source CAD retained,render-derived cosmetics documented",
+    "MA": "legacy home unchanged;technical EA reference disclosed",
+    "customer_mold_product": "not supplied;teaching overlays retained",
+    "user_acceptance": "pending"
+  },
+  "formal_upload_audit_release": "not_performed"
+}
