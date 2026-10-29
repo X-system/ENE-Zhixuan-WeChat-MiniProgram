@@ -1,0 +1,83 @@
+{
+  "revision": "R76",
+  "date": "2026-10-29",
+  "base_remote_head": "a5b7a9a71aa5d8c76a63b3eb1a96f0a3bec33da2",
+  "user_goal": "Replace11technical device studies with real CAD parts and corresponding linkage; preserve instructional effects; plus real screw/material scenes",
+  "local_UI_suites": 25,
+  "local_UI_result": "passed",
+  "CAD": {
+    "source": "CAD-002",
+    "authentic_scene_count": 13,
+    "technical_parameter_count": 11,
+    "source_EA_only": true,
+    "MA": "EA_reference_explicitly_disclosed;selectedMA_catalog_values_preserved",
+    "industry_application": "six existing product examples preserved;no customer product CAD",
+    "customer_mold_product": "not supplied;contact reference planes and falling demonstration plate explicitly teaching-only",
+    "packet": {
+      "oldCompressedBytes": 9054698,
+      "compressedBytes": 5228754,
+      "rawBytes": 16869088,
+      "triangles": 737684,
+      "primitiveCount": 1130,
+      "losslessRoundtrip": true,
+      "sha256": "76cdb08a2d96364d7c13bb2033e7c77e37112854896cd14e9de6d922ed1346c5"
+    },
+    "home_R75_expandedFloat32_material_camera_projection_shader_preservation": "bit_exact",
+    "rigid_measured_joint_pose_checks": 190,
+    "force": "contact_then1_to_selectedkN;actual_casting_white_to_red",
+    "spacing": "actualD80_rod_inner_tangents470mm",
+    "injection": "160ms_burst;real_screw_never_passes_actual_nozzle_exit",
+    "stroke": "stationaryA/B;datum_on_actual_screw_rear_axis;selected_value_binding",
+    "adjustment": "fixed_front_plate;rear_assembly_moves;CAD_links_rigid",
+    "ejection": "original_ejector_parts;explicitteachingplate;floor_contact_checked",
+    "heaters": "12D125_and1D60_actual_CAD_parts",
+    "power_dimension_weight": "full_authentic_assembly_with_distinct_instructions"
+  },
+  "browser": {
+    "production_WebGL_frames": 78,
+    "modal_frames": 87,
+    "widths": [
+      320,
+      393,
+      430
+    ],
+    "live_component_cases": 12,
+    "GL_errors": 0,
+    "pinch_zoom": "disabled",
+    "clock": "advances_without_first_touch",
+    "lifecycle": "pause,reducedmotion,hide,detach,latecallback,failedpackage/GPU_retry_checked",
+    "CJK_glyph_review": "not_evaluated_noCJKfont",
+    "native_WeChat": false,
+    "FPS": "not_claimed"
+  },
+  "package": {
+    "main_source_bytes": 1973948,
+    "main_source_files": 143,
+    "compiler_reserve_each_package_bytes": 98304,
+    "global_minify": false,
+    "postcss": true,
+    "useCOS": true,
+    "subpackage_count": 7,
+    "cad_ea_0_source_bytes": 1040933,
+    "other_subpackages_source_bytes": [
+      995996,
+      995996,
+      995996,
+      995996,
+      995996,
+      995976
+    ]
+  },
+  "preservation": {
+    "NAV43_exact_files": 20,
+    "R69_buttons": "unchanged",
+    "home_and_configure_photos": "unchanged",
+    "V006": "9e5ef6cdb8a81f087d22439e8898bbd3e70b46f3",
+    "main": "b2459db55ea8a5d18fb99cf15a853b387a1086f9",
+    "catalog_and_business": "unchanged"
+  },
+  "WeChat_CI": "pending_corresponding_runtime_push",
+  "QR": "pending_new_CI",
+  "user_acceptance": "pending",
+  "handoff": "Only4 preexisting historical original images not materialized; their remote blobs preserved; no other manifest errors"
+}

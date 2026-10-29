@@ -4336,22 +4336,22 @@
       "id": "R65-NATIVE-CLAMP",
       "repo_path": "assets/technical-native/clamp.jpg",
       "kind": "native_runtime_image_derivative",
-      "purpose": "R71 same-geometry fallback with neutral materials and larger image; not the live 3D render",
+      "purpose": "R76 authentic CAD parameter-scene static fallback,360x240; industry product examples and home photos preserved",
       "source": {
         "parent_ids": [
-          "TECH3D-R61-CLAMP"
+          "CAD-002-GLB-COMPACT"
         ],
-        "recipe": "Exact production R71 frame 1,360x240,Lanczos,JPEG72; original old fallback recoverable from base dde0fece"
+        "recipe": "Exact production CAD scene frame; Lanczos360x240,JPEG76. See technical-r76 scripts/provenance; original prior fallback preserved in Git history."
       },
       "storage_status": "repo_archived",
-      "inspection_status": "production_WebGL_render_checked;native_pending",
-      "approval_status": "R71_pending_native_user_review",
+      "inspection_status": "R76 actual_CAD_WebGL_and_three_widths_checked;native_pending",
+      "approval_status": "R76_pending_native_user_review",
       "consumers": [
         "components/machine-demo"
       ],
-      "bytes": 6039,
-      "sha256": "6174a2923a286741bcef4ffdcfffa0b10e70f36fb7a966d0cb7a2fdf0d06e576",
-      "git_blob_sha": "d03cd37e9b5b3170025799ca5386a79b7af7e5af",
+      "bytes": 7573,
+      "sha256": "19c2d286795b3e34f00c6c805469fd00cc75bb7997bfc214abeedcc7ea18e3f4",
+      "git_blob_sha": "cadc9f7e939e16087d71b411df15d9519da0a6f5",
       "dimensions": [
         360,
         240
@@ -4361,22 +4361,22 @@
       "id": "R65-NATIVE-SPACING",
       "repo_path": "assets/technical-native/spacing.jpg",
       "kind": "native_runtime_image_derivative",
-      "purpose": "R71 same-geometry fallback with neutral materials and larger image; not the live 3D render",
+      "purpose": "R76 authentic CAD parameter-scene static fallback,360x240; industry product examples and home photos preserved",
       "source": {
         "parent_ids": [
-          "TECH3D-R61-SPACING"
+          "CAD-002-GLB-COMPACT"
         ],
-        "recipe": "Exact production R71 frame 1,360x240,Lanczos,JPEG72; original old fallback recoverable from base dde0fece"
+        "recipe": "Exact production CAD scene frame; Lanczos360x240,JPEG76. See technical-r76 scripts/provenance; original prior fallback preserved in Git history."
       },
       "storage_status": "repo_archived",
-      "inspection_status": "production_WebGL_render_checked;native_pending",
-      "approval_status": "R71_pending_native_user_review",
+      "inspection_status": "R76 actual_CAD_WebGL_and_three_widths_checked;native_pending",
+      "approval_status": "R76_pending_native_user_review",
       "consumers": [
         "components/machine-demo"
       ],
-      "bytes": 3340,
-      "sha256": "9a18e09a93728e3673b281183e517b8414f7a56b413626da144a254cd17b4617",
-      "git_blob_sha": "e97d37d28ee9c8188d571e1b49da2413ba8d3057",
+      "bytes": 3409,
+      "sha256": "0e938f3504d531ed8f1ff7566e0d8584da8a096dc2bc27901d638bdd7c1895e4",
+      "git_blob_sha": "4fb4e2796307d614cf7173dd64fd071233631395",
       "dimensions": [
         360,
         240
@@ -4386,22 +4386,22 @@
       "id": "R65-NATIVE-SPEED",
       "repo_path": "assets/technical-native/speed.jpg",
       "kind": "native_runtime_image_derivative",
-      "purpose": "R71 same-geometry fallback with neutral materials and larger image; not the live 3D render",
+      "purpose": "R76 authentic CAD parameter-scene static fallback,360x240; industry product examples and home photos preserved",
       "source": {
         "parent_ids": [
-          "TECH3D-R63-SPEED"
+          "CAD-002-GLB-COMPACT"
         ],
-        "recipe": "Exact production R71 frame 1,360x240,Lanczos,JPEG72; original old fallback recoverable from base dde0fece"
+        "recipe": "Exact production CAD scene frame; Lanczos360x240,JPEG76. See technical-r76 scripts/provenance; original prior fallback preserved in Git history."
       },
       "storage_status": "repo_archived",
-      "inspection_status": "production_WebGL_render_checked;native_pending",
-      "approval_status": "R71_pending_native_user_review",
+      "inspection_status": "R76 actual_CAD_WebGL_and_three_widths_checked;native_pending",
+      "approval_status": "R76_pending_native_user_review",
       "consumers": [
         "components/machine-demo"
       ],
-      "bytes": 3859,
-      "sha256": "4892eb4e05a271e923e652c671f456c93ff037ee84d4edc2af38d027d733041f",
-      "git_blob_sha": "eb67b78a24f309c813c04ca23e91d138d6cb3a58",
+      "bytes": 4351,
+      "sha256": "ca3534e1d5daffc00c841fe334e1830090c75cf3dcbf67c081f1b1171cbd1ab0",
+      "git_blob_sha": "34e07c3ab6720c3c695da5c213c68e7d18ee58c9",
       "dimensions": [
         360,
         240
@@ -4411,22 +4411,22 @@
       "id": "R65-NATIVE-STROKE",
       "repo_path": "assets/technical-native/stroke.jpg",
       "kind": "native_runtime_image_derivative",
-      "purpose": "R71 same-geometry fallback with neutral materials and larger image; not the live 3D render",
+      "purpose": "R76 authentic CAD parameter-scene static fallback,360x240; industry product examples and home photos preserved",
       "source": {
         "parent_ids": [
-          "TECH3D-R63-STROKE"
+          "CAD-002-GLB-COMPACT"
         ],
-        "recipe": "Exact production R71 frame 1,360x240,Lanczos,JPEG72; original old fallback recoverable from base dde0fece"
+        "recipe": "Exact production CAD scene frame; Lanczos360x240,JPEG76. See technical-r76 scripts/provenance; original prior fallback preserved in Git history."
       },
       "storage_status": "repo_archived",
-      "inspection_status": "production_WebGL_render_checked;native_pending",
-      "approval_status": "R71_pending_native_user_review",
+      "inspection_status": "R76 actual_CAD_WebGL_and_three_widths_checked;native_pending",
+      "approval_status": "R76_pending_native_user_review",
       "consumers": [
         "components/machine-demo"
       ],
-      "bytes": 4206,
-      "sha256": "74742a656fc0ff503bbc2c9f6b176296d67c648e8a571e49281ed30c5c14684a",
-      "git_blob_sha": "713cfe881ed2396134843552b96e7197520de975",
+      "bytes": 4690,
+      "sha256": "a15f8cf0c9e383352d96a52d9e2c87c8e71da992cb960e59fc684ed6bda3327c",
+      "git_blob_sha": "de00e28f99809091d7f6d0f980213f388237b615",
       "dimensions": [
         360,
         240
@@ -4436,22 +4436,22 @@
       "id": "R65-NATIVE-CLAMP-STROKE",
       "repo_path": "assets/technical-native/clamp-stroke.jpg",
       "kind": "native_runtime_image_derivative",
-      "purpose": "R71 same-geometry fallback with neutral materials and larger image; not the live 3D render",
+      "purpose": "R76 authentic CAD parameter-scene static fallback,360x240; industry product examples and home photos preserved",
       "source": {
         "parent_ids": [
-          "TECH3D-R63-CLAMP-STROKE"
+          "CAD-002-GLB-COMPACT"
         ],
-        "recipe": "Exact production R71 frame 1,360x240,Lanczos,JPEG72; original old fallback recoverable from base dde0fece"
+        "recipe": "Exact production CAD scene frame; Lanczos360x240,JPEG76. See technical-r76 scripts/provenance; original prior fallback preserved in Git history."
       },
       "storage_status": "repo_archived",
-      "inspection_status": "production_WebGL_render_checked;native_pending",
-      "approval_status": "R71_pending_native_user_review",
+      "inspection_status": "R76 actual_CAD_WebGL_and_three_widths_checked;native_pending",
+      "approval_status": "R76_pending_native_user_review",
       "consumers": [
         "components/machine-demo"
       ],
-      "bytes": 7323,
-      "sha256": "4842190c3801d0b09f048d2b349870b1c730532810f1a8c55721b01a5b679c25",
-      "git_blob_sha": "da382f3c6329bca168d6af81dac7ca3e6a3723a5",
+      "bytes": 6061,
+      "sha256": "ddce09a0232fed68a7f8d0cb38b8fc265e58beb932aee932696af3d41ad14047",
+      "git_blob_sha": "e8288689269328ecdd0a55e6817a0510e8f5428b",
       "dimensions": [
         360,
         240
@@ -4461,22 +4461,22 @@
       "id": "R65-NATIVE-MOLD",
       "repo_path": "assets/technical-native/mold.jpg",
       "kind": "native_runtime_image_derivative",
-      "purpose": "R71 same-geometry fallback with neutral materials and larger image; not the live 3D render",
+      "purpose": "R76 authentic CAD parameter-scene static fallback,360x240; industry product examples and home photos preserved",
       "source": {
         "parent_ids": [
-          "TECH3D-R61-MOLD"
+          "CAD-002-GLB-COMPACT"
         ],
-        "recipe": "Exact production R71 frame 1,360x240,Lanczos,JPEG72; original old fallback recoverable from base dde0fece"
+        "recipe": "Exact production CAD scene frame; Lanczos360x240,JPEG76. See technical-r76 scripts/provenance; original prior fallback preserved in Git history."
       },
       "storage_status": "repo_archived",
-      "inspection_status": "production_WebGL_render_checked;native_pending",
-      "approval_status": "R71_pending_native_user_review",
+      "inspection_status": "R76 actual_CAD_WebGL_and_three_widths_checked;native_pending",
+      "approval_status": "R76_pending_native_user_review",
       "consumers": [
         "components/machine-demo"
       ],
-      "bytes": 3923,
-      "sha256": "6230de402e65ba0eac72d6d7ddd5f989ddd4a8be6b7c23beac592dfa2e9ef13f",
-      "git_blob_sha": "eaa8aa8abbe45acfe0d94ab1459de375d3822f09",
+      "bytes": 3844,
+      "sha256": "90d333dcc265bd270492bb497fb7bde91a5b56dac94721733a79bffdc72197ea",
+      "git_blob_sha": "e9998865d178785968783a018d65944bf0ca98af",
       "dimensions": [
         360,
         240
@@ -4486,22 +4486,22 @@
       "id": "R65-NATIVE-EJECTOR",
       "repo_path": "assets/technical-native/ejector.jpg",
       "kind": "native_runtime_image_derivative",
-      "purpose": "R71 same-geometry fallback with neutral materials and larger image; not the live 3D render",
+      "purpose": "R76 authentic CAD parameter-scene static fallback,360x240; industry product examples and home photos preserved",
       "source": {
         "parent_ids": [
-          "TECH3D-R61-EJECTOR"
+          "CAD-002-GLB-COMPACT"
         ],
-        "recipe": "Exact production R71 frame 1,360x240,Lanczos,JPEG72; original old fallback recoverable from base dde0fece"
+        "recipe": "Exact production CAD scene frame; Lanczos360x240,JPEG76. See technical-r76 scripts/provenance; original prior fallback preserved in Git history."
       },
       "storage_status": "repo_archived",
-      "inspection_status": "production_WebGL_render_checked;native_pending",
-      "approval_status": "R71_pending_native_user_review",
+      "inspection_status": "R76 actual_CAD_WebGL_and_three_widths_checked;native_pending",
+      "approval_status": "R76_pending_native_user_review",
       "consumers": [
         "components/machine-demo"
       ],
-      "bytes": 4610,
-      "sha256": "e58ad5d3d5649e7c2b70ac97ac4aa34ff48a9e8fb6e91875482c7a15003f9029",
-      "git_blob_sha": "3e3292cb7ca250a57983f536987a603d518a58b5",
+      "bytes": 3563,
+      "sha256": "ec2302f57bb22bb3680c1833c906d5bf3ab6da34e652a1d6c3438b25a1aa5b19",
+      "git_blob_sha": "d16a898b79618c648616032bc36e8ff0f964f1fe",
       "dimensions": [
         360,
         240
@@ -4511,22 +4511,22 @@
       "id": "R65-NATIVE-POWER",
       "repo_path": "assets/technical-native/power.jpg",
       "kind": "native_runtime_image_derivative",
-      "purpose": "R71 same-geometry fallback with neutral materials and larger image; not the live 3D render",
+      "purpose": "R76 authentic CAD parameter-scene static fallback,360x240; industry product examples and home photos preserved",
       "source": {
         "parent_ids": [
-          "TECH3D-R61-POWER"
+          "CAD-002-GLB-COMPACT"
         ],
-        "recipe": "Exact production R71 frame 1,360x240,Lanczos,JPEG72; original old fallback recoverable from base dde0fece"
+        "recipe": "Exact production CAD scene frame; Lanczos360x240,JPEG76. See technical-r76 scripts/provenance; original prior fallback preserved in Git history."
       },
       "storage_status": "repo_archived",
-      "inspection_status": "production_WebGL_render_checked;native_pending",
-      "approval_status": "R71_pending_native_user_review",
+      "inspection_status": "R76 actual_CAD_WebGL_and_three_widths_checked;native_pending",
+      "approval_status": "R76_pending_native_user_review",
       "consumers": [
         "components/machine-demo"
       ],
-      "bytes": 6471,
-      "sha256": "945b1900b151cf064db96e4274321e67de94880ec980f9363245ae9c79820897",
-      "git_blob_sha": "1f785e4e7f4d674c7a50c21b7c7f27830c9903d6",
+      "bytes": 5946,
+      "sha256": "7c575b2470aa34919d429cdd8cee37a99fedfdfd9527fa2e9a46a9421bfa81df",
+      "git_blob_sha": "fcc18466ec76ce42637ed8b1064fec1eff94dfdc",
       "dimensions": [
         360,
         240
@@ -4536,22 +4536,22 @@
       "id": "R65-NATIVE-HEAT",
       "repo_path": "assets/technical-native/heat.jpg",
       "kind": "native_runtime_image_derivative",
-      "purpose": "R71 same-geometry fallback with neutral materials and larger image; not the live 3D render",
+      "purpose": "R76 authentic CAD parameter-scene static fallback,360x240; industry product examples and home photos preserved",
       "source": {
         "parent_ids": [
-          "TECH3D-R61-HEAT"
+          "CAD-002-GLB-COMPACT"
         ],
-        "recipe": "Exact production R71 frame 1,360x240,Lanczos,JPEG72; original old fallback recoverable from base dde0fece"
+        "recipe": "Exact production CAD scene frame; Lanczos360x240,JPEG76. See technical-r76 scripts/provenance; original prior fallback preserved in Git history."
       },
       "storage_status": "repo_archived",
-      "inspection_status": "production_WebGL_render_checked;native_pending",
-      "approval_status": "R71_pending_native_user_review",
+      "inspection_status": "R76 actual_CAD_WebGL_and_three_widths_checked;native_pending",
+      "approval_status": "R76_pending_native_user_review",
       "consumers": [
         "components/machine-demo"
       ],
-      "bytes": 5373,
-      "sha256": "047c28a0b80dce66689c45b9e44d13193d9cf1a5a4013e856c0f94b1d907cee2",
-      "git_blob_sha": "43a62a0db9b76c43c8c9a869711dfa8af4b7e63b",
+      "bytes": 3469,
+      "sha256": "73b2c150c64089f128e99c3c90c332f59ccef4a2d2a4e7b1f4da5e27c3fc9266",
+      "git_blob_sha": "4a4efaf78e9e72a0ed34719963e263e56aaf6249",
       "dimensions": [
         360,
         240
@@ -4561,22 +4561,22 @@
       "id": "R65-NATIVE-DIMENSION",
       "repo_path": "assets/technical-native/dimension.jpg",
       "kind": "native_runtime_image_derivative",
-      "purpose": "R71 same-geometry fallback with neutral materials and larger image; not the live 3D render",
+      "purpose": "R76 authentic CAD parameter-scene static fallback,360x240; industry product examples and home photos preserved",
       "source": {
         "parent_ids": [
-          "TECH3D-R61-DIMENSION"
+          "CAD-002-GLB-COMPACT"
         ],
-        "recipe": "Exact production R71 frame 1,360x240,Lanczos,JPEG72; original old fallback recoverable from base dde0fece"
+        "recipe": "Exact production CAD scene frame; Lanczos360x240,JPEG76. See technical-r76 scripts/provenance; original prior fallback preserved in Git history."
       },
       "storage_status": "repo_archived",
-      "inspection_status": "production_WebGL_render_checked;native_pending",
-      "approval_status": "R71_pending_native_user_review",
+      "inspection_status": "R76 actual_CAD_WebGL_and_three_widths_checked;native_pending",
+      "approval_status": "R76_pending_native_user_review",
       "consumers": [
         "components/machine-demo"
       ],
-      "bytes": 7307,
-      "sha256": "fecc690d49c8d8782f1ee878706966ccb2e6cd95c03801b2909ef705aacd6c9f",
-      "git_blob_sha": "4decae99c9dd50ec33e6ae7f62cfb44c8836d044",
+      "bytes": 6489,
+      "sha256": "5f355be06faf81743a8d0f2a68ef8e03862cf4f8da8bb2ddfc1c7963c914e9af",
+      "git_blob_sha": "5966d108fb6c9a067b288669adeeed90ecd68894",
       "dimensions": [
         360,
         240
@@ -4586,22 +4586,22 @@
       "id": "R65-NATIVE-WEIGHT",
       "repo_path": "assets/technical-native/weight.jpg",
       "kind": "native_runtime_image_derivative",
-      "purpose": "R71 same-geometry fallback with neutral materials and larger image; not the live 3D render",
+      "purpose": "R76 authentic CAD parameter-scene static fallback,360x240; industry product examples and home photos preserved",
       "source": {
         "parent_ids": [
-          "TECH3D-R63-WEIGHT"
+          "CAD-002-GLB-COMPACT"
         ],
-        "recipe": "Exact production R71 frame 1,360x240,Lanczos,JPEG72; original old fallback recoverable from base dde0fece"
+        "recipe": "Exact production CAD scene frame; Lanczos360x240,JPEG76. See technical-r76 scripts/provenance; original prior fallback preserved in Git history."
       },
       "storage_status": "repo_archived",
-      "inspection_status": "production_WebGL_render_checked;native_pending",
-      "approval_status": "R71_pending_native_user_review",
+      "inspection_status": "R76 actual_CAD_WebGL_and_three_widths_checked;native_pending",
+      "approval_status": "R76_pending_native_user_review",
       "consumers": [
         "components/machine-demo"
       ],
-      "bytes": 7926,
-      "sha256": "ed0e463c096bb314b59664bc32fa6c7e3846c2acafae4fbde36108916f406b3d",
-      "git_blob_sha": "dadc1d802e482e3023406c14708fcaff1f2057f2",
+      "bytes": 7010,
+      "sha256": "b53eda5ed6098b130d19c9ec38642bd29bb9ce23de8eaf9c4ce1d7d3fb6fe9ce",
+      "git_blob_sha": "17c4a660871a0491894ca41fb25c20a7553189a9",
       "dimensions": [
         360,
         240
@@ -4611,22 +4611,22 @@
       "id": "R65-NATIVE-MATERIAL",
       "repo_path": "assets/technical-native/material.jpg",
       "kind": "native_runtime_image_derivative",
-      "purpose": "R71 same-geometry fallback with neutral materials and larger image; not the live 3D render",
+      "purpose": "R76 authentic CAD parameter-scene static fallback,360x240; industry product examples and home photos preserved",
       "source": {
         "parent_ids": [
-          "TECH3D-R63-MATERIAL"
+          "CAD-002-GLB-COMPACT"
         ],
-        "recipe": "Exact production R71 frame 1,360x240,Lanczos,JPEG72; original old fallback recoverable from base dde0fece"
+        "recipe": "Exact production CAD scene frame; Lanczos360x240,JPEG76. See technical-r76 scripts/provenance; original prior fallback preserved in Git history."
       },
       "storage_status": "repo_archived",
-      "inspection_status": "production_WebGL_render_checked;native_pending",
-      "approval_status": "R71_pending_native_user_review",
+      "inspection_status": "R76 actual_CAD_WebGL_and_three_widths_checked;native_pending",
+      "approval_status": "R76_pending_native_user_review",
       "consumers": [
         "components/machine-demo"
       ],
-      "bytes": 4575,
-      "sha256": "70556f86cb768e8400058cd8d0419db4fa940bd317e07c3067782439d9eb9fa2",
-      "git_blob_sha": "a672ef35e3e4481f91c73d0f4e58afa64775c64b",
+      "bytes": 3807,
+      "sha256": "71d9487b4074257ffab0721705d0f5e84c801a62fe22ec68f6a5c2558f557b18",
+      "git_blob_sha": "20fdcff2c3f87d86929a48d268f317850d57b91c",
       "dimensions": [
         360,
         240
@@ -4636,22 +4636,22 @@
       "id": "R65-NATIVE-DIAMETER",
       "repo_path": "assets/technical-native/diameter.jpg",
       "kind": "native_runtime_image_derivative",
-      "purpose": "R71 same-geometry fallback with neutral materials and larger image; not the live 3D render",
+      "purpose": "R76 authentic CAD parameter-scene static fallback,360x240; industry product examples and home photos preserved",
       "source": {
         "parent_ids": [
-          "TECH3D-R61-DIAMETER"
+          "CAD-002-GLB-COMPACT"
         ],
-        "recipe": "Exact production R71 frame 1,360x240,Lanczos,JPEG72; original old fallback recoverable from base dde0fece"
+        "recipe": "Exact production CAD scene frame; Lanczos360x240,JPEG76. See technical-r76 scripts/provenance; original prior fallback preserved in Git history."
       },
       "storage_status": "repo_archived",
-      "inspection_status": "production_WebGL_render_checked;native_pending",
-      "approval_status": "R71_pending_native_user_review",
+      "inspection_status": "R76 actual_CAD_WebGL_and_three_widths_checked;native_pending",
+      "approval_status": "R76_pending_native_user_review",
       "consumers": [
         "components/machine-demo"
       ],
-      "bytes": 3994,
-      "sha256": "4552692903edd125d7a6546fe006231d3649474a071e93c8eaa490dc8518061a",
-      "git_blob_sha": "0e1090a5de0f693537ea32131b96e87626c1eff2",
+      "bytes": 2780,
+      "sha256": "ccae0c2f82b3f15a16b200366d87933ac5f61b43582ff98983c8078f53df0dea",
+      "git_blob_sha": "17d51daa53662d189632a5509997e59dc2294375",
       "dimensions": [
         360,
         240
@@ -4811,22 +4811,22 @@
       "id": "R65-NATIVE-SPEED-MA",
       "repo_path": "assets/technical-native/speed-ma.jpg",
       "kind": "native_runtime_image_derivative",
-      "purpose": "R71 same-geometry fallback with neutral materials and larger image; not the live 3D render",
+      "purpose": "R76 authentic CAD parameter-scene static fallback,360x240; industry product examples and home photos preserved",
       "source": {
         "parent_ids": [
-          "TECH3D-R63-SPEED-MA"
+          "CAD-002-GLB-COMPACT"
         ],
-        "recipe": "Exact production R71 frame 1,360x240,Lanczos,JPEG72; original old fallback recoverable from base dde0fece"
+        "recipe": "Exact production CAD scene frame; Lanczos360x240,JPEG76. See technical-r76 scripts/provenance; original prior fallback preserved in Git history."
       },
       "storage_status": "repo_archived",
-      "inspection_status": "production_WebGL_render_checked;native_pending",
-      "approval_status": "R71_pending_native_user_review",
+      "inspection_status": "R76 actual_CAD_WebGL_and_three_widths_checked;native_pending",
+      "approval_status": "R76_pending_native_user_review",
       "consumers": [
         "components/machine-demo"
       ],
-      "bytes": 3870,
-      "sha256": "b88cdfe082ee6872dcf18e82408022b1a3c57e7d5120fcf9bac20210c2240473",
-      "git_blob_sha": "5bb3d612d0093acf7cfa41c6cedc45069e28b5fe",
+      "bytes": 4351,
+      "sha256": "ca3534e1d5daffc00c841fe334e1830090c75cf3dcbf67c081f1b1171cbd1ab0",
+      "git_blob_sha": "34e07c3ab6720c3c695da5c213c68e7d18ee58c9",
       "dimensions": [
         360,
         240
@@ -4836,22 +4836,22 @@
       "id": "R65-NATIVE-POWER-MA",
       "repo_path": "assets/technical-native/power-ma.jpg",
       "kind": "native_runtime_image_derivative",
-      "purpose": "R71 same-geometry fallback with neutral materials and larger image; not the live 3D render",
+      "purpose": "R76 authentic CAD parameter-scene static fallback,360x240; industry product examples and home photos preserved",
       "source": {
         "parent_ids": [
-          "TECH3D-R61-POWER-MA"
+          "CAD-002-GLB-COMPACT"
         ],
-        "recipe": "Exact production R71 frame 1,360x240,Lanczos,JPEG72; original old fallback recoverable from base dde0fece"
+        "recipe": "Exact production CAD scene frame; Lanczos360x240,JPEG76. See technical-r76 scripts/provenance; original prior fallback preserved in Git history."
       },
       "storage_status": "repo_archived",
-      "inspection_status": "production_WebGL_render_checked;native_pending",
-      "approval_status": "R71_pending_native_user_review",
+      "inspection_status": "R76 actual_CAD_WebGL_and_three_widths_checked;native_pending",
+      "approval_status": "R76_pending_native_user_review",
       "consumers": [
         "components/machine-demo"
       ],
-      "bytes": 6291,
-      "sha256": "5343c46a87ce2922f950d677e7969af5a4e87d59f9e2cffdfa1307e337dcf76d",
-      "git_blob_sha": "2368abb6fc9d4e0605da58058da76c35b50c98c6",
+      "bytes": 5946,
+      "sha256": "7c575b2470aa34919d429cdd8cee37a99fedfdfd9527fa2e9a46a9421bfa81df",
+      "git_blob_sha": "fcc18466ec76ce42637ed8b1064fec1eff94dfdc",
       "dimensions": [
         360,
         240
@@ -4861,22 +4861,22 @@
       "id": "R65-NATIVE-DIMENSION-MA",
       "repo_path": "assets/technical-native/dimension-ma.jpg",
       "kind": "native_runtime_image_derivative",
-      "purpose": "R71 same-geometry fallback with neutral materials and larger image; not the live 3D render",
+      "purpose": "R76 authentic CAD parameter-scene static fallback,360x240; industry product examples and home photos preserved",
       "source": {
         "parent_ids": [
-          "TECH3D-R63-DIMENSION-MA"
+          "CAD-002-GLB-COMPACT"
         ],
-        "recipe": "Exact production R71 frame 1,360x240,Lanczos,JPEG72; original old fallback recoverable from base dde0fece"
+        "recipe": "Exact production CAD scene frame; Lanczos360x240,JPEG76. See technical-r76 scripts/provenance; original prior fallback preserved in Git history."
       },
       "storage_status": "repo_archived",
-      "inspection_status": "production_WebGL_render_checked;native_pending",
-      "approval_status": "R71_pending_native_user_review",
+      "inspection_status": "R76 actual_CAD_WebGL_and_three_widths_checked;native_pending",
+      "approval_status": "R76_pending_native_user_review",
       "consumers": [
         "components/machine-demo"
       ],
-      "bytes": 7376,
-      "sha256": "116b8c433447bee337f5c393e43721b808444d53807cec4a71c2ad62e35c718e",
-      "git_blob_sha": "a312efb1f4fa4c300934a2a7a5dfadfa4a39f17a",
+      "bytes": 6489,
+      "sha256": "5f355be06faf81743a8d0f2a68ef8e03862cf4f8da8bb2ddfc1c7963c914e9af",
+      "git_blob_sha": "5966d108fb6c9a067b288669adeeed90ecd68894",
       "dimensions": [
         360,
         240
@@ -4886,22 +4886,22 @@
       "id": "R65-NATIVE-WEIGHT-MA",
       "repo_path": "assets/technical-native/weight-ma.jpg",
       "kind": "native_runtime_image_derivative",
-      "purpose": "R71 same-geometry fallback with neutral materials and larger image; not the live 3D render",
+      "purpose": "R76 authentic CAD parameter-scene static fallback,360x240; industry product examples and home photos preserved",
       "source": {
         "parent_ids": [
-          "TECH3D-R63-WEIGHT-MA"
+          "CAD-002-GLB-COMPACT"
         ],
-        "recipe": "Exact production R71 frame 1,360x240,Lanczos,JPEG72; original old fallback recoverable from base dde0fece"
+        "recipe": "Exact production CAD scene frame; Lanczos360x240,JPEG76. See technical-r76 scripts/provenance; original prior fallback preserved in Git history."
       },
       "storage_status": "repo_archived",
-      "inspection_status": "production_WebGL_render_checked;native_pending",
-      "approval_status": "R71_pending_native_user_review",
+      "inspection_status": "R76 actual_CAD_WebGL_and_three_widths_checked;native_pending",
+      "approval_status": "R76_pending_native_user_review",
       "consumers": [
         "components/machine-demo"
       ],
-      "bytes": 8380,
-      "sha256": "abdfcf37d96ceef26c7f3cd6415fcae477a739f400c45fa9f5a34defc89789c7",
-      "git_blob_sha": "97ae515483635f7750114f6afea5d2cc56939277",
+      "bytes": 7010,
+      "sha256": "b53eda5ed6098b130d19c9ec38642bd29bb9ce23de8eaf9c4ce1d7d3fb6fe9ce",
+      "git_blob_sha": "17c4a660871a0491894ca41fb25c20a7553189a9",
       "dimensions": [
         360,
         240
@@ -5426,113 +5426,127 @@
       "id": "R75-CAD-DATA-0",
       "original_name": "data.js",
       "repo_path": "cad-ea-0/data.js",
-      "bytes": 1850019,
-      "sha256": "444e10877aef230f500a6b725f01b039339f088eaea355344bfb83308e324b8b",
-      "git_blob_sha": "567b8daf6a8a00acbb21d4063d347b86be318210",
-      "purpose": "Local subpackage of authentic EA CAD mobile display geometry, with product materials and baked contact occlusion; all1126 source mesh parts retained.",
+      "bytes": 995975,
+      "sha256": "b2b4cde71ce7bc5c40777996c88f8846fcd8e71433c23f07784d0690dee12a63",
+      "git_blob_sha": "3e731d105f40c172f7b33c5464f95ba82e2923d2",
+      "purpose": "R76 local authentic EA CAD packet v2: lossless first-use prediction/byte-plane packing with actual-primitive selection; all1126 meshes/1130 primitives/737684 triangles preserved",
       "parent_id": "CAD-002-GLB-COMPACT",
       "consumers": [
-        "components/product-viewer/index.js"
+        "components/product-viewer/index.js",
+        "components/machine-demo/index.js"
       ],
-      "inspection_status": "decoded_actual_geometry_and_WebGL_checked",
+      "inspection_status": "canonical_quantized_and_expandedFloat32_R75_streams_bit_exact;actual_CAD_WebGL_checked",
       "storage_status": "repo_archived",
-      "approval_status": "pending_user_review"
+      "approval_status": "R76_pending_native_user_review",
+      "derivative_revision": "R76"
     },
     {
       "id": "R75-CAD-DATA-1",
       "original_name": "data.js",
       "repo_path": "cad-ea-1/data.js",
-      "bytes": 1850019,
-      "sha256": "b1869625ee470634bac0226b091c22594d3d6b23d15a0e066afbde06ce7b4b4a",
-      "git_blob_sha": "5dd6e233d5bf7d6271957e7a4417bee34c1e7298",
-      "purpose": "Local subpackage of authentic EA CAD mobile display geometry, with product materials and baked contact occlusion; all1126 source mesh parts retained.",
+      "bytes": 995975,
+      "sha256": "d7a7c6cc304ec74350986e779e9600df252219ff0c3e2a0ae2c542860218fd20",
+      "git_blob_sha": "39cc1b1945d80da1a94ffe79a5d726c1dd54f40e",
+      "purpose": "R76 local authentic EA CAD packet v2: lossless first-use prediction/byte-plane packing with actual-primitive selection; all1126 meshes/1130 primitives/737684 triangles preserved",
       "parent_id": "CAD-002-GLB-COMPACT",
       "consumers": [
-        "components/product-viewer/index.js"
+        "components/product-viewer/index.js",
+        "components/machine-demo/index.js"
       ],
-      "inspection_status": "decoded_actual_geometry_and_WebGL_checked",
+      "inspection_status": "canonical_quantized_and_expandedFloat32_R75_streams_bit_exact;actual_CAD_WebGL_checked",
       "storage_status": "repo_archived",
-      "approval_status": "pending_user_review"
+      "approval_status": "R76_pending_native_user_review",
+      "derivative_revision": "R76"
     },
     {
       "id": "R75-CAD-DATA-2",
       "original_name": "data.js",
       "repo_path": "cad-ea-2/data.js",
-      "bytes": 1850019,
-      "sha256": "ed056f7f80f81909387630114fbcaec1bd5804ee325d53d84714f22cdbbefe63",
-      "git_blob_sha": "398575fa16bfc17f6d7c504bfa95fc04bc35a931",
-      "purpose": "Local subpackage of authentic EA CAD mobile display geometry, with product materials and baked contact occlusion; all1126 source mesh parts retained.",
+      "bytes": 995975,
+      "sha256": "1aefbab48fef4284adeb739870b3ac38073e77379713e044c620365606147faf",
+      "git_blob_sha": "c6b99341a9eb55135c3e63482d5032fac22e76d6",
+      "purpose": "R76 local authentic EA CAD packet v2: lossless first-use prediction/byte-plane packing with actual-primitive selection; all1126 meshes/1130 primitives/737684 triangles preserved",
       "parent_id": "CAD-002-GLB-COMPACT",
       "consumers": [
-        "components/product-viewer/index.js"
+        "components/product-viewer/index.js",
+        "components/machine-demo/index.js"
       ],
-      "inspection_status": "decoded_actual_geometry_and_WebGL_checked",
+      "inspection_status": "canonical_quantized_and_expandedFloat32_R75_streams_bit_exact;actual_CAD_WebGL_checked",
       "storage_status": "repo_archived",
-      "approval_status": "pending_user_review"
+      "approval_status": "R76_pending_native_user_review",
+      "derivative_revision": "R76"
     },
     {
       "id": "R75-CAD-DATA-3",
       "original_name": "data.js",
       "repo_path": "cad-ea-3/data.js",
-      "bytes": 1850019,
-      "sha256": "4ecfe922d32b02e7550adec05e5a8401015379347bda381c8af416f8c1c72b35",
-      "git_blob_sha": "fbf03809e9d94b32a0f36e809d8c766256c8b6ca",
-      "purpose": "Local subpackage of authentic EA CAD mobile display geometry, with product materials and baked contact occlusion; all1126 source mesh parts retained.",
+      "bytes": 995975,
+      "sha256": "ca900bd57fbdb57accb27164b92c04cf518e2e0becbec91efa27cc1d2caa5fc1",
+      "git_blob_sha": "8508f889a833501011f76802969f7a4ed8b2ad4c",
+      "purpose": "R76 local authentic EA CAD packet v2: lossless first-use prediction/byte-plane packing with actual-primitive selection; all1126 meshes/1130 primitives/737684 triangles preserved",
       "parent_id": "CAD-002-GLB-COMPACT",
       "consumers": [
-        "components/product-viewer/index.js"
+        "components/product-viewer/index.js",
+        "components/machine-demo/index.js"
       ],
-      "inspection_status": "decoded_actual_geometry_and_WebGL_checked",
+      "inspection_status": "canonical_quantized_and_expandedFloat32_R75_streams_bit_exact;actual_CAD_WebGL_checked",
       "storage_status": "repo_archived",
-      "approval_status": "pending_user_review"
+      "approval_status": "R76_pending_native_user_review",
+      "derivative_revision": "R76"
     },
     {
       "id": "R75-CAD-DATA-4",
       "original_name": "data.js",
       "repo_path": "cad-ea-4/data.js",
-      "bytes": 1850019,
-      "sha256": "ab3346423b7cb2e1e1d5c72f00af6df2c5dbef338faf23dfb50da742a1123af8",
-      "git_blob_sha": "a3432a22fc9884c63ac52a748dd5270cf182cde6",
-      "purpose": "Local subpackage of authentic EA CAD mobile display geometry, with product materials and baked contact occlusion; all1126 source mesh parts retained.",
+      "bytes": 995975,
+      "sha256": "8755aa5339628bd9458611c74a1b67e41f1707c9ed1d2770143ac9075d7a604c",
+      "git_blob_sha": "1d2c2b051dbc5bdd5c33fdaef66397f0ff2a8bd7",
+      "purpose": "R76 local authentic EA CAD packet v2: lossless first-use prediction/byte-plane packing with actual-primitive selection; all1126 meshes/1130 primitives/737684 triangles preserved",
       "parent_id": "CAD-002-GLB-COMPACT",
       "consumers": [
-        "components/product-viewer/index.js"
+        "components/product-viewer/index.js",
+        "components/machine-demo/index.js"
       ],
-      "inspection_status": "decoded_actual_geometry_and_WebGL_checked",
+      "inspection_status": "canonical_quantized_and_expandedFloat32_R75_streams_bit_exact;actual_CAD_WebGL_checked",
       "storage_status": "repo_archived",
-      "approval_status": "pending_user_review"
+      "approval_status": "R76_pending_native_user_review",
+      "derivative_revision": "R76"
     },
     {
       "id": "R75-CAD-DATA-5",
       "original_name": "data.js",
       "repo_path": "cad-ea-5/data.js",
-      "bytes": 1850019,
-      "sha256": "1185046c6fd1521b03dc5112e082e46e074ea685c1e7147bd1cc3ef1c6f2e4a4",
-      "git_blob_sha": "897a2032f5bd413993b5adf3441550468bd43cf2",
-      "purpose": "Local subpackage of authentic EA CAD mobile display geometry, with product materials and baked contact occlusion; all1126 source mesh parts retained.",
+      "bytes": 995975,
+      "sha256": "c81320247fddcb8f9c111ddbba750229321ac0bfe53be3409ad890c139426eea",
+      "git_blob_sha": "f8d44e85f904da9500fda4a1501853b1b5517a21",
+      "purpose": "R76 local authentic EA CAD packet v2: lossless first-use prediction/byte-plane packing with actual-primitive selection; all1126 meshes/1130 primitives/737684 triangles preserved",
       "parent_id": "CAD-002-GLB-COMPACT",
       "consumers": [
-        "components/product-viewer/index.js"
+        "components/product-viewer/index.js",
+        "components/machine-demo/index.js"
       ],
-      "inspection_status": "decoded_actual_geometry_and_WebGL_checked",
+      "inspection_status": "canonical_quantized_and_expandedFloat32_R75_streams_bit_exact;actual_CAD_WebGL_checked",
       "storage_status": "repo_archived",
-      "approval_status": "pending_user_review"
+      "approval_status": "R76_pending_native_user_review",
+      "derivative_revision": "R76"
     },
     {
       "id": "R75-CAD-DATA-6",
       "original_name": "data.js",
       "repo_path": "cad-ea-6/data.js",
-      "bytes": 972951,
-      "sha256": "a1c44c55121e083c5ffb75afa7dcb18d07ea651122923fbf9c43de1abb801216",
-      "git_blob_sha": "c96bd261fd7fc291aa9d35bb7b57f82ca290e376",
-      "purpose": "Local subpackage of authentic EA CAD mobile display geometry, with product materials and baked contact occlusion; all1126 source mesh parts retained.",
+      "bytes": 995955,
+      "sha256": "07d2a5dea27d75fa6957e87bb5b3c980eadf0d34d0f2c7d730767da706d728ec",
+      "git_blob_sha": "0b4f47e0bd95f297e7a8616ba6ebd44169b560ba",
+      "purpose": "R76 local authentic EA CAD packet v2: lossless first-use prediction/byte-plane packing with actual-primitive selection; all1126 meshes/1130 primitives/737684 triangles preserved",
       "parent_id": "CAD-002-GLB-COMPACT",
       "consumers": [
-        "components/product-viewer/index.js"
+        "components/product-viewer/index.js",
+        "components/machine-demo/index.js"
       ],
-      "inspection_status": "decoded_actual_geometry_and_WebGL_checked",
+      "inspection_status": "canonical_quantized_and_expandedFloat32_R75_streams_bit_exact;actual_CAD_WebGL_checked",
       "storage_status": "repo_archived",
-      "approval_status": "pending_user_review"
+      "approval_status": "R76_pending_native_user_review",
+      "derivative_revision": "R76"
     },
     {
       "id": "R75-CAD-PRODUCT-REVIEW",
@@ -5549,6 +5563,32 @@
       "inspection_status": "decoded_actual_geometry_and_WebGL_checked",
       "storage_status": "repo_archived",
       "approval_status": "pending_user_review"
+    },
+    {
+      "id": "R76-CAD-SCENE-REVIEW",
+      "repo_path": "project-memory/references/cad/technical-r76/scene-review.jpg",
+      "kind": "internal_QA_derivative",
+      "parent_id": "CAD-002-GLB-COMPACT",
+      "purpose": "Internal production WebGL QA of13 actual CAD scenes; not native phone acceptance",
+      "storage_status": "repo_archived",
+      "inspection_status": "actual_render_inspected",
+      "approval_status": "pending_native_and_user_review",
+      "bytes": 131328,
+      "sha256": "36f5a76925953a172d210c010eb2c95ec8accf004ecbe05e524df85b48edbb24",
+      "git_blob_sha": "8912f58c9e8b34b7bba42fd6acab6945d8d3a250"
+    },
+    {
+      "id": "R76-CAD-PHONE-REVIEW",
+      "repo_path": "project-memory/references/cad/technical-r76/phone-review.jpg",
+      "kind": "internal_QA_derivative",
+      "parent_id": "CAD-002-GLB-COMPACT",
+      "purpose": "Internal320px modal geometry/label review; CJK glyphs not evaluated; not native acceptance",
+      "storage_status": "repo_archived",
+      "inspection_status": "actual_render_inspected",
+      "approval_status": "pending_native_and_user_review",
+      "bytes": 88488,
+      "sha256": "2e931bcf1fd1177fe64837c05d8f5f3d5257a7f4509e3d342485f5d22bd422f4",
+      "git_blob_sha": "52bc09211ff9818ad6dc476fc84f6c382ae9d796"
     }
   ],
   "historical_candidates": [
@@ -5626,5 +5666,5 @@
   "inventory_scope": "包含当前运行资源、本轮全新首页衍生图与导航资源，以及已登记的历史参考；不声称穷尽所有旧聊天素材。",
   "repository": "X-system/ENE-Zhixuan-WeChat-MiniProgram",
   "schema_version": 1,
-  "updated_at": "2026-10-28"
+  "updated_at": "2026-10-29"
 }

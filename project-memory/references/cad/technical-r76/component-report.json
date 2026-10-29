@@ -1,0 +1,150 @@
+{
+  "native": false,
+  "note": "Real component/decoder/GPU in browser; no native WeChat performance or CJK glyph acceptance",
+  "report": [
+    {
+      "width": 320,
+      "kind": "clamp",
+      "series": "EA",
+      "automaticTime": 0.20400000000000001,
+      "partCount": 229,
+      "glError": 0,
+      "drag": true,
+      "pinchBlocked": true,
+      "hide": true,
+      "failureAndRetry": true
+    },
+    {
+      "width": 320,
+      "kind": "speed",
+      "series": "EA",
+      "automaticTime": 0.163,
+      "partCount": 280,
+      "glError": 0,
+      "drag": true,
+      "pinchBlocked": true,
+      "hide": true,
+      "failureAndRetry": true
+    },
+    {
+      "width": 320,
+      "kind": "dimension",
+      "series": "EA",
+      "automaticTime": 0.161,
+      "partCount": 1130,
+      "glError": 0,
+      "drag": true,
+      "pinchBlocked": true,
+      "hide": true,
+      "failureAndRetry": true
+    },
+    {
+      "width": 320,
+      "kind": "dimension",
+      "series": "MA",
+      "automaticTime": 0.162,
+      "partCount": 1130,
+      "glError": 0,
+      "drag": true,
+      "pinchBlocked": true,
+      "hide": true,
+      "failureAndRetry": true
+    },
+    {
+      "width": 393,
+      "kind": "clamp",
+      "series": "EA",
+      "automaticTime": 0.163,
+      "partCount": 229,
+      "glError": 0,
+      "drag": true,
+      "pinchBlocked": true,
+      "hide": true,
+      "failureAndRetry": true
+    },
+    {
+      "width": 393,
+      "kind": "speed",
+      "series": "EA",
+      "automaticTime": 0.162,
+      "partCount": 280,
+      "glError": 0,
+      "drag": true,
+      "pinchBlocked": true,
+      "hide": true,
+      "failureAndRetry": true
+    },
+    {
+      "width": 393,
+      "kind": "dimension",
+      "series": "EA",
+      "automaticTime": 0.161,
+      "partCount": 1130,
+      "glError": 0,
+      "drag": true,
+      "pinchBlocked": true,
+      "hide": true,
+      "failureAndRetry": true
+    },
+    {
+      "width": 393,
+      "kind": "dimension",
+      "series": "MA",
+      "automaticTime": 0.161,
+      "partCount": 1130,
+      "glError": 0,
+      "drag": true,
+      "pinchBlocked": true,
+      "hide": true,
+      "failureAndRetry": true
+    },
+    {
+      "width": 430,
+      "kind": "clamp",
+      "series": "EA",
+      "automaticTime": 0.163,
+      "partCount": 229,
+      "glError": 0,
+      "drag": true,
+      "pinchBlocked": true,
+      "hide": true,
+      "failureAndRetry": true
+    },
+    {
+      "width": 430,
+      "kind": "speed",
+      "series": "EA",
+      "automaticTime": 0.165,
+      "partCount": 280,
+      "glError": 0,
+      "drag": true,
+      "pinchBlocked": true,
+      "hide": true,
+      "failureAndRetry": true
+    },
+    {
+      "width": 430,
+      "kind": "dimension",
+      "series": "EA",
+      "automaticTime": 0.162,
+      "partCount": 1130,
+      "glError": 0,
+      "drag": true,
+      "pinchBlocked": true,
+      "hide": true,
+      "failureAndRetry": true
+    },
+    {
+      "width": 430,
+      "kind": "dimension",
+      "series": "MA",
+      "automaticTime": 0.162,
+      "partCount": 1130,
+      "glError": 0,
+      "drag": true,
+      "pinchBlocked": true,
+      "hide": true,
+      "failureAndRetry": true
+    }
+  ]
+}

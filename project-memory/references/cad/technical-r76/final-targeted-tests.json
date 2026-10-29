@@ -1,0 +1,44 @@
+[
+  {
+    "test": "cad-product.test.cjs",
+    "exit": 0,
+    "output": "PASS authentic CAD packet, 1126 parts / 1130 primitives, geometry bounds, normals/AO, material roles, async cache and calibrated camera\n",
+    "error": ""
+  },
+  {
+    "test": "cad-technical.test.cjs",
+    "exit": 0,
+    "output": "PASS 13 authentic CAD scenes; 190 rigid-joint poses; force after contact, inner rod tangents,160ms injection/no nozzle crossing,fixed A/B,rear adjustment,actual ejector/drop-floor,13 real heaters,whole power/LWH/gravity,MA reference disclosure\n",
+    "error": ""
+  },
+  {
+    "test": "machine-3d.test.cjs",
+    "exit": 0,
+    "output": "PASS shared effect meshes and six industry products; authentic-CAD async component handoff,texture gate,independent clock,pause/replay/reduced motion,hide/detach/stale callbacks,failed package/GPU retry,kind change,correct orbit inputs and no pinch zoom\n",
+    "error": ""
+  },
+  {
+    "test": "technical-components.test.cjs",
+    "exit": 0,
+    "output": "PASS reused parameter component refreshes display spacing without changing values, units or detail data\nPASS every displayed machine parameter emits its own stable id and has an existing semantic icon\nPASS the full grid is persistent with a final odd card spanning both columns and readable labels\nPASS 3D detail pause is controlled, replay calls the live renderer and reset does not alter values\nPASS reduced motion suppresses automatic resume and reconfigure event is limited to configurable choices\nPASS parameter changes reset the detail scroll intent without modifying parameter data\n[ENE_STARTUP] {\"stage\":\"home:load\",\"ms\":1}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":2}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":2}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":2}\n[ENE_STARTUP] {\"stage\":\"home:load\",\"ms\":6}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":6}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":6}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":6}\n[ENE_STARTUP] {\"stage\":\"home:load\",\"ms\":7}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":8}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":8}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":8}\n[ENE_STARTUP] {\"stage\":\"home:load\",\"ms\":9}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":9}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":9}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":9}\n[ENE_STARTUP] {\"stage\":\"home:load\",\"ms\":11}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":11}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":11}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":11}\n[ENE_STARTUP] {\"stage\":\"home:load\",\"ms\":13}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":13}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":13}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":13}\n[ENE_STARTUP] {\"stage\":\"home:load\",\"ms\":15}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":15}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":15}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":15}\n[ENE_STARTUP] {\"stage\":\"home:load\",\"ms\":17}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":17}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":17}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":17}\n[ENE_STARTUP] {\"stage\":\"home:load\",\"ms\":19}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":19}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":19}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":19}\n[ENE_STARTUP] {\"stage\":\"home:load\",\"ms\":21}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":21}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":21}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":21}\n[ENE_STARTUP] {\"stage\":\"home:load\",\"ms\":23}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":23}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":23}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":23}\n[ENE_STARTUP] {\"stage\":\"home:load\",\"ms\":25}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":25}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":25}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":25}\n[ENE_STARTUP] {\"stage\":\"home:load\",\"ms\":26}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":27}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":27}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":27}\n[ENE_STARTUP] {\"stage\":\"home:load\",\"ms\":29}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":29}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":29}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":29}\n[ENE_STARTUP] {\"stage\":\"home:load\",\"ms\":31}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":31}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":31}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":31}\n[ENE_STARTUP] {\"stage\":\"home:load\",\"ms\":33}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":33}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":33}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":33}\nPASS all home model parameters open exact values without routing or replacing the selected model\n[ENE_STARTUP] {\"stage\":\"home:load\",\"ms\":35}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":35}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":35}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":35}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":35}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":35}\nPASS home parameter overlay closes on hide, model close and tab changes; reduced motion stays paused\nPASS detail content has explicit readable sizing, full native modal clearance and pause/reduced-motion contracts\n9 shared technical component and model-detail scenarios passed.\n",
+    "error": ""
+  },
+  {
+    "test": "startup-diagnostics.test.cjs",
+    "exit": 0,
+    "output": "PASS local/native startup diagnostics: bounded redacted events, deferred bridge calls, no failure loops, unverified delivery and preserved business state\n",
+    "error": ""
+  },
+  {
+    "test": "package-budget.test.cjs",
+    "exit": 0,
+    "output": "PASS package budgets {\"main\":{\"bytes\":1973926,\"count\":143},\"cad-ea-0\":{\"bytes\":1040933,\"count\":10},\"cad-ea-1\":{\"bytes\":995996,\"count\":4},\"cad-ea-2\":{\"bytes\":995996,\"count\":4},\"cad-ea-3\":{\"bytes\":995996,\"count\":4},\"cad-ea-4\":{\"bytes\":995996,\"count\":4},\"cad-ea-5\":{\"bytes\":995996,\"count\":4},\"cad-ea-6\":{\"bytes\":995976,\"count\":4}} actual WeChat compilation still required\n",
+    "error": ""
+  },
+  {
+    "test": "runtime-images.test.mjs",
+    "exit": 0,
+    "output": "Runtime image preflight: 70 valid JPEG/PNG/GIF/SVG files;4 product photos and27 technical resources explicitly included\nPASS runtime image guard catches unsupported image format and missing product photographs before preview\n",
+    "error": ""
+  }
+]

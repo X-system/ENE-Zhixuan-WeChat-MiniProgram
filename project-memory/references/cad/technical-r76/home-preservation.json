@@ -1,0 +1,80 @@
+{
+  "expandedFloat32MeshesBitExact": true,
+  "materialAndExtraNodesExact": true,
+  "photoCameraAndProjectionsExact": true,
+  "shadersExact": true,
+  "report": [
+    {
+      "oldMesh": "cad-gray",
+      "newMesh": "cad-all-gray",
+      "bytes": 1076256,
+      "sha256": "eeba687cdfc1934b10a1205602d0071cc11a386a0b005643f9816ef9096dbc8d"
+    },
+    {
+      "oldMesh": "cad-steel",
+      "newMesh": "cad-all-steel",
+      "bytes": 40416840,
+      "sha256": "bbb3166af80940b8939555716f572ebcf204fe523c1e099c6c76af5c3b5ad43c"
+    },
+    {
+      "oldMesh": "cad-dark",
+      "newMesh": "cad-all-dark",
+      "bytes": 5624496,
+      "sha256": "03e970a81129d02050b40e9b499ce6e34c89e1ee03b8b26a44313782d2a5dfc4"
+    },
+    {
+      "oldMesh": "cad-white",
+      "newMesh": "cad-all-white",
+      "bytes": 2623824,
+      "sha256": "5cdc3eeabd49cab02fc740a6d9e450c171a18ceca76a8adc516bda5833845f47"
+    },
+    {
+      "oldMesh": "cad-hmi",
+      "newMesh": "cad-all-hmi",
+      "bytes": 1872,
+      "sha256": "5937c57c00dbc65f5e05c3582a0b7589e2a5e7c8b3dcfc8f54fca78620eba6e3"
+    },
+    {
+      "oldMesh": "cad-glass",
+      "newMesh": "cad-all-glass",
+      "bytes": 4032,
+      "sha256": "023a17f808c96edc0d629cfdb2e77398a111d4137fff7090563df49b3e517d9f"
+    },
+    {
+      "oldMesh": "cad-bright",
+      "newMesh": "cad-all-bright",
+      "bytes": 2125008,
+      "sha256": "a59b66cfc684e93cd9fc06436a0ee29362ba05cdd54cda9ab8513a001d895c4e"
+    },
+    {
+      "oldMesh": "cad-clear",
+      "newMesh": "cad-all-clear",
+      "bytes": 4896,
+      "sha256": "e512b2f10c6775eca26cefdc5c2ddbd31c4e7165046ff64d2e76bf931aac42be"
+    },
+    {
+      "oldMesh": "cad-teal",
+      "newMesh": "cad-all-teal",
+      "bytes": 726912,
+      "sha256": "715f4d5cf825bc3a8f4584bca416f4eb76fa5399712a56a7b0406ca903019942"
+    },
+    {
+      "oldMesh": "cad-trim",
+      "newMesh": "cad-all-trim",
+      "bytes": 457128,
+      "sha256": "0586e43f0aea0712b113993b050a9db0f2c7c8eb276f869b3b9942d5475cc038"
+    },
+    {
+      "oldMesh": "cad-logo",
+      "newMesh": "cad-all-logo",
+      "bytes": 10944,
+      "sha256": "5b1f2354904af2544e10c61ef1ee6297e33f00b10189fec9af7d1a5a0b670967"
+    },
+    {
+      "oldMesh": "cad-label",
+      "newMesh": "cad-all-label",
+      "bytes": 41040,
+      "sha256": "58624a9aea14f44bf057dc476eff9b7072a2027f9e0afd0aa94a6e1d0cfcb8e9"
+    }
+  ]
+}

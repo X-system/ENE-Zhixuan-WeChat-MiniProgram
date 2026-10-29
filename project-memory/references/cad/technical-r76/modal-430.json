@@ -1,0 +1,355 @@
+{
+  "width": 430,
+  "height": 932,
+  "report": [
+    {
+      "name": "23-spec-clamp",
+      "time": 2.7,
+      "kind": "clamp",
+      "stage": {
+        "width": 388,
+        "height": 300
+      },
+      "bad": [],
+      "glError": 0,
+      "metrics": []
+    },
+    {
+      "name": "24-spec-spacing",
+      "time": 2.7,
+      "kind": "spacing",
+      "stage": {
+        "width": 388,
+        "height": 290
+      },
+      "bad": [],
+      "glError": 0,
+      "metrics": []
+    },
+    {
+      "name": "25-spec-speed",
+      "time": 1.21,
+      "kind": "speed",
+      "stage": {
+        "width": 388,
+        "height": 290
+      },
+      "bad": [],
+      "glError": 0,
+      "metrics": []
+    },
+    {
+      "name": "26-spec-stroke",
+      "time": 4.6,
+      "kind": "stroke",
+      "stage": {
+        "width": 388,
+        "height": 290
+      },
+      "bad": [],
+      "glError": 0,
+      "metrics": []
+    },
+    {
+      "name": "27-spec-clamp-stroke",
+      "time": 8.6,
+      "kind": "clamp-stroke",
+      "stage": {
+        "width": 388,
+        "height": 290
+      },
+      "bad": [],
+      "glError": 0,
+      "metrics": []
+    },
+    {
+      "name": "28-spec-mold",
+      "time": 2.7,
+      "kind": "mold",
+      "stage": {
+        "width": 388,
+        "height": 290
+      },
+      "bad": [],
+      "glError": 0,
+      "metrics": []
+    },
+    {
+      "name": "29-spec-ejector",
+      "time": 2.7,
+      "kind": "ejector",
+      "stage": {
+        "width": 388,
+        "height": 290
+      },
+      "bad": [],
+      "glError": 0,
+      "metrics": []
+    },
+    {
+      "name": "30-spec-power",
+      "time": 2.7,
+      "kind": "power",
+      "stage": {
+        "width": 388,
+        "height": 270
+      },
+      "bad": [],
+      "glError": 0,
+      "metrics": []
+    },
+    {
+      "name": "31-spec-heat",
+      "time": 2.7,
+      "kind": "heat",
+      "stage": {
+        "width": 388,
+        "height": 290
+      },
+      "bad": [],
+      "glError": 0,
+      "metrics": []
+    },
+    {
+      "name": "32-spec-dimension",
+      "time": 2.7,
+      "kind": "dimension",
+      "stage": {
+        "width": 388,
+        "height": 270
+      },
+      "bad": [],
+      "glError": 0,
+      "metrics": []
+    },
+    {
+      "name": "33-spec-weight",
+      "time": 2.7,
+      "kind": "weight",
+      "stage": {
+        "width": 388,
+        "height": 270
+      },
+      "bad": [],
+      "glError": 0,
+      "metrics": []
+    },
+    {
+      "name": "choice-screw",
+      "time": 2.7,
+      "kind": "screw",
+      "stage": {
+        "width": 388,
+        "height": 290
+      },
+      "bad": [],
+      "glError": 0,
+      "metrics": []
+    },
+    {
+      "name": "choice-industry",
+      "time": 2.7,
+      "kind": "application",
+      "stage": {
+        "width": 388,
+        "height": 290
+      },
+      "bad": [],
+      "glError": 0,
+      "metrics": []
+    },
+    {
+      "name": "choice-material",
+      "time": 2.7,
+      "kind": "material",
+      "stage": {
+        "width": 388,
+        "height": 290
+      },
+      "bad": [],
+      "glError": 0,
+      "metrics": []
+    },
+    {
+      "name": "23-spec-clamp",
+      "time": 0,
+      "kind": "clamp",
+      "stage": {
+        "width": 388,
+        "height": 300
+      },
+      "bad": [],
+      "glError": 0,
+      "metrics": []
+    },
+    {
+      "name": "23-spec-clamp",
+      "time": 1.3,
+      "kind": "clamp",
+      "stage": {
+        "width": 388,
+        "height": 300
+      },
+      "bad": [],
+      "glError": 0,
+      "metrics": []
+    },
+    {
+      "name": "23-spec-clamp",
+      "time": 1.56,
+      "kind": "clamp",
+      "stage": {
+        "width": 388,
+        "height": 300
+      },
+      "bad": [],
+      "glError": 0,
+      "metrics": []
+    },
+    {
+      "name": "23-spec-clamp",
+      "time": 2.1,
+      "kind": "clamp",
+      "stage": {
+        "width": 388,
+        "height": 300
+      },
+      "bad": [],
+      "glError": 0,
+      "metrics": []
+    },
+    {
+      "name": "23-spec-clamp",
+      "time": 2.8,
+      "kind": "clamp",
+      "stage": {
+        "width": 388,
+        "height": 300
+      },
+      "bad": [],
+      "glError": 0,
+      "metrics": []
+    },
+    {
+      "name": "25-spec-speed",
+      "time": 0.7,
+      "kind": "speed",
+      "stage": {
+        "width": 388,
+        "height": 290
+      },
+      "bad": [],
+      "glError": 0,
+      "metrics": []
+    },
+    {
+      "name": "25-spec-speed",
+      "time": 1.58,
+      "kind": "speed",
+      "stage": {
+        "width": 388,
+        "height": 290
+      },
+      "bad": [],
+      "glError": 0,
+      "metrics": []
+    },
+    {
+      "name": "26-spec-stroke",
+      "time": 0,
+      "kind": "stroke",
+      "stage": {
+        "width": 388,
+        "height": 290
+      },
+      "bad": [],
+      "glError": 0,
+      "metrics": []
+    },
+    {
+      "name": "26-spec-stroke",
+      "time": 2.7,
+      "kind": "stroke",
+      "stage": {
+        "width": 388,
+        "height": 290
+      },
+      "bad": [],
+      "glError": 0,
+      "metrics": []
+    },
+    {
+      "name": "26-spec-stroke",
+      "time": 5.3,
+      "kind": "stroke",
+      "stage": {
+        "width": 388,
+        "height": 290
+      },
+      "bad": [],
+      "glError": 0,
+      "metrics": []
+    },
+    {
+      "name": "27-spec-clamp-stroke",
+      "time": 0,
+      "kind": "clamp-stroke",
+      "stage": {
+        "width": 388,
+        "height": 290
+      },
+      "bad": [],
+      "glError": 0,
+      "metrics": []
+    },
+    {
+      "name": "27-spec-clamp-stroke",
+      "time": 3.8,
+      "kind": "clamp-stroke",
+      "stage": {
+        "width": 388,
+        "height": 290
+      },
+      "bad": [],
+      "glError": 0,
+      "metrics": []
+    },
+    {
+      "name": "29-spec-ejector",
+      "time": 0.3,
+      "kind": "ejector",
+      "stage": {
+        "width": 388,
+        "height": 290
+      },
+      "bad": [],
+      "glError": 0,
+      "metrics": []
+    },
+    {
+      "name": "29-spec-ejector",
+      "time": 1.12,
+      "kind": "ejector",
+      "stage": {
+        "width": 388,
+        "height": 290
+      },
+      "bad": [],
+      "glError": 0,
+      "metrics": []
+    },
+    {
+      "name": "29-spec-ejector",
+      "time": 1.6,
+      "kind": "ejector",
+      "stage": {
+        "width": 388,
+        "height": 290
+      },
+      "bad": [],
+      "glError": 0,
+      "metrics": []
+    }
+  ],
+  "native": false
+}

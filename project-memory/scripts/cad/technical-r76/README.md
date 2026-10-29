@@ -2,7 +2,7 @@
 
 This is an implementation checkpoint, not completed QA or a compiled preview.
 
-Work from a parent workspace with r71-project as the mini-program checkout and r76-cad containing this directory. Preserve source CAD and original R75 data. Reconstruct r75-cad/mobile-packet.z by concatenating the base64 exports of cad-ea-0…6/data.js at R75 runtime commit 17ba03307330a79050dfd245449c09e0e03d298b (not the new v2 exports). The retained header.json supplies independently checked primitive chunk ranges when the expensive R75 parts.bin cache is absent.
+Work from a parent workspace with r71-project as the mini-program checkout and copy this folder’s contents into r76-cad. Preserve source CAD and original R75 data. Reconstruct r75-cad/mobile-packet.z by concatenating the base64 exports of cad-ea-0…6/data.js at R75 runtime commit 17ba03307330a79050dfd245449c09e0e03d298b (not the new v2 exports). The retained header.json supplies independently checked primitive chunk ranges when the expensive R75 parts.bin cache is absent.
 
 Run python3 r76-cad/repack.py. It verifies a bitwise roundtrip against R75 and records per-material canonical indexed vertex/normal/AO SHA256. It changes compression and source selection metadata, not quantization, normal precision or triangles. Run NODE_PATH pointing to dependencies node r76-cad/build.cjs. Dependencies pinned for this workflow: esbuild0.25.0 / fflate0.8.2; directory resolution currently expects r75-cad/node_modules. This populates the same seven local subpackages; it never sends raw CAD to converters or a CDN.
 

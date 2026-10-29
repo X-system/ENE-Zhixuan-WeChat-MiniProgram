@@ -1,3 +1,7 @@
+## 2026-10-29 · R76
+
+machine-demo对13种设备场景用相对require.async加载cad-ea-0/model.js，再由createTechnicalOptions选择原CAD图元/刚性分组；application保留六种产品示例。七包共享v2无损量化流，首页createOptions与R75展开网格/相机/材质严格相同。就绪交接/独立时钟/epoch清理/失败重试与禁缩放在真实组件检查中通过。
+
 ## 2026-10-29 · R75
 
 EA product-viewer使用相对require.async加载cad-ea-0…6；CAD options注入共享renderer，MA/技术默认路径保留。完整帧ready才隐藏原照片；失败/重试/epoch清理保留。

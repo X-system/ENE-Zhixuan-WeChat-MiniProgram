@@ -1,0 +1,172 @@
+[
+  {
+    "path": "r71-project/assets/technical-native/clamp.jpg",
+    "oldBytes": 6039,
+    "newBytes": 7573,
+    "size": [
+      360,
+      240
+    ],
+    "source": "real CAD production WebGL"
+  },
+  {
+    "path": "r71-project/assets/technical-native/spacing.jpg",
+    "oldBytes": 3340,
+    "newBytes": 3409,
+    "size": [
+      360,
+      240
+    ],
+    "source": "real CAD production WebGL"
+  },
+  {
+    "path": "r71-project/assets/technical-native/speed.jpg",
+    "oldBytes": 3859,
+    "newBytes": 4351,
+    "size": [
+      360,
+      240
+    ],
+    "source": "real CAD production WebGL"
+  },
+  {
+    "path": "r71-project/assets/technical-native/stroke.jpg",
+    "oldBytes": 4206,
+    "newBytes": 4774,
+    "size": [
+      360,
+      240
+    ],
+    "source": "real CAD production WebGL"
+  },
+  {
+    "path": "r71-project/assets/technical-native/clamp-stroke.jpg",
+    "oldBytes": 7323,
+    "newBytes": 6061,
+    "size": [
+      360,
+      240
+    ],
+    "source": "real CAD production WebGL"
+  },
+  {
+    "path": "r71-project/assets/technical-native/mold.jpg",
+    "oldBytes": 3923,
+    "newBytes": 3844,
+    "size": [
+      360,
+      240
+    ],
+    "source": "real CAD production WebGL"
+  },
+  {
+    "path": "r71-project/assets/technical-native/ejector.jpg",
+    "oldBytes": 4610,
+    "newBytes": 3563,
+    "size": [
+      360,
+      240
+    ],
+    "source": "real CAD production WebGL"
+  },
+  {
+    "path": "r71-project/assets/technical-native/power.jpg",
+    "oldBytes": 6471,
+    "newBytes": 5946,
+    "size": [
+      360,
+      240
+    ],
+    "source": "real CAD production WebGL"
+  },
+  {
+    "path": "r71-project/assets/technical-native/heat.jpg",
+    "oldBytes": 5373,
+    "newBytes": 3469,
+    "size": [
+      360,
+      240
+    ],
+    "source": "real CAD production WebGL"
+  },
+  {
+    "path": "r71-project/assets/technical-native/dimension.jpg",
+    "oldBytes": 7307,
+    "newBytes": 6489,
+    "size": [
+      360,
+      240
+    ],
+    "source": "real CAD production WebGL"
+  },
+  {
+    "path": "r71-project/assets/technical-native/weight.jpg",
+    "oldBytes": 7926,
+    "newBytes": 7010,
+    "size": [
+      360,
+      240
+    ],
+    "source": "real CAD production WebGL"
+  },
+  {
+    "path": "r71-project/assets/technical-native/diameter.jpg",
+    "oldBytes": 3994,
+    "newBytes": 2780,
+    "size": [
+      360,
+      240
+    ],
+    "source": "real CAD production WebGL"
+  },
+  {
+    "path": "r71-project/assets/technical-native/material.jpg",
+    "oldBytes": 4575,
+    "newBytes": 3799,
+    "size": [
+      360,
+      240
+    ],
+    "source": "real CAD production WebGL"
+  },
+  {
+    "path": "r71-project/assets/technical-native/speed-ma.jpg",
+    "oldBytes": 3870,
+    "newBytes": 4351,
+    "size": [
+      360,
+      240
+    ],
+    "source": "real CAD production WebGL"
+  },
+  {
+    "path": "r71-project/assets/technical-native/power-ma.jpg",
+    "oldBytes": 6291,
+    "newBytes": 5946,
+    "size": [
+      360,
+      240
+    ],
+    "source": "real CAD production WebGL"
+  },
+  {
+    "path": "r71-project/assets/technical-native/dimension-ma.jpg",
+    "oldBytes": 7376,
+    "newBytes": 6489,
+    "size": [
+      360,
+      240
+    ],
+    "source": "real CAD production WebGL"
+  },
+  {
+    "path": "r71-project/assets/technical-native/weight-ma.jpg",
+    "oldBytes": 8380,
+    "newBytes": 7010,
+    "size": [
+      360,
+      240
+    ],
+    "source": "real CAD production WebGL"
+  }
+]

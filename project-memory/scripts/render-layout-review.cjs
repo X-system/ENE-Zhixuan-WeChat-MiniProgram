@@ -65,7 +65,7 @@ function component(name,props){
  const{def,nodes}=componentCache.get(name),data={...structuredClone(def.data)};
  for(const[k,v]of Object.entries(def.properties||{}))data[k]=props[k]??v.value;
  Object.assign(data,props);
- if(name==='machine-demo'){def.observers['kind,series,diameter,industryIndex,specValue,machineName'].call({properties:data,setData:patch=>Object.assign(data,patch)});}
+ if(name==='machine-demo'){def.observers['kind,series,diameter,industryIndex,specValue,machineName'].call({...def.methods,properties:data,setData:patch=>Object.assign(data,patch)});}
  if(name==='technical-grid')def.observers.specs.call({setData:patch=>Object.assign(data,patch)},data.specs);
  if(name==='liquid-dock'){
   data.ready=false;data.selected=props.active||0;data.canvasBottom=2;
