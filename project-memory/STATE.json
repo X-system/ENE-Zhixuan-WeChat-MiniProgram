@@ -8,12 +8,12 @@
   ],
   "bootstrap_branch": "KF",
   "checkpoint_policy": "本技能执行期间新增普通项目素材与确认决策及时归档，结束时核验远端；失败如实标待同步；非后台监控",
-  "code_baseline_commit": "17ba03307330a79050dfd245449c09e0e03d298b",
-  "implementation_status": "R76_authentic_CAD_technical_scenes_locally_validated_pending_corresponding_WeChat_CI",
+  "code_baseline_commit": "e3285bdebaa5d23901fcb342c8dbd1ecfc46951d",
+  "implementation_status": "R76_authentic_CAD_parameter_parts_compiled_preview75_newQR_saved48_pending_native_user",
   "main_baseline_commit": "b2459db55ea8a5d18fb99cf15a853b387a1086f9",
-  "next_action": "Save final R76 runtime to KF,wait corresponding WeChat preview success,download genuine newQR,replace fixed QR identity with optimistic version guard and deliverinline.",
+  "next_action": "User scans preview75 to review actual CAD technical parts/linkage,clarity and native phone cold-load/FPS;MA reference and customer-mold limitations remain disclosed.",
   "phase": "r6_full_ui_rebuild",
-  "platform_validation": "25local_suites;87modal_frames;12liveCAD_component_cases;78production_WebGL_frames;20NAV43exact;native_pending",
+  "platform_validation": "25local_and_CI_suites;13CAD_scenes;78WebGL_frames;87modal_frames;12live_components;4cloud_static_CJK_views;20NAV43exact;native_pending",
   "product_version": "V0.0.6-dev",
   "project": "ENE智选微信小程序",
   "repository": "X-system/ENE-Zhixuan-WeChat-MiniProgram",
@@ -30,19 +30,26 @@
     "sensitive_data": "do_not_auto_upload"
   },
   "updated_at": "2026-10-29",
-  "user_acceptance_status": "R76_pending_newCI_native_and_user_review",
+  "user_acceptance_status": "R76_preview75_pending_native_and_user_review",
   "working_branch": "KF",
   "current_feedback_batch": {
     "revision": "R76",
     "date": "2026-10-29",
     "base_remote_head": "a5b7a9a71aa5d8c76a63b3eb1a96f0a3bec33da2",
-    "status": "locally_validated_pending_new_WeChat_preview",
+    "status": "compiled_new_QR_saved_pending_native_user",
     "validation": "project-memory/history/R76-VALIDATION.json",
     "source_reference": "CAD-002",
     "preserved_V006": "9e5ef6cdb8a81f087d22439e8898bbd3e70b46f3",
     "native_WeChat": "pending",
     "user_acceptance": "pending",
-    "ui_suites": 25
+    "ui_suites": 25,
+    "source_commit": "e3285bdebaa5d23901fcb342c8dbd1ecfc46951d",
+    "preview_number": 75,
+    "ci_run_id": 40802488255,
+    "ci_job_id": 123213596727,
+    "qr_artifact_id": 12866707990,
+    "qr_library_version": 48,
+    "qr_sha256": "fd18eec04d0856540f6458ae5f9d6018618300084b4c2b7c34043603cf82f3f2"
   },
   "feedback_batch_preview49": {
     "date": "2026-10-23",
@@ -246,10 +253,10 @@
     "security": "private_key_temp_file_only_cleanup_verified",
     "node_version": "22",
     "miniprogram_ci_version": "2.1.31",
-    "verified_run_id": 40744312950,
-    "verified_commit": "17ba03307330a79050dfd245449c09e0e03d298b",
-    "verified_artifact_id": 12840339284,
-    "verified_artifact_name": "ENE微信预览二维码-74",
+    "verified_run_id": 40802488255,
+    "verified_commit": "e3285bdebaa5d23901fcb342c8dbd1ecfc46951d",
+    "verified_artifact_id": 12866707990,
+    "verified_artifact_name": "ENE微信预览二维码-75",
     "verified_at": "2026-10-29",
     "artifact_policy": "keep_latest_preview_only_max_7_days",
     "chat_delivery": "automatic_after_runtime_change_same_work_turn; also_on_request",
@@ -259,22 +266,22 @@
     "audit_and_release": "manual_explicit_user_authorization_required",
     "compile_settings_source": "project.config.json",
     "minify": false,
-    "upload_zip_bytes": 20043630,
-    "preflight": "CI74_24suites;main143files_1997640B;7CAD_subpackages;preview_success;reserve96KiB_unchanged",
+    "upload_zip_bytes": 12348900,
+    "preflight": "CI75_25suites;main143files_1973948B;7CAD_subpackages;preview_success;reserve96KiB_unchanged",
     "latest_qr_library_file_id": "libfile_73a7607277108191b8aea013d23248ee",
-    "latest_qr_library_version": 47,
+    "latest_qr_library_version": 48,
     "latest_qr_file_name": "ENE-latest-preview.png",
-    "latest_qr_library_runtime_commit": "7552a71089de19474f6f27c30f642421292620cf",
-    "latest_qr_library_update_status": "KF_preview72_saved_v46_original_JPEG_bytes_verified_inline",
-    "latest_qr_sha256": "ece5a496012b2ffa93ed5c274383de3fea6e0a028bfaff6c5da83b84a9c5692c",
-    "pc_preview_project_artifact_id": 12798320119,
+    "latest_qr_library_runtime_commit": "e3285bdebaa5d23901fcb342c8dbd1ecfc46951d",
+    "latest_qr_library_update_status": "KF_preview75_saved_v48_original_JPEG_bytes_identity_written_inline_ready",
+    "latest_qr_sha256": "fd18eec04d0856540f6458ae5f9d6018618300084b4c2b7c34043603cf82f3f2",
+    "pc_preview_project_artifact_id": 12866254101,
     "supplemental_layout": {
       "timeout_minutes": 3,
       "continue_on_error": true,
-      "latest_result": "success;generated_not_newly_downloaded_or_inspected;browser_not_native",
-      "artifact_id": 12797461899,
-      "mandatory_checks": "23functional_suites_and_WeChat_compilation_passed",
-      "local_review": "6live_component_handoffs_at3widths;78technical+6stage_WebGL_frames;not_native"
+      "latest_result": "success;4cloud_static_fallback_CJK_views_inspected;not_native",
+      "artifact_id": 12866403404,
+      "mandatory_checks": "25functional_suites_and_WeChat_preview_compilation_passed",
+      "local_review": "87modal_frames,12live_component_cases,78WebGLframes;browser_not_native"
     }
   },
   "branch_model": "KF is the current daily development and handoff branch. V0.0.6 retained at ef243c9648b1e3136fa01e645406a01a392365e1; V0.0.5 and other snapshots unchanged.",
@@ -1543,15 +1550,15 @@
   },
   "active_work": {
     "revision": "R76",
-    "status": "implementation_complete_local_checks_passed_WeChat_preview_pending",
+    "status": "completed_new_preview_QR_saved_pending_native_user_review",
     "goal": "Replace11technical_device_scenes_with_authentic_CAD_parts_and_linkage_plus_screw_and_material",
     "user_authorization": "autonomously implement,modify,verify,deliver_newQR_when_complete;latest_continue",
     "recovery_record": "project-memory/history/R76-WORK-IN-PROGRESS.md",
     "runtime_changed_this_checkpoint": false,
-    "local_R76_changes": "Final actual-CAD runtime implementation and repro sources; save/runtime CI next",
+    "local_R76_changes": "Final runtime saved and readback verified at e3285bdebaa5d23901fcb342c8dbd1ecfc46951d",
     "wechat_CI": "not_run_for_R76",
     "new_QR": "not_generated_for_R76",
-    "validation": "25local_suites+87modal+12livecomponent+78WebGL;native_pending",
+    "validation": "25local_and_CI_suites;87modal+12livecomponent+78WebGL+4cloud_static_CJK;WeChat preview75 success;native_pending",
     "base_remote_head": "2312c6a7d4e3f3fc58d61f0d63e8bfc8a1e56054"
   },
   "feedback_batch_R75": {
@@ -1623,7 +1630,8 @@
       "lifecycle": "pause,reducedmotion,hide,detach,latecallback,failedpackage/GPU_retry_checked",
       "CJK_glyph_review": "not_evaluated_noCJKfont",
       "native_WeChat": false,
-      "FPS": "not_claimed"
+      "FPS": "not_claimed",
+      "cloud_static_CJK_views_inspected": 4
     },
     "package": {
       "main_source_bytes": 1973948,
@@ -1641,7 +1649,8 @@
         995996,
         995996,
         995976
-      ]
+      ],
+      "upload_zip_bytes": 12348900
     },
     "preservation": {
       "NAV43_exact_files": 20,
@@ -1651,9 +1660,15 @@
       "main": "b2459db55ea8a5d18fb99cf15a853b387a1086f9",
       "catalog_and_business": "unchanged"
     },
-    "WeChat_CI": "pending_corresponding_runtime_push",
+    "WeChat_CI": "preview75_success",
     "QR": "pending_new_CI",
     "user_acceptance": "pending",
-    "handoff": "Only4 preexisting historical original images not materialized; their remote blobs preserved; no other manifest errors"
+    "handoff": "Only4 preexisting historical original images not materialized; their remote blobs preserved; no other manifest errors",
+    "source_commit": "e3285bdebaa5d23901fcb342c8dbd1ecfc46951d",
+    "ci_run_id": 40802488255,
+    "ci_job_id": 123213596727,
+    "qr_artifact_id": 12866707990,
+    "QR_sha256": "fd18eec04d0856540f6458ae5f9d6018618300084b4c2b7c34043603cf82f3f2",
+    "QR_Library_version": 48
   }
 }

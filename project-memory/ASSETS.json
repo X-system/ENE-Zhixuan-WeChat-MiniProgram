@@ -5589,6 +5589,23 @@
       "bytes": 88488,
       "sha256": "2e931bcf1fd1177fe64837c05d8f5f3d5257a7f4509e3d342485f5d22bd422f4",
       "git_blob_sha": "52bc09211ff9818ad6dc476fc84f6c382ae9d796"
+    },
+    {
+      "id": "R76-CI-STATIC-REVIEW",
+      "repo_path": "project-memory/references/cad/technical-r76/cloud-static-review.jpg",
+      "kind": "internal_CI_browser_QA",
+      "parent_id": "CAD-002-GLB-COMPACT",
+      "purpose": "Four actual CI75 static fallback views inspected for Chinese labels and basic layout;not live animation/native phone proof",
+      "source": {
+        "artifact_id": 12866403404,
+        "artifact_sha256": "e1ba24e1f2948a6c5b291d70b8c9f7aa385a003c8e9c35d75febc8ca29ac65dd"
+      },
+      "bytes": 114625,
+      "sha256": "b8a8a16cfce9933041f6ae29cb6c6997945cfa356c03898364d96c1f666f7ed3",
+      "git_blob_sha": "e93f52a080eb3b4a7bfadf4178f3c067790313f1",
+      "storage_status": "repo_archived",
+      "inspection_status": "four_cloud_static_screens_inspected",
+      "approval_status": "pending_native_and_user_review"
     }
   ],
   "historical_candidates": [

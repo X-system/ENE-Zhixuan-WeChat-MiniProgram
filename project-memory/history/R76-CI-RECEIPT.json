@@ -1,0 +1,58 @@
+{
+  "revision": "R76",
+  "date": "2026-10-29",
+  "branch": "KF",
+  "source_commit": "e3285bdebaa5d23901fcb342c8dbd1ecfc46951d",
+  "source_tree": "b39b5c5c8d5344243ad62539096bf3bd2926d569",
+  "ci_run_id": 40802488255,
+  "ci_job_id": 123213596727,
+  "preview_number": 75,
+  "CI_conclusion": "success",
+  "mode": "preview",
+  "ui_suites": 25,
+  "upload_zip_bytes": 12348900,
+  "minify": false,
+  "postcss": true,
+  "useCOS": true,
+  "temporary_key_cleanup": "success",
+  "qr": {
+    "artifact_id": 12866707990,
+    "artifact_sha256": "852f49b3a5e13084a8f0957ae1c08a2bf411d3c6b7537a3a0bfd2b6b85575429",
+    "sha256": "fd18eec04d0856540f6458ae5f9d6018618300084b4c2b7c34043603cf82f3f2",
+    "bytes": 47099,
+    "mime": "image/jpeg",
+    "size": [
+      470,
+      470
+    ],
+    "library_file_id": "libfile_73a7607277108191b8aea013d23248ee",
+    "library_version": 48,
+    "library_file_id_current": "file_000000006398820ba9c023eee08b0d31",
+    "original_bytes_preserved": true,
+    "local_identity_written": true,
+    "inline_fragment": "prepared_with_actual_JPEG_bytes"
+  },
+  "cloud_layout": {
+    "artifact_id": 12866403404,
+    "artifact_sha256": "e1ba24e1f2948a6c5b291d70b8c9f7aa385a003c8e9c35d75febc8ca29ac65dd",
+    "four_static_fallback_views_inspected": true,
+    "CJK_static_views": "readable_in_cloud_browser;not_native",
+    "native": false
+  },
+  "PC_preview_artifact_id": 12866254101,
+  "runtime_tree_validation": {
+    "source_blobs": 487,
+    "changed_from_source_checkpoint": 69,
+    "other_blobs_exact": 418,
+    "protected_other_branch_heads": "unchanged",
+    "NAV43_exact_files": 20
+  },
+  "limitations": {
+    "MA": "EA reference geometry explicitly disclosed;selectedMA catalog values",
+    "customer_mold_product": "not supplied;contactplanes and fallingplate are teaching overlays",
+    "engineering_equivalence": "not_certified;retain CAD002/R74/R75 limitations",
+    "native_WeChat": "pending",
+    "user_acceptance": "pending"
+  },
+  "formal_upload_audit_release": "not_performed"
+}
