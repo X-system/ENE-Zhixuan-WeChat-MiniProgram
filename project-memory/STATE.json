@@ -11,7 +11,7 @@
   "code_baseline_commit": "17ba03307330a79050dfd245449c09e0e03d298b",
   "implementation_status": "R75_authentic_EA_CAD_mobile_compiled_preview74_newQR_saved47_pending_native_user",
   "main_baseline_commit": "b2459db55ea8a5d18fb99cf15a853b387a1086f9",
-  "next_action": "Restore executable workspace; inspect/recover uncommitted R76 CAD technical scene work from recovery record; finish linkage/render/tests, save KF, await corresponding successful WeChat preview and deliver genuine newQR.",
+  "next_action": "Finish production CAD renders,phone-width label checks,actual-CAD posters and full regression; then save KF runtime,await corresponding successful WeChat preview and deliver genuine new QR.",
   "phase": "r6_full_ui_rebuild",
   "platform_validation": "24 local_and_CI_suites;6 live_component_handoffs;4 CAD+78 technical_WebGL_frames;20_NAV43_exact;7_subpackages_compiled;native_pending",
   "product_version": "V0.0.6-dev",
@@ -1550,15 +1550,15 @@
   },
   "active_work": {
     "revision": "R76",
-    "status": "in_progress_workspace_execution_unavailable_not_compiled",
+    "status": "in_progress_workspace_restored_source_checkpoint_render_QA",
     "goal": "Replace11technical_device_scenes_with_authentic_CAD_parts_and_linkage_plus_screw_and_material",
     "user_authorization": "autonomously implement,modify,verify,deliver_newQR_when_complete;latest_continue",
     "recovery_record": "project-memory/history/R76-WORK-IN-PROGRESS.md",
     "runtime_changed_this_checkpoint": false,
-    "local_R76_changes": "previous_context_records_only;currently_unreadable;not_persisted_as_source",
+    "local_R76_changes": "Recovered; reproducible scripts saved under project-memory/scripts/cad/technical-r76; runtime changes still under QA",
     "wechat_CI": "not_run_for_R76",
     "new_QR": "not_generated_for_R76",
-    "validation": "workspace_unavailable;handoff_script_not_run",
+    "validation": "Lossless repack and 13 actual CAD scene mechanics tests passed; modal/render/whole-regression ongoing; no R76 WeChat compile yet",
     "base_remote_head": "2312c6a7d4e3f3fc58d61f0d63e8bfc8a1e56054"
   }
 }
