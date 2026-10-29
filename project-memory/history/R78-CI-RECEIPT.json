@@ -1,0 +1,121 @@
+{
+  "revision": "R78",
+  "date": "2026-10-29",
+  "branch": "KF",
+  "source_commit": "a971f5c0077534c10009d13901876ecfbbdba245",
+  "implementation_commit": "f2041f72bebd5ab0512b809abf8c97d022914b0a",
+  "source_tree": "5b9623b630a679a5634b64dfbac73121916bd3a1",
+  "ci_run_id": 40868329263,
+  "ci_job_id": 123428646613,
+  "preview_number": 80,
+  "CI_conclusion": "success",
+  "mode": "preview",
+  "ui_suites": 29,
+  "SDK": "miniprogram-ci2.1.31",
+  "upload_zip_bytes": 7171378,
+  "compiled_main_bytes": 1978864,
+  "compiled_total_bytes": 7451641,
+  "minify": false,
+  "postcss": true,
+  "useCOS": false,
+  "temporary_key_cleanup": "success",
+  "source_package_budgets": {
+    "main": {
+      "bytes": 1880400,
+      "count": 128
+    },
+    "cad-ea-0": {
+      "bytes": 947368,
+      "count": 16
+    },
+    "cad-ea-1": {
+      "bytes": 747015,
+      "count": 5
+    },
+    "cad-ea-2": {
+      "bytes": 747015,
+      "count": 5
+    },
+    "cad-ea-3": {
+      "bytes": 747015,
+      "count": 5
+    },
+    "cad-ea-4": {
+      "bytes": 747015,
+      "count": 5
+    },
+    "cad-ea-5": {
+      "bytes": 747015,
+      "count": 5
+    },
+    "cad-ea-6": {
+      "bytes": 747014,
+      "count": 5
+    }
+  },
+  "pipeline_timing": {
+    "previous_CI78_main_log_seconds": 251,
+    "CI79_cold_npm_main_log_seconds": 109,
+    "CI80_warm_npm_main_log_seconds": 47,
+    "CI80_log_bounds": {
+      "first": "2026-10-29T11:49:20.4920671Z",
+      "last": "2026-10-29T11:50:07.2788493Z",
+      "seconds": 47
+    },
+    "CI80_SDK_ms": 16882,
+    "CI80_npm_install_seconds": 8,
+    "CI79_npm_install_seconds": 50,
+    "cache_hit": true,
+    "not_a_guarantee_for_future_builds": true
+  },
+  "qr": {
+    "artifact_id": 12893909601,
+    "zip_SHA256": "037172e8225fabb4a6bd964196c60bfc298335ebf83e09eccff9a6c9b3efdd1a",
+    "bytes": 47290,
+    "SHA256": "ceaa89cbd2dd69de70ccc4f774d646f01d5cccd2fae4aa4d7801dd567bc12d48",
+    "format": "JPEG",
+    "width": 470,
+    "height": 470,
+    "actual_mime": "image/jpeg",
+    "library_file_id": "libfile_73a7607277108191b8aea013d23248ee",
+    "file_id": "file_00000000e66081f8aafa897fbbc61074",
+    "library_version": 50,
+    "file_name": "ENE-latest-preview.png",
+    "library_path": "/ENE软件项目/ENE-latest-preview.png",
+    "local_identity_writeback": "succeeded",
+    "inline_delivery": "actual JPEG bytes,full470x470 white quiet zone"
+  },
+  "cloud_layout": {
+    "artifact_id": 12895105962,
+    "PNG_count": 12,
+    "inspected": [
+      "393/01b-home-3d.png",
+      "320/01b-home-3d.png",
+      "393/23-spec-clamp.png",
+      "320/23-spec-clamp.png",
+      "393/00-device-overview.png"
+    ],
+    "CJK_visible": true,
+    "native": false,
+    "evidence": "project-memory/references/cad/loading-r78/cloud-static-review.jpg"
+  },
+  "PC_preview_artifact_id": 12894159354,
+  "geometry": {
+    "bytes": 5228754,
+    "SHA256": "76cdb08a2d96364d7c13bb2033e7c77e37112854896cd14e9de6d922ed1346c5",
+    "unchanged_from_R77": true
+  },
+  "native_log_query": {
+    "configuration_required": true,
+    "events": 0,
+    "query_enabled": false,
+    "no_phone_root_cause_claim": true
+  },
+  "protected_branches": "all non-KF heads unchanged;V0.0.6 remains9e5ef6cdb8a81f087d22439e8898bbd3e70b46f3",
+  "limitations": [
+    "Native phone load duration/FPS/compatibility and user visual acceptance pending scan",
+    "Browser production GPU tests and cloud CJK layout are not native phone acceptance",
+    "Historical references not locally expanded retain remote Git SHAs"
+  ],
+  "formal_upload_audit_release": false
+}

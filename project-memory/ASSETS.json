@@ -5823,6 +5823,22 @@
         "generator": "project-memory/scripts/cad/loading-r78/component-qa.cjs",
         "parent_revision": "R77"
       }
+    },
+    {
+      "id": "R78-CI-CJK-REVIEW",
+      "kind": "internal_cloud_browser_layout_contact_sheet",
+      "repo_path": "project-memory/references/cad/loading-r78/cloud-static-review.jpg",
+      "bytes": 83244,
+      "sha256": "f5d3d22c930d0b2b42c0abbcf4a7a6119166ee70958c3dd6474ee4e474412a8d",
+      "git_blob_sha": "572f999ce744b2ccdb0eeac2e96460a91bd7828c",
+      "storage_status": "repo_archived",
+      "inspection_status": "CI80_final_CJK_static_loading_layouts_visually_inspected;not_native",
+      "approval_status": "pending_user_phone_scan",
+      "purpose": "Final white loading UI after hiding loading-state hero facts;does not prove native WebGL or phone performance",
+      "source": {
+        "artifact_id": 12895105962,
+        "source_commit": "a971f5c0077534c10009d13901876ecfbbdba245"
+      }
     }
   ],
   "historical_candidates": [

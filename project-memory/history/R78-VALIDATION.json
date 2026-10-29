@@ -18,8 +18,8 @@
   ],
   "native_diagnostics": "configuration_required;no phone root cause confirmed",
   "query_disabled": true,
-  "new_preview": "pending",
-  "native_acceptance": "pending",
+  "new_preview": "80_success",
+  "native_acceptance": "pending_user_scan",
   "browser_component_validation": {
     "native": false,
     "note": "Production components/helpers/CAD decoder/WebGL; simulated wx file/package callbacks; native performance and CJK acceptance pending",
@@ -67,20 +67,36 @@
   },
   "package_source_budget": {
     "main": {
-      "bytes": 1880343,
-      "files": 128
+      "bytes": 1880400,
+      "count": 128
     },
     "cad-ea-0": {
       "bytes": 947368,
-      "files": 16
+      "count": 16
     },
-    "cad-ea-1..5": {
+    "cad-ea-1": {
       "bytes": 747015,
-      "files": 5
+      "count": 5
+    },
+    "cad-ea-2": {
+      "bytes": 747015,
+      "count": 5
+    },
+    "cad-ea-3": {
+      "bytes": 747015,
+      "count": 5
+    },
+    "cad-ea-4": {
+      "bytes": 747015,
+      "count": 5
+    },
+    "cad-ea-5": {
+      "bytes": 747015,
+      "count": 5
     },
     "cad-ea-6": {
       "bytes": 747014,
-      "files": 5
+      "count": 5
     }
   },
   "loading_layouts": {
@@ -107,5 +123,8 @@
     "reason": "Narrow screen load detail could overlap hero facts;hide facts during loading and restore with complete frame;new preview required",
     "qr_delivered": false
   },
-  "narrow_loading_detail_clear_of_actions": true
+  "narrow_loading_detail_clear_of_actions": true,
+  "final_source_commit": "a971f5c0077534c10009d13901876ecfbbdba245",
+  "final_receipt": "R78-CI-RECEIPT.json",
+  "cloud_CJK_layouts": "5_inspected;not_native"
 }
