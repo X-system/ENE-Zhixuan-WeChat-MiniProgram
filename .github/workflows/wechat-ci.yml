@@ -1,5 +1,5 @@
 name: 微信小程序 CI
-# Preview renewal requested on 2026-10-26 after preview63 expired; rebuild current KF application unchanged.
+# R77 preview retry: prior WeChat preview generation remained pending over 15 minutes; runtime source unchanged.
 
 on:
   workflow_dispatch:
