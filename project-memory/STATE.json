@@ -9,9 +9,9 @@
   "bootstrap_branch": "KF",
   "checkpoint_policy": "本技能执行期间新增普通项目素材与确认决策及时归档，结束时核验远端；失败如实标待同步；非后台监控",
   "code_baseline_commit": "505b8a761b61b08565fd0b72886badc23ff20b56",
-  "implementation_status": "R77_binary_loading_and_EA_exterior_compiled_preview78_QR_saved49_pending_native_user",
+  "implementation_status": "R78_native_loading_failure_investigation_and_white_progress_UI_in_progress",
   "main_baseline_commit": "b2459db55ea8a5d18fb99cf15a853b387a1086f9",
-  "next_action": "User scans preview78 to assess native cold/warm loading and refined EA exterior/full Logo;phone timings and all-angle100percent equivalence not claimed.",
+  "next_action": "Read bounded CAD load diagnostics when configured; implement white percentage/spinner with exact Chinese loading message and retry,investigate build durations,compile and deliver fresh QR.",
   "phase": "r6_full_ui_rebuild",
   "platform_validation": "28local_and_CI_suites;78WebGL+18final_whole_frames;12real_components;4home_views;4cloud_CJK_static_views;native_pending",
   "product_version": "V0.0.6-dev",
@@ -30,22 +30,20 @@
     "sensitive_data": "do_not_auto_upload"
   },
   "updated_at": "2026-10-29",
-  "user_acceptance_status": "R76_slow_loading_exterior_feedback_recorded;R77_preview78_pending_native_user",
+  "user_acceptance_status": "R77_preview78_loading_failed_user_feedback;R78_pending",
   "working_branch": "KF",
   "current_feedback_batch": {
-    "revision": "R77",
-    "date": "2026-10-29",
-    "base_remote_head": "1921a3a1c991511fc8c6a91f8b9f96085e30ed8b",
-    "status": "compiled_preview78_new_QR_saved49_pending_native_user",
-    "validation": "project-memory/history/R77-VALIDATION.json",
-    "source_reference": "CAD-002 + current 设备效果图20 independent originals",
-    "preserved_V006": "9e5ef6cdb8a81f087d22439e8898bbd3e70b46f3",
-    "native_WeChat": "pending",
-    "user_acceptance": "pending",
-    "ui_suites": 28,
-    "source_commit": "505b8a761b61b08565fd0b72886badc23ff20b56",
-    "ci_receipt": "project-memory/history/R77-CI-RECEIPT.json",
-    "preview": 78
+    "revision": "R78",
+    "base_remote_head": "718beaa21a36be782fe5d45f1d84f461c64aeebf",
+    "status": "diagnostic_checkpoint_in_progress",
+    "requirements": [
+      "Home3D click flashes and exits;must stay in explicit load/retry state",
+      "Home and parameter model area white while loading;no static machine fallback",
+      "Rotating ring plus0to100percent,actual bytes/speed when available",
+      "Exact text 正在加载3D模型，请稍后...;premium clean visual",
+      "Measure and optimize preview build duration;deliver actual new QR"
+    ],
+    "native_WeChat": "user_reported_failure;root_cause_not_yet_confirmed"
   },
   "feedback_batch_preview49": {
     "date": "2026-10-23",

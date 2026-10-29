@@ -3,8 +3,8 @@ name: 微信运行日志只读查询
 on:
   workflow_dispatch:
   push:
-    branches: ["V0.0.6"]
-    paths: ["cloud-assets/diagnostics/query.json"]
+    branches: ["KF"]
+    paths: ["cloud-assets/diagnostics/query.json", "scripts/query-wechat-runtime-logs.mjs"]
 
 permissions:
   contents: read

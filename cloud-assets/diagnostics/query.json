@@ -1,5 +1,5 @@
 {
-  "enabled": false,
-  "requestId": "prepared-20261023",
-  "lookbackMinutes": 15
+  "enabled": true,
+  "requestId": "r78-model-load-one-off",
+  "lookbackMinutes": 30
 }
