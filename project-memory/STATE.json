@@ -9,9 +9,9 @@
   "bootstrap_branch": "KF",
   "checkpoint_policy": "本技能执行期间新增普通项目素材与确认决策及时归档，结束时核验远端；失败如实标待同步；非后台监控",
   "code_baseline_commit": "a971f5c0077534c10009d13901876ecfbbdba245",
-  "implementation_status": "R78_compiled_preview80_QR_saved_v50_pending_user_scan",
+  "implementation_status": "R78_preview80_attempt2_QR_saved_v51_pending_user_scan",
   "main_baseline_commit": "b2459db55ea8a5d18fb99cf15a853b387a1086f9",
-  "next_action": "User scans fresh preview80 to check native home/parameter loading progress,first frame,retry and load duration;all authorized R78 work complete",
+  "next_action": "User scans renewed preview80 attempt2;runtime remains R78;native loading/appearance acceptance pending",
   "phase": "r6_full_ui_rebuild",
   "platform_validation": "29local_and_CI_suites;3width_production_components_decoder_WebGL;5cloud_CJK_layout_PNGs_inspected;native_pending",
   "product_version": "V0.0.6-dev",
@@ -29,7 +29,7 @@
     "readonly_requests": "no_external_writes",
     "sensitive_data": "do_not_auto_upload"
   },
-  "updated_at": "2026-10-29",
+  "updated_at": "2026-10-30",
   "user_acceptance_status": "R78_preview80_pending_user_native_scan",
   "working_branch": "KF",
   "current_feedback_batch": {
@@ -54,7 +54,8 @@
     "validation": "history/R78-VALIDATION.json",
     "source_commit": "a971f5c0077534c10009d13901876ecfbbdba245",
     "preview_number": 80,
-    "receipt": "history/R78-CI-RECEIPT.json"
+    "receipt": "history/R78-CI-RECEIPT.json",
+    "latest_QR_renewal": "history/QR-RENEW-20261030.json"
   },
   "feedback_batch_preview49": {
     "date": "2026-10-23",
@@ -1877,5 +1878,44 @@
       "Historical references not locally expanded retain remote Git SHAs"
     ],
     "formal_upload_audit_release": false
+  },
+  "latest_preview": {
+    "date": "2026-10-30",
+    "timezone": "Asia/Shanghai",
+    "operation": "renew_expired_preview_QR",
+    "branch": "KF",
+    "verified_KF_head": "b20edd8de42075576c1ec55d54e27bb968727c79",
+    "runtime_source_commit": "a971f5c0077534c10009d13901876ecfbbdba245",
+    "runtime_unchanged": "verified compare;14 intervening files are metadata/review only",
+    "ci_run_id": 40868329263,
+    "run_attempt": 2,
+    "ci_job_id": 123580415555,
+    "preview_number": 80,
+    "status": "success",
+    "mode": "preview",
+    "ui_suites": 29,
+    "created_at": "2026-10-29T16:27:17Z",
+    "created_at_local": "2026-10-30T00:27:17+08:00",
+    "qr_artifact_id": 12913797766,
+    "zip_SHA256": "bf1c3e5b540c512d240a5a120be77b45a23d0e873e2b6248a6e28c91df115ec8",
+    "qr": {
+      "bytes": 48587,
+      "SHA256": "cbe178e95ae5046712c394a55679201748d7147b656bd89515bfa4afe2bc204f",
+      "format": "JPEG",
+      "width": 470,
+      "height": 470,
+      "actual_mime": "image/jpeg",
+      "library_file_id": "libfile_73a7607277108191b8aea013d23248ee",
+      "file_id": "file_00000000412882099811ac1e0f10e075",
+      "library_version": 51,
+      "library_path": "/ENE软件项目/ENE-latest-preview.png",
+      "local_identity_writeback": "succeeded",
+      "inline": "original full470x470 JPEG bytes"
+    },
+    "temporary_key_cleanup": "success",
+    "business_code_changed": false,
+    "main_or_version_snapshots_advanced": false,
+    "formal_upload_audit_release": false,
+    "native_user_acceptance": "pending;QR renewal does not create visual acceptance"
   }
 }
