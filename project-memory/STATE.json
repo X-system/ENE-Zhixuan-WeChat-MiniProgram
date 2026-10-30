@@ -8,7 +8,7 @@
   ],
   "bootstrap_branch": "KF",
   "checkpoint_policy": "本技能执行期间新增普通项目素材与确认决策及时归档，结束时核验远端；失败如实标待同步；非后台监控",
-  "code_baseline_commit": "35c6b304017634fa8d9b850c396c660cab71f7c1",
+  "code_baseline_commit": "95797579acbc197c0157e52f3897171c9d87487b",
   "implementation_status": "R78_preview80_attempt2_QR_saved_v51_pending_user_scan",
   "main_baseline_commit": "b2459db55ea8a5d18fb99cf15a853b387a1086f9",
   "next_action": "User verifies renewed HTTPS Bark image; native QR acceptance pending",
@@ -34,8 +34,8 @@
   "working_branch": "KF",
   "current_feedback_batch": {
     "revision": "R79",
-    "status": "compiled_preview81_bark_image_accepted_native_review_pending",
-    "runtime_commit": "35c6b304017634fa8d9b850c396c660cab71f7c1",
+    "status": "CI82_passed_final_mount_seating;delivery_blocked_environment_offline",
+    "runtime_commit": "95797579acbc197c0157e52f3897171c9d87487b",
     "requirements": [
       "correct HMI and warning perspective, align isolator, remove wrong upper/lower triangular AO",
       "detailed teaching mold in clamp, only four rods for spacing, faster clamp stroke, seated ejector plate",
@@ -1110,36 +1110,27 @@
   },
   "latest_preview_renewal": {
     "date": "2026-10-30",
-    "preview_number": 81,
-    "source_commit": "35c6b304017634fa8d9b850c396c660cab71f7c1",
-    "ci_run_id": 40994852926,
-    "qr_artifact_id": 12950737072,
-    "created_at": "2026-10-30T03:01:08.713Z",
-    "estimated_expires_at": "2026-10-30T03:21:08.713Z",
+    "preview_number": 82,
+    "source_commit": "95797579acbc197c0157e52f3897171c9d87487b",
+    "ci_run_id": 40998065439,
+    "ci_job_id": 123875759757,
+    "qr_artifact_id": 12951608355,
+    "qr_artifact_zip_sha256": "cccec88975fb5a6e72b31d5d118af0db32d1396f237883609edde631a4c52dda",
+    "created_at": "2026-10-30T03:34:50.376Z",
+    "estimated_expires_at": "2026-10-30T03:54:50.376Z",
     "default_validity_minutes": 20,
-    "qr": {
-      "library_file_id": "libfile_73a7607277108191b8aea013d23248ee",
-      "file_id": "file_00000000ffb0820b84c83ebdb1945442",
-      "library_version": 54,
-      "library_path": "/ENE-预览二维码/fresh-preview.jpg",
-      "directory_id": "6ae3fbe34cd48191b4aa2430974100ef",
-      "sha256": "167f7aae18bb01430cc1bd21acc697f73859a80f6e81329336df366937a99d60",
-      "actual_mime_type": "image/jpeg"
-    },
+    "qiniu_job_id": 123876125235,
+    "qiniu_link_artifact_id": 12952237626,
+    "ci_status": "success",
+    "ui_suites": 30,
+    "inline_delivery": "blocked_environment_offline",
+    "library_replacement": "pending; stable identity currently preview81 version54",
     "bark": {
-      "http_status": 200,
-      "api_code": 200,
-      "api_message": "success",
-      "image_parameter": true,
-      "link_only": false,
-      "qr_default_validity_minutes": 20,
-      "created_at": "2026-10-30T03:01:08.713Z",
-      "expires_at": "2026-10-30T03:21:08.713Z",
-      "expires_label": "10月30日11点21分（北京时间）",
-      "qr_sha256": "167f7aae18bb01430cc1bd21acc697f73859a80f6e81329336df366937a99d60",
-      "service_accepted": true,
-      "phone_acknowledgement": "not_available_for_this_push; prior HTTPS image route confirmed by user"
-    }
+      "status": "not_sent_for_preview82",
+      "reason": "Work exec environment disconnected; cannot read image-link artifact bytes or perform authenticated HTTP push",
+      "previous_push": "preview81 API200; must not claim this as82"
+    },
+    "next_action": "restore Work environment; retrieve fresh82 artifacts, verify actual QR bytes, replace stable QR in dedicated folder, display original image and Bark image push; renew same code only if expired"
   },
   "current_asset_source": {
     "library_path": "/ENE软件项目/设备效果图",
@@ -1539,11 +1530,14 @@
   },
   "active_work": {
     "revision": "R79",
-    "status": "completed_preview81_QR_saved_bark_image_accepted",
-    "runtime_commit": "35c6b304017634fa8d9b850c396c660cab71f7c1",
-    "wechat_CI": "success",
-    "new_QR": "preview81 saved stable identity version54",
-    "native_validation": "pending user scan"
+    "status": "runtime_completed_CI82_success_delivery_blocked_environment_offline",
+    "runtime_commit": "95797579acbc197c0157e52f3897171c9d87487b",
+    "remaining": [
+      "fresh QR inline image",
+      "stable QR replacement",
+      "Bark image push"
+    ],
+    "runtime_changes_complete": true
   },
   "feedback_batch_R75": {
     "revision": "R75",
@@ -1856,36 +1850,27 @@
   },
   "latest_preview": {
     "date": "2026-10-30",
-    "preview_number": 81,
-    "source_commit": "35c6b304017634fa8d9b850c396c660cab71f7c1",
-    "ci_run_id": 40994852926,
-    "qr_artifact_id": 12950737072,
-    "created_at": "2026-10-30T03:01:08.713Z",
-    "estimated_expires_at": "2026-10-30T03:21:08.713Z",
+    "preview_number": 82,
+    "source_commit": "95797579acbc197c0157e52f3897171c9d87487b",
+    "ci_run_id": 40998065439,
+    "ci_job_id": 123875759757,
+    "qr_artifact_id": 12951608355,
+    "qr_artifact_zip_sha256": "cccec88975fb5a6e72b31d5d118af0db32d1396f237883609edde631a4c52dda",
+    "created_at": "2026-10-30T03:34:50.376Z",
+    "estimated_expires_at": "2026-10-30T03:54:50.376Z",
     "default_validity_minutes": 20,
-    "qr": {
-      "library_file_id": "libfile_73a7607277108191b8aea013d23248ee",
-      "file_id": "file_00000000ffb0820b84c83ebdb1945442",
-      "library_version": 54,
-      "library_path": "/ENE-预览二维码/fresh-preview.jpg",
-      "directory_id": "6ae3fbe34cd48191b4aa2430974100ef",
-      "sha256": "167f7aae18bb01430cc1bd21acc697f73859a80f6e81329336df366937a99d60",
-      "actual_mime_type": "image/jpeg"
-    },
+    "qiniu_job_id": 123876125235,
+    "qiniu_link_artifact_id": 12952237626,
+    "ci_status": "success",
+    "ui_suites": 30,
+    "inline_delivery": "blocked_environment_offline",
+    "library_replacement": "pending; stable identity currently preview81 version54",
     "bark": {
-      "http_status": 200,
-      "api_code": 200,
-      "api_message": "success",
-      "image_parameter": true,
-      "link_only": false,
-      "qr_default_validity_minutes": 20,
-      "created_at": "2026-10-30T03:01:08.713Z",
-      "expires_at": "2026-10-30T03:21:08.713Z",
-      "expires_label": "10月30日11点21分（北京时间）",
-      "qr_sha256": "167f7aae18bb01430cc1bd21acc697f73859a80f6e81329336df366937a99d60",
-      "service_accepted": true,
-      "phone_acknowledgement": "not_available_for_this_push; prior HTTPS image route confirmed by user"
-    }
+      "status": "not_sent_for_preview82",
+      "reason": "Work exec environment disconnected; cannot read image-link artifact bytes or perform authenticated HTTP push",
+      "previous_push": "preview81 API200; must not claim this as82"
+    },
+    "next_action": "restore Work environment; retrieve fresh82 artifacts, verify actual QR bytes, replace stable QR in dedicated folder, display original image and Bark image push; renew same code only if expired"
   },
   "qr_delivery_preferences": {
     "date": "2026-10-30",
@@ -2023,5 +2008,62 @@
     "cloud_layout_scope": "static loading layouts only, not native WebGL or phone performance",
     "qr_mime_repair_run_id": 40995906067,
     "qr_mime_repair_status": "success; same original object corrected to image/jpeg; bytes,URL and deadline unchanged"
+  },
+  "preview81_history_before_final_mount": {
+    "date": "2026-10-30",
+    "preview_number": 81,
+    "source_commit": "35c6b304017634fa8d9b850c396c660cab71f7c1",
+    "ci_run_id": 40994852926,
+    "qr_artifact_id": 12950737072,
+    "created_at": "2026-10-30T03:01:08.713Z",
+    "estimated_expires_at": "2026-10-30T03:21:08.713Z",
+    "default_validity_minutes": 20,
+    "qr": {
+      "library_file_id": "libfile_73a7607277108191b8aea013d23248ee",
+      "file_id": "file_00000000ffb0820b84c83ebdb1945442",
+      "library_version": 54,
+      "library_path": "/ENE-预览二维码/fresh-preview.jpg",
+      "directory_id": "6ae3fbe34cd48191b4aa2430974100ef",
+      "sha256": "167f7aae18bb01430cc1bd21acc697f73859a80f6e81329336df366937a99d60",
+      "actual_mime_type": "image/jpeg"
+    },
+    "bark": {
+      "http_status": 200,
+      "api_code": 200,
+      "api_message": "success",
+      "image_parameter": true,
+      "link_only": false,
+      "qr_default_validity_minutes": 20,
+      "created_at": "2026-10-30T03:01:08.713Z",
+      "expires_at": "2026-10-30T03:21:08.713Z",
+      "expires_label": "10月30日11点21分（北京时间）",
+      "qr_sha256": "167f7aae18bb01430cc1bd21acc697f73859a80f6e81329336df366937a99d60",
+      "service_accepted": true,
+      "phone_acknowledgement": "not_available_for_this_push; prior HTTPS image route confirmed by user"
+    }
+  },
+  "r79_final_mount_preview": {
+    "date": "2026-10-30",
+    "preview_number": 82,
+    "source_commit": "95797579acbc197c0157e52f3897171c9d87487b",
+    "ci_run_id": 40998065439,
+    "ci_job_id": 123875759757,
+    "qr_artifact_id": 12951608355,
+    "qr_artifact_zip_sha256": "cccec88975fb5a6e72b31d5d118af0db32d1396f237883609edde631a4c52dda",
+    "created_at": "2026-10-30T03:34:50.376Z",
+    "estimated_expires_at": "2026-10-30T03:54:50.376Z",
+    "default_validity_minutes": 20,
+    "qiniu_job_id": 123876125235,
+    "qiniu_link_artifact_id": 12952237626,
+    "ci_status": "success",
+    "ui_suites": 30,
+    "inline_delivery": "blocked_environment_offline",
+    "library_replacement": "pending; stable identity currently preview81 version54",
+    "bark": {
+      "status": "not_sent_for_preview82",
+      "reason": "Work exec environment disconnected; cannot read image-link artifact bytes or perform authenticated HTTP push",
+      "previous_push": "preview81 API200; must not claim this as82"
+    },
+    "next_action": "restore Work environment; retrieve fresh82 artifacts, verify actual QR bytes, replace stable QR in dedicated folder, display original image and Bark image push; renew same code only if expired"
   }
 }

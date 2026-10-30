@@ -1,0 +1,24 @@
+{
+  "date": "2026-10-30",
+  "preview_number": 82,
+  "source_commit": "95797579acbc197c0157e52f3897171c9d87487b",
+  "ci_run_id": 40998065439,
+  "ci_job_id": 123875759757,
+  "qr_artifact_id": 12951608355,
+  "qr_artifact_zip_sha256": "cccec88975fb5a6e72b31d5d118af0db32d1396f237883609edde631a4c52dda",
+  "created_at": "2026-10-30T03:34:50.376Z",
+  "estimated_expires_at": "2026-10-30T03:54:50.376Z",
+  "default_validity_minutes": 20,
+  "qiniu_job_id": 123876125235,
+  "qiniu_link_artifact_id": 12952237626,
+  "ci_status": "success",
+  "ui_suites": 30,
+  "inline_delivery": "blocked_environment_offline",
+  "library_replacement": "pending; stable identity currently preview81 version54",
+  "bark": {
+    "status": "not_sent_for_preview82",
+    "reason": "Work exec environment disconnected; cannot read image-link artifact bytes or perform authenticated HTTP push",
+    "previous_push": "preview81 API200; must not claim this as82"
+  },
+  "next_action": "restore Work environment; retrieve fresh82 artifacts, verify actual QR bytes, replace stable QR in dedicated folder, display original image and Bark image push; renew same code only if expired"
+}
