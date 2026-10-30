@@ -2,8 +2,11 @@
 // CAD002 and its complete packet are retained. Z0170T is an overlaid alternative
 // assembly, not a second mechanism to display inside the MA0160-based cabinet.
 const at=(x,y,z)=>[-(z-2.41271966991411)*2,(y+.08)*2-1.2,(x-.0675)*2];
-const hidden=id=>(id>=520&&id<=789)||id===1128||id===1129;
+const hidden=id=>(id>=520&&id<=789)||[122,127,139,1128,1129].includes(id);
 const roles=[
+ {name:'injection-panel',ids:[1100,1101],style:{color:[.954,.958,.965],material:'paint',roughness:.32,cleanOuterPanel:true}},
+ {name:'cabinet-white',ids:[130,131,132],style:{color:[.954,.958,.965],material:'paint',roughness:.32,cleanOuterPanel:true}},
+ {name:'cabinet-gray',ids:[133],style:{color:[.455,.47,.485],material:'paint',roughness:.36,cleanOuterPanel:true}},
  {name:'chute',ids:[165],style:{color:[.83,.85,.87],material:'steel',roughness:.14}},
  {name:'guard',ids:[796,807],style:{color:[.105,.115,.12],material:'paint',roughness:.25}},
  {name:'glass',ids:[797,804],style:{color:[.48,.51,.52],material:'paint',roughness:.12,opacity:.18,surface:1}},
@@ -27,6 +30,15 @@ function finishMaterial(n){
  }
  if(n.finish){const {calibrated,...style}=n.finish;Object.assign(n,style);delete n.finish}
 }
+function finishMesh(n,vertices){
+ // These exterior panels inherited occlusion from a superimposed alternative assembly.
+ // Remove that baked shadow only on the flat exterior, keeping the CAD and its normals.
+ if(!n.cleanOuterPanel)return;
+ for(let j=0;j<vertices.length;j+=18){const zs=[vertices[j+2],vertices[j+8],vertices[j+14]];
+  if(Math.max(...zs)-Math.min(...zs)>.0001||Math.abs(zs[0])<.44)continue;
+  for(let i=j;i<j+18;i+=6){const l=Math.hypot(vertices[i+3],vertices[i+4],vertices[i+5]);if(l>.01)for(let k=3;k<6;k++)vertices[i+k]/=l;}
+ }
+}
 function additions(){
  const nodes=[],meshes={},add=(mesh,pos,scale,color,rot=[0,0,0],more={})=>{const n={mesh,pos,scale,color,rot,material:'paint',roughness:.3,effect:true,cosmetic:true,tag:'photo-finish',...more};nodes.push(n);return n},box=(x,y,z,l,h,w,c,more)=>add('box',at(x,y,z),[l*2,h*2,w*2],c,[0,0,0],more);
  const decal=(p,w,h,uv,rot=[0,0,0],texture='finish')=>add('panel',at(...p),[w*2,h*2,1],[1,1,1],rot,{texture,uv,decal:true,unlit:1});
@@ -42,9 +54,11 @@ function additions(){
   for(const z of [3.105,4.095])box(x+.002*Math.cos(angle),.271,z,.012,.453,.004,[.53,.55,.57],{material:'steel',roughness:.27});
  }
  // Cabinet-mounted isolator and two industrial power sockets, from EA right render.
- box(.563,.40,.22,.14,.15,.012,[1,.78,.015]);
- add('cylinder',at(.575,.40,.22),[.045,.05,.05],[.88,.015,.01],[0,-Math.PI/2,0]);
- box(.59,.40,.22,.025,.09,.02,[.18,.025,.025]);
+ const isolator=[4.32845,-.145,1.12];
+ add('box',isolator,[.24,.24,.012],[1,.80,.015],[0,0,0],{tag:'isolator-face'});
+ add('cylinder',[isolator[0],isolator[1],1.154],[.06,.081,.081],[.89,.02,.012],[0,-Math.PI/2,0],{tag:'isolator-disc'});
+ add('box',[isolator[0],isolator[1],1.191],[.196,.037,.027],[.72,.015,.01],[0,0,0],{tag:'isolator-handle'});
+ for(const dx of [-.101,.101])for(const dy of [-.101,.101])add('cylinder',[isolator[0]+dx,isolator[1]+dy,1.129],[.005,.008,.008],[.24,.25,.26],[0,-Math.PI/2,0],{material:'steel'});
  for(const x of [.40,.51]){
   box(x,.35,-.010,.097,.106,.018,[.15,.16,.17]);
   add('cylinder',at(x,.35,-.028),[.045,.046,.046],[.78,.018,.015],[0,0,0]);
@@ -52,8 +66,10 @@ function additions(){
  }
  // Signal tower is fitted on the same cabinet position as the reference.
  const x=4.65,z=.45;for(const [y,length,r,color]of [[1.69,.09,.022,[.73,.75,.78]],[1.744,.018,.029,[.89,.90,.91]],[1.768,.030,.029,[.04,.72,.18]],[1.786,.006,.029,[.89,.90,.91]],[1.804,.030,.029,[1,.64,.015]],[1.822,.006,.029,[.89,.90,.91]],[1.840,.030,.029,[.88,.025,.015]],[1.858,.006,.029,[.89,.90,.91]]])add('cylinder',at(z,y,x),[length*2,r*2,r*2],color,[0,0,Math.PI/2],{material:y>1.7?'paint':'steel',roughness:.2,emission:y>1.7?.035:0});
- for(const z of [1.82,1.04])decal([.563,.59,z],.22,.105,[.5,1-476/1024,320/1024,156/1024],[0,0,0],'details');
- for(const [x,z,angle]of [[.665,3.34,0],[.665,2.32,0],[-.53,3.34,Math.PI],[-.53,2.32,Math.PI]])decal([x,1.519,z],.17,.058,[.5,1-476/1024,320/1024,156/1024],[0,angle,0],'details');
+ const warning=require('./decal-uv').warning;
+ const warningPair=(p,w,h,angle=0)=>{for(const sign of [-1,1]){const q=p.slice();q[2]+=sign*w*.32;const n=decal(q,h*99/123,h,[0,0,1,1],[0,angle,0],'details');n.detailWarp=2;n.uvTop=warning.top;n.uvBottom=warning.bottom;n.tag='rectified-warning';}};
+ for(const z of [1.82,1.04])warningPair([.563,.59,z],.18,.07);
+ for(const [x,z,angle]of [[.665,3.34,0],[.665,2.32,0],[-.53,3.34,Math.PI],[-.53,2.32,Math.PI]])warningPair([x,1.519,z],.15,.047,angle);
  // Fine raised chequer plate, batched into one mesh rather than many draw calls.
  const tread=[];function tri(a,b,c){for(const p of [a,b,c])tread.push(...p,0,1,0)}
  for(let row=0;row<78;row++)for(let col=0;col<9;col++){
@@ -79,4 +95,4 @@ function shader(shaders){
  `+frag.slice(end);
  return {...shaders,frag};
 }
-module.exports={groups,finishMaterial,additions,shader,hidden};
+module.exports={groups,finishMaterial,finishMesh,additions,shader,hidden};

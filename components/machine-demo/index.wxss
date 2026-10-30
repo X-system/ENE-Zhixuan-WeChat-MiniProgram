@@ -7,3 +7,17 @@
 .demo-pin.force{width:auto;height:auto;min-width:125px;padding:7px 12px;border-radius:13px;background:#fffffff2;font:650 27px/1.2 Arial,sans-serif;color:#bc2418;border:1px solid #efb1a6;box-shadow:0 4px 18px #9f2a1917}.kind-clamp .demo-stage{height:300px}
 .demo-pin.force{white-space:nowrap;min-width:0;max-width:none}
 .machine-demo,.demo-stage{background:#fff}.machine-canvas{opacity:1}.demo-loading{position:absolute;inset:0;z-index:10;display:block;background:#fff}.is-loading{border-color:#e3edeb}
+
+/* R79: numerical values occupy a reserved band inside the same scene. */
+.demo-stage,.kind-clamp .demo-stage,.kind-dimension .demo-stage,.kind-power .demo-stage,.kind-weight .demo-stage{height:392px}
+.demo-viewport{position:absolute;left:0;right:0;top:52px;bottom:40px;overflow:hidden}
+.has-parameters .demo-viewport{top:112px}.demo-caption{position:absolute;left:14px;right:14px;top:12px;color:#466079;font-size:15px;line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.demo-parameters{position:absolute;left:14px;right:14px;top:42px;display:flex;gap:12px;padding-bottom:12px;border-bottom:1px solid #e9eff4}
+.demo-parameter{flex:1;min-width:0;color:#156da8}.demo-parameter+.demo-parameter{border-left:1px solid #e5edf3;padding-left:12px}
+.parameter-label{display:block;font-size:14px;line-height:1.5;color:#526b80}
+.parameter-number{display:block;font-size:22px;line-height:1.5;font-weight:650;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.demo-parameter.tone-warm{color:#b7471e}.demo-parameter.tone-cyan{color:#087b8b}
+.demo-view-note{left:0;right:0;bottom:8px;text-align:center;background:none;padding:0 8px;font-size:14px;line-height:1.5;white-space:normal;color:#526e83}
+.demo-leader{position:absolute;height:1px;background:#6d9fc0;opacity:.65;transform-origin:left center;pointer-events:none}
+.demo-pin.callout,.demo-pin.dimension{max-width:none;white-space:nowrap;font-size:14px}
+@media(max-width:350px){.demo-stage,.kind-clamp .demo-stage,.kind-dimension .demo-stage,.kind-power .demo-stage,.kind-weight .demo-stage{height:408px}.demo-viewport{top:52px;bottom:48px}.has-parameters .demo-viewport{top:126px}.demo-caption{font-size:14px}.demo-parameters{gap:8px;left:12px;right:12px}.demo-parameter+.demo-parameter{padding-left:8px}.parameter-number{font-size:20px}}

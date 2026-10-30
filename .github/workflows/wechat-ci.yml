@@ -121,7 +121,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: ENE微信预览二维码-${{ github.run_number }}
-          path: ${{ runner.temp }}/wechat-ci-output/preview.png
+          path: |
+            ${{ runner.temp }}/wechat-ci-output/preview.png
+            ${{ runner.temp }}/wechat-ci-output/preview-meta.json
           if-no-files-found: error
           retention-days: 7
 
@@ -209,3 +211,37 @@ jobs:
           path: ${{ runner.temp }}/pc-preview/ENE-V006-PC-Preview.zip
           if-no-files-found: error
           retention-days: 7
+
+  prepare-qr-image:
+    name: 准备七牛二维码图片
+    needs: build-preview-or-upload
+    if: ${{ github.ref == 'refs/heads/KF' && inputs.mode != 'upload' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/download-artifact@v4
+        with:
+          name: ENE微信预览二维码-${{ github.run_number }}
+          path: ${{ runner.temp }}/qr-image
+      - name: 安装图片签名依赖
+        run: npm install --no-save --ignore-scripts --no-audit --no-fund qiniu@7.14.0 @aws-sdk/client-s3 @aws-sdk/s3-request-presigner
+      - name: 上传二维码专用目录并核对图片原字节
+        env:
+          QINIU_ACCESS_KEY: ${{ secrets.QINIU_ACCESS_KEY }}
+          QINIU_SECRET_KEY: ${{ secrets.QINIU_SECRET_KEY }}
+          QINIU_BUCKET: ${{ vars.QINIU_BUCKET }}
+          QINIU_DOMAIN: ${{ vars.QINIU_DOMAIN }}
+        run: node scripts/qiniu-qr-image.cjs "${{ runner.temp }}/qr-image/preview.png" "${{ runner.temp }}/qr-image/preview-meta.json" "${{ runner.temp }}/qr-link.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ENE-private-qr-link-${{ github.run_id }}
+          path: ${{ runner.temp }}/qr-link.json
+          retention-days: 1
+          if-no-files-found: error

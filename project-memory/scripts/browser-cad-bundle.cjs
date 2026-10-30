@@ -3,7 +3,7 @@
 const fs=require('node:fs'),path=require('node:path');
 module.exports=function bundle(root){
  const source={},binary={};
- for(const name of ['model','native-data','inflate','cad-shader','technical','rig-map','appearance','package-loader'])source['cad-ea-0/'+name+'.js']=fs.readFileSync(path.join(root,'cad-ea-0',name+'.js'),'utf8');
+ for(const name of ['model','native-data','inflate','cad-shader','decal-uv','teaching-mold','technical','rig-map','appearance','package-loader'])source['cad-ea-0/'+name+'.js']=fs.readFileSync(path.join(root,'cad-ea-0',name+'.js'),'utf8');
  for(let i=1;i<7;i++)source['cad-ea-'+i+'/ready.js']=fs.readFileSync(path.join(root,'cad-ea-'+i,'ready.js'),'utf8');
  for(let i=0;i<7;i++)binary['cad-ea-'+i+'/mesh.bin']=fs.readFileSync(path.join(root,'cad-ea-'+i,'mesh.bin')).toString('base64');
  return 'window.ENECAD=(()=>{const sources='+JSON.stringify(source)+',binary='+JSON.stringify(binary)+`,cache={};

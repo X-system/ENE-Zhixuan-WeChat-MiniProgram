@@ -1,0 +1,35 @@
+{
+  "revision": "R79",
+  "status": "implemented_local_QA_passed_WeChat_CI_pending",
+  "native": false,
+  "browser": "Chromium 153 / actual production WebGL, decoded CAD, component lifecycle and gestures; simulated wx native file/package callbacks",
+  "font": "NotoSansCJKsc-Regular.otf from official notofonts/noto-cjk main/Sans/OTF/SimplifiedChinese; actual CJK snapshots inspected",
+  "ui_suites": 30,
+  "parameter_value_cases": 176,
+  "source_packet_sha256": "76cdb08a2d96364d7c13bb2033e7c77e37112854896cd14e9de6d922ed1346c5",
+  "source_packet_bytes": 5228754,
+  "source_primitives": 1130,
+  "source_meshes": 1126,
+  "source_triangles": 737684,
+  "checks": [
+    "measured injection shroud and lower cabinet exterior normals retain all vertex positions; remove baked triangular AO on flat outer panels",
+    "HMI piecewise UV correction; warning quad rectification; switch centred at measured source position without duplicate display parts",
+    "detailed generic teaching mold with backing/cavity/core/guide/cooling/ejector features; closed parting faces coincide",
+    "spacing source selection exactly419/420/421/422; inner tangent rulers retained",
+    "clamp stroke period9.6->5.6s with original rigid pivots",
+    "ejector blue plate back seats on actual312 front face within0.1mm in display units",
+    "16catalog models ×11 numeric parameter cases show original values in the scene band",
+    "3screen widths ×13device scenes; fonts/numbers stay above the canvas; no GL errors",
+    "first-open automatic rotation without touch; pinch/pan;3s idle then850ms restore; default home5s retained",
+    "pause/reduced-motion/hide/dispose/stale callbacks/retry and original R78 loading gates",
+    "20-minute QR signature retains original generation deadline; hash mismatch/expired image rejected; private URL never logged",
+    "all on-model caption rectangles measured against projected CAD envelope and viewport at three widths; no clipping/part overlap"
+  ],
+  "screen_widths": [
+    320,
+    393,
+    430
+  ],
+  "browser_component_report": "project-memory/references/cad/review-r79/COMPONENT-REPORT.json",
+  "native_WeChat": "pending fresh preview and user scan; browser test is not phone performance or visual acceptance"
+}
