@@ -1,0 +1,51 @@
+{
+  "revision": "R81",
+  "runtime_commit": "95efd6cb02d1abf9673d47774ae2fba1535338e7",
+  "base_commit": "73723831e07041ba1d9a6a021ed422af1f4d156f",
+  "snapshot": {
+    "branch": "V0.0.6",
+    "commit": "b865c571c2931c3d7fd3480ebb2f8e85f6c76033",
+    "changed_this_round": false
+  },
+  "ui_suites": 31,
+  "ui_status": "pass",
+  "source_packet": {
+    "bytes": 5228754,
+    "sha256": "76cdb08a2d96364d7c13bb2033e7c77e37112854896cd14e9de6d922ed1346c5",
+    "unchanged": true
+  },
+  "annotation_units": "screen pixel13 text/1.5 stroke;true CAD endpoints/current catalog numbers",
+  "mathematical_rotation_viewport_cases": 288,
+  "browser_rotation_dimension_scenes": 7,
+  "browser_rotation_angles_per_scene": 36,
+  "browser": {
+    "widths": [
+      320,
+      393,
+      430
+    ],
+    "technical_scenes": 13,
+    "home_layout_states": 4,
+    "CJK_loaded": true,
+    "gl_errors": 0,
+    "parameter_camera": "stationary_first_open;manual_zoom_pan;no_idle_restore",
+    "home_camera": "first_open_orbit_and5s_restore",
+    "measurement_DOM_rects_in_viewport": true,
+    "loading_retry_lifecycle": true,
+    "floating_clip_comparison": "matching source-camera before/after renders;896-898 absent from cutaway only"
+  },
+  "limits": [
+    "Browser fixtures simulate wx package/filesystem callbacks;not native WeChat phone performance",
+    "Dimension viewed along axis degenerates to compact endpoint/end-view indicator;not a fake expanded ruler",
+    "Whole original CAD source preserved;teaching mold/load floor are illustrative",
+    "User aesthetic acceptance pending"
+  ],
+  "native_WeChat_device_validation": "pending",
+  "user_visual_acceptance": "pending",
+  "release": "preview_only",
+  "handoff": {
+    "new_errors": [],
+    "historical_unexpanded_references": 40,
+    "remote_sha_and_size_verified": true
+  }
+}

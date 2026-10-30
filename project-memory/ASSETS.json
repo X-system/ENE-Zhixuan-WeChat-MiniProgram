@@ -6255,6 +6255,148 @@
           "R72-SHOWROOM-PLATE"
         ]
       }
+    },
+    {
+      "id": "R81-FEEDBACK-1",
+      "kind": "user_feedback_image",
+      "original_name": "IMG_5757.jpeg",
+      "bytes": 202465,
+      "sha256": "c4eee203d4d31d85eee95098b4fe57d19ee8659c85d8b61d21a68ce725e6024a",
+      "source": {
+        "library_file_id": "libfile_7a7302256ba081919960648d10c966b4"
+      },
+      "purpose": "R80 cropped home rejected;restore fullbleed",
+      "storage_status": "library_existing_identity",
+      "inspection_status": "local_original_hash_and_visual_inspection",
+      "approval_status": "defect_evidence_not_design_approval"
+    },
+    {
+      "id": "R81-FEEDBACK-2",
+      "kind": "user_feedback_image",
+      "original_name": "IMG_5758.png",
+      "bytes": 333922,
+      "sha256": "b0feaa615f885e4bfece4c012e2fdab78e1c88cad6cd0d4b501102f26bdfbebc",
+      "source": {
+        "library_file_id": "libfile_ce178295c6f08191950648cd7e88d719"
+      },
+      "purpose": "target initial clamp/lock-stroke camera",
+      "storage_status": "library_existing_identity",
+      "inspection_status": "local_original_hash_and_visual_inspection",
+      "approval_status": "camera_target_only"
+    },
+    {
+      "id": "R81-FEEDBACK-3",
+      "kind": "user_feedback_image",
+      "original_name": "IMG_5759.png",
+      "bytes": 455318,
+      "sha256": "7b565f0c1df11ad390a15a880b0b1e70c954bfb9e3364a50eca25ced863d5de7",
+      "source": {
+        "library_file_id": "libfile_73bc4fffc0c881919524175cb0e3a801"
+      },
+      "purpose": "annotation disappearance during ejection rotation/drop",
+      "storage_status": "library_existing_identity",
+      "inspection_status": "local_original_hash_and_visual_inspection",
+      "approval_status": "defect_evidence_not_design_approval"
+    },
+    {
+      "id": "R81-FEEDBACK-4",
+      "kind": "user_feedback_image",
+      "original_name": "IMG_5760.png",
+      "bytes": 501725,
+      "sha256": "0a1078534ed8962076ab81c6ac98e5ad81f6670e210188703573c828cd4172c8",
+      "source": {
+        "library_file_id": "libfile_24e49d5aa1e48191893945e9b0ff6538"
+      },
+      "purpose": "spacing label/leader clutter;unrelated notification ignored and not copied to Git",
+      "storage_status": "library_existing_identity",
+      "inspection_status": "local_original_hash_and_visual_inspection",
+      "approval_status": "defect_evidence_not_design_approval"
+    },
+    {
+      "id": "R81-FEEDBACK-5",
+      "kind": "user_feedback_image",
+      "original_name": "IMG_5761.png",
+      "bytes": 342250,
+      "sha256": "073a3d36cd13aee3552bab0b8265cc85a41257da11b238d01d8bf9ef02f1e836",
+      "source": {
+        "library_file_id": "libfile_9ca31dae74e481919f923b8183fbce63"
+      },
+      "purpose": "floating L-shaped clip above injection barrel",
+      "storage_status": "library_existing_identity",
+      "inspection_status": "local_original_hash_and_visual_inspection",
+      "approval_status": "defect_evidence_not_design_approval"
+    },
+    {
+      "id": "R81-CAD-REVIEW",
+      "kind": "internal_validation_image",
+      "repo_path": "project-memory/references/cad/review-r81/cad-review.jpg",
+      "bytes": 88059,
+      "sha256": "0814b3a4ca2f42491dcf3cbb69e1dda576e4e7ae12a800d20b45290ac807824c",
+      "git_blob_sha": "f8afa8f270ad0051ef84327aba9d3d72cc57940e",
+      "purpose": "Actual production component/CAD WebGL annotation, framing and weight QA",
+      "storage_status": "repo_archived",
+      "inspection_status": "browser_rendered_visually_inspected",
+      "approval_status": "internal_QA_not_native_or_user_acceptance",
+      "source": {
+        "model_source": "cad-ea-0/model.js and technical.js",
+        "parent_ids": [
+          "CAD-002-GLB-COMPACT"
+        ]
+      }
+    },
+    {
+      "id": "R81-HOME-REVIEW",
+      "kind": "internal_validation_image",
+      "repo_path": "project-memory/references/cad/review-r81/home-review.jpg",
+      "bytes": 148514,
+      "sha256": "2ead13e0fbb3d84974dfce6aba6ded22bdd1654429f241d12b32e364b6fb71c9",
+      "git_blob_sha": "4f42979785be1585d263bd2a1d7e6fcf620ba581",
+      "purpose": "Three-width real WXML/WXSS fullbleed layout approximation",
+      "storage_status": "repo_archived",
+      "inspection_status": "browser_rendered_visually_inspected",
+      "approval_status": "internal_QA_not_native_or_user_acceptance",
+      "source": {
+        "model_source": "cad-ea-0/model.js and technical.js",
+        "parent_ids": [
+          "CAD-002-GLB-COMPACT"
+        ]
+      }
+    },
+    {
+      "id": "R81-CLIP-BEFORE",
+      "kind": "internal_validation_image",
+      "repo_path": "project-memory/references/cad/review-r81/clip-before.png",
+      "bytes": 36383,
+      "sha256": "a27cfe59af2a8ad20c1589942d6939b6578ca78acb058f1e85d1c3392443b154",
+      "git_blob_sha": "59dbe803e463e6f9eb6d08ddb75d8b1bd12f25a9",
+      "purpose": "Matching source-camera before cutaway clip hide",
+      "storage_status": "repo_archived",
+      "inspection_status": "browser_rendered_visually_inspected",
+      "approval_status": "internal_QA_not_native_or_user_acceptance",
+      "source": {
+        "model_source": "cad-ea-0/model.js and technical.js",
+        "parent_ids": [
+          "CAD-002-GLB-COMPACT"
+        ]
+      }
+    },
+    {
+      "id": "R81-CLIP-AFTER",
+      "kind": "internal_validation_image",
+      "repo_path": "project-memory/references/cad/review-r81/clip-after.png",
+      "bytes": 36055,
+      "sha256": "30051d24a890dbcf1b655b8a31c66e92e9b85fcc9eda2ed8e9fa8e781e43de09",
+      "git_blob_sha": "29fe690620fe156aef5de888861921481c51f21a",
+      "purpose": "Matching source-camera after cutaway clip hide",
+      "storage_status": "repo_archived",
+      "inspection_status": "browser_rendered_visually_inspected",
+      "approval_status": "internal_QA_not_native_or_user_acceptance",
+      "source": {
+        "model_source": "cad-ea-0/model.js and technical.js",
+        "parent_ids": [
+          "CAD-002-GLB-COMPACT"
+        ]
+      }
     }
   ],
   "historical_candidates": [
@@ -6332,5 +6474,5 @@
   "inventory_scope": "包含当前运行资源、本轮全新首页衍生图与导航资源，以及已登记的历史参考；不声称穷尽所有旧聊天素材。",
   "repository": "X-system/ENE-Zhixuan-WeChat-MiniProgram",
   "schema_version": 1,
-  "updated_at": "2026-10-30"
+  "updated_at": "2026-10-31"
 }

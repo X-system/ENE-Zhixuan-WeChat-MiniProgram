@@ -1,3 +1,13 @@
+## 2026-10-31 · R81：通铺首页、线内尺寸与重量演示（优先于历史）
+
+R81：首页移除heroPhotoOffset/heroPhotoHeight及独立heroVisual矩形，r6-hero-image从top=0覆盖原heroMediaHeight；home product-viewer不再传contained。已保留下方机型选择/注射系统/行业应用、EA/MA动态CTA及全部原业务。
+
+cad-ea-0/technical.js的markerKit.dim登记世界坐标ruler(a,b,extensions,text,tone,placement)，不再建3D细圆柱标尺；utils/machine-3d.js输出measurement的屏幕投影和foreshortening，utils/technical-labels.js布局常宽1.5px线、刻度和13px贴线数字。有限有效标注不再因屏幕边界过滤消失；投影到端视时诚实保留点/端视。普通pin不再带交叉长leader；力和吨数重点保留。WebGL绘制顺序为不透明源件、透明源件、动作overlay，避免透明几何覆盖动作指示。
+
+注射cutaway排除不连接的原件896–898，只影响注射速度/行程/材料剖视，不删原数模。weight-load-plate按原机包络建立，1.8秒渐入载荷、白转红，吨数和loadEffect驱动两侧各3枚向下chevron，暂停/减少动态与共享时钟一致。真实尺寸、受影响装配和原包SHA保持。参数手势继续只手动，首页首开自动慢转/5秒恢复保持。
+
+<!-- R81-END -->
+
 ## 2026-10-30 · R80 当前修改与更新前快照（优先于下方历史）
 
 用户明确要求“先保存到0.0.6，然后继续在KF中更改”。已将既有V0.0.6从9e5ef6cdb8a81f087d22439e8898bbd3e70b46f3非强制快进至修改前完整KF b865c571c2931c3d7fd3480ebb2f8e85f6c76033，树840948d0a1680e77cd1981b4e69ea4d9bf4f6bdf，双分支回读已核实。该快照仅是本轮更新前恢复点，不扩大为此前全部模型或UI验收；后续开发只在KF。
