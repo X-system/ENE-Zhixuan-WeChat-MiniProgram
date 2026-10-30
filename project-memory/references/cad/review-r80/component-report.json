@@ -1,0 +1,48 @@
+{
+  "native": false,
+  "note": "Production components/helpers/CAD decoder/WebGL; simulated wx file/package callbacks; CJK font loaded; native performance and phone acceptance pending",
+  "report": [
+    {
+      "width": 320,
+      "homeReady": true,
+      "firstOpenAutoRotation": true,
+      "homeFailedIntentPreserved": true,
+      "homeRetry": true,
+      "parameterReady": true,
+      "parameterRetry": true,
+      "parameterPinchZoom": true,
+      "parameterAutomaticCamera": false,
+      "loadingRingRotates": true,
+      "glError": 0,
+      "parts": 1126
+    },
+    {
+      "width": 393,
+      "homeReady": true,
+      "firstOpenAutoRotation": true,
+      "homeFailedIntentPreserved": true,
+      "homeRetry": true,
+      "parameterReady": true,
+      "parameterRetry": true,
+      "parameterPinchZoom": true,
+      "parameterAutomaticCamera": false,
+      "loadingRingRotates": true,
+      "glError": 0,
+      "parts": 1126
+    },
+    {
+      "width": 430,
+      "homeReady": true,
+      "firstOpenAutoRotation": true,
+      "homeFailedIntentPreserved": true,
+      "homeRetry": true,
+      "parameterReady": true,
+      "parameterRetry": true,
+      "parameterPinchZoom": true,
+      "parameterAutomaticCamera": false,
+      "loadingRingRotates": true,
+      "glError": 0,
+      "parts": 1126
+    }
+  ]
+}

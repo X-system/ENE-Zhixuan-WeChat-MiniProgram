@@ -1,0 +1,55 @@
+{
+  "revision": "R80",
+  "runtime_commit": "f7b980a3bcc8a89fefe5f2bae7a7c7b48225cd4f",
+  "snapshot": {
+    "branch": "V0.0.6",
+    "old": "9e5ef6cdb8a81f087d22439e8898bbd3e70b46f3",
+    "new": "b865c571c2931c3d7fd3480ebb2f8e85f6c76033",
+    "tree": "840948d0a1680e77cd1981b4e69ea4d9bf4f6bdf",
+    "readback": true
+  },
+  "ui_suites": 30,
+  "ui_status": "pass",
+  "source_packet": {
+    "bytes": 5228754,
+    "sha256": "76cdb08a2d96364d7c13bb2033e7c77e37112854896cd14e9de6d922ed1346c5",
+    "unchanged": true
+  },
+  "assembly": {
+    "injection_source_ids": [
+      816,
+      1121
+    ],
+    "rigid_x_translation": 0.8688984211534262,
+    "nozzle_source_front_x": -0.028537875041365623,
+    "casting_418_rear_x": 0.8153605461120605,
+    "new_clearance": 0.025,
+    "all_runtime_consumers": "shared decoder transforms;local effects,pins,rulers,camera follow;dimension envelope remeasured"
+  },
+  "parameter_camera": "no_auto_rotate_no_auto_restore;manual_gestures_and_reset_remain",
+  "home_camera": "auto_orbit_and5s_restore;bounded_view_fits_whole_model;fixed_backdrop",
+  "browser": {
+    "widths": [
+      320,
+      393,
+      430
+    ],
+    "technical_scenes": 13,
+    "home_layout_states": 4,
+    "CJK_loaded": true,
+    "gl_errors": 0,
+    "manual_parameter_view_held": true,
+    "pan_beyond_old_limits": true,
+    "default_camera_stationary": true,
+    "caption_rects_outside_model": true,
+    "bound_home_loading_checked": true
+  },
+  "native_WeChat_device_validation": "pending",
+  "user_visual_acceptance": "pending",
+  "release": "preview_only",
+  "handoff": {
+    "new_errors": [],
+    "historical_unexpanded_references": 40,
+    "remote_sha_and_size_verified": true
+  }
+}

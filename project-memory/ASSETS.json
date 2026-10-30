@@ -6115,6 +6115,146 @@
       "purpose": "R79 HMI/warning/isolator misalignment and exterior shadow correction reference",
       "inspection_status": "visually_read",
       "approval_status": "user_feedback_reference_not_design_approval"
+    },
+    {
+      "id": "R80-FEEDBACK-1",
+      "kind": "user_feedback_image",
+      "original_name": "IMG_5733.png",
+      "bytes": 1009324,
+      "sha256": "c03e44fa999fef9516c7523526fcbab7507d822da20164e576959677feb7728f",
+      "source": {
+        "library_file_id": "libfile_054a9d00d9c88191871d9ce0bba31da6"
+      },
+      "purpose": "cabinet shadow/rendering defect",
+      "storage_status": "library_existing_identity",
+      "inspection_status": "local_original_hash_and_visual_inspection",
+      "approval_status": "defect_evidence_not_design_approval"
+    },
+    {
+      "id": "R80-FEEDBACK-2",
+      "kind": "user_feedback_image",
+      "original_name": "IMG_5734.png",
+      "bytes": 1097269,
+      "sha256": "8b0e44b2140609d6534bf6700d2ed90482352b01b51028e514e848a63efb3ef3",
+      "source": {
+        "library_file_id": "libfile_f136c30a573c8191b5d1f3c53783dfbb"
+      },
+      "purpose": "pan stops at prior limit",
+      "storage_status": "library_existing_identity",
+      "inspection_status": "local_original_hash_and_visual_inspection",
+      "approval_status": "defect_evidence_not_design_approval"
+    },
+    {
+      "id": "R80-FEEDBACK-3",
+      "kind": "user_feedback_image",
+      "original_name": "IMG_5732.png",
+      "bytes": 391230,
+      "sha256": "bb07324d725f0a46eb63671847e71c796dea410725eb0edfa6e72979d4fffb48",
+      "source": {
+        "library_file_id": "libfile_f3232e70f3a08191b164f9ca2ce2cc54"
+      },
+      "purpose": "clamp subject too far right",
+      "storage_status": "library_existing_identity",
+      "inspection_status": "local_original_hash_and_visual_inspection",
+      "approval_status": "defect_evidence_not_design_approval"
+    },
+    {
+      "id": "R80-FEEDBACK-4",
+      "kind": "user_feedback_image",
+      "original_name": "IMG_5736.png",
+      "bytes": 375899,
+      "sha256": "9241f06f11277a4e84a25a708e89eec6e1f035f4d66bd9daccf0c1704deb33ec",
+      "source": {
+        "library_file_id": "libfile_89773b9558ec819187796845fd7be7d2"
+      },
+      "purpose": "requested leftward clamp framing target",
+      "storage_status": "library_existing_identity",
+      "inspection_status": "local_original_hash_and_visual_inspection",
+      "approval_status": "defect_evidence_not_design_approval"
+    },
+    {
+      "id": "R80-FEEDBACK-5",
+      "kind": "user_feedback_image",
+      "original_name": "IMG_5735.png",
+      "bytes": 613785,
+      "sha256": "e46a7b467f0ef2d299ca31a33d14dce4b5ca22fda9854fda5deb4d57dbd6b482",
+      "source": {
+        "library_file_id": "libfile_eb231402087481918e4bc3ab88952af1"
+      },
+      "purpose": "unwanted transparent case in system power",
+      "storage_status": "library_existing_identity",
+      "inspection_status": "local_original_hash_and_visual_inspection",
+      "approval_status": "defect_evidence_not_design_approval"
+    },
+    {
+      "id": "R80-FEEDBACK-6",
+      "kind": "user_feedback_image",
+      "original_name": "IMG_5725.jpeg",
+      "bytes": 236635,
+      "sha256": "32596ad8142ba242d2fc045759ee856257695dc08da4ee0d7acd20e86fde6164",
+      "source": {
+        "library_file_id": "libfile_ab10a6b04d28819196e4b8ad169afcd2"
+      },
+      "purpose": "nozzle crosses fixed casting; injection assembly must move rearwards",
+      "storage_status": "library_existing_identity",
+      "inspection_status": "local_original_hash_and_visual_inspection",
+      "approval_status": "defect_evidence_not_design_approval"
+    },
+    {
+      "id": "R80-CAD-REVIEW",
+      "kind": "internal_validation_image",
+      "repo_path": "project-memory/references/cad/review-r80/cad-review.jpg",
+      "bytes": 69535,
+      "sha256": "54c7542b3183bed7b208653ef591283c60165dfd82f9f015ddda9da7c38e047d",
+      "git_blob_sha": "28d62967525791e94197e2cbbb8e2d384dc999b8",
+      "purpose": "Actual WebGL CAD composition review",
+      "storage_status": "repo_archived",
+      "inspection_status": "browser_rendered_visually_inspected",
+      "approval_status": "internal_QA_not_native_or_user_acceptance",
+      "source": {
+        "model_source": "cad-ea-0/model.js and technical.js",
+        "parent_ids": [
+          "CAD-002-GLB-COMPACT"
+        ]
+      }
+    },
+    {
+      "id": "R80-HOME-REVIEW",
+      "kind": "internal_validation_image",
+      "repo_path": "project-memory/references/cad/review-r80/home-review.jpg",
+      "bytes": 290477,
+      "sha256": "58b9a23b3310e75c6c6fa8f39e02a6df2900c2189bd8d711ee292ea53ebb0a6c",
+      "git_blob_sha": "de33744aeba00c57b26726b670fcb10594833114",
+      "purpose": "Real WXML/WXSS browser approximation, three widths",
+      "storage_status": "repo_archived",
+      "inspection_status": "browser_rendered_visually_inspected",
+      "approval_status": "internal_QA_not_native_or_user_acceptance",
+      "source": {
+        "model_source": "cad-ea-0/model.js and technical.js",
+        "parent_ids": [
+          "R65-NATIVE-HERO-EA-NATIVE",
+          "R65-NATIVE-HERO-MA-NATIVE"
+        ]
+      }
+    },
+    {
+      "id": "R80-COMPONENT-REVIEW",
+      "kind": "internal_validation_image",
+      "repo_path": "project-memory/references/cad/review-r80/component-review.jpg",
+      "bytes": 112893,
+      "sha256": "e4681f0cd9049375e7032cb94f32e73ff3900d79c95eb83f4d79d071b4e93dd6",
+      "git_blob_sha": "ff0f949995c2fd3db06edbd79d655ff93dd6abd8",
+      "purpose": "Production component loading/manual camera/spacing/power visual check",
+      "storage_status": "repo_archived",
+      "inspection_status": "browser_rendered_visually_inspected",
+      "approval_status": "internal_QA_not_native_or_user_acceptance",
+      "source": {
+        "model_source": "cad-ea-0/model.js and technical.js",
+        "parent_ids": [
+          "CAD-002-GLB-COMPACT",
+          "R72-SHOWROOM-PLATE"
+        ]
+      }
     }
   ],
   "historical_candidates": [

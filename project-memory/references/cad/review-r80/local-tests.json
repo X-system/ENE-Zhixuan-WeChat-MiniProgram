@@ -1,0 +1,152 @@
+[
+  {
+    "name": "arrows-catalog.test.cjs",
+    "exit": 0,
+    "detail": "PASS preserved arrow geometry and rebuilt native catalog identity, action and reduced-motion guards\n"
+  },
+  {
+    "name": "cad-appearance.test.cjs",
+    "exit": 0,
+    "detail": "PASS full ENE front/rear decals without clipping/mirroring, original CAD retained, coherent assembly, actual body finish and shared whole-machine appearance\n"
+  },
+  {
+    "name": "cad-native-loader.test.cjs",
+    "exit": 0,
+    "detail": "PASS native binary order/SHA,root path compatibility,three-transfer bound,missing/truncated/stalled reads,module fallback,callback/Promise import,shared cache/retry and measured transfer fields\n"
+  },
+  {
+    "name": "cad-product.test.cjs",
+    "exit": 0,
+    "detail": "PASS authentic CAD packet, 1126 parts / 1130 primitives, geometry bounds, normals/AO, material roles, async cache and calibrated camera\n"
+  },
+  {
+    "name": "cad-technical.test.cjs",
+    "exit": 0,
+    "detail": "t poses; force after contact, inner rod tangents,160ms injection/no nozzle crossing,fixed A/B,rear adjustment,actual ejector/drop-floor,13 real heaters,whole power/LWH/gravity,MA reference disclosure\n"
+  },
+  {
+    "name": "cad-textures.test.cjs",
+    "exit": 0,
+    "detail": "PASS native texture ready gate, path-resolution recovery, decode/upload exceptions, stalled decode timeout, stale callbacks and disposal cleanup\n"
+  },
+  {
+    "name": "cart.test.cjs",
+    "exit": 0,
+    "detail": "3 cart replay scenarios passed: stale taps, route locking, hide/return/failure.\n"
+  },
+  {
+    "name": "catalog-motion.test.js",
+    "exit": 0,
+    "detail": "parate EA photography never leaks beyond the R6 light surface or into other tabs\nPASS retired flight overlay cannot overlap the rebuilt homepage\n10 showroom navigation and lifecycle scenarios passed.\n"
+  },
+  {
+    "name": "company-assets.test.cjs",
+    "exit": 0,
+    "detail": "company/showroom assets: all 16 original machine identities/specs, mapped series/parts and honest empty electric catalog verified\n"
+  },
+  {
+    "name": "configure.test.cjs",
+    "exit": 0,
+    "detail": " wishlist\nPASS page layout has no full-width action background, nested industry scroll or configuration navigation\n19 five-page configuration flow, migration, detail and persistence scenarios passed.\n"
+  },
+  {
+    "name": "home-shell.test.cjs",
+    "exit": 0,
+    "detail": "ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":34}\nPASS ordinary readable series names remain real text and all labels survive narrow capsule geometry\n16 rebuilt home shell behavior scenarios passed.\n"
+  },
+  {
+    "name": "ice-glass.test.cjs",
+    "exit": 0,
+    "detail": "PASS R6 native WXML, light chrome, bounded press/reduced motion, device fallback and original NAV43 integration\n"
+  },
+  {
+    "name": "layout.test.cjs",
+    "exit": 0,
+    "detail": "7 header layout boundary scenarios passed; no real-device rendering is claimed.\n"
+  },
+  {
+    "name": "liquid-dock-component.test.cjs",
+    "exit": 0,
+    "detail": "PASS component: native DPR, safe inset, press/drag/cancel, event once, no texture upload on scroll, hide/resume/dispose, functional fallback, cached auto tone, image-region clipping, dynamic color\n"
+  },
+  {
+    "name": "liquid-dock-page-band.test.cjs",
+    "exit": 0,
+    "detail": "PASS dock page band: measured viewport layers, image/text alignment, live scene and contrast-gated chromatic lens\n"
+  },
+  {
+    "name": "liquid-dock-renderer.test.cjs",
+    "exit": 0,
+    "detail": "PASS renderer lifecycle/cache/resource checks\n"
+  },
+  {
+    "name": "machine-3d.test.cjs",
+    "exit": 0,
+    "detail": "xture gate,independent clock,pause/replay/reduced motion,hide/detach/stale callbacks,failed package/GPU retry,kind change,stationary first-open camera, pinch/pan, no automatic restoration and cleanup\n"
+  },
+  {
+    "name": "model-loading.test.cjs",
+    "exit": 0,
+    "detail": "PASS live slow download survives25/70seconds;90s inactivity failure;late callbacks;delayed/zero/cancelled canvas;honest transfer labels;white ring/percent/loading copy and no static machine fallback\n"
+  },
+  {
+    "name": "nav-preservation.test.cjs",
+    "exit": 0,
+    "detail": "PASS 20 accepted NAV43 component/icon files match the frozen V0.0.5 baseline byte for byte\n"
+  },
+  {
+    "name": "package-budget.test.cjs",
+    "exit": 0,
+    "detail": "t\":5},\"cad-ea-3\":{\"bytes\":747015,\"count\":5},\"cad-ea-4\":{\"bytes\":747015,\"count\":5},\"cad-ea-5\":{\"bytes\":747015,\"count\":5},\"cad-ea-6\":{\"bytes\":747014,\"count\":5}} actual WeChat compilation still required\n"
+  },
+  {
+    "name": "product-stage.test.cjs",
+    "exit": 0,
+    "detail": "PASS photo-relative perspective, stable room layer, complete-frame handoff and no alternate loading photo\n"
+  },
+  {
+    "name": "product-viewer.test.cjs",
+    "exit": 0,
+    "detail": "omplete frame before reveal;no machine fallback; same-camera activation; immediate visible orbit; single clock; gestures/5s restore; cleanup and stale callback guards; default photos and series modes\n"
+  },
+  {
+    "name": "products-motion.test.js",
+    "exit": 0,
+    "detail": "detail before navigation and hide clears paused state\nPASS manual reduced motion keeps catalog parameter animation paused and locks the native background\n10 standalone product route scenarios passed.\n"
+  },
+  {
+    "name": "qr-delivery.test.cjs",
+    "exit": 0,
+    "detail": "PASS 20-minute QR deadline, remaining signed lifetime, exact-byte image probe, expired/corrupt rejection and no URL logging\n"
+  },
+  {
+    "name": "render-quality.test.cjs",
+    "exit": 0,
+    "detail": "PASS native DPR, bounded render allocation, edge resolve, failure fallback and GPU cleanup\n"
+  },
+  {
+    "name": "runtime-images.test.mjs",
+    "exit": 0,
+    "detail": " 47 valid JPEG/PNG/GIF/SVG files;4 product photos and4 technical resources explicitly included\nPASS runtime image guard catches unsupported image format and missing product photographs before preview\n"
+  },
+  {
+    "name": "settings.test.cjs",
+    "exit": 0,
+    "detail": "PASS settings independent touch/motion storage, information dialogs, guarded back/dock routing and failure recovery\n"
+  },
+  {
+    "name": "showroom-layout.test.cjs",
+    "exit": 0,
+    "detail": "PASS R6 shell: balanced native WXML, four persistent panes, one unchanged external NAV43, same-band series, distinct content/actions and final clearance\n"
+  },
+  {
+    "name": "startup-diagnostics.test.cjs",
+    "exit": 0,
+    "detail": "PASS local/native startup diagnostics: bounded redacted events, deferred bridge calls, no failure loops, unverified delivery and preserved business state\n"
+  },
+  {
+    "name": "technical-components.test.cjs",
+    "exit": 0,
+    "detail": "ed motion stays paused\nPASS detail content has explicit readable sizing, full native modal clearance and pause/reduced-motion contracts\n9 shared technical component and model-detail scenarios passed.\n"
+  }
+]
