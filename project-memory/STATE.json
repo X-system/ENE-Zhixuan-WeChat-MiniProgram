@@ -8,7 +8,7 @@
   ],
   "bootstrap_branch": "KF",
   "checkpoint_policy": "本技能执行期间新增普通项目素材与确认决策及时归档，结束时核验远端；失败如实标待同步；非后台监控",
-  "code_baseline_commit": "a971f5c0077534c10009d13901876ecfbbdba245",
+  "code_baseline_commit": "35c6b304017634fa8d9b850c396c660cab71f7c1",
   "implementation_status": "R78_preview80_attempt2_QR_saved_v51_pending_user_scan",
   "main_baseline_commit": "b2459db55ea8a5d18fb99cf15a853b387a1086f9",
   "next_action": "User verifies renewed HTTPS Bark image; native QR acceptance pending",
@@ -33,29 +33,18 @@
   "user_acceptance_status": "R78_preview80_pending_user_native_scan",
   "working_branch": "KF",
   "current_feedback_batch": {
-    "revision": "R78",
-    "base_remote_head": "718beaa21a36be782fe5d45f1d84f461c64aeebf",
-    "status": "compiled_preview80_QR_saved_v50",
+    "revision": "R79",
+    "status": "compiled_preview81_bark_image_accepted_native_review_pending",
+    "runtime_commit": "35c6b304017634fa8d9b850c396c660cab71f7c1",
     "requirements": [
-      "Home3D click flashes and exits;must stay in explicit load/retry state",
-      "Home and parameter model area white while loading;no static machine fallback",
-      "Rotating ring plus0to100percent,actual bytes/speed when available",
-      "Exact text 正在加载3D模型，请稍后...;premium clean visual",
-      "Measure and optimize preview build duration;deliver actual new QR"
+      "correct HMI and warning perspective, align isolator, remove wrong upper/lower triangular AO",
+      "detailed teaching mold in clamp, only four rods for spacing, faster clamp stroke, seated ejector plate",
+      "actual numerical values within diagram and captions outside CAD silhouette",
+      "technical first-open rotation, pinch/pan,3s idle restore; home5s unchanged",
+      "separate QR folder,20min deadline,conversation image plus Bark image"
     ],
-    "native_WeChat": "pending_user_scan;no_native_root_cause_or_speed_claim",
-    "diagnostic": {
-      "run_id": 40861096296,
-      "job_id": 123404227803,
-      "status": "configuration_required",
-      "event_count": 0,
-      "enabled_after_query": false
-    },
-    "validation": "history/R78-VALIDATION.json",
-    "source_commit": "a971f5c0077534c10009d13901876ecfbbdba245",
-    "preview_number": 80,
-    "receipt": "history/R78-CI-RECEIPT.json",
-    "latest_QR_renewal": "history/QR-RENEW-20261030.json"
+    "validation": "30 suites;176 parameter values;three widths and13 real-CAD scenes;caption rectangles outside projected envelope;no GL errors",
+    "acceptance": "pending phone scan;not engineering equivalence"
   },
   "feedback_batch_preview49": {
     "date": "2026-10-23",
@@ -1120,61 +1109,52 @@
     }
   },
   "latest_preview_renewal": {
-    "revision": "R72",
-    "date": "2026-10-28",
-    "working_branch": "KF",
-    "source_commit": "7552a71089de19474f6f27c30f642421292620cf",
-    "source_tree": "cbf7548eb7e736df79fac6354a6e334d43c3cf31",
-    "source_blobs": 379,
-    "authorized_changes_verified": 40,
-    "other_blobs_preserved": 339,
-    "ci_run_id": 40646138475,
-    "ci_job_id": 122675280633,
-    "preview_number": 72,
-    "ci_conclusion": "success",
-    "required_suites": 23,
-    "minify": false,
-    "postcss": true,
-    "runtime_source_files": 143,
-    "runtime_source_bytes": 1997908,
-    "upload_zip_bytes": 1851821,
-    "temporary_key_cleanup": "success",
-    "qr_artifact_id": 12798406285,
+    "date": "2026-10-30",
+    "preview_number": 81,
+    "source_commit": "35c6b304017634fa8d9b850c396c660cab71f7c1",
+    "ci_run_id": 40994852926,
+    "qr_artifact_id": 12950737072,
+    "created_at": "2026-10-30T03:01:08.713Z",
+    "estimated_expires_at": "2026-10-30T03:21:08.713Z",
+    "default_validity_minutes": 20,
     "qr": {
-      "artifact_id": 12798406285,
-      "bytes": 46794,
-      "sha256": "de8b5aedf2aac1a734f388be13edf94305ac055fe0fbc5534544cc1ae0a524e1",
-      "format": "JPEG",
-      "dimensions": [
-        470,
-        470
-      ]
+      "library_file_id": "libfile_73a7607277108191b8aea013d23248ee",
+      "file_id": "file_00000000ffb0820b84c83ebdb1945442",
+      "library_version": 54,
+      "library_path": "/ENE-预览二维码/fresh-preview.jpg",
+      "directory_id": "6ae3fbe34cd48191b4aa2430974100ef",
+      "sha256": "167f7aae18bb01430cc1bd21acc697f73859a80f6e81329336df366937a99d60",
+      "actual_mime_type": "image/jpeg"
     },
-    "qr_actual_mime": "image/jpeg",
-    "qr_library_file_id": "libfile_73a7607277108191b8aea013d23248ee",
-    "qr_library_version": 46,
-    "qr_file_id": "file_000000006b4c8230995e8e60a3851058",
-    "qr_library_path": "/ENE软件项目/ENE-latest-preview.png",
-    "qr_identity_applied": true,
-    "layout_artifact_id": 12797461899,
-    "supplemental_layout": "success;generated_not_newly_downloaded_or_inspected;browser_not_native",
-    "PC_artifact_id": 12798320119,
-    "V006_preserved": "9e5ef6cdb8a81f087d22439e8898bbd3e70b46f3",
-    "main_preserved": "b2459db55ea8a5d18fb99cf15a853b387a1086f9",
-    "NAV43_preserved_files": 20,
-    "historical_local_originals_not_expanded": 25,
-    "other_handoff_errors": 0,
-    "native_phone_color_cold_start_motion_acceptance": "pending_user_scan",
-    "all_pixels_all_angles_100percent_color_identity": "not_verified;sampled_front_surfaces_are_close",
-    "formal_upload_audit_release": "not_requested_not_performed",
-    "status": "compiled_new_QR_saved_pending_native_user"
+    "bark": {
+      "http_status": 200,
+      "api_code": 200,
+      "api_message": "success",
+      "image_parameter": true,
+      "link_only": false,
+      "qr_default_validity_minutes": 20,
+      "created_at": "2026-10-30T03:01:08.713Z",
+      "expires_at": "2026-10-30T03:21:08.713Z",
+      "expires_label": "10月30日11点21分（北京时间）",
+      "qr_sha256": "167f7aae18bb01430cc1bd21acc697f73859a80f6e81329336df366937a99d60",
+      "service_accepted": true,
+      "phone_acknowledgement": "not_available_for_this_push; prior HTTPS image route confirmed by user"
+    }
   },
   "current_asset_source": {
     "library_path": "/ENE软件项目/设备效果图",
     "file_count": 20,
     "individual_file_map": "project-memory/references/DEVICE_SOURCES.json",
     "verified_original_count": 12,
-    "obsolete_archive_removed": true
+    "obsolete_archive_removed": true,
+    "r79_read_originals": [
+      "EA正 拷贝.jpg",
+      "EA右侧.1 拷贝.jpg",
+      "EA左侧.1 拷贝.jpg",
+      "EA射台 拷贝.jpg",
+      "前模板 拷贝.jpg",
+      "中模板 拷贝.jpg"
+    ]
   },
   "feedback_batch_preview60": {
     "date": "2026-10-26",
@@ -1558,17 +1538,12 @@
     "QR_library_version": 47
   },
   "active_work": {
-    "revision": "R76",
-    "status": "completed_new_preview_QR_saved_pending_native_user_review",
-    "goal": "Replace11technical_device_scenes_with_authentic_CAD_parts_and_linkage_plus_screw_and_material",
-    "user_authorization": "autonomously implement,modify,verify,deliver_newQR_when_complete;latest_continue",
-    "recovery_record": "project-memory/history/R76-WORK-IN-PROGRESS.md",
-    "runtime_changed_this_checkpoint": false,
-    "local_R76_changes": "Final runtime saved and readback verified at e3285bdebaa5d23901fcb342c8dbd1ecfc46951d",
-    "wechat_CI": "not_run_for_R76",
-    "new_QR": "not_generated_for_R76",
-    "validation": "25local_and_CI_suites;87modal+12livecomponent+78WebGL+4cloud_static_CJK;WeChat preview75 success;native_pending",
-    "base_remote_head": "2312c6a7d4e3f3fc58d61f0d63e8bfc8a1e56054"
+    "revision": "R79",
+    "status": "completed_preview81_QR_saved_bark_image_accepted",
+    "runtime_commit": "35c6b304017634fa8d9b850c396c660cab71f7c1",
+    "wechat_CI": "success",
+    "new_QR": "preview81 saved stable identity version54",
+    "native_validation": "pending user scan"
   },
   "feedback_batch_R75": {
     "revision": "R75",
@@ -1881,6 +1856,56 @@
   },
   "latest_preview": {
     "date": "2026-10-30",
+    "preview_number": 81,
+    "source_commit": "35c6b304017634fa8d9b850c396c660cab71f7c1",
+    "ci_run_id": 40994852926,
+    "qr_artifact_id": 12950737072,
+    "created_at": "2026-10-30T03:01:08.713Z",
+    "estimated_expires_at": "2026-10-30T03:21:08.713Z",
+    "default_validity_minutes": 20,
+    "qr": {
+      "library_file_id": "libfile_73a7607277108191b8aea013d23248ee",
+      "file_id": "file_00000000ffb0820b84c83ebdb1945442",
+      "library_version": 54,
+      "library_path": "/ENE-预览二维码/fresh-preview.jpg",
+      "directory_id": "6ae3fbe34cd48191b4aa2430974100ef",
+      "sha256": "167f7aae18bb01430cc1bd21acc697f73859a80f6e81329336df366937a99d60",
+      "actual_mime_type": "image/jpeg"
+    },
+    "bark": {
+      "http_status": 200,
+      "api_code": 200,
+      "api_message": "success",
+      "image_parameter": true,
+      "link_only": false,
+      "qr_default_validity_minutes": 20,
+      "created_at": "2026-10-30T03:01:08.713Z",
+      "expires_at": "2026-10-30T03:21:08.713Z",
+      "expires_label": "10月30日11点21分（北京时间）",
+      "qr_sha256": "167f7aae18bb01430cc1bd21acc697f73859a80f6e81329336df366937a99d60",
+      "service_accepted": true,
+      "phone_acknowledgement": "not_available_for_this_push; prior HTTPS image route confirmed by user"
+    }
+  },
+  "qr_delivery_preferences": {
+    "date": "2026-10-30",
+    "timezone": "Asia/Shanghai",
+    "default_validity_minutes": 20,
+    "validity_label": "estimated based on user-specified default;can be invalidated earlier",
+    "bark_image_push": "required each preview: conversation image and Bark image; HTTPS image route confirmed by user",
+    "bark_private_config_library_file_id": "libfile_87f74bbe2ccc8191a2ee916c552174cc",
+    "test": "Bark image delivery confirmed by user; no longer link-only pending",
+    "bark_ttl_seconds": 600,
+    "qr_library_folder_id": "6ae3fbe34cd48191b4aa2430974100ef",
+    "qr_library_folder_path": "/ENE-预览二维码",
+    "qiniu_object_prefix": "ene/preview-qr/",
+    "bark_private_config_library_version": 3,
+    "latest_qr_path": "/ENE-预览二维码/fresh-preview.jpg",
+    "previous_phone_image_route": "confirmed_by_user",
+    "current_push": "API200; no device acknowledgement supplied"
+  },
+  "preview80_history_before_r79": {
+    "date": "2026-10-30",
     "preview_number": 80,
     "run_attempt": 3,
     "source_commit": "a971f5c0077534c10009d13901876ecfbbdba245",
@@ -1892,25 +1917,111 @@
       "library_file_id": "libfile_73a7607277108191b8aea013d23248ee",
       "file_id": "file_00000000fd4c81fa88add20073069e37",
       "library_version": 52,
-      "sha256": "35f32daf47c62302a64975f427e967ec484d7807ac9dc74fdb3638f3fec0d27b"
+      "sha256": "35f32daf47c62302a64975f427e967ec484d7807ac9dc74fdb3638f3fec0d27b",
+      "library_path": "/ENE-预览二维码/fresh-preview.png",
+      "directory_id": "6ae3fbe34cd48191b4aa2430974100ef"
     },
     "bark": {
       "qiniu_run_id": 40988003645,
       "delivery": "image_parameter",
       "api_code": 200,
-      "phone_image_display": "pending",
+      "phone_image_display": "user_confirmed_2026-10-30",
       "https_source": "private S3-compatible signed URL",
       "image_check": "HTTP successful and original SHA256 matched"
     }
   },
-  "qr_delivery_preferences": {
-    "date": "2026-10-30",
-    "timezone": "Asia/Shanghai",
-    "default_validity_minutes": 30,
-    "validity_label": "estimated based on user-specified default;can be invalidated earlier",
-    "bark_image_push": "Qiniu S3 HTTPS signed URL verified by runner SHA-256; Bark API code 200; phone image display pending",
-    "bark_private_config_library_file_id": "libfile_87f74bbe2ccc8191a2ee916c552174cc",
-    "test": "link-only API accepted and user observed;image push pending",
-    "bark_ttl_seconds": 600
+  "feedback_batch_R78": {
+    "revision": "R78",
+    "base_remote_head": "718beaa21a36be782fe5d45f1d84f461c64aeebf",
+    "status": "compiled_preview80_QR_saved_v50",
+    "requirements": [
+      "Home3D click flashes and exits;must stay in explicit load/retry state",
+      "Home and parameter model area white while loading;no static machine fallback",
+      "Rotating ring plus0to100percent,actual bytes/speed when available",
+      "Exact text 正在加载3D模型，请稍后...;premium clean visual",
+      "Measure and optimize preview build duration;deliver actual new QR"
+    ],
+    "native_WeChat": "pending_user_scan;no_native_root_cause_or_speed_claim",
+    "diagnostic": {
+      "run_id": 40861096296,
+      "job_id": 123404227803,
+      "status": "configuration_required",
+      "event_count": 0,
+      "enabled_after_query": false
+    },
+    "validation": "history/R78-VALIDATION.json",
+    "source_commit": "a971f5c0077534c10009d13901876ecfbbdba245",
+    "preview_number": 80,
+    "receipt": "history/R78-CI-RECEIPT.json",
+    "latest_QR_renewal": "history/QR-RENEW-20261030.json"
+  },
+  "r79_preview": {
+    "revision": "R79",
+    "source_commit": "35c6b304017634fa8d9b850c396c660cab71f7c1",
+    "ci_run_id": 40994852926,
+    "ci_job_id": 123865498513,
+    "preview_number": 81,
+    "qr_artifact_id": 12950737072,
+    "qiniu_job_id": 123865898677,
+    "private_image_artifact_id": 12951051588,
+    "layout_artifact_id": 12950852538,
+    "pc_artifact_id": 12950333176,
+    "ci_status": "success",
+    "local_suites": 30,
+    "CI_suites": 30,
+    "created_at": "2026-10-30T03:01:08.713Z",
+    "expires_at": "2026-10-30T03:21:08.713Z",
+    "validity_minutes": 20,
+    "qr_sha256": "167f7aae18bb01430cc1bd21acc697f73859a80f6e81329336df366937a99d60",
+    "qr_bytes": 46694,
+    "qr_format": "JPEG",
+    "qr_dimensions": [
+      470,
+      470
+    ],
+    "qr_library_file_id": "libfile_73a7607277108191b8aea013d23248ee",
+    "qr_library_file_version": 54,
+    "qr_file_id": "file_00000000ffb0820b84c83ebdb1945442",
+    "qr_library_path": "/ENE-预览二维码/fresh-preview.jpg",
+    "qr_directory_id": "6ae3fbe34cd48191b4aa2430974100ef",
+    "bark": {
+      "http_status": 200,
+      "api_code": 200,
+      "api_message": "success",
+      "image_parameter": true,
+      "link_only": false,
+      "qr_default_validity_minutes": 20,
+      "created_at": "2026-10-30T03:01:08.713Z",
+      "expires_at": "2026-10-30T03:21:08.713Z",
+      "expires_label": "10月30日11点21分（北京时间）",
+      "qr_sha256": "167f7aae18bb01430cc1bd21acc697f73859a80f6e81329336df366937a99d60",
+      "service_accepted": true,
+      "phone_acknowledgement": "not_available_for_this_push; prior HTTPS image route confirmed by user"
+    },
+    "build_metrics": {
+      "preview_elapsed_ms": 23812,
+      "script_elapsed_ms": 23946,
+      "zip_bytes": 7184694,
+      "compiled_main_bytes": 1987703,
+      "compiled_full_bytes": 7469363,
+      "source_main_bytes": 1886112,
+      "source_main_files": 129,
+      "transport": "standard",
+      "useCOS": false,
+      "minify": false,
+      "postcss": true
+    },
+    "source_packet_bytes": 5228754,
+    "source_packet_sha256": "76cdb08a2d96364d7c13bb2033e7c77e37112854896cd14e9de6d922ed1346c5",
+    "qiniu_image_check": "HTTPS HTTP200 original SHA256 matched by CI",
+    "phone_visual_acceptance": "pending user scan",
+    "release_scope": "KF preview only; no upload/review/production release; protected branches unchanged",
+    "cloud_layout_inspected": [
+      "393/23-spec-clamp.png",
+      "320/01b-home-3d.png"
+    ],
+    "cloud_layout_scope": "static loading layouts only, not native WebGL or phone performance",
+    "qr_mime_repair_run_id": 40995906067,
+    "qr_mime_repair_status": "success; same original object corrected to image/jpeg; bytes,URL and deadline unchanged"
   }
 }

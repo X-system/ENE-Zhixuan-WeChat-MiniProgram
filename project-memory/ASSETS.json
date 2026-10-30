@@ -5839,6 +5839,282 @@
         "artifact_id": 12895105962,
         "source_commit": "a971f5c0077534c10009d13901876ecfbbdba245"
       }
+    },
+    {
+      "id": "R79-QA-393-STROKE-LABELS",
+      "kind": "internal_production_WebGL_browser_QA",
+      "repo_path": "project-memory/references/cad/review-r79/393-stroke-labels.png",
+      "bytes": 46188,
+      "sha256": "70a8ee868b3f3b58ccba7c4da5724a12c3e4a0a8d3527b5d29c1f3f46e4d9526",
+      "git_blob_sha": "ab099e34cbbcf4bdcc4cc2170f0b44cea77a5451",
+      "storage_status": "repo_archived",
+      "inspection_status": "browser_QA;not_native_WeChat",
+      "approval_status": "pending_user_phone_scan",
+      "purpose": "R79 measured CAD appearance, detailed teaching mold and readable unobscured parameter labels; not engineering or phone performance acceptance",
+      "source": {
+        "generator": "project-memory/scripts/cad/review-r79/component-qa.cjs"
+      }
+    },
+    {
+      "id": "R79-QA-WARNINGS-0",
+      "kind": "internal_production_WebGL_browser_QA",
+      "repo_path": "project-memory/references/cad/review-r79/warnings-0.png",
+      "bytes": 51855,
+      "sha256": "2f3540dd858991e58f1c889ce9e560bf4857b05cc764b028e669961311fc7665",
+      "git_blob_sha": "8a8caa92f6bc47a1f367b10b4a0cc468c49ee642",
+      "storage_status": "repo_archived",
+      "inspection_status": "browser_QA;not_native_WeChat",
+      "approval_status": "pending_user_phone_scan",
+      "purpose": "R79 measured CAD appearance, detailed teaching mold and readable unobscured parameter labels; not engineering or phone performance acceptance",
+      "source": {
+        "generator": "project-memory/scripts/cad/review-r79/component-qa.cjs"
+      }
+    },
+    {
+      "id": "R79-QA-393-EJECTOR-LABELS",
+      "kind": "internal_production_WebGL_browser_QA",
+      "repo_path": "project-memory/references/cad/review-r79/393-ejector-labels.png",
+      "bytes": 40040,
+      "sha256": "d438e90fc3b1e04bca035cc303e2a41f76ff5603188a11a56c3b601b217f8704",
+      "git_blob_sha": "8ded518c600e2b526fd79c18ad195afb18bc8038",
+      "storage_status": "repo_archived",
+      "inspection_status": "browser_QA;not_native_WeChat",
+      "approval_status": "pending_user_phone_scan",
+      "purpose": "R79 measured CAD appearance, detailed teaching mold and readable unobscured parameter labels; not engineering or phone performance acceptance",
+      "source": {
+        "generator": "project-memory/scripts/cad/review-r79/component-qa.cjs"
+      }
+    },
+    {
+      "id": "R79-QA-393-POWER-LABELS",
+      "kind": "internal_production_WebGL_browser_QA",
+      "repo_path": "project-memory/references/cad/review-r79/393-power-labels.png",
+      "bytes": 61032,
+      "sha256": "9ca9c78a3efeb50017aefc98d74972604e60c04ddb716b37ec2954f2126142be",
+      "git_blob_sha": "f0aedcfbc2c65198ce6c57769f1cd739436039c8",
+      "storage_status": "repo_archived",
+      "inspection_status": "browser_QA;not_native_WeChat",
+      "approval_status": "pending_user_phone_scan",
+      "purpose": "R79 measured CAD appearance, detailed teaching mold and readable unobscured parameter labels; not engineering or phone performance acceptance",
+      "source": {
+        "generator": "project-memory/scripts/cad/review-r79/component-qa.cjs"
+      }
+    },
+    {
+      "id": "R79-QA-FRONT-0",
+      "kind": "internal_production_WebGL_browser_QA",
+      "repo_path": "project-memory/references/cad/review-r79/front-0.png",
+      "bytes": 65377,
+      "sha256": "74268b061fddbda9ec62e0fa8d3ded1faa2aed322d4d1e8c0770267f346e3f69",
+      "git_blob_sha": "d2f011f12997955ee574032eb9adfbf3356d4d20",
+      "storage_status": "repo_archived",
+      "inspection_status": "browser_QA;not_native_WeChat",
+      "approval_status": "pending_user_phone_scan",
+      "purpose": "R79 measured CAD appearance, detailed teaching mold and readable unobscured parameter labels; not engineering or phone performance acceptance",
+      "source": {
+        "generator": "project-memory/scripts/cad/review-r79/component-qa.cjs"
+      }
+    },
+    {
+      "id": "R79-QA-COMPONENT-REPORT",
+      "kind": "internal_browser_QA_report",
+      "repo_path": "project-memory/references/cad/review-r79/COMPONENT-REPORT.json",
+      "bytes": 1316,
+      "sha256": "36616e9df5a5086c108bba0a4a9c253239442447da11f55eb29fdfa82d446e15",
+      "git_blob_sha": "259603a7d0796a94f28c4222f07b811280b098d4",
+      "storage_status": "repo_archived",
+      "inspection_status": "browser_QA;not_native_WeChat",
+      "approval_status": "pending_user_phone_scan",
+      "purpose": "R79 measured CAD appearance, detailed teaching mold and readable unobscured parameter labels; not engineering or phone performance acceptance",
+      "source": {
+        "generator": "project-memory/scripts/cad/review-r79/component-qa.cjs"
+      }
+    },
+    {
+      "id": "R79-QA-393-DIMENSION-LABELS",
+      "kind": "internal_production_WebGL_browser_QA",
+      "repo_path": "project-memory/references/cad/review-r79/393-dimension-labels.png",
+      "bytes": 50162,
+      "sha256": "ae2993e4a8d45c9b7c2129921471357da9b9cf8203da1ed2bac89d3e27febc41",
+      "git_blob_sha": "937f630309b3941a566dcb9b475465f535218157",
+      "storage_status": "repo_archived",
+      "inspection_status": "browser_QA;not_native_WeChat",
+      "approval_status": "pending_user_phone_scan",
+      "purpose": "R79 measured CAD appearance, detailed teaching mold and readable unobscured parameter labels; not engineering or phone performance acceptance",
+      "source": {
+        "generator": "project-memory/scripts/cad/review-r79/component-qa.cjs"
+      }
+    },
+    {
+      "id": "R79-QA-SWITCH-0",
+      "kind": "internal_production_WebGL_browser_QA",
+      "repo_path": "project-memory/references/cad/review-r79/switch-0.png",
+      "bytes": 24163,
+      "sha256": "64e0e165e03c188fc169b117f1f75da93547a58008002cb2f0bea48554a51f59",
+      "git_blob_sha": "ebfb1ab0705d1c92b2362a105bf3ab2d4a16ade4",
+      "storage_status": "repo_archived",
+      "inspection_status": "browser_QA;not_native_WeChat",
+      "approval_status": "pending_user_phone_scan",
+      "purpose": "R79 measured CAD appearance, detailed teaching mold and readable unobscured parameter labels; not engineering or phone performance acceptance",
+      "source": {
+        "generator": "project-memory/scripts/cad/review-r79/component-qa.cjs"
+      }
+    },
+    {
+      "id": "R79-QA-320-STROKE-LABELS",
+      "kind": "internal_production_WebGL_browser_QA",
+      "repo_path": "project-memory/references/cad/review-r79/320-stroke-labels.png",
+      "bytes": 40036,
+      "sha256": "d88dd80f982ccf9acb9873cbb27b4cd564f217928d27279e44adf9d0fa77967b",
+      "git_blob_sha": "a48418e8bb84a65dbb3b2d70bddbb2694b45aeb7",
+      "storage_status": "repo_archived",
+      "inspection_status": "browser_QA;not_native_WeChat",
+      "approval_status": "pending_user_phone_scan",
+      "purpose": "R79 measured CAD appearance, detailed teaching mold and readable unobscured parameter labels; not engineering or phone performance acceptance",
+      "source": {
+        "generator": "project-memory/scripts/cad/review-r79/component-qa.cjs"
+      }
+    },
+    {
+      "id": "R79-QA-SHELL-0",
+      "kind": "internal_production_WebGL_browser_QA",
+      "repo_path": "project-memory/references/cad/review-r79/shell-0.png",
+      "bytes": 108083,
+      "sha256": "3e011b5527bc5615f4d7bb8a2481901a09c51d65be3b13c85f45deb145c9571f",
+      "git_blob_sha": "fc61a457ff84d52273980340d8252d820ef0af83",
+      "storage_status": "repo_archived",
+      "inspection_status": "browser_QA;not_native_WeChat",
+      "approval_status": "pending_user_phone_scan",
+      "purpose": "R79 measured CAD appearance, detailed teaching mold and readable unobscured parameter labels; not engineering or phone performance acceptance",
+      "source": {
+        "generator": "project-memory/scripts/cad/review-r79/component-qa.cjs"
+      }
+    },
+    {
+      "id": "R79-QA-393-SPACING-LABELS",
+      "kind": "internal_production_WebGL_browser_QA",
+      "repo_path": "project-memory/references/cad/review-r79/393-spacing-labels.png",
+      "bytes": 28161,
+      "sha256": "6b3fc0963de3f7c0a6e3e06f6f90d900af6c2bacd71608de20f5244ba68f91b6",
+      "git_blob_sha": "02793150c18115ac6c6a9ffef6fa6dd5dbb9416a",
+      "storage_status": "repo_archived",
+      "inspection_status": "browser_QA;not_native_WeChat",
+      "approval_status": "pending_user_phone_scan",
+      "purpose": "R79 measured CAD appearance, detailed teaching mold and readable unobscured parameter labels; not engineering or phone performance acceptance",
+      "source": {
+        "generator": "project-memory/scripts/cad/review-r79/component-qa.cjs"
+      }
+    },
+    {
+      "id": "R79-QA-430-DIMENSION-LABELS",
+      "kind": "internal_production_WebGL_browser_QA",
+      "repo_path": "project-memory/references/cad/review-r79/430-dimension-labels.png",
+      "bytes": 52835,
+      "sha256": "1861e6b27c53256d670d07619fb786b2dc53b21ef0d954d17986029eb32130e0",
+      "git_blob_sha": "d99851fa94fada6377fd5f72d865dc31fae71dbb",
+      "storage_status": "repo_archived",
+      "inspection_status": "browser_QA;not_native_WeChat",
+      "approval_status": "pending_user_phone_scan",
+      "purpose": "R79 measured CAD appearance, detailed teaching mold and readable unobscured parameter labels; not engineering or phone performance acceptance",
+      "source": {
+        "generator": "project-memory/scripts/cad/review-r79/component-qa.cjs"
+      }
+    },
+    {
+      "id": "R79-QA-393-HEAT-LABELS",
+      "kind": "internal_production_WebGL_browser_QA",
+      "repo_path": "project-memory/references/cad/review-r79/393-heat-labels.png",
+      "bytes": 32236,
+      "sha256": "0a0ea16fa404c80737d1810e283cd11df3112254ffafdc52a2d6a66d8c9f4846",
+      "git_blob_sha": "77469c41cbaa83d9d7e23cd67e2e5fb96d4f50f6",
+      "storage_status": "repo_archived",
+      "inspection_status": "browser_QA;not_native_WeChat",
+      "approval_status": "pending_user_phone_scan",
+      "purpose": "R79 measured CAD appearance, detailed teaching mold and readable unobscured parameter labels; not engineering or phone performance acceptance",
+      "source": {
+        "generator": "project-memory/scripts/cad/review-r79/component-qa.cjs"
+      }
+    },
+    {
+      "id": "R79-QA-393-CLAMP-LABELS",
+      "kind": "internal_production_WebGL_browser_QA",
+      "repo_path": "project-memory/references/cad/review-r79/393-clamp-labels.png",
+      "bytes": 58137,
+      "sha256": "164d40542c5342263635588ea693e1bed9632f04c36ef316c4314ef3595bd916",
+      "git_blob_sha": "bcad7e9687eebcc2e9f723b0e8321c4bee4bc2e3",
+      "storage_status": "repo_archived",
+      "inspection_status": "browser_QA;not_native_WeChat",
+      "approval_status": "pending_user_phone_scan",
+      "purpose": "R79 measured CAD appearance, detailed teaching mold and readable unobscured parameter labels; not engineering or phone performance acceptance",
+      "source": {
+        "generator": "project-memory/scripts/cad/review-r79/component-qa.cjs"
+      }
+    },
+    {
+      "id": "R79-QA-HMI-0",
+      "kind": "internal_production_WebGL_browser_QA",
+      "repo_path": "project-memory/references/cad/review-r79/hmi-0.png",
+      "bytes": 259261,
+      "sha256": "47b1c52168a1179737b8043378df27ccb7368742ae695441d489cb1cc1bcfadb",
+      "git_blob_sha": "4951959f6f7aea4e73473ed949da86d5bcef3d45",
+      "storage_status": "repo_archived",
+      "inspection_status": "browser_QA;not_native_WeChat",
+      "approval_status": "pending_user_phone_scan",
+      "purpose": "R79 measured CAD appearance, detailed teaching mold and readable unobscured parameter labels; not engineering or phone performance acceptance",
+      "source": {
+        "generator": "project-memory/scripts/cad/review-r79/component-qa.cjs"
+      }
+    },
+    {
+      "id": "R79-QA-393-WEIGHT-LABELS",
+      "kind": "internal_production_WebGL_browser_QA",
+      "repo_path": "project-memory/references/cad/review-r79/393-weight-labels.png",
+      "bytes": 53907,
+      "sha256": "2cbc3e68ad60cf5e7bcdfac0bc84eb2d70ef0a5bf7c75575fa77c882fb033383",
+      "git_blob_sha": "deeb53f663e8469c00a9b3cce3d6d59db1950464",
+      "storage_status": "repo_archived",
+      "inspection_status": "browser_QA;not_native_WeChat",
+      "approval_status": "pending_user_phone_scan",
+      "purpose": "R79 measured CAD appearance, detailed teaching mold and readable unobscured parameter labels; not engineering or phone performance acceptance",
+      "source": {
+        "generator": "project-memory/scripts/cad/review-r79/component-qa.cjs"
+      }
+    },
+    {
+      "id": "R79-USER-IMG_5720",
+      "kind": "user_feedback_screenshot",
+      "storage_status": "library_archived",
+      "source": {
+        "library_file_id": "libfile_033a27cfda7881919d891c66d4ad9757",
+        "original_name": "IMG_5720.png"
+      },
+      "purpose": "R79 HMI/warning/isolator misalignment and exterior shadow correction reference",
+      "inspection_status": "visually_read",
+      "approval_status": "user_feedback_reference_not_design_approval"
+    },
+    {
+      "id": "R79-USER-IMG_5721",
+      "kind": "user_feedback_screenshot",
+      "storage_status": "library_archived",
+      "source": {
+        "library_file_id": "libfile_add4e9c3e4448191866bc252e1160e26",
+        "original_name": "IMG_5721.png"
+      },
+      "purpose": "R79 HMI/warning/isolator misalignment and exterior shadow correction reference",
+      "inspection_status": "visually_read",
+      "approval_status": "user_feedback_reference_not_design_approval"
+    },
+    {
+      "id": "R79-USER-IMG_5722",
+      "kind": "user_feedback_screenshot",
+      "storage_status": "library_archived",
+      "source": {
+        "library_file_id": "libfile_3ee588e296808191ac25b0585e9cf8a0",
+        "original_name": "IMG_5722.png"
+      },
+      "purpose": "R79 HMI/warning/isolator misalignment and exterior shadow correction reference",
+      "inspection_status": "visually_read",
+      "approval_status": "user_feedback_reference_not_design_approval"
     }
   ],
   "historical_candidates": [
@@ -5916,5 +6192,5 @@
   "inventory_scope": "包含当前运行资源、本轮全新首页衍生图与导航资源，以及已登记的历史参考；不声称穷尽所有旧聊天素材。",
   "repository": "X-system/ENE-Zhixuan-WeChat-MiniProgram",
   "schema_version": 1,
-  "updated_at": "2026-10-29"
+  "updated_at": "2026-10-30"
 }
