@@ -11,7 +11,7 @@
   "code_baseline_commit": "a971f5c0077534c10009d13901876ecfbbdba245",
   "implementation_status": "R78_preview80_attempt2_QR_saved_v51_pending_user_scan",
   "main_baseline_commit": "b2459db55ea8a5d18fb99cf15a853b387a1086f9",
-  "next_action": "User confirms whether Bark displayed Qiniu HTTP QR image; preview80 attempt3 expires approximately 2026-10-30 10:12 Beijing",
+  "next_action": "User verifies renewed HTTPS Bark image; native QR acceptance pending",
   "phase": "r6_full_ui_rebuild",
   "platform_validation": "29local_and_CI_suites;3width_production_components_decoder_WebGL;5cloud_CJK_layout_PNGs_inspected;native_pending",
   "product_version": "V0.0.6-dev",
@@ -1895,11 +1895,12 @@
       "sha256": "35f32daf47c62302a64975f427e967ec484d7807ac9dc74fdb3638f3fec0d27b"
     },
     "bark": {
-      "qiniu_run_id": 40987512995,
+      "qiniu_run_id": 40988003645,
       "delivery": "image_parameter",
       "api_code": 200,
       "phone_image_display": "pending",
-      "http_source": "private signed short-lived;local HTTP verification unavailable"
+      "https_source": "private S3-compatible signed URL",
+      "image_check": "HTTP successful and original SHA256 matched"
     }
   },
   "qr_delivery_preferences": {
@@ -1907,7 +1908,7 @@
     "timezone": "Asia/Shanghai",
     "default_validity_minutes": 30,
     "validity_label": "estimated based on user-specified default;can be invalidated earlier",
-    "bark_image_push": "Qiniu private signed HTTP image sent; Bark API accepted, phone image display pending",
+    "bark_image_push": "Qiniu S3 HTTPS signed URL verified by runner SHA-256; Bark API code 200; phone image display pending",
     "bark_private_config_library_file_id": "libfile_87f74bbe2ccc8191a2ee916c552174cc",
     "test": "link-only API accepted and user observed;image push pending",
     "bark_ttl_seconds": 600
