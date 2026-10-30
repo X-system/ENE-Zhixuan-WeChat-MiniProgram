@@ -10,7 +10,7 @@ Component({
  options:{styleIsolation:'isolated'},
  properties:{kind:{type:String,value:'dimension'},series:{type:String,value:'EA'},diameter:{type:Number,value:0},industryIndex:{type:Number,value:0},specValue:{type:String,value:''},machineName:{type:String,value:''},paused:{type:Boolean,value:false},reducedMotion:{type:Boolean,value:false}},
  data:{ready:false,failed:false,loadProgress:0,loadDetail:'',phase:0,phaseLabel:'',parts:[],progress:0,labels:[],annotation:'',sceneNote:'',metrics:[]},
- lifetimes:{attached(){this._alive=true;this._epoch=0;this._time=0;this._hidden=false;this._viewState=createViewState({idleMs:3000,rotationSpeed:.00013})},ready(){this._mounted=true;this.initialize()},detached(){this._alive=false;this.dispose()}},
+ lifetimes:{attached(){this._alive=true;this._epoch=0;this._time=0;this._hidden=false;this._viewState=createViewState({autoRotate:false,autoRestore:false})},ready(){this._mounted=true;this.initialize()},detached(){this._alive=false;this.dispose()}},
  pageLifetimes:{hide(){this._hidden=true;this.dispose()},show(){this._hidden=false;if(this._mounted)this.initialize()},resize(){if(this._alive&&this._mounted)this.initialize()}},
  observers:{'kind,series,diameter,industryIndex,specValue,machineName':function(){const p=this.properties,scene=sceneAt(p.kind,0,p.series,this.context()),info=scene.info;this._time=0;this.setData({parts:info.parts,annotation:scene.annotation||'',sceneNote:scene.note||'',metrics:scene.metrics||[],labels:[],phaseLabel:scene.phaseLabel||info.phases[0],phase:0,progress:0});if(this._mounted&&!this._hidden)this.initialize()},'paused,reducedMotion':function(){this.stopFrame();this.draw(true);this.requestFrame()}},
  methods:{

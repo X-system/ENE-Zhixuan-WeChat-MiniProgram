@@ -7,7 +7,7 @@ const point=p=>[p.x===undefined?p.clientX:p.x,p.y===undefined?p.clientY:p.y];
 function fingers(touches){const a=point(touches[0]),b=point(touches[1]);return {center:[(a[0]+b[0])/2,(a[1]+b[1])/2],distance:Math.hypot(b[0]-a[0],b[1]-a[1])}}
 Component({
  options:{styleIsolation:'isolated'},
- properties:{series:{type:String,value:'EA'},prepare:{type:Boolean,value:false},active:{type:Boolean,value:false},reducedMotion:{type:Boolean,value:false}},
+ properties:{contained:{type:Boolean,value:false},series:{type:String,value:'EA'},prepare:{type:Boolean,value:false},active:{type:Boolean,value:false},reducedMotion:{type:Boolean,value:false}},
  data:{ready:false,failed:false,loadProgress:0,loadDetail:''},
  lifetimes:{attached(){this._alive=true;this._epoch=0;this._state=createViewState()},ready(){this._mounted=true;this.sync()},detached(){this._alive=false;this.dispose()}},
  pageLifetimes:{hide(){this._hidden=true;this.dispose()},show(){this._hidden=false;this.sync()},resize(){if(this.wanted())this.initialize()}},
@@ -20,6 +20,7 @@ Component({
   initialize(){if(!this._alive||this._hidden||!this.wanted())return;this.dispose();const epoch=++this._epoch;this._loading=true;this._series=this.properties.series;this.guard(epoch);this._state.reset();this.setData({ready:false,failed:false,loadProgress:0,loadDetail:''},()=>{
    const current=()=>this._alive&&!this._hidden&&epoch===this._epoch&&this.wanted();if(!current())return;
    const mount=cad=>{if(!current())return;this.setData({loadProgress:96,loadDetail:'正在准备画面'});this._canvasRequest=waitForCanvas(this,'#productCanvas',current);this._canvasRequest.promise.then(box=>{if(!box||!current())return;try{this._canvas=box.node;let dpr=1;try{dpr=(wx.getWindowInfo?wx.getWindowInfo():wx.getSystemInfoSync()).pixelRatio||1}catch(_){}
+    if(this.properties.contained){const cam=cad.photoCamera||{yaw:-.55,pitch:0,distance:19};cad={...cad,photoCamera:{...cam,center:[.36,.74,0]},stageProjection(w,h,series,zoom=1){const f=Math.min(w/12.5,h/4.8)*(cam.distance||19)*zoom,near=8,far=40;return new Float32Array([2*f/w,0,0,0,0,2*f/h,0,0,0,0,-(far+near)/(far-near),-1,0,0,-2*far*near/(far-near),0])}};}
     this._renderer=createMachineRenderer(box.node,{width:box.width,height:box.height,dpr,resolutionScale:1.25,freeView:true,photoStage:true,transparent:true,...cad,onAssetReady:()=>this.present(epoch),onAssetError:e=>{if(current())this.contextLost(e)}});this.present(epoch);
    }catch(error){if(current())this.contextLost(error)}}).catch(error=>{if(current())this.contextLost(error)})};
    if(this.properties.series==='EA')loadCAD(p=>{if(current()){this.guard(epoch);const fields=loadingFields(p);this.setData(fields);this.triggerEvent('modelprogress',{series:this.properties.series,progress:fields.loadProgress})}}).then(m=>{if(current())mount(m.createOptions())}).catch(e=>{if(current())this.contextLost(e)});else mount({});

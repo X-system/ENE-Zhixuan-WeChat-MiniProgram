@@ -10,7 +10,7 @@
     <block wx:if="{{ready}}">
       <view class="demo-caption"><text>{{annotation}}</text></view>
       <view wx:if="{{metrics.length}}" class="demo-parameters"><view wx:for="{{metrics}}" wx:key="label" class="demo-parameter tone-{{item.tone}}"><text class="parameter-label">{{item.label}}</text><text class="parameter-number">{{item.value}}</text></view></view>
-      <text class="demo-view-note">单指旋转 · 双指缩放 / 平移 · 3秒自动复位</text>
+      <text class="demo-view-note">单指旋转 · 双指缩放 / 平移</text>
     </block>
   </view>
   <block wx:if="{{ready}}">

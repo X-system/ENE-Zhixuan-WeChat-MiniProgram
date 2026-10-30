@@ -65,9 +65,13 @@ Page({
     // The image occupies about three fifths of the viewport; the next chapter
     // begins on the first screen. Keep both actions above the approved dock.
     const heroMediaHeight = Math.max(280, Math.floor(Math.min(windowHeight * (windowHeight < 720 ? .665 : .615), layout.windowWidth * 4 / 3, this._dockNavTop - 88)))
-    const heroHeight = heroMediaHeight + 102
+    const heroHeight = heroMediaHeight + 92
+    const heroVisualTop = layout.contentTop + (windowHeight < 800 || layout.windowWidth < 350 ? 74 : 92)
+    const heroVisualHeight = Math.max(155, heroMediaHeight - heroVisualTop - 88)
     const heroHeadingCompact = windowHeight < 800 || layout.windowWidth < 350
-    this.setData({ layout, heroHeight, heroMediaHeight,
+    const heroPhotoHeight = layout.windowWidth * 4 / 3
+    const heroPhotoOffset = -(heroPhotoHeight - heroVisualHeight) * .63
+    this.setData({ layout, heroHeight, heroMediaHeight, heroVisualTop, heroVisualHeight, heroPhotoHeight, heroPhotoOffset,
       heroHeadingTop: layout.contentTop + (heroHeadingCompact ? 0 : 8), heroHeadingCompact,
       showroomContentTop: layout.contentTop, compactHero: windowHeight < 720,
       seriesWidths, seriesOffsets, seriesTextInset, seriesGap, seriesLabelFontSize, seriesSignatureFontSize }, () => this.scheduleGlassBand())

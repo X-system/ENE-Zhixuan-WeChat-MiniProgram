@@ -34,23 +34,26 @@ function finishMesh(n,vertices){
  // These exterior panels inherited occlusion from a superimposed alternative assembly.
  // Remove that baked shadow only on the flat exterior, keeping the CAD and its normals.
  if(!n.cleanOuterPanel)return;
- for(let j=0;j<vertices.length;j+=18){const zs=[vertices[j+2],vertices[j+8],vertices[j+14]];
-  if(Math.max(...zs)-Math.min(...zs)>.0001||Math.abs(zs[0])<.44)continue;
+ for(let j=0;j<vertices.length;j+=18){
+  const ax=vertices[j+6]-vertices[j],ay=vertices[j+7]-vertices[j+1],az=vertices[j+8]-vertices[j+2],bx=vertices[j+12]-vertices[j],by=vertices[j+13]-vertices[j+1],bz=vertices[j+14]-vertices[j+2];
+  const nx=ay*bz-az*by,ny=az*bx-ax*bz,nz=ax*by-ay*bx;
+  if(Math.abs(nz)<Math.hypot(nx,ny,nz)*.9)continue;
   for(let i=j;i<j+18;i+=6){const l=Math.hypot(vertices[i+3],vertices[i+4],vertices[i+5]);if(l>.01)for(let k=3;k<6;k++)vertices[i+k]/=l;}
  }
 }
 function additions(){
+ const injectionOffset=require('./assembly').injectionOffset;
  const nodes=[],meshes={},add=(mesh,pos,scale,color,rot=[0,0,0],more={})=>{const n={mesh,pos,scale,color,rot,material:'paint',roughness:.3,effect:true,cosmetic:true,tag:'photo-finish',...more};nodes.push(n);return n},box=(x,y,z,l,h,w,c,more)=>add('box',at(x,y,z),[l*2,h*2,w*2],c,[0,0,0],more);
  const decal=(p,w,h,uv,rot=[0,0,0],texture='finish')=>add('panel',at(...p),[w*2,h*2,1],[1,1,1],rot,{texture,uv,decal:true,unlit:1});
  // Rectangular alpha decals preserve the full supplied ENE artwork and aspect.
  for(const [x,angle]of [[.7074,0],[-.576,Math.PI]])decal([x,1.463,4.66],.465,.465*1396/4493,[0,0,1,1],[0,angle,0],'logo');
  decal([.05,1.244,4.972],.60,.104,[0,.5,1,.22],[0,-Math.PI/2,0]);
- decal([.3395,1.238,.48],.415,.065,[.5,.79,.5,.21]);
+ decal([.3395,1.238,.48],.415,.065,[.5,.79,.5,.21]).pos[0]+=injectionOffset;
  // Actual CAD gauge bodies are retained; these are their dial faces and lenses.
- for(const z of [1.10,.99])decal([.339,1.235,z],.071,.071,[0,0,.5,.5]);
+ for(const z of [1.10,.99]){const n=decal([.339,1.235,z],.071,.071,[0,0,.5,.5]);n.pos[0]+=injectionOffset;}
  // Recessed lower cover visible in the supplied front and three-quarter views.
  for(const [x,angle]of [[.537,0],[-.417,Math.PI]]){
-  box(x,.271,3.60,1.002,.453,.002,[.405,.42,.435]);
+  box(x,.271,3.60,1.002,.453,.002,[.61,.63,.65]);
   for(const z of [3.105,4.095])box(x+.002*Math.cos(angle),.271,z,.012,.453,.004,[.53,.55,.57],{material:'steel',roughness:.27});
  }
  // Cabinet-mounted isolator and two industrial power sockets, from EA right render.

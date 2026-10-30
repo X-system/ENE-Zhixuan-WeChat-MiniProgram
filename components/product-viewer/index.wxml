@@ -1,7 +1,7 @@
-<view class="product-viewer {{active?'is-visible':''}}">
+<view class="product-viewer {{contained?'is-contained':''}} {{active?'is-visible':''}}">
   <image class="product-stage-backdrop" src="/assets/r6/scene-empty-native.jpg" mode="aspectFill" bindload="backdropLoaded" binderror="contextLost"/>
   <view class="product-ground-shadow"></view>
   <canvas wx:if="{{active}}" type="webgl" id="productCanvas" class="product-canvas" catchtouchstart="touchStart" catchtouchmove="touchMove" bindtouchend="touchEnd" bindtouchcancel="touchEnd" bindwebglcontextlost="contextLost" bindwebglcontextrestored="retry" binderror="contextLost" aria-label="ENE整机三维模型，展厅背景固定，单指旋转，双指缩放和平移"/>
-  <model-loading wx:if="{{active && !ready}}" class="viewer-loading" hero progress="{{loadProgress}}" detail="{{loadDetail}}" failed="{{failed}}" reduced-motion="{{reducedMotion}}" bindretry="retry"/>
+  <model-loading wx:if="{{active && !ready}}" class="viewer-loading" hero horizontal="{{contained}}" progress="{{loadProgress}}" detail="{{loadDetail}}" failed="{{failed}}" reduced-motion="{{reducedMotion}}" bindretry="retry"/>
   <view wx:if="{{active && ready}}" class="viewer-tools"><text>单指旋转 · 双指缩放 / 平移</text><button bindtap="resetView" aria-label="复位模型视角">复位</button></view>
 </view>

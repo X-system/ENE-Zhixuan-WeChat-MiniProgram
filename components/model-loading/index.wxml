@@ -1,4 +1,4 @@
-<view class="model-loading {{compact?'is-compact':''}} {{hero?'is-hero':''}} {{failed?'has-failed':''}} {{reducedMotion?'is-static':''}}" aria-live="polite">
+<view class="model-loading {{horizontal?'is-horizontal':''}} {{compact?'is-compact':''}} {{hero?'is-hero':''}} {{failed?'has-failed':''}} {{reducedMotion?'is-static':''}}" aria-live="polite">
   <view class="loading-content">
     <text class="loading-signature">ENE · 三维视界</text>
     <view class="loading-orbit" aria-role="progressbar" aria-label="3D模型加载进度" aria-valuenow="{{value}}" aria-valuemin="0" aria-valuemax="100">
