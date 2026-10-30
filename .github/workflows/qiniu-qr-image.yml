@@ -1,6 +1,9 @@
 name: 七牛临时二维码图片
 # R79 fallback only; the main WeChat preview also prepares the image automatically.
 on:
+  push:
+    branches: ["KF"]
+    paths: [".github/workflows/qiniu-qr-image.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -19,15 +22,29 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh api "repos/${{ github.repository }}/actions/artifacts?per_page=100" > "$RUNNER_TEMP/artifacts.json"
-          node -e 'const fs=require("fs"); const v=JSON.parse(fs.readFileSync(process.argv[1])); const a=v.artifacts.filter(x=>x.name.startsWith("ENE微信预览二维码-")&&!x.expired).sort((a,b)=>b.created_at.localeCompare(a.created_at))[0]; if(!a||Date.now()-Date.parse(a.created_at)>1200000)throw Error("No fresh preview artifact"); fs.writeFileSync(process.argv[2],JSON.stringify({id:a.id,createdAt:a.created_at}));' "$RUNNER_TEMP/artifacts.json" "$RUNNER_TEMP/qr-meta.json"
+          node -e 'const fs=require("fs"); const v=JSON.parse(fs.readFileSync(process.argv[1])); const a=v.artifacts.filter(x=>x.name.startsWith("ENE微信预览二维码-")&&!x.expired).sort((a,b)=>b.created_at.localeCompare(a.created_at))[0]; if(!a||Date.now()-Date.parse(a.created_at)>1200000)throw Error("No fresh preview artifact"); fs.writeFileSync(process.argv[2],JSON.stringify({id:a.id,createdAt:a.created_at,runId:a.workflow_run.id}));' "$RUNNER_TEMP/artifacts.json" "$RUNNER_TEMP/qr-meta.json"
           QR_ID="$(node -p 'require(process.argv[1]).id' "$RUNNER_TEMP/qr-meta.json")"
           gh api "repos/${{ github.repository }}/actions/artifacts/$QR_ID/zip" > "$RUNNER_TEMP/qr.zip"
           unzip -p "$RUNNER_TEMP/qr.zip" preview.png > "$RUNNER_TEMP/qr.jpg"
           test -s "$RUNNER_TEMP/qr.jpg"
           unzip -p "$RUNNER_TEMP/qr.zip" preview-meta.json > "$RUNNER_TEMP/qr-origin.json" || true
-          if test -s "$RUNNER_TEMP/qr-origin.json"; then mv "$RUNNER_TEMP/qr-origin.json" "$RUNNER_TEMP/qr-meta.json"; fi
+          if test -s "$RUNNER_TEMP/qr-origin.json"; then node -e 'const fs=require("fs"),a=JSON.parse(fs.readFileSync(process.argv[1])),b=JSON.parse(fs.readFileSync(process.argv[2]));fs.writeFileSync(process.argv[1],JSON.stringify({...b,sourceRunId:a.runId}));' "$RUNNER_TEMP/qr-meta.json" "$RUNNER_TEMP/qr-origin.json"; fi
       - name: 安装七牛 SDK
         run: npm install --no-save --ignore-scripts --no-audit --no-fund qiniu@7.14.0 @aws-sdk/client-s3 @aws-sdk/s3-request-presigner
+      - name: 校正当前二维码图片的真实JPEG类型
+        env:
+          GH_TOKEN: ${{ github.token }}
+          QINIU_ACCESS_KEY: ${{ secrets.QINIU_ACCESS_KEY }}
+          QINIU_SECRET_KEY: ${{ secrets.QINIU_SECRET_KEY }}
+          QINIU_BUCKET: ${{ vars.QINIU_BUCKET }}
+        run: |
+          node -e 'const fs=require("fs"),v=JSON.parse(fs.readFileSync(process.argv[1])),m=JSON.parse(fs.readFileSync(process.argv[2]));const a=v.artifacts.find(a=>a.name==="ENE-private-qr-link-"+m.sourceRunId);if(a)fs.writeFileSync(process.argv[3],String(a.id));' "$RUNNER_TEMP/artifacts.json" "$RUNNER_TEMP/qr-meta.json" "$RUNNER_TEMP/current-link-id"
+          if test -s "$RUNNER_TEMP/current-link-id"; then
+            IMAGE_ID="$(cat "$RUNNER_TEMP/current-link-id")"
+            gh api "repos/${{ github.repository }}/actions/artifacts/$IMAGE_ID/zip" > "$RUNNER_TEMP/current-link.zip"
+            unzip -p "$RUNNER_TEMP/current-link.zip" '*.json' > "$RUNNER_TEMP/current-link.json"
+            node scripts/qiniu-repair-qr-mime.cjs "$RUNNER_TEMP/current-link.json"
+          fi
       - name: 上传私有图片并生成短时地址
         env:
           QINIU_ACCESS_KEY: ${{ secrets.QINIU_ACCESS_KEY }}
