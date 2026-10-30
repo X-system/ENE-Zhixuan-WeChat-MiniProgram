@@ -40,3 +40,6 @@ page{background:#f5f7fa;color:#172338}.r6-home{position:fixed;inset:0;background
 @media(max-width:350px){.r6-hero-actions{left:16px;right:16px;gap:8px}.r6-hero-actions>.r6-button:first-child{font-size:14px;flex-basis:42%;padding:0 5px}.r6-hero-actions>.r6-button:last-child{font-size:15px;padding:0 6px}.r6-hero-facts{left:16px;right:16px}.r6-chapter{margin-left:10px;margin-right:10px;padding-left:16px;padding-right:16px}.r6-chapter .r6-section-title{font-size:20px}.r6-model-card{width:244px}.r6-chapter .r6-kicker{letter-spacing:0}.r6-engineering-image{height:185px}}
 
 .r6-hero-photo{position:absolute;left:0;right:0;overflow:hidden;z-index:1}.r6-hero-photo .r6-hero-image{object-position:center}
+
+/* R81: restore the continuous photograph behind the title, stage and facts. */
+.r6-hero-image{top:0;object-position:center}.r6-hero-facts{padding:0;border-radius:0;background:transparent;box-shadow:none}.r6-hero-facts .hero-fact-label{margin-top:9px}.r6-hero-facts>view:first-child:after{top:8px;height:32px}
