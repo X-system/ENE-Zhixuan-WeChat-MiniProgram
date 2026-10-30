@@ -11,7 +11,7 @@
   "code_baseline_commit": "a971f5c0077534c10009d13901876ecfbbdba245",
   "implementation_status": "R78_preview80_attempt2_QR_saved_v51_pending_user_scan",
   "main_baseline_commit": "b2459db55ea8a5d18fb99cf15a853b387a1086f9",
-  "next_action": "User scans renewed preview80 attempt2;runtime remains R78;native loading/appearance acceptance pending",
+  "next_action": "Implement and test Bark direct QR image delivery via an appropriate controlled HTTPS image URL; future QR delivery labels estimated expiry +30 minutes;native preview acceptance remains pending",
   "phase": "r6_full_ui_rebuild",
   "platform_validation": "29local_and_CI_suites;3width_production_components_decoder_WebGL;5cloud_CJK_layout_PNGs_inspected;native_pending",
   "product_version": "V0.0.6-dev",
@@ -1917,5 +1917,15 @@
     "main_or_version_snapshots_advanced": false,
     "formal_upload_audit_release": false,
     "native_user_acceptance": "pending;QR renewal does not create visual acceptance"
+  },
+  "qr_delivery_preferences": {
+    "date": "2026-10-30",
+    "timezone": "Asia/Shanghai",
+    "default_validity_minutes": 30,
+    "validity_label": "estimated based on user-specified default;can be invalidated earlier",
+    "bark_image_push": "required per preview;not yet verified",
+    "bark_private_config_library_file_id": "libfile_87f74bbe2ccc8191a2ee916c552174cc",
+    "test": "link-only API accepted and user observed;image push pending",
+    "bark_ttl_seconds": 600
   }
 }
