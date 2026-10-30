@@ -1,0 +1,44 @@
+name: 七牛临时二维码图片
+on:
+  push:
+    branches: ["KF"]
+    paths: [".github/workflows/qiniu-qr-image.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  prepare-image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: 获取最新微信预览二维码
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/${{ github.repository }}/actions/artifacts?per_page=100" > "$RUNNER_TEMP/artifacts.json"
+          node -e 'const fs=require("fs"); const v=JSON.parse(fs.readFileSync(process.argv[1])); const a=v.artifacts.filter(x=>x.name.startsWith("ENE微信预览二维码-")&&!x.expired).sort((a,b)=>b.created_at.localeCompare(a.created_at))[0]; if(!a||Date.now()-Date.parse(a.created_at)>300000)throw Error("No fresh preview artifact"); fs.writeFileSync(process.argv[2],JSON.stringify({id:a.id,createdAt:a.created_at}));' "$RUNNER_TEMP/artifacts.json" "$RUNNER_TEMP/qr-meta.json"
+          QR_ID="$(node -p 'require(process.argv[1]).id' "$RUNNER_TEMP/qr-meta.json")"
+          gh api "repos/${{ github.repository }}/actions/artifacts/$QR_ID/zip" > "$RUNNER_TEMP/qr.zip"
+          unzip -p "$RUNNER_TEMP/qr.zip" preview.png > "$RUNNER_TEMP/qr.jpg"
+          test -s "$RUNNER_TEMP/qr.jpg"
+      - name: 安装七牛 SDK
+        run: npm install --no-save --ignore-scripts --no-audit --no-fund qiniu@7.14.0
+      - name: 上传私有图片并生成短时地址
+        env:
+          QINIU_ACCESS_KEY: ${{ secrets.QINIU_ACCESS_KEY }}
+          QINIU_SECRET_KEY: ${{ secrets.QINIU_SECRET_KEY }}
+          QINIU_BUCKET: ${{ vars.QINIU_BUCKET }}
+          QINIU_DOMAIN: ${{ vars.QINIU_DOMAIN }}
+        run: node scripts/qiniu-qr-image.cjs "$RUNNER_TEMP/qr.jpg" "$RUNNER_TEMP/qr-meta.json" "$RUNNER_TEMP/link.json"
+      - name: 保存临时访问凭据
+        uses: actions/upload-artifact@v4
+        with:
+          name: ENE-private-qr-link-${{ github.run_id }}
+          path: ${{ runner.temp }}/link.json
+          retention-days: 1
+          if-no-files-found: error
