@@ -54,11 +54,11 @@ function additions(){
   for(const z of [3.105,4.095])box(x+.002*Math.cos(angle),.271,z,.012,.453,.004,[.53,.55,.57],{material:'steel',roughness:.27});
  }
  // Cabinet-mounted isolator and two industrial power sockets, from EA right render.
- const isolator=[4.32845,-.145,1.12];
+ const isolator=[4.32845,-.145,.988];
  add('box',isolator,[.24,.24,.012],[1,.80,.015],[0,0,0],{tag:'isolator-face'});
- add('cylinder',[isolator[0],isolator[1],1.154],[.06,.081,.081],[.89,.02,.012],[0,-Math.PI/2,0],{tag:'isolator-disc'});
- add('box',[isolator[0],isolator[1],1.191],[.196,.037,.027],[.72,.015,.01],[0,0,0],{tag:'isolator-handle'});
- for(const dx of [-.101,.101])for(const dy of [-.101,.101])add('cylinder',[isolator[0]+dx,isolator[1]+dy,1.129],[.005,.008,.008],[.24,.25,.26],[0,-Math.PI/2,0],{material:'steel'});
+ add('cylinder',[isolator[0],isolator[1],1.024],[.06,.081,.081],[.89,.02,.012],[0,-Math.PI/2,0],{tag:'isolator-disc'});
+ add('box',[isolator[0],isolator[1],1.059],[.196,.037,.027],[.72,.015,.01],[0,0,0],{tag:'isolator-handle'});
+ for(const dx of [-.101,.101])for(const dy of [-.101,.101])add('cylinder',[isolator[0]+dx,isolator[1]+dy,.997],[.005,.008,.008],[.24,.25,.26],[0,-Math.PI/2,0],{material:'steel'});
  for(const x of [.40,.51]){
   box(x,.35,-.010,.097,.106,.018,[.15,.16,.17]);
   add('cylinder',at(x,.35,-.028),[.045,.046,.046],[.78,.018,.015],[0,0,0]);
