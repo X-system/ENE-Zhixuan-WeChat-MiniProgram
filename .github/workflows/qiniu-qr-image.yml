@@ -1,5 +1,5 @@
 name: 七牛临时二维码图片
-# Verify download from the runner before sending.
+# Verify the private S3-compatible HTTPS image before sending.
 on:
   push:
     branches: ["KF"]
@@ -28,7 +28,7 @@ jobs:
           unzip -p "$RUNNER_TEMP/qr.zip" preview.png > "$RUNNER_TEMP/qr.jpg"
           test -s "$RUNNER_TEMP/qr.jpg"
       - name: 安装七牛 SDK
-        run: npm install --no-save --ignore-scripts --no-audit --no-fund qiniu@7.14.0
+        run: npm install --no-save --ignore-scripts --no-audit --no-fund qiniu@7.14.0 @aws-sdk/client-s3 @aws-sdk/s3-request-presigner
       - name: 上传私有图片并生成短时地址
         env:
           QINIU_ACCESS_KEY: ${{ secrets.QINIU_ACCESS_KEY }}
