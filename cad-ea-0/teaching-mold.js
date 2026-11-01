@@ -1,6 +1,6 @@
 // A generic two-plate teaching mold. It is not a supplied customer production mold.
 // Backing faces seat on the measured CAD platens; the parting faces meet exactly.
-const fixedFace=.2753983438014984,movingFace=-.7263537049293518,parting=(fixedFace+movingFace)/2;
+const fixedFace=.2753983438014984,movingFace=-.8363683819770813,parting=(fixedFace+movingFace)/2;
 function addMold(add,opening,load){
  const silver=[.72,.75,.78],steel=[.56,.61,.65],dark=[.14,.18,.21],hot=[.94,.055,.035],face=[.94,.96,.98].map((v,i)=>v+(hot[i]-v)*load);
  function n(mesh,x,y,z,scale,c=silver,moving=false,tag='mold-plate',rot=[0,0,0]){const p=add(mesh,[x-(moving?opening:0),y,z],scale,c,rot,tag);p.material='steel';p.roughness=.24;p.moldSide=moving?'moving':'fixed';return p;}
