@@ -6397,6 +6397,112 @@
           "CAD-002-GLB-COMPACT"
         ]
       }
+    },
+    {
+      "id": "R82-FEEDBACK-1",
+      "kind": "user_feedback_image",
+      "original_name": "IMG_5794.jpeg",
+      "bytes": 262530,
+      "sha256": "c820df0794c8aec3bf97a39051832890ae45d46a5068433dc78381c3acb2d793",
+      "source": {
+        "library_file_id": "libfile_b736d2a9c8a88191ab35e27b1450e448"
+      },
+      "purpose": "connected rods/cover;injection retreat too large",
+      "storage_status": "library_existing_identity",
+      "inspection_status": "local_original_hash_and_visual_inspection",
+      "approval_status": "defect_evidence_not_design_approval"
+    },
+    {
+      "id": "R82-FEEDBACK-2",
+      "kind": "user_feedback_image",
+      "original_name": "IMG_5796.jpeg",
+      "bytes": 259373,
+      "sha256": "6ba61491976f8b88e8d545e35407cc7d073b64637f1c40fa57422f3ac698a2df",
+      "source": {
+        "library_file_id": "libfile_b4c16e24c33c8191815ef460bb395f81"
+      },
+      "purpose": "rails displaced beyond machine base",
+      "storage_status": "library_existing_identity",
+      "inspection_status": "local_original_hash_and_visual_inspection",
+      "approval_status": "defect_evidence_not_design_approval"
+    },
+    {
+      "id": "R82-FEEDBACK-3",
+      "kind": "user_feedback_image",
+      "original_name": "IMG_5791.png",
+      "bytes": 315759,
+      "sha256": "eff9b488b73321b90e23cc58ca391a5e92cc9264d134bbff73bf06ee0d1dc2f8",
+      "source": {
+        "library_file_id": "libfile_d5c8053dbbe48191b8d1b8aac11bc78b"
+      },
+      "purpose": "mold-space block not seated against left central platen face",
+      "storage_status": "library_existing_identity",
+      "inspection_status": "local_original_hash_and_visual_inspection",
+      "approval_status": "defect_evidence_not_design_approval"
+    },
+    {
+      "id": "R82-FEEDBACK-4",
+      "kind": "user_feedback_image",
+      "original_name": "IMG_5792.png",
+      "bytes": 569185,
+      "sha256": "d899307fc0edb965a22f11833c587c634737b781bc0acbb0facc3a8d1fbcbd7b",
+      "source": {
+        "library_file_id": "libfile_d25c8e878be08191b3cd400c24478517"
+      },
+      "purpose": "active system-power region transparent/highlight;specified door transparent",
+      "storage_status": "library_existing_identity",
+      "inspection_status": "local_original_hash_and_visual_inspection",
+      "approval_status": "defect_evidence_not_design_approval"
+    },
+    {
+      "id": "R82-FEEDBACK-5",
+      "kind": "user_feedback_image",
+      "original_name": "IMG_5793.png",
+      "bytes": 485362,
+      "sha256": "4255591ae3431b302304aea5db70e3b7784242211d2c828d09ac74225ad0348f",
+      "source": {
+        "library_file_id": "libfile_ba59b3b1a7588191be9d2ede16e8ce52"
+      },
+      "purpose": "crossed machine dimensions rejected",
+      "storage_status": "library_existing_identity",
+      "inspection_status": "local_original_hash_and_visual_inspection",
+      "approval_status": "defect_evidence_not_design_approval"
+    },
+    {
+      "id": "R82-ASSEMBLY-REVIEW",
+      "kind": "internal_validation_image",
+      "repo_path": "project-memory/references/cad/review-r82/assembly-review.jpg",
+      "bytes": 152056,
+      "sha256": "f4ca3dee00bd548e9b4bb5753f32608588a03b495a4f349cf9e14fdefd7fbd66",
+      "git_blob_sha": "99a75930a6db80056ef02bef06379892637c5f40",
+      "purpose": "Matching before/after actual CAD assembly and rail frames",
+      "storage_status": "repo_archived",
+      "inspection_status": "actual_WebGL_rendered_visually_inspected",
+      "approval_status": "internal_QA_not_native_or_user_acceptance",
+      "source": {
+        "model_source": "cad-ea-0/model.js and technical.js",
+        "parent_ids": [
+          "CAD-002-GLB-COMPACT"
+        ]
+      }
+    },
+    {
+      "id": "R82-TECHNICAL-REVIEW",
+      "kind": "internal_validation_image",
+      "repo_path": "project-memory/references/cad/review-r82/technical-review.jpg",
+      "bytes": 150091,
+      "sha256": "8ca51563ee514171a9608a1f95ffcf30171228bbcd0fa03e4e31410c6b12e997",
+      "git_blob_sha": "0c8a18e459976d40ad2a0ddc11eedceb7c1939f2",
+      "purpose": "Seated mold,phase-local power transparency and single-axis rulers",
+      "storage_status": "repo_archived",
+      "inspection_status": "actual_WebGL_rendered_visually_inspected",
+      "approval_status": "internal_QA_not_native_or_user_acceptance",
+      "source": {
+        "model_source": "cad-ea-0/model.js and technical.js",
+        "parent_ids": [
+          "CAD-002-GLB-COMPACT"
+        ]
+      }
     }
   ],
   "historical_candidates": [
@@ -6474,5 +6580,5 @@
   "inventory_scope": "包含当前运行资源、本轮全新首页衍生图与导航资源，以及已登记的历史参考；不声称穷尽所有旧聊天素材。",
   "repository": "X-system/ENE-Zhixuan-WeChat-MiniProgram",
   "schema_version": 1,
-  "updated_at": "2026-10-31"
+  "updated_at": "2026-11-01"
 }

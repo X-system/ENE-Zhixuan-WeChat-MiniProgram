@@ -1,0 +1,1410 @@
+[
+  {
+    "version": "before",
+    "name": "seat",
+    "kind": "whole",
+    "time": 0,
+    "labels": [],
+    "gl": 0,
+    "stats": {
+      "cad": {
+        "partCount": 1126,
+        "primitiveCount": 1130,
+        "triangles": 737684,
+        "sourceStepSHA256": "9d833994c39f7fdb838fee0ad186c133cab20bd75a9d366fcbf07937b02bf09b"
+      },
+      "canvasWidth": 1140,
+      "canvasHeight": 630,
+      "edgeResolve": true,
+      "renderWidth": 1539,
+      "renderHeight": 851,
+      "meshCount": 28,
+      "triangles": 556186,
+      "textureCount": 4,
+      "texturesReady": true,
+      "disposed": false
+    }
+  },
+  {
+    "version": "before",
+    "name": "rails",
+    "kind": "whole",
+    "time": 0,
+    "labels": [],
+    "gl": 0,
+    "stats": {
+      "cad": {
+        "partCount": 1126,
+        "primitiveCount": 1130,
+        "triangles": 737684,
+        "sourceStepSHA256": "9d833994c39f7fdb838fee0ad186c133cab20bd75a9d366fcbf07937b02bf09b"
+      },
+      "canvasWidth": 1140,
+      "canvasHeight": 630,
+      "edgeResolve": true,
+      "renderWidth": 1539,
+      "renderHeight": 851,
+      "meshCount": 28,
+      "triangles": 556186,
+      "textureCount": 4,
+      "texturesReady": true,
+      "disposed": false
+    }
+  },
+  {
+    "version": "before",
+    "name": "mold",
+    "kind": "mold",
+    "time": 0,
+    "labels": [
+      {
+        "key": "mold-0",
+        "text": "薄模 180 mm",
+        "tone": "blue",
+        "depth": false,
+        "x": 390.24555082173066,
+        "y": 343.3675739099466,
+        "angle": 0.7388792636105006,
+        "fontSize": 13,
+        "textBox": {
+          "l": 346.65310654583186,
+          "r": 433.83799509762946,
+          "t": 333.80762512193564,
+          "b": 352.92752269795756
+        },
+        "segments": [
+          {
+            "x": 378.16515230325825,
+            "y": 331.21078006211644,
+            "length": 24.472324370500704,
+            "angle": 0.7388792636105006,
+            "tone": "blue",
+            "extension": false
+          },
+          {
+            "x": 380.138283058256,
+            "y": 178.21447444385848,
+            "length": 153.00902841927896,
+            "angle": 90.73887926361023,
+            "tone": "blue",
+            "extension": true
+          },
+          {
+            "x": 404.6085725389421,
+            "y": 178.53005775525236,
+            "length": 153.00902841927908,
+            "angle": 90.73887926361026,
+            "tone": "blue",
+            "extension": true
+          }
+        ],
+        "ticks": [
+          {
+            "x": 378.16515230325825,
+            "y": 331.21078006211644,
+            "angle": 90.7388792636105
+          },
+          {
+            "x": 402.63544178394426,
+            "y": 331.52636337351043,
+            "angle": 90.7388792636105
+          }
+        ]
+      },
+      {
+        "key": "mold-1",
+        "text": "厚模 560 mm",
+        "tone": "warm",
+        "depth": false,
+        "x": 365.73921128456817,
+        "y": 379.0545193482505,
+        "angle": 0.738879263610038,
+        "fontSize": 13,
+        "textBox": {
+          "l": 322.14676700866937,
+          "r": 409.33165556046697,
+          "t": 369.49457056023954,
+          "b": 388.61446813626145
+        },
+        "segments": [
+          {
+            "x": 327.82906275870465,
+            "y": 366.5646097828381,
+            "length": 76.13612026378061,
+            "angle": 0.738879263610038,
+            "tone": "warm",
+            "extension": false
+          },
+          {
+            "x": 328.478783043474,
+            "y": 316.1853822515812,
+            "length": 50.383416945405706,
+            "angle": 90.7388792636102,
+            "tone": "warm",
+            "extension": true
+          },
+          {
+            "x": 404.6085725389421,
+            "y": 317.16719699813984,
+            "length": 50.383416945405536,
+            "angle": 90.73887926361007,
+            "tone": "warm",
+            "extension": true
+          }
+        ],
+        "ticks": [
+          {
+            "x": 327.82906275870465,
+            "y": 366.5646097828381,
+            "angle": 90.73887926361004
+          },
+          {
+            "x": 403.9588522541729,
+            "y": 367.5464245293966,
+            "angle": 90.73887926361004
+          }
+        ]
+      }
+    ],
+    "gl": 0,
+    "stats": {
+      "cad": {
+        "partCount": 3,
+        "sourceModel": "EA",
+        "kind": "mold",
+        "geometryOrigin": "original_CAD002",
+        "sourceStepSHA256": "9d833994c39f7fdb838fee0ad186c133cab20bd75a9d366fcbf07937b02bf09b",
+        "sourcePartIdsCount": 3,
+        "sourcePartIdsSHA256": "4ba54de021df755ae0eb5673865702c866a50cee5c7982de4d1b746b6546293e"
+      },
+      "canvasWidth": 1140,
+      "canvasHeight": 630,
+      "edgeResolve": true,
+      "renderWidth": 1539,
+      "renderHeight": 851,
+      "meshCount": 5,
+      "triangles": 110158,
+      "textureCount": 0,
+      "texturesReady": true,
+      "disposed": false
+    }
+  },
+  {
+    "version": "before",
+    "name": "clamp",
+    "kind": "clamp",
+    "time": 3,
+    "labels": [],
+    "gl": 0,
+    "stats": {
+      "cad": {
+        "partCount": 229,
+        "sourceModel": "EA",
+        "kind": "clamp",
+        "geometryOrigin": "original_CAD002",
+        "sourceStepSHA256": "9d833994c39f7fdb838fee0ad186c133cab20bd75a9d366fcbf07937b02bf09b",
+        "sourcePartIdsCount": 229,
+        "sourcePartIdsSHA256": "c824010502a5fb5f17eb3793d67dffb71d427069f2404ca6cf4a86c82e1df91b"
+      },
+      "canvasWidth": 1140,
+      "canvasHeight": 630,
+      "edgeResolve": true,
+      "renderWidth": 1539,
+      "renderHeight": 851,
+      "meshCount": 20,
+      "triangles": 182005,
+      "textureCount": 0,
+      "texturesReady": true,
+      "disposed": false
+    }
+  },
+  {
+    "version": "before",
+    "name": "power-electrical",
+    "kind": "power",
+    "time": 0.5,
+    "labels": [],
+    "gl": 0,
+    "stats": {
+      "cad": {
+        "partCount": 855,
+        "sourceModel": "EA",
+        "kind": "power",
+        "geometryOrigin": "original_CAD002",
+        "sourceStepSHA256": "9d833994c39f7fdb838fee0ad186c133cab20bd75a9d366fcbf07937b02bf09b",
+        "sourcePartIdsCount": 855,
+        "sourcePartIdsSHA256": "004b069e4bb70fc15508e135b3c8804528c73554e1d12951e70b54f9bb5e6944"
+      },
+      "canvasWidth": 1140,
+      "canvasHeight": 630,
+      "edgeResolve": true,
+      "renderWidth": 1539,
+      "renderHeight": 851,
+      "meshCount": 38,
+      "triangles": 556186,
+      "textureCount": 4,
+      "texturesReady": true,
+      "disposed": false
+    }
+  },
+  {
+    "version": "before",
+    "name": "power-drive",
+    "kind": "power",
+    "time": 3,
+    "labels": [],
+    "gl": 0,
+    "stats": {
+      "cad": {
+        "partCount": 855,
+        "sourceModel": "EA",
+        "kind": "power",
+        "geometryOrigin": "original_CAD002",
+        "sourceStepSHA256": "9d833994c39f7fdb838fee0ad186c133cab20bd75a9d366fcbf07937b02bf09b",
+        "sourcePartIdsCount": 855,
+        "sourcePartIdsSHA256": "004b069e4bb70fc15508e135b3c8804528c73554e1d12951e70b54f9bb5e6944"
+      },
+      "canvasWidth": 1140,
+      "canvasHeight": 630,
+      "edgeResolve": true,
+      "renderWidth": 1539,
+      "renderHeight": 851,
+      "meshCount": 38,
+      "triangles": 556186,
+      "textureCount": 4,
+      "texturesReady": true,
+      "disposed": false
+    }
+  },
+  {
+    "version": "before",
+    "name": "power-heat",
+    "kind": "power",
+    "time": 6,
+    "labels": [],
+    "gl": 0,
+    "stats": {
+      "cad": {
+        "partCount": 855,
+        "sourceModel": "EA",
+        "kind": "power",
+        "geometryOrigin": "original_CAD002",
+        "sourceStepSHA256": "9d833994c39f7fdb838fee0ad186c133cab20bd75a9d366fcbf07937b02bf09b",
+        "sourcePartIdsCount": 855,
+        "sourcePartIdsSHA256": "004b069e4bb70fc15508e135b3c8804528c73554e1d12951e70b54f9bb5e6944"
+      },
+      "canvasWidth": 1140,
+      "canvasHeight": 630,
+      "edgeResolve": true,
+      "renderWidth": 1539,
+      "renderHeight": 851,
+      "meshCount": 38,
+      "triangles": 556186,
+      "textureCount": 4,
+      "texturesReady": true,
+      "disposed": false
+    }
+  },
+  {
+    "version": "before",
+    "name": "dimension-L",
+    "kind": "dimension",
+    "time": 0.5,
+    "labels": [
+      {
+        "key": "L",
+        "text": "长 4.9 m",
+        "tone": "blue",
+        "depth": false,
+        "x": 434.94737362042235,
+        "y": 389.10464420075425,
+        "angle": -4.090070335761043,
+        "fontSize": 13,
+        "textBox": {
+          "l": 401.05036407162044,
+          "r": 468.8443831692243,
+          "t": 377.7496042256061,
+          "b": 400.4596841759024
+        },
+        "segments": [
+          {
+            "x": 151.52393227975455,
+            "y": 397.34067839873165,
+            "length": 566.578077093342,
+            "angle": -4.090070335761043,
+            "tone": "blue",
+            "extension": false
+          },
+          {
+            "x": 139.1013765813919,
+            "y": 318.1281483923013,
+            "length": 80.18070092047434,
+            "angle": 81.0871479763076,
+            "tone": "blue",
+            "extension": true
+          },
+          {
+            "x": 704.2364693078981,
+            "y": 277.71720418417544,
+            "length": 80.18070092047438,
+            "angle": 81.08714797630769,
+            "tone": "blue",
+            "extension": true
+          }
+        ],
+        "ticks": [
+          {
+            "x": 151.52393227975455,
+            "y": 397.34067839873165,
+            "angle": 85.90992966423896
+          },
+          {
+            "x": 716.6590250062607,
+            "y": 356.92973419060587,
+            "angle": 85.90992966423896
+          }
+        ]
+      },
+      {
+        "key": "W",
+        "text": "宽 1.3 m",
+        "tone": "cyan",
+        "depth": false,
+        "x": 562.3062978283483,
+        "y": 393.150467858772,
+        "angle": 24.143451649056733,
+        "fontSize": 13,
+        "textBox": {
+          "l": 528.2015359032036,
+          "r": 596.411059753493,
+          "t": 371.300935717544,
+          "b": 415
+        },
+        "segments": [
+          {
+            "x": 540.5883526467941,
+            "y": 381.11498544362985,
+            "length": 58.35728006527623,
+            "angle": 24.143451649056733,
+            "tone": "cyan",
+            "extension": false
+          },
+          {
+            "x": 673.0069872922026,
+            "y": 283.81995870441773,
+            "length": 164.31986194473927,
+            "angle": 143.6932923773803,
+            "tone": "cyan",
+            "extension": true
+          },
+          {
+            "x": 726.2594203651792,
+            "y": 307.68940587910606,
+            "length": 164.31986194473924,
+            "angle": 143.6932923773803,
+            "tone": "cyan",
+            "extension": true
+          }
+        ],
+        "ticks": [
+          {
+            "x": 540.5883526467941,
+            "y": 381.11498544362985,
+            "angle": 114.14345164905673
+          },
+          {
+            "x": 593.8407857197707,
+            "y": 404.9844326183181,
+            "angle": 114.14345164905673
+          }
+        ]
+      },
+      {
+        "key": "H",
+        "text": "高 1.8 m",
+        "tone": "warm",
+        "depth": false,
+        "x": 719.66,
+        "y": 242.79200480374692,
+        "angle": 90,
+        "fontSize": 13,
+        "textBox": {
+          "l": 710.66,
+          "r": 728.66,
+          "t": 209.45200480374692,
+          "b": 276.1320048037469
+        },
+        "segments": [
+          {
+            "x": 707.66,
+            "y": 136.82753659734632,
+            "length": 211.92893641280116,
+            "angle": 90,
+            "tone": "warm",
+            "extension": false
+          },
+          {
+            "x": 129.82072505970916,
+            "y": 136.82753659734635,
+            "length": 577.8392749402908,
+            "angle": -2.8181608061819447e-15,
+            "tone": "warm",
+            "extension": true
+          },
+          {
+            "x": 129.82072505970916,
+            "y": 348.75647301014743,
+            "length": 577.8392749402908,
+            "angle": 5.636321612363889e-15,
+            "tone": "warm",
+            "extension": true
+          }
+        ],
+        "ticks": [
+          {
+            "x": 707.66,
+            "y": 136.82753659734632,
+            "angle": 180
+          },
+          {
+            "x": 707.66,
+            "y": 348.7564730101475,
+            "angle": 180
+          }
+        ]
+      }
+    ],
+    "gl": 0,
+    "stats": {
+      "cad": {
+        "partCount": 855,
+        "sourceModel": "EA",
+        "kind": "dimension",
+        "geometryOrigin": "original_CAD002",
+        "sourceStepSHA256": "9d833994c39f7fdb838fee0ad186c133cab20bd75a9d366fcbf07937b02bf09b",
+        "sourcePartIdsCount": 855,
+        "sourcePartIdsSHA256": "671604855cf343de6591ee6a2e527b553b97bbcf8794cc45b4da888d955e181d"
+      },
+      "canvasWidth": 1140,
+      "canvasHeight": 630,
+      "edgeResolve": true,
+      "renderWidth": 1539,
+      "renderHeight": 851,
+      "meshCount": 28,
+      "triangles": 556186,
+      "textureCount": 4,
+      "texturesReady": true,
+      "disposed": false
+    }
+  },
+  {
+    "version": "before",
+    "name": "dimension-W",
+    "kind": "dimension",
+    "time": 3,
+    "labels": [
+      {
+        "key": "L",
+        "text": "长 4.9 m",
+        "tone": "blue",
+        "depth": false,
+        "x": 434.94737362042235,
+        "y": 389.10464420075425,
+        "angle": -4.090070335761043,
+        "fontSize": 13,
+        "textBox": {
+          "l": 401.05036407162044,
+          "r": 468.8443831692243,
+          "t": 377.7496042256061,
+          "b": 400.4596841759024
+        },
+        "segments": [
+          {
+            "x": 151.52393227975455,
+            "y": 397.34067839873165,
+            "length": 566.578077093342,
+            "angle": -4.090070335761043,
+            "tone": "blue",
+            "extension": false
+          },
+          {
+            "x": 139.1013765813919,
+            "y": 318.1281483923013,
+            "length": 80.18070092047434,
+            "angle": 81.0871479763076,
+            "tone": "blue",
+            "extension": true
+          },
+          {
+            "x": 704.2364693078981,
+            "y": 277.71720418417544,
+            "length": 80.18070092047438,
+            "angle": 81.08714797630769,
+            "tone": "blue",
+            "extension": true
+          }
+        ],
+        "ticks": [
+          {
+            "x": 151.52393227975455,
+            "y": 397.34067839873165,
+            "angle": 85.90992966423896
+          },
+          {
+            "x": 716.6590250062607,
+            "y": 356.92973419060587,
+            "angle": 85.90992966423896
+          }
+        ]
+      },
+      {
+        "key": "W",
+        "text": "宽 1.3 m",
+        "tone": "cyan",
+        "depth": false,
+        "x": 562.3062978283483,
+        "y": 393.150467858772,
+        "angle": 24.143451649056733,
+        "fontSize": 13,
+        "textBox": {
+          "l": 528.2015359032036,
+          "r": 596.411059753493,
+          "t": 371.300935717544,
+          "b": 415
+        },
+        "segments": [
+          {
+            "x": 540.5883526467941,
+            "y": 381.11498544362985,
+            "length": 58.35728006527623,
+            "angle": 24.143451649056733,
+            "tone": "cyan",
+            "extension": false
+          },
+          {
+            "x": 673.0069872922026,
+            "y": 283.81995870441773,
+            "length": 164.31986194473927,
+            "angle": 143.6932923773803,
+            "tone": "cyan",
+            "extension": true
+          },
+          {
+            "x": 726.2594203651792,
+            "y": 307.68940587910606,
+            "length": 164.31986194473924,
+            "angle": 143.6932923773803,
+            "tone": "cyan",
+            "extension": true
+          }
+        ],
+        "ticks": [
+          {
+            "x": 540.5883526467941,
+            "y": 381.11498544362985,
+            "angle": 114.14345164905673
+          },
+          {
+            "x": 593.8407857197707,
+            "y": 404.9844326183181,
+            "angle": 114.14345164905673
+          }
+        ]
+      },
+      {
+        "key": "H",
+        "text": "高 1.8 m",
+        "tone": "warm",
+        "depth": false,
+        "x": 719.66,
+        "y": 242.79200480374692,
+        "angle": 90,
+        "fontSize": 13,
+        "textBox": {
+          "l": 710.66,
+          "r": 728.66,
+          "t": 209.45200480374692,
+          "b": 276.1320048037469
+        },
+        "segments": [
+          {
+            "x": 707.66,
+            "y": 136.82753659734632,
+            "length": 211.92893641280116,
+            "angle": 90,
+            "tone": "warm",
+            "extension": false
+          },
+          {
+            "x": 129.82072505970916,
+            "y": 136.82753659734635,
+            "length": 577.8392749402908,
+            "angle": -2.8181608061819447e-15,
+            "tone": "warm",
+            "extension": true
+          },
+          {
+            "x": 129.82072505970916,
+            "y": 348.75647301014743,
+            "length": 577.8392749402908,
+            "angle": 5.636321612363889e-15,
+            "tone": "warm",
+            "extension": true
+          }
+        ],
+        "ticks": [
+          {
+            "x": 707.66,
+            "y": 136.82753659734632,
+            "angle": 180
+          },
+          {
+            "x": 707.66,
+            "y": 348.7564730101475,
+            "angle": 180
+          }
+        ]
+      }
+    ],
+    "gl": 0,
+    "stats": {
+      "cad": {
+        "partCount": 855,
+        "sourceModel": "EA",
+        "kind": "dimension",
+        "geometryOrigin": "original_CAD002",
+        "sourceStepSHA256": "9d833994c39f7fdb838fee0ad186c133cab20bd75a9d366fcbf07937b02bf09b",
+        "sourcePartIdsCount": 855,
+        "sourcePartIdsSHA256": "671604855cf343de6591ee6a2e527b553b97bbcf8794cc45b4da888d955e181d"
+      },
+      "canvasWidth": 1140,
+      "canvasHeight": 630,
+      "edgeResolve": true,
+      "renderWidth": 1539,
+      "renderHeight": 851,
+      "meshCount": 28,
+      "triangles": 556186,
+      "textureCount": 4,
+      "texturesReady": true,
+      "disposed": false
+    }
+  },
+  {
+    "version": "before",
+    "name": "dimension-H",
+    "kind": "dimension",
+    "time": 6,
+    "labels": [
+      {
+        "key": "L",
+        "text": "长 4.9 m",
+        "tone": "blue",
+        "depth": false,
+        "x": 434.94737362042235,
+        "y": 389.10464420075425,
+        "angle": -4.090070335761043,
+        "fontSize": 13,
+        "textBox": {
+          "l": 401.05036407162044,
+          "r": 468.8443831692243,
+          "t": 377.7496042256061,
+          "b": 400.4596841759024
+        },
+        "segments": [
+          {
+            "x": 151.52393227975455,
+            "y": 397.34067839873165,
+            "length": 566.578077093342,
+            "angle": -4.090070335761043,
+            "tone": "blue",
+            "extension": false
+          },
+          {
+            "x": 139.1013765813919,
+            "y": 318.1281483923013,
+            "length": 80.18070092047434,
+            "angle": 81.0871479763076,
+            "tone": "blue",
+            "extension": true
+          },
+          {
+            "x": 704.2364693078981,
+            "y": 277.71720418417544,
+            "length": 80.18070092047438,
+            "angle": 81.08714797630769,
+            "tone": "blue",
+            "extension": true
+          }
+        ],
+        "ticks": [
+          {
+            "x": 151.52393227975455,
+            "y": 397.34067839873165,
+            "angle": 85.90992966423896
+          },
+          {
+            "x": 716.6590250062607,
+            "y": 356.92973419060587,
+            "angle": 85.90992966423896
+          }
+        ]
+      },
+      {
+        "key": "W",
+        "text": "宽 1.3 m",
+        "tone": "cyan",
+        "depth": false,
+        "x": 562.3062978283483,
+        "y": 393.150467858772,
+        "angle": 24.143451649056733,
+        "fontSize": 13,
+        "textBox": {
+          "l": 528.2015359032036,
+          "r": 596.411059753493,
+          "t": 371.300935717544,
+          "b": 415
+        },
+        "segments": [
+          {
+            "x": 540.5883526467941,
+            "y": 381.11498544362985,
+            "length": 58.35728006527623,
+            "angle": 24.143451649056733,
+            "tone": "cyan",
+            "extension": false
+          },
+          {
+            "x": 673.0069872922026,
+            "y": 283.81995870441773,
+            "length": 164.31986194473927,
+            "angle": 143.6932923773803,
+            "tone": "cyan",
+            "extension": true
+          },
+          {
+            "x": 726.2594203651792,
+            "y": 307.68940587910606,
+            "length": 164.31986194473924,
+            "angle": 143.6932923773803,
+            "tone": "cyan",
+            "extension": true
+          }
+        ],
+        "ticks": [
+          {
+            "x": 540.5883526467941,
+            "y": 381.11498544362985,
+            "angle": 114.14345164905673
+          },
+          {
+            "x": 593.8407857197707,
+            "y": 404.9844326183181,
+            "angle": 114.14345164905673
+          }
+        ]
+      },
+      {
+        "key": "H",
+        "text": "高 1.8 m",
+        "tone": "warm",
+        "depth": false,
+        "x": 719.66,
+        "y": 242.79200480374692,
+        "angle": 90,
+        "fontSize": 13,
+        "textBox": {
+          "l": 710.66,
+          "r": 728.66,
+          "t": 209.45200480374692,
+          "b": 276.1320048037469
+        },
+        "segments": [
+          {
+            "x": 707.66,
+            "y": 136.82753659734632,
+            "length": 211.92893641280116,
+            "angle": 90,
+            "tone": "warm",
+            "extension": false
+          },
+          {
+            "x": 129.82072505970916,
+            "y": 136.82753659734635,
+            "length": 577.8392749402908,
+            "angle": -2.8181608061819447e-15,
+            "tone": "warm",
+            "extension": true
+          },
+          {
+            "x": 129.82072505970916,
+            "y": 348.75647301014743,
+            "length": 577.8392749402908,
+            "angle": 5.636321612363889e-15,
+            "tone": "warm",
+            "extension": true
+          }
+        ],
+        "ticks": [
+          {
+            "x": 707.66,
+            "y": 136.82753659734632,
+            "angle": 180
+          },
+          {
+            "x": 707.66,
+            "y": 348.7564730101475,
+            "angle": 180
+          }
+        ]
+      }
+    ],
+    "gl": 0,
+    "stats": {
+      "cad": {
+        "partCount": 855,
+        "sourceModel": "EA",
+        "kind": "dimension",
+        "geometryOrigin": "original_CAD002",
+        "sourceStepSHA256": "9d833994c39f7fdb838fee0ad186c133cab20bd75a9d366fcbf07937b02bf09b",
+        "sourcePartIdsCount": 855,
+        "sourcePartIdsSHA256": "671604855cf343de6591ee6a2e527b553b97bbcf8794cc45b4da888d955e181d"
+      },
+      "canvasWidth": 1140,
+      "canvasHeight": 630,
+      "edgeResolve": true,
+      "renderWidth": 1539,
+      "renderHeight": 851,
+      "meshCount": 28,
+      "triangles": 556186,
+      "textureCount": 4,
+      "texturesReady": true,
+      "disposed": false
+    }
+  },
+  {
+    "version": "after",
+    "name": "seat",
+    "kind": "whole",
+    "time": 0,
+    "labels": [],
+    "gl": 0,
+    "stats": {
+      "cad": {
+        "partCount": 1126,
+        "primitiveCount": 1130,
+        "triangles": 737684,
+        "sourceStepSHA256": "9d833994c39f7fdb838fee0ad186c133cab20bd75a9d366fcbf07937b02bf09b"
+      },
+      "canvasWidth": 1140,
+      "canvasHeight": 630,
+      "edgeResolve": true,
+      "renderWidth": 1539,
+      "renderHeight": 851,
+      "meshCount": 32,
+      "triangles": 556186,
+      "textureCount": 4,
+      "texturesReady": true,
+      "disposed": false
+    }
+  },
+  {
+    "version": "after",
+    "name": "rails",
+    "kind": "whole",
+    "time": 0,
+    "labels": [],
+    "gl": 0,
+    "stats": {
+      "cad": {
+        "partCount": 1126,
+        "primitiveCount": 1130,
+        "triangles": 737684,
+        "sourceStepSHA256": "9d833994c39f7fdb838fee0ad186c133cab20bd75a9d366fcbf07937b02bf09b"
+      },
+      "canvasWidth": 1140,
+      "canvasHeight": 630,
+      "edgeResolve": true,
+      "renderWidth": 1539,
+      "renderHeight": 851,
+      "meshCount": 32,
+      "triangles": 556186,
+      "textureCount": 4,
+      "texturesReady": true,
+      "disposed": false
+    }
+  },
+  {
+    "version": "after",
+    "name": "mold",
+    "kind": "mold",
+    "time": 0,
+    "labels": [
+      {
+        "key": "mold-0",
+        "text": "薄模 180 mm",
+        "tone": "blue",
+        "depth": false,
+        "x": 387.24979403384646,
+        "y": 213.7962340578104,
+        "angle": 0.73887926642778,
+        "fontSize": 13,
+        "textBox": {
+          "l": 344.6572666068765,
+          "r": 429.84232146081644,
+          "t": 204.24918078620556,
+          "b": 223.34328732941526
+        },
+        "segments": [
+          {
+            "x": 371.20546657208564,
+            "y": 199.58815272430508,
+            "length": 32.4524278832703,
+            "angle": 0.73887926642778,
+            "tone": "blue",
+            "extension": false
+          }
+        ],
+        "ticks": [
+          {
+            "x": 371.20546657208564,
+            "y": 199.58815272430508,
+            "angle": 90.73887926642777
+          },
+          {
+            "x": 403.6551960146821,
+            "y": 200.00664360968946,
+            "angle": 90.73887926642777
+          }
+        ]
+      },
+      {
+        "key": "mold-1",
+        "text": "厚模 560 mm",
+        "tone": "warm",
+        "depth": false,
+        "x": 353.1778391039765,
+        "y": 383.2005644995587,
+        "angle": 0.7388792664277765,
+        "fontSize": 13,
+        "textBox": {
+          "l": 310.58531167700653,
+          "r": 395.7703665309465,
+          "t": 373.65351122795386,
+          "b": 392.74761777116356
+        },
+        "segments": [
+          {
+            "x": 302.70048219327094,
+            "y": 382.5495786778497,
+            "length": 100.96310897017428,
+            "angle": 0.7388792664277765,
+            "tone": "warm",
+            "extension": false
+          }
+        ],
+        "ticks": [
+          {
+            "x": 302.70048219327094,
+            "y": 382.5495786778497,
+            "angle": 90.73887926642777
+          },
+          {
+            "x": 403.6551960146821,
+            "y": 383.8515503212678,
+            "angle": 90.73887926642777
+          }
+        ]
+      }
+    ],
+    "gl": 0,
+    "stats": {
+      "cad": {
+        "partCount": 3,
+        "sourceModel": "EA",
+        "kind": "mold",
+        "geometryOrigin": "original_CAD002",
+        "sourceStepSHA256": "9d833994c39f7fdb838fee0ad186c133cab20bd75a9d366fcbf07937b02bf09b",
+        "sourcePartIdsCount": 3,
+        "sourcePartIdsSHA256": "4ba54de021df755ae0eb5673865702c866a50cee5c7982de4d1b746b6546293e"
+      },
+      "canvasWidth": 1140,
+      "canvasHeight": 630,
+      "edgeResolve": true,
+      "renderWidth": 1539,
+      "renderHeight": 851,
+      "meshCount": 5,
+      "triangles": 110158,
+      "textureCount": 0,
+      "texturesReady": true,
+      "disposed": false
+    }
+  },
+  {
+    "version": "after",
+    "name": "clamp",
+    "kind": "clamp",
+    "time": 3,
+    "labels": [],
+    "gl": 0,
+    "stats": {
+      "cad": {
+        "partCount": 229,
+        "sourceModel": "EA",
+        "kind": "clamp",
+        "geometryOrigin": "original_CAD002",
+        "sourceStepSHA256": "9d833994c39f7fdb838fee0ad186c133cab20bd75a9d366fcbf07937b02bf09b",
+        "sourcePartIdsCount": 229,
+        "sourcePartIdsSHA256": "c824010502a5fb5f17eb3793d67dffb71d427069f2404ca6cf4a86c82e1df91b"
+      },
+      "canvasWidth": 1140,
+      "canvasHeight": 630,
+      "edgeResolve": true,
+      "renderWidth": 1539,
+      "renderHeight": 851,
+      "meshCount": 20,
+      "triangles": 182005,
+      "textureCount": 0,
+      "texturesReady": true,
+      "disposed": false
+    }
+  },
+  {
+    "version": "after",
+    "name": "power-electrical",
+    "kind": "power",
+    "time": 0.5,
+    "labels": [],
+    "gl": 0,
+    "stats": {
+      "cad": {
+        "partCount": 855,
+        "sourceModel": "EA",
+        "kind": "power",
+        "geometryOrigin": "original_CAD002",
+        "sourceStepSHA256": "9d833994c39f7fdb838fee0ad186c133cab20bd75a9d366fcbf07937b02bf09b",
+        "sourcePartIdsCount": 855,
+        "sourcePartIdsSHA256": "fd4563beb5bca95bf3c1dd6d84f1d012d950049ee5203f96885f18a62e501a00"
+      },
+      "canvasWidth": 1140,
+      "canvasHeight": 630,
+      "edgeResolve": true,
+      "renderWidth": 1539,
+      "renderHeight": 851,
+      "meshCount": 42,
+      "triangles": 556186,
+      "textureCount": 4,
+      "texturesReady": true,
+      "disposed": false
+    }
+  },
+  {
+    "version": "after",
+    "name": "power-drive",
+    "kind": "power",
+    "time": 3,
+    "labels": [],
+    "gl": 0,
+    "stats": {
+      "cad": {
+        "partCount": 855,
+        "sourceModel": "EA",
+        "kind": "power",
+        "geometryOrigin": "original_CAD002",
+        "sourceStepSHA256": "9d833994c39f7fdb838fee0ad186c133cab20bd75a9d366fcbf07937b02bf09b",
+        "sourcePartIdsCount": 855,
+        "sourcePartIdsSHA256": "fd4563beb5bca95bf3c1dd6d84f1d012d950049ee5203f96885f18a62e501a00"
+      },
+      "canvasWidth": 1140,
+      "canvasHeight": 630,
+      "edgeResolve": true,
+      "renderWidth": 1539,
+      "renderHeight": 851,
+      "meshCount": 42,
+      "triangles": 556186,
+      "textureCount": 4,
+      "texturesReady": true,
+      "disposed": false
+    }
+  },
+  {
+    "version": "after",
+    "name": "power-heat",
+    "kind": "power",
+    "time": 6,
+    "labels": [],
+    "gl": 0,
+    "stats": {
+      "cad": {
+        "partCount": 855,
+        "sourceModel": "EA",
+        "kind": "power",
+        "geometryOrigin": "original_CAD002",
+        "sourceStepSHA256": "9d833994c39f7fdb838fee0ad186c133cab20bd75a9d366fcbf07937b02bf09b",
+        "sourcePartIdsCount": 855,
+        "sourcePartIdsSHA256": "fd4563beb5bca95bf3c1dd6d84f1d012d950049ee5203f96885f18a62e501a00"
+      },
+      "canvasWidth": 1140,
+      "canvasHeight": 630,
+      "edgeResolve": true,
+      "renderWidth": 1539,
+      "renderHeight": 851,
+      "meshCount": 42,
+      "triangles": 556186,
+      "textureCount": 4,
+      "texturesReady": true,
+      "disposed": false
+    }
+  },
+  {
+    "version": "after",
+    "name": "dimension-L",
+    "kind": "dimension",
+    "time": 0.5,
+    "labels": [
+      {
+        "key": "L",
+        "text": "长 4.9 m",
+        "tone": "blue",
+        "depth": false,
+        "x": 414.2980742810644,
+        "y": 338.0453255568412,
+        "angle": -4.090070335761049,
+        "fontSize": 13,
+        "textBox": {
+          "l": 381.3985178911029,
+          "r": 447.1976306710258,
+          "t": 326.76161016314427,
+          "b": 349.3290409505381
+        },
+        "segments": [
+          {
+            "x": 145.97404811971123,
+            "y": 357.2322905683268,
+            "length": 538.0182994723898,
+            "angle": -4.090070335761049,
+            "tone": "blue",
+            "extension": false
+          },
+          {
+            "x": 143.09332280747824,
+            "y": 347.20854721305267,
+            "length": 10.429477895702254,
+            "angle": 73.96586920234692,
+            "tone": "blue",
+            "extension": true
+          },
+          {
+            "x": 679.7413751301846,
+            "y": 308.83461719008136,
+            "length": 10.42947789570238,
+            "angle": 73.9658692023468,
+            "tone": "blue",
+            "extension": true
+          }
+        ],
+        "ticks": [
+          {
+            "x": 145.97404811971123,
+            "y": 357.2322905683268,
+            "angle": 85.90992966423894
+          },
+          {
+            "x": 682.6221004424176,
+            "y": 318.8583605453556,
+            "angle": 85.90992966423894
+          }
+        ]
+      }
+    ],
+    "gl": 0,
+    "stats": {
+      "cad": {
+        "partCount": 855,
+        "sourceModel": "EA",
+        "kind": "dimension",
+        "geometryOrigin": "original_CAD002",
+        "sourceStepSHA256": "9d833994c39f7fdb838fee0ad186c133cab20bd75a9d366fcbf07937b02bf09b",
+        "sourcePartIdsCount": 855,
+        "sourcePartIdsSHA256": "911328264c51253b69d5b6693e3c0d061120f1b015ad0058546a80f7802cb61e"
+      },
+      "canvasWidth": 1140,
+      "canvasHeight": 630,
+      "edgeResolve": true,
+      "renderWidth": 1539,
+      "renderHeight": 851,
+      "meshCount": 32,
+      "triangles": 556186,
+      "textureCount": 4,
+      "texturesReady": true,
+      "disposed": false
+    }
+  },
+  {
+    "version": "after",
+    "name": "dimension-W",
+    "kind": "dimension",
+    "time": 3,
+    "labels": [
+      {
+        "key": "W",
+        "text": "宽 1.3 m",
+        "tone": "cyan",
+        "depth": false,
+        "x": 657.6922733450514,
+        "y": 315.48785117767494,
+        "angle": 24.14345164905683,
+        "fontSize": 13,
+        "textBox": {
+          "l": 624.5000356673256,
+          "r": 690.8845110227771,
+          "t": 294.0473416493581,
+          "b": 336.9283607059918
+        },
+        "segments": [
+          {
+            "x": 636.7923733893194,
+            "y": 290.777788126467,
+            "length": 58.35728006527615,
+            "angle": 24.14345164905683,
+            "tone": "cyan",
+            "extension": false
+          },
+          {
+            "x": 626.4889420572081,
+            "y": 284.965170015393,
+            "length": 11.829929269472368,
+            "angle": 29.429253769431977,
+            "tone": "cyan",
+            "extension": true
+          },
+          {
+            "x": 679.7413751301846,
+            "y": 308.83461719008136,
+            "length": 11.829929269472368,
+            "angle": 29.429253769431977,
+            "tone": "cyan",
+            "extension": true
+          }
+        ],
+        "ticks": [
+          {
+            "x": 636.7923733893194,
+            "y": 290.777788126467,
+            "angle": 114.14345164905683
+          },
+          {
+            "x": 690.0448064622959,
+            "y": 314.6472353011553,
+            "angle": 114.14345164905683
+          }
+        ]
+      }
+    ],
+    "gl": 0,
+    "stats": {
+      "cad": {
+        "partCount": 855,
+        "sourceModel": "EA",
+        "kind": "dimension",
+        "geometryOrigin": "original_CAD002",
+        "sourceStepSHA256": "9d833994c39f7fdb838fee0ad186c133cab20bd75a9d366fcbf07937b02bf09b",
+        "sourcePartIdsCount": 855,
+        "sourcePartIdsSHA256": "911328264c51253b69d5b6693e3c0d061120f1b015ad0058546a80f7802cb61e"
+      },
+      "canvasWidth": 1140,
+      "canvasHeight": 630,
+      "edgeResolve": true,
+      "renderWidth": 1539,
+      "renderHeight": 851,
+      "meshCount": 32,
+      "triangles": 556186,
+      "textureCount": 4,
+      "texturesReady": true,
+      "disposed": false
+    }
+  },
+  {
+    "version": "after",
+    "name": "dimension-H",
+    "kind": "dimension",
+    "time": 6,
+    "labels": [
+      {
+        "key": "H",
+        "text": "高 1.8 m",
+        "tone": "warm",
+        "depth": false,
+        "x": 692.925531774529,
+        "y": 203.42461804308854,
+        "angle": 90,
+        "fontSize": 13,
+        "textBox": {
+          "l": 683.925531774529,
+          "r": 701.925531774529,
+          "t": 171.08461804308854,
+          "b": 235.76461804308855
+        },
+        "segments": [
+          {
+            "x": 692.925531774529,
+            "y": 97.460149836688,
+            "length": 211.92893641280108,
+            "angle": 90,
+            "tone": "warm",
+            "extension": false
+          },
+          {
+            "x": 679.7413751301846,
+            "y": 96.90568077728031,
+            "length": 13.195810788293796,
+            "angle": 2.408195539319182,
+            "tone": "warm",
+            "extension": true
+          },
+          {
+            "x": 679.7413751301846,
+            "y": 308.83461719008136,
+            "length": 13.1958107882938,
+            "angle": 2.4081955393193057,
+            "tone": "warm",
+            "extension": true
+          }
+        ],
+        "ticks": [
+          {
+            "x": 692.925531774529,
+            "y": 97.460149836688,
+            "angle": 180
+          },
+          {
+            "x": 692.925531774529,
+            "y": 309.3890862494891,
+            "angle": 180
+          }
+        ]
+      }
+    ],
+    "gl": 0,
+    "stats": {
+      "cad": {
+        "partCount": 855,
+        "sourceModel": "EA",
+        "kind": "dimension",
+        "geometryOrigin": "original_CAD002",
+        "sourceStepSHA256": "9d833994c39f7fdb838fee0ad186c133cab20bd75a9d366fcbf07937b02bf09b",
+        "sourcePartIdsCount": 855,
+        "sourcePartIdsSHA256": "911328264c51253b69d5b6693e3c0d061120f1b015ad0058546a80f7802cb61e"
+      },
+      "canvasWidth": 1140,
+      "canvasHeight": 630,
+      "edgeResolve": true,
+      "renderWidth": 1539,
+      "renderHeight": 851,
+      "meshCount": 32,
+      "triangles": 556186,
+      "textureCount": 4,
+      "texturesReady": true,
+      "disposed": false
+    }
+  }
+]

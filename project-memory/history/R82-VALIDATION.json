@@ -1,0 +1,67 @@
+{
+  "revision": "R82",
+  "runtime_commit": "be7d6feff8bf92850ed7deda71359edbc77d7b68",
+  "source_packet": {
+    "bytes": 5228754,
+    "sha256": "76cdb08a2d96364d7c13bb2033e7c77e37112854896cd14e9de6d922ed1346c5",
+    "unchanged": true
+  },
+  "assembly": {
+    "injection_translation": 0.315936218842864,
+    "nozzle_clearance_behind_mold_face": 0.012,
+    "stationary_mount_ids": [
+      848,
+      849,
+      850,
+      1097,
+      1098,
+      1099
+    ],
+    "stationary_rail_ids": [
+      1120,
+      1121
+    ],
+    "telescopic_shaft_ids": [
+      852,
+      1117
+    ],
+    "cover_clip_vertical_shift": -0.05,
+    "moving_central_mount_plane": -0.8363683819770813
+  },
+  "local_suites": 32,
+  "cloud_suites": 32,
+  "production_browser": {
+    "widths": [
+      320,
+      393,
+      430
+    ],
+    "technical_scenes": 13,
+    "rotation_scenes": 7,
+    "angles_per_scene": 36,
+    "CJK": true,
+    "gl_errors": 0,
+    "loading_retry_and_lifecycle": "pass",
+    "parameter_camera": "manual/no auto rotation or restore",
+    "home_camera": "first-open orbit/5s restoration"
+  },
+  "render_review": {
+    "matching_before_after_frames": 20,
+    "final_power_frames": 3,
+    "textures_ready": true,
+    "gl_errors": 0
+  },
+  "phone_validation": "pending user scan",
+  "user_aesthetic_acceptance": "pending",
+  "release": "preview_only",
+  "limits": [
+    "Browser simulates wx package/filesystem;not native phone performance",
+    "Source CAD preserved;shaft extension/clip seating are display calibration",
+    "Mold/cavity block and product-drop plate are teaching illustrations"
+  ],
+  "handoff": {
+    "historical_unexpanded_references": 40,
+    "remote_sha_and_size_verified": true,
+    "new_errors": []
+  }
+}

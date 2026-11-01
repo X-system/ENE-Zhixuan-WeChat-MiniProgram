@@ -1,0 +1,247 @@
+{
+  "new_errors": [],
+  "historical_unexpanded_references": 40,
+  "remote_sha_and_size_verified": true,
+  "verified": [
+    {
+      "id": "R6-SERIES-WORDMARKS-SOURCE",
+      "path": "project-memory/references/series-wordmarks-r50.svg",
+      "sha": "9aa0499b5695ca1d8ca127b1577df9c175f6aa80",
+      "bytes": 1196
+    },
+    {
+      "id": "SRC-001",
+      "path": "project-memory/references/SRC-001-machine-original.jpg",
+      "sha": "291374460c3d33e71df2ca4eaa267c476346b66a",
+      "bytes": 58389
+    },
+    {
+      "id": "SRC-002",
+      "path": "project-memory/references/SRC-002-logo-original.png",
+      "sha": "23d2949f457e4eafa1c08a3fc19248626fe0da5c",
+      "bytes": 763949
+    },
+    {
+      "id": "REF-001",
+      "path": "project-memory/references/REF-001-header-layout.jpg",
+      "sha": "6c3f3fe4e8bb7ce19c23253e6ffc9b9a5bf04000",
+      "bytes": 285042
+    },
+    {
+      "id": "REF-002",
+      "path": "project-memory/references/REF-002-solid-icons.jpg",
+      "sha": "d171d5f827041617f984c25a77292be53b07f5ed",
+      "bytes": 50669
+    },
+    {
+      "id": "REF-003",
+      "path": "project-memory/references/REF-003-hero-composition.jpg",
+      "sha": "a7fdea71a8034edeb6724c5b7e4f3b66ae21cfb4",
+      "bytes": 196363
+    },
+    {
+      "id": "FB-001",
+      "path": "project-memory/references/FB-001-header-style.jpeg",
+      "sha": "ed9f25048453858c0595a3a945b13956ec564de8",
+      "bytes": 436162
+    },
+    {
+      "id": "FB-002",
+      "path": "project-memory/references/FB-002-series-arrows.jpeg",
+      "sha": "5f02f2a148e6279ebf5e8e1cb530ebece07c9c78",
+      "bytes": 382594
+    },
+    {
+      "id": "FB-003",
+      "path": "project-memory/references/FB-003-recommendation-overlap.jpeg",
+      "sha": "9e1c2f1d71a6142116325c6841be32272d99eaff",
+      "bytes": 359415
+    },
+    {
+      "id": "FB-004",
+      "path": "project-memory/references/FB-004-configure-flash.jpeg",
+      "sha": "fbcdfd74048fc60d7a701bd80edbda1c67b33e87",
+      "bytes": 278265
+    },
+    {
+      "id": "FB-005",
+      "path": "project-memory/references/FB-005-technical-alignment.jpeg",
+      "sha": "6bb1953cb2a61133b0b018091d4e2f52fae14c42",
+      "bytes": 319632
+    },
+    {
+      "id": "FB-006",
+      "path": "project-memory/references/FB-006-series-motion.jpeg",
+      "sha": "48b552fa1d60fd107338bbc7d0556255d283b3f6",
+      "bytes": 84521
+    },
+    {
+      "id": "FB-007",
+      "path": "project-memory/references/FB-007-product-arrows.jpeg",
+      "sha": "06fd4e3cfe194d2acf61e0468f98b93199089126",
+      "bytes": 343236
+    },
+    {
+      "id": "FB-008",
+      "path": "project-memory/references/FB-008-screw-anchor.jpeg",
+      "sha": "482f75e7b9e00dc51fd7b4cf6c3b8617da00ce16",
+      "bytes": 337794
+    },
+    {
+      "id": "FB-009",
+      "path": "project-memory/references/FB-009-material-badge.jpeg",
+      "sha": "4cffea71726625d5142b536a22b66a3d0591bb72",
+      "bytes": 362084
+    },
+    {
+      "id": "FB-010",
+      "path": "project-memory/references/FB-010-spec-details.jpeg",
+      "sha": "93f7a0ac544a6faad7276b98d94aaf0a5bfd160b",
+      "bytes": 178463
+    },
+    {
+      "id": "FB-011",
+      "path": "project-memory/references/FB-011-series-arrow-repeat.jpg",
+      "sha": "5ab14894cee80f9a33f7704c1a23678518585362",
+      "bytes": 232964
+    },
+    {
+      "id": "FB-012",
+      "path": "project-memory/references/FB-012-featured-arrow-repeat.jpg",
+      "sha": "b15d16ad192cded4291883d8f8a0bb22c83d5b90",
+      "bytes": 194407
+    },
+    {
+      "id": "FB-013",
+      "path": "project-memory/references/FB-013-catalog-stagger.jpg",
+      "sha": "7c8ec33abec6241448ff1f0a42f774bb078d36d3",
+      "bytes": 234739
+    },
+    {
+      "id": "TECH3D-R61-REVIEW",
+      "path": "project-memory/references/TECH3D-R61-SCENES.jpg",
+      "sha": "5e967bb967805a20aea560656281da856ed1f201",
+      "bytes": 84753
+    },
+    {
+      "id": "TECH3D-R63-SCENES",
+      "path": "project-memory/references/r63/TECH3D-SCENES.jpg",
+      "sha": "853386844453adb3cd47adff9e68f23443d87763",
+      "bytes": 218662
+    },
+    {
+      "id": "TECH3D-R63-PHONE320",
+      "path": "project-memory/references/r63/PHONE-320.jpg",
+      "sha": "573cf5f4aaca372a622ba923b68d717e356e720b",
+      "bytes": 361140
+    },
+    {
+      "id": "TECH3D-R63-PHONE393",
+      "path": "project-memory/references/r63/PHONE-393.jpg",
+      "sha": "8d5f1aeef1f98b9a7fe64828be1be157bfddd203",
+      "bytes": 562554
+    },
+    {
+      "id": "R65-PRODUCT-PHOTO-REVIEW",
+      "path": "project-memory/references/r65/PRODUCT-PHOTOS.jpg",
+      "sha": "2d629214e7500a46e27ca805d9ae7f2ceb48ff72",
+      "bytes": 230736
+    },
+    {
+      "id": "R67-ASSEMBLY-VIEWS",
+      "path": "project-memory/references/r67/ASSEMBLY-VIEWS.jpg",
+      "sha": "81ef8328b3a86f6a77869a164f29e0c61d9152af",
+      "bytes": 94010
+    },
+    {
+      "id": "R67-UI-REVIEW",
+      "path": "project-memory/references/r67/UI-REVIEW.jpg",
+      "sha": "076cd5314ecdcfa06294d0ecb819d8af40ad52b9",
+      "bytes": 114099
+    },
+    {
+      "id": "R70-HOME-MODE-REVIEW",
+      "path": "project-memory/references/r70/HOME-PHOTO-3D.jpg",
+      "sha": "816303f2459fd9a8c1d428b483f24213ab733cab",
+      "bytes": 102777
+    },
+    {
+      "id": "R71-REVIEW-COMPARISON",
+      "path": "project-memory/references/r71/comparison.jpg",
+      "sha": "1774aa17be8a6a6f5f7394915976d82b713418e6",
+      "bytes": 129211
+    },
+    {
+      "id": "R71-REVIEW-DETAIL",
+      "path": "project-memory/references/r71/detail.jpg",
+      "sha": "e96e7e4e00618fb42a61bac17458f59622a915f0",
+      "bytes": 116712
+    },
+    {
+      "id": "R72-HOME-REFERENCE",
+      "path": "project-memory/references/r72/IMG-5709-home-reference.png",
+      "sha": "ba4144b9656f799d9e6bb655aefbc764d1796ca2",
+      "bytes": 1391396
+    },
+    {
+      "id": "R72-FIRST-FRAME-REVIEW",
+      "path": "project-memory/references/r72/first-frame-comparison.jpg",
+      "sha": "55cd222e56f43879375e5d15c1f60b81e5934551",
+      "bytes": 155870
+    },
+    {
+      "id": "R75-CAD-PRODUCT-REVIEW",
+      "path": "project-memory/references/cad/mobile-r75/product-review.jpg",
+      "sha": "307ffe21b75ec8b3c62e48409946fa86ac5f16d6",
+      "bytes": 124661
+    },
+    {
+      "id": "R76-CAD-SCENE-REVIEW",
+      "path": "project-memory/references/cad/technical-r76/scene-review.jpg",
+      "sha": "8912f58c9e8b34b7bba42fd6acab6945d8d3a250",
+      "bytes": 131328
+    },
+    {
+      "id": "R76-CAD-PHONE-REVIEW",
+      "path": "project-memory/references/cad/technical-r76/phone-review.jpg",
+      "sha": "52bc09211ff9818ad6dc476fc84f6c382ae9d796",
+      "bytes": 88488
+    },
+    {
+      "id": "R76-CI-STATIC-REVIEW",
+      "path": "project-memory/references/cad/technical-r76/cloud-static-review.jpg",
+      "sha": "e93f52a080eb3b4a7bfadf4178f3c067790313f1",
+      "bytes": 114625
+    },
+    {
+      "id": "R77-CAD-APPEARANCE-REVIEW",
+      "path": "project-memory/references/cad/finish-r77/appearance-review.jpg",
+      "sha": "0ea8c3b54082d0f8987c773be7c87e83216c9d71",
+      "bytes": 186299
+    },
+    {
+      "id": "R77-CLOUD-STATIC-REVIEW",
+      "path": "project-memory/references/cad/finish-r77/cloud-static-review.jpg",
+      "sha": "3a925a639862220e2efead3c5f0f350b925cc23d",
+      "bytes": 228377
+    },
+    {
+      "id": "R78-LOADING-REVIEW",
+      "path": "project-memory/references/cad/loading-r78/loading-review.jpg",
+      "sha": "64bdf5174a9e7f6ef2ff2c07f3e3ac2565b5f5c3",
+      "bytes": 83031
+    },
+    {
+      "id": "R78-RENDER-REVIEW",
+      "path": "project-memory/references/cad/loading-r78/render-review.jpg",
+      "sha": "79b806e6936107a3d75aa0445467b5413def651c",
+      "bytes": 67316
+    },
+    {
+      "id": "R78-CI-CJK-REVIEW",
+      "path": "project-memory/references/cad/loading-r78/cloud-static-review.jpg",
+      "sha": "572f999ce744b2ccdb0eeac2e96460a91bd7828c",
+      "bytes": 83244
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+[
+  {
+    "version": "after",
+    "name": "power-electrical",
+    "kind": "power",
+    "time": 0.5,
+    "labels": [],
+    "gl": 0,
+    "stats": {
+      "cad": {
+        "partCount": 855,
+        "sourceModel": "EA",
+        "kind": "power",
+        "geometryOrigin": "original_CAD002",
+        "sourceStepSHA256": "9d833994c39f7fdb838fee0ad186c133cab20bd75a9d366fcbf07937b02bf09b",
+        "sourcePartIdsCount": 855,
+        "sourcePartIdsSHA256": "fd4563beb5bca95bf3c1dd6d84f1d012d950049ee5203f96885f18a62e501a00"
+      },
+      "canvasWidth": 1140,
+      "canvasHeight": 630,
+      "edgeResolve": true,
+      "renderWidth": 1539,
+      "renderHeight": 851,
+      "meshCount": 42,
+      "triangles": 556186,
+      "textureCount": 4,
+      "texturesReady": true,
+      "disposed": false
+    }
+  },
+  {
+    "version": "after",
+    "name": "power-drive",
+    "kind": "power",
+    "time": 3,
+    "labels": [],
+    "gl": 0,
+    "stats": {
+      "cad": {
+        "partCount": 855,
+        "sourceModel": "EA",
+        "kind": "power",
+        "geometryOrigin": "original_CAD002",
+        "sourceStepSHA256": "9d833994c39f7fdb838fee0ad186c133cab20bd75a9d366fcbf07937b02bf09b",
+        "sourcePartIdsCount": 855,
+        "sourcePartIdsSHA256": "fd4563beb5bca95bf3c1dd6d84f1d012d950049ee5203f96885f18a62e501a00"
+      },
+      "canvasWidth": 1140,
+      "canvasHeight": 630,
+      "edgeResolve": true,
+      "renderWidth": 1539,
+      "renderHeight": 851,
+      "meshCount": 42,
+      "triangles": 556186,
+      "textureCount": 4,
+      "texturesReady": true,
+      "disposed": false
+    }
+  },
+  {
+    "version": "after",
+    "name": "power-heat",
+    "kind": "power",
+    "time": 6,
+    "labels": [],
+    "gl": 0,
+    "stats": {
+      "cad": {
+        "partCount": 855,
+        "sourceModel": "EA",
+        "kind": "power",
+        "geometryOrigin": "original_CAD002",
+        "sourceStepSHA256": "9d833994c39f7fdb838fee0ad186c133cab20bd75a9d366fcbf07937b02bf09b",
+        "sourcePartIdsCount": 855,
+        "sourcePartIdsSHA256": "fd4563beb5bca95bf3c1dd6d84f1d012d950049ee5203f96885f18a62e501a00"
+      },
+      "canvasWidth": 1140,
+      "canvasHeight": 630,
+      "edgeResolve": true,
+      "renderWidth": 1539,
+      "renderHeight": 851,
+      "meshCount": 42,
+      "triangles": 556186,
+      "textureCount": 4,
+      "texturesReady": true,
+      "disposed": false
+    }
+  }
+]

@@ -1,3 +1,11 @@
+## 2026-11-01 · R82 装配与技术示意修正（优先于历史）
+
+共享cad-ea-0/assembly.js按固定座、静止导轨、移动射台、伸出活塞杆和护盖夹件拆组，model.js在展开展示网格后调用finishMesh。固定座848/849/850/1097/1098/1099与导轨1120/1121零位移，其他射台沿X+0.315936218842864，护盖夹件896–901同时Y-0.05。852/1117仅中间直杆伸长，两端细节/直径保留、金属银色；源包不改。注射局部补齐另一侧固定座，既有剖视悬浮小夹件隐藏保持。
+
+teaching-mold.js活动面用原CAD312中央平面-0.8363683819770813；technical.js的mold平移量改为fixedFace-movingFace-gap，两个安装空间双面贴合；ejector板同步向后0.1100146770477295，合模通用教学模具沿同一基准。
+
+power对window/electricalCover/driveCover/heatCover单独分组；每帧先不透明复原，只指定门及当前cover低透明，当前electrical/drive/heaters高亮，切阶段不遗留透明。dimension保留三组真实世界端点但active仅当前L/W/H；renderer只投影active标尺。technical-labels取消整机bbox外移和长引线，主线留在投影位置、数字直接居中或紧邻短线。显示值仍来自当前specValue，所有型号目录和五步流程不改。
+
 ## 2026-10-31 · R81：通铺首页、线内尺寸与重量演示（优先于历史）
 
 R81：首页移除heroPhotoOffset/heroPhotoHeight及独立heroVisual矩形，r6-hero-image从top=0覆盖原heroMediaHeight；home product-viewer不再传contained。已保留下方机型选择/注射系统/行业应用、EA/MA动态CTA及全部原业务。
