@@ -1,3 +1,22 @@
+## 2026-11-03 · R85：按新两图局部校正与网页实机检查版（当前最高优先级）
+
+用户在R84回退后给出新的明确指令，授权本轮局部修改及网页模型。R83仍为已否决历史，不恢复其新造绿色护盖。仅KF；运行提交902b926db4152638dac8144ac591e69d2c012fa7，基于6f5714d2b0568c3ed440503103766533f44248b7。V0.0.6仍b865c571c2931c3d7fd3480ebb2f8e85f6c76033，main/NAV-test01/其它分支不动，不另存快照。
+
+原CAD灰色挡盖902、把手903及896–901恢复到铸件上的固定坐标；不重造、不改原青绿色1115/1116。848–850固定座按真实铸件后安装面X=.7154569626贴合；852/1117为固定黑灰缸体，851/881端盖不动，827/860为刚性平移的银色活塞杆。五个射台位置核查连接与插入量；滑轨保持固定，射嘴仍只退让.3159362188，在模具侧安装面后.012，未继续把射台移远。共享构建同步所有受影响整机及注射参数视图。七段原数模5228754B及SHA256 76cdb08a2d96364d7c13bb2033e7c77e37112854896cd14e9de6d922ed1346c5未改。
+
+L/W/H始终同时显示，13px水平屏幕文字，联合选择真实外廓边与外侧短尺寸线；1,944个视角组合未出现文字重叠/裁切或主尺寸线交叉。端视与大幅裁切明确标记，不伪造跨度。参数手动旋转/缩放/平移、无自动旋转/归位；首页通铺/原首帧、慢转与5秒恢复/NAV43/R69保留。
+
+网页检查版 https://ene-model-review.ad-cc.chatgpt.site 已部署成功；仅所有者当前ChatGPT账号访问，含整机/射台连接/三向尺寸、外壳半透明、射台联动滑块与播放、旋转/缩放/平移。使用同七段CAD和共享模块。当前受管浏览器无法创建WebGL上下文；数据解码/运动/排布测试通过，原坐标软件几何图已检查，但最终GPU渲染观感与微信真机尚未核验，不宣称用户验收。后续复用同一Site，不另建重复站点。
+
+34套本地及云端检查通过；微信预览89/run41618208592成功。二维码原JPEG48724B保存在独立/ENE-预览二维码同一身份第61版；有效期至11月3日18点40分（北京时间，实际生成+20分钟）。七牛HTTPS原字节核对；Bark image HTTP200/API200仅表示服务接受，不冒充手机回执。仅微信预览，无正式上传/审核/发布。详见history/R85-VALIDATION.json、R85-CI-RECEIPT.json、R85-WEB-RECEIPT.json。
+
+<!-- R85-END -->
+
+- R85-ANNOTATED-GRAY-GUARD: Only existing gray guard902 moves to casting; preserve other source-model shapes. libfile_4e5c125b0bd481918af4b9b364a88ce8
+- R85-ANNOTATED-CYLINDER: Red casting anchor fixed; green long sleeve dark fixed; blue short piston polished silver moving. Other-model photo not wholesale reference. libfile_60d5e4b650048191beb3d40043eeec35
+- R85-GEOMETRY-FRONT: Inspect actual source CAD guard/cylinder/piston assembly from front pose; approximate software shading, no browser/GPU or native proof. project-memory/references/cad/review-r85/geometry-front.jpg
+- R85-GEOMETRY-BACK: Inspect actual source CAD guard/cylinder/piston assembly from rear pose; approximate software shading, no browser/GPU or native proof. project-memory/references/cad/review-r85/geometry-back.jpg
+
 ## 2026-11-03 · R84 回退：R83已被用户否决，恢复R82并暂停修改（当前最高优先级）
 
 微信恢复预览88/run41607053585成功，32套云端必过检查通过，编译主包2001948B/完整7490779B与R82相同。二维码原JPEG46544B已保存独立目录固定身份第60版；有效期至11月3日17点18分（北京时间）。七牛HTTPS原字节核对，Bark image HTTP200/API200表示服务接受，不冒充手机已收到。回执history/R84-CI-RECEIPT.json。后续暂停模型和尺寸修改，等待用户重新沟通。

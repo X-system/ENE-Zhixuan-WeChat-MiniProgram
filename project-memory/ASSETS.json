@@ -6573,6 +6573,66 @@
         ]
       },
       "user_feedback": "2026-11-03 R83 rejected;restore R82;retained as failed-attempt history only"
+    },
+    {
+      "id": "R85-ANNOTATED-GRAY-GUARD",
+      "kind": "user_annotated_reference",
+      "bytes": 257924,
+      "sha256": "acbb2dd7edb667b29b2f6dfd17baa7ed74e5cfcc6acfe78a51029480fb0d9d1e",
+      "storage_status": "library_archived",
+      "source": {
+        "library_file_id": "libfile_4e5c125b0bd481918af4b9b364a88ce8",
+        "original_name": "0059d652556edc7fcb3e3dcba75f3342.jpg"
+      },
+      "purpose": "Only existing gray guard902 moves to casting; preserve other source-model shapes.",
+      "approval_status": "user_reference_constraints;not_result_acceptance",
+      "inspection_status": "original_bytes_hash_dimensions_and_visual_inspected"
+    },
+    {
+      "id": "R85-ANNOTATED-CYLINDER",
+      "kind": "user_annotated_reference",
+      "bytes": 118372,
+      "sha256": "26be542ca1688ee66bb923854ead4255c4740529702d8b00e41e67385f5efcd7",
+      "storage_status": "library_archived",
+      "source": {
+        "library_file_id": "libfile_60d5e4b650048191beb3d40043eeec35",
+        "original_name": "89719ecdabf129f5597fb15d640fc084.jpg"
+      },
+      "purpose": "Red casting anchor fixed; green long sleeve dark fixed; blue short piston polished silver moving. Other-model photo not wholesale reference.",
+      "approval_status": "user_reference_constraints;not_result_acceptance",
+      "inspection_status": "original_bytes_hash_dimensions_and_visual_inspected"
+    },
+    {
+      "id": "R85-GEOMETRY-FRONT",
+      "kind": "software_geometry_render",
+      "repo_path": "project-memory/references/cad/review-r85/geometry-front.jpg",
+      "bytes": 87879,
+      "sha256": "566601669f12a72c64d9b36276d086ce61f38e7fff3a9c314c493081a1cb80ab",
+      "git_blob_sha": "794d09c7baecf962ae185da915af0446c2cdc84c",
+      "storage_status": "repo_archived",
+      "purpose": "Inspect actual source CAD guard/cylinder/piston assembly from front pose; approximate software shading, no browser/GPU or native proof.",
+      "approval_status": "internal_QA_not_user_approved",
+      "inspection_status": "software_source_coordinate_render_visually_inspected",
+      "source": {
+        "runtime_commit": "902b926db4152638dac8144ac591e69d2c012fa7",
+        "source_packets_unchanged": true
+      }
+    },
+    {
+      "id": "R85-GEOMETRY-BACK",
+      "kind": "software_geometry_render",
+      "repo_path": "project-memory/references/cad/review-r85/geometry-back.jpg",
+      "bytes": 88568,
+      "sha256": "b46387ad38f5c9dce27941a7db953568859ca7c4a09c509de10db8fb42985484",
+      "git_blob_sha": "247913984642f39be252b22f88e87c44fc05ff46",
+      "storage_status": "repo_archived",
+      "purpose": "Inspect actual source CAD guard/cylinder/piston assembly from rear pose; approximate software shading, no browser/GPU or native proof.",
+      "approval_status": "internal_QA_not_user_approved",
+      "inspection_status": "software_source_coordinate_render_visually_inspected",
+      "source": {
+        "runtime_commit": "902b926db4152638dac8144ac591e69d2c012fa7",
+        "source_packets_unchanged": true
+      }
     }
   ],
   "historical_candidates": [

@@ -1,0 +1,23 @@
+{
+  "project_id": "appgprj_6ae9b089d7748191b43e27c36f31ae05",
+  "url": "https://ene-model-review.ad-cc.chatgpt.site",
+  "site_source_commit": "d2ed4d357d392d342f3d461150e043ba9bae42e8",
+  "mini_program_source_commit": "902b926db4152638dac8144ac591e69d2c012fa7",
+  "deployment_id": "appgdep_6ae9b519b7ec8191946a7d371662c617",
+  "version_id": "appgprj_6ae9b089d7748191b43e27c36f31ae05~appgver_a85b73631b408191b3dc39a4b891b0ea",
+  "status": "succeeded",
+  "audience": "owner_private_default;not_changed",
+  "owner_gate_observed": true,
+  "web_runtime_data": "same seven original CAD packets and shared source modules",
+  "controls": [
+    "orbit",
+    "zoom",
+    "pan",
+    "shell_transparency",
+    "carriage_motion",
+    "dimensions"
+  ],
+  "graphics_verification": "blocked_in_managed_browser:3D_canvas_unavailable",
+  "CPU_geometry_renders": "two source-coordinate poses;approximate shading;not browser proof",
+  "browser_authentication": "same owner ChatGPT account required"
+}

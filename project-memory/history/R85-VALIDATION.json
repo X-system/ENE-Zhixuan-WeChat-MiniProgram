@@ -1,0 +1,255 @@
+{
+  "revision": "R85",
+  "base_commit": "6f5714d2b0568c3ed440503103766533f44248b7",
+  "runtime_commit": "902b926db4152638dac8144ac591e69d2c012fa7",
+  "local_suites": [
+    {
+      "test": "arrows-catalog.test.cjs",
+      "exit": 0
+    },
+    {
+      "test": "cad-appearance.test.cjs",
+      "exit": 0
+    },
+    {
+      "test": "cad-assembly-seating.test.cjs",
+      "exit": 0
+    },
+    {
+      "test": "cad-native-loader.test.cjs",
+      "exit": 0
+    },
+    {
+      "test": "cad-product.test.cjs",
+      "exit": 0
+    },
+    {
+      "test": "cad-technical.test.cjs",
+      "exit": 0
+    },
+    {
+      "test": "cad-textures.test.cjs",
+      "exit": 0
+    },
+    {
+      "test": "cart.test.cjs",
+      "exit": 0
+    },
+    {
+      "test": "catalog-motion.test.js",
+      "exit": 0
+    },
+    {
+      "test": "company-assets.test.cjs",
+      "exit": 0
+    },
+    {
+      "test": "configure.test.cjs",
+      "exit": 0
+    },
+    {
+      "test": "home-shell.test.cjs",
+      "exit": 0
+    },
+    {
+      "test": "ice-glass.test.cjs",
+      "exit": 0
+    },
+    {
+      "test": "layout.test.cjs",
+      "exit": 0
+    },
+    {
+      "test": "liquid-dock-component.test.cjs",
+      "exit": 0
+    },
+    {
+      "test": "liquid-dock-page-band.test.cjs",
+      "exit": 0
+    },
+    {
+      "test": "liquid-dock-renderer.test.cjs",
+      "exit": 0
+    },
+    {
+      "test": "machine-3d.test.cjs",
+      "exit": 0
+    },
+    {
+      "test": "machine-dimensions.test.cjs",
+      "exit": 0
+    },
+    {
+      "test": "model-loading.test.cjs",
+      "exit": 0
+    },
+    {
+      "test": "model-review-web.test.cjs",
+      "exit": 0
+    },
+    {
+      "test": "nav-preservation.test.cjs",
+      "exit": 0
+    },
+    {
+      "test": "package-budget.test.cjs",
+      "exit": 0
+    },
+    {
+      "test": "product-stage.test.cjs",
+      "exit": 0
+    },
+    {
+      "test": "product-viewer.test.cjs",
+      "exit": 0
+    },
+    {
+      "test": "products-motion.test.js",
+      "exit": 0
+    },
+    {
+      "test": "qr-delivery.test.cjs",
+      "exit": 0
+    },
+    {
+      "test": "render-quality.test.cjs",
+      "exit": 0
+    },
+    {
+      "test": "runtime-images.test.mjs",
+      "exit": 0
+    },
+    {
+      "test": "settings.test.cjs",
+      "exit": 0
+    },
+    {
+      "test": "showroom-layout.test.cjs",
+      "exit": 0
+    },
+    {
+      "test": "startup-diagnostics.test.cjs",
+      "exit": 0
+    },
+    {
+      "test": "technical-annotations.test.cjs",
+      "exit": 0
+    },
+    {
+      "test": "technical-components.test.cjs",
+      "exit": 0
+    }
+  ],
+  "cloud_suites": 34,
+  "dimension_projections": {
+    "count": 1944,
+    "widths": [
+      288,
+      361,
+      700
+    ],
+    "yaw_samples": 72,
+    "pitch_samples": 9,
+    "label_pixels": 13,
+    "three_axes_simultaneous": true,
+    "label_overlap": 0,
+    "label_clipping": 0,
+    "main_ruler_crossing": 0,
+    "extreme_zoom_policy": "local-view values rather than fabricated spans"
+  },
+  "assembly": {
+    "gray_guard": 902,
+    "stationary_guard_parts": [
+      896,
+      897,
+      898,
+      899,
+      900,
+      901,
+      902,
+      903
+    ],
+    "unchanged_teal_cover": [
+      1115,
+      1116
+    ],
+    "mounts_casting_seat_x": 0.7154569625854492,
+    "mount_translation_x": -0.1599664092063904,
+    "fixed_dark_sleeves": [
+      852,
+      1117
+    ],
+    "fixed_glands": [
+      851,
+      881
+    ],
+    "silver_moving_rods": [
+      827,
+      860
+    ],
+    "travel_pose_count": 5,
+    "demonstration_travel": 0.36,
+    "demonstration_not_manufacturer_spec": true,
+    "min_piston_insertion_at_full_retreat": ">0.10 display units",
+    "nozzle_moldside_clearance": 0.012,
+    "rails_stationary": [
+      1120,
+      1121
+    ]
+  },
+  "source_packets": {
+    "count": 7,
+    "bytes": 5228754,
+    "sha256": "76cdb08a2d96364d7c13bb2033e7c77e37112854896cd14e9de6d922ed1346c5",
+    "unchanged": true
+  },
+  "web": {
+    "project_id": "appgprj_6ae9b089d7748191b43e27c36f31ae05",
+    "url": "https://ene-model-review.ad-cc.chatgpt.site",
+    "site_source_commit": "d2ed4d357d392d342f3d461150e043ba9bae42e8",
+    "mini_program_source_commit": "902b926db4152638dac8144ac591e69d2c012fa7",
+    "deployment_id": "appgdep_6ae9b519b7ec8191946a7d371662c617",
+    "version_id": "appgprj_6ae9b089d7748191b43e27c36f31ae05~appgver_a85b73631b408191b3dc39a4b891b0ea",
+    "status": "succeeded",
+    "audience": "owner_private_default;not_changed",
+    "owner_gate_observed": true,
+    "web_runtime_data": "same seven original CAD packets and shared source modules",
+    "controls": [
+      "orbit",
+      "zoom",
+      "pan",
+      "shell_transparency",
+      "carriage_motion",
+      "dimensions"
+    ],
+    "graphics_verification": "blocked_in_managed_browser:3D_canvas_unavailable",
+    "CPU_geometry_renders": "two source-coordinate poses;approximate shading;not browser proof",
+    "browser_authentication": "same owner ChatGPT account required"
+  },
+  "software_geometry_images": [
+    {
+      "path": "project-memory/references/cad/review-r85/geometry-front.jpg",
+      "size": 87879,
+      "sha256": "566601669f12a72c64d9b36276d086ce61f38e7fff3a9c314c493081a1cb80ab",
+      "sha": "794d09c7baecf962ae185da915af0446c2cdc84c"
+    },
+    {
+      "path": "project-memory/references/cad/review-r85/geometry-back.jpg",
+      "size": 88568,
+      "sha256": "b46387ad38f5c9dce27941a7db953568859ca7c4a09c509de10db8fb42985484",
+      "sha": "247913984642f39be252b22f88e87c44fc05ff46"
+    }
+  ],
+  "limits": [
+    "Managed browser cannot create WebGL context; final GPU rendered appearance not visually verified.",
+    "Software geometry renders use original CAD positions and approximate shading; they are not browser or WeChat-native proof.",
+    "No user design or model accuracy acceptance claimed.",
+    "CI supplemental static layout artifact produced but not inspected in this round."
+  ],
+  "handoff": {
+    "historical_originals_not_expanded_locally": 42,
+    "all_verified_in_complete_remote_tree": true,
+    "new_errors": [],
+    "status": "pass_with_remote_verified_historical_originals"
+  }
+}
