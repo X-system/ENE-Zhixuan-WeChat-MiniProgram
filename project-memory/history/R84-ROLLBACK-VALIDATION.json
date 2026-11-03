@@ -1,0 +1,87 @@
+{
+  "revision": "R84-rollback",
+  "runtime_commit": "4ef95e310854647bf32b3c713f0e74bada865ae7",
+  "restore_target": "cf52387cafb370a367a05689f59cb703fdce5a10",
+  "restored_revision": "R82",
+  "rejected_revision": "R83",
+  "user_scope": "Restore previous version now;discuss before further changes",
+  "runtime_blob_count": 298,
+  "runtime_all_match_R82": true,
+  "restored_files": [
+    {
+      "path": "cad-ea-0/assembly.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ff2a6bdee58370bc2793efa7016fe8346215d756"
+    },
+    {
+      "path": "cad-ea-0/model.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ba90923274540c41fa94175fe42ab12fabb42e75"
+    },
+    {
+      "path": "cad-ea-0/appearance.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "81e7d4bd6a8639bf8ad69bed3a5b262a40742a96"
+    },
+    {
+      "path": "cad-ea-0/technical.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bad77a037e1d14aaf76db52be740d8135b814e21"
+    },
+    {
+      "path": "utils/machine-3d.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b3bb9efb43b5b221ba504b417f55eaff2a828502"
+    },
+    {
+      "path": "utils/technical-labels.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6ff5d0a956979badc9c5d69edc52309c14531e36"
+    },
+    {
+      "path": "project-memory/scripts/ui/cad-assembly-seating.test.cjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e05bd43982b463779713d8658f063009107d179c"
+    },
+    {
+      "path": "project-memory/scripts/ui/cad-appearance.test.cjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4d0b9b25fe2c254141ac111290dd3dc60a083d2a"
+    },
+    {
+      "path": "project-memory/scripts/ui/cad-technical.test.cjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b9f0bee877fa3ef689786e22f75c9dc51e5494ea"
+    },
+    {
+      "path": "project-memory/scripts/ui/technical-annotations.test.cjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "789f17bb410511f39e98efe7e1f9d1d0f0e2ee7b"
+    }
+  ],
+  "source_packet_unchanged": true,
+  "local_reimplementation_or_redesign": false,
+  "cloud_checks": {
+    "suites": 32,
+    "run_id": 41607053585,
+    "status": "success"
+  },
+  "native_validation": "not_claimed",
+  "other_branches_untouched": true,
+  "further_changes": "paused_until_new_explicit_instruction",
+  "handoff": {
+    "historical_unexpanded_references": 42,
+    "remote_sha_and_size_verified": true,
+    "new_errors": []
+  }
+}

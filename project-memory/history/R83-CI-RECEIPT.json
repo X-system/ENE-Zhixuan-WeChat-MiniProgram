@@ -59,5 +59,11 @@
     "sent_at": "2026-11-03T04:05:12.427300+00:00",
     "phone_acknowledgement": "not_available_for_this_push"
   },
-  "estimated_expires_at": "2026-11-03T04:23:22.252Z"
+  "estimated_expires_at": "2026-11-03T04:23:22.252Z",
+  "user_aesthetic_acceptance": "rejected_by_user_2026-11-03",
+  "user_feedback": {
+    "instruction": "先恢复上一版，我们再重新沟通修改",
+    "outcome": "R83 runtime withdrawn;R82 restored",
+    "rollback_runtime_commit": "4ef95e310854647bf32b3c713f0e74bada865ae7"
+  }
 }

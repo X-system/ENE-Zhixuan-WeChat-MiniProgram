@@ -64,7 +64,7 @@
     "exact_end_on_cases_included": true
   },
   "phone_validation": "pending user scan",
-  "user_aesthetic_acceptance": "pending",
+  "user_aesthetic_acceptance": "rejected_by_user_2026-11-03",
   "release": "preview_only",
   "limits": [
     "Browser simulates wx package/filesystem;not native phone performance",
@@ -76,5 +76,10 @@
     "historical_unexpanded_references": 40,
     "remote_sha_and_size_verified": true,
     "new_errors": []
+  },
+  "user_feedback": {
+    "instruction": "先恢复上一版，我们再重新沟通修改",
+    "outcome": "R83 runtime withdrawn;R82 restored",
+    "rollback_runtime_commit": "4ef95e310854647bf32b3c713f0e74bada865ae7"
   }
 }

@@ -6517,7 +6517,8 @@
       "storage_status": "library_existing_identity",
       "inspection_status": "local_original_hash_and_visual_inspection",
       "approval_status": "limited_structural_reference_only_not_whole_model_approval",
-      "approval_evidence": "2026-11-03 user explicitly limits reference to needed circled parts; machines may differ by model"
+      "approval_evidence": "2026-11-03 user explicitly limits reference to needed circled parts; machines may differ by model",
+      "current_use": "Original reference retained;new modeling paused pending clarification after R83 rejection"
     },
     {
       "id": "R83-CONNECTION-OPEN",
@@ -6532,7 +6533,8 @@
       "storage_status": "library_existing_identity",
       "inspection_status": "local_original_hash_and_visual_inspection",
       "approval_status": "limited_structural_reference_only_not_whole_model_approval",
-      "approval_evidence": "2026-11-03 user explicitly limits reference to needed circled parts; machines may differ by model"
+      "approval_evidence": "2026-11-03 user explicitly limits reference to needed circled parts; machines may differ by model",
+      "current_use": "Original reference retained;new modeling paused pending clarification after R83 rejection"
     },
     {
       "id": "R83-ASSEMBLY-REVIEW",
@@ -6544,13 +6546,14 @@
       "purpose": "Actual WebGL assembly connections or simultaneous dimensions review",
       "storage_status": "repo_archived",
       "inspection_status": "actual_WebGL_rendered_visually_inspected",
-      "approval_status": "internal_QA_not_native_or_user_acceptance",
+      "approval_status": "R83_implementation_rejected_by_user",
       "source": {
         "model_source": "cad-ea-0/model.js and technical.js",
         "parent_ids": [
           "CAD-002-GLB-COMPACT"
         ]
-      }
+      },
+      "user_feedback": "2026-11-03 R83 rejected;restore R82;retained as failed-attempt history only"
     },
     {
       "id": "R83-DIMENSION-REVIEW",
@@ -6562,13 +6565,14 @@
       "purpose": "Actual WebGL assembly connections or simultaneous dimensions review",
       "storage_status": "repo_archived",
       "inspection_status": "actual_WebGL_rendered_visually_inspected",
-      "approval_status": "internal_QA_not_native_or_user_acceptance",
+      "approval_status": "R83_implementation_rejected_by_user",
       "source": {
         "model_source": "cad-ea-0/model.js and technical.js",
         "parent_ids": [
           "CAD-002-GLB-COMPACT"
         ]
-      }
+      },
+      "user_feedback": "2026-11-03 R83 rejected;restore R82;retained as failed-attempt history only"
     }
   ],
   "historical_candidates": [
