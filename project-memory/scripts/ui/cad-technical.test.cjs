@@ -7,7 +7,7 @@ const assert=require('node:assert/strict');
  for(const k of kinds){const o=options[k]=model.createTechnicalOptions(k,'EA',ctx),s=pose(k,2);
   assert.equal(o.cadStats.geometryOrigin,'original_CAD002');assert.equal(o.cadStats.sourceModel,'EA');assert.equal(o.consumeMeshes,true);assert.ok(o.cadStats.sourcePartIds.length>0);
   assert.equal(s.info.parts.length,3);for(const n of s.nodes){assert.ok(n.pos.every(Number.isFinite));assert.ok(n.rot.every(Number.isFinite));assert.ok(n.scale.every(x=>x>0&&Number.isFinite(x)));assert.ok(n.color.every(x=>x>=0&&x<=1));
-   if(!n.effect){assert.ok(n.sourcePartIds.length>0||n.photoDerived&&n.hinge,'photo-derived guard must be explicitly identified');assert.ok(o.meshes[n.mesh] instanceof Float32Array);assert.ok(n.sourcePartIds.every(id=>model.header.primitives.some(p=>p.id===id)),'real source primitive identity');}}
+   if(!n.effect){assert.ok(n.sourcePartIds.length>0);assert.ok(o.meshes[n.mesh] instanceof Float32Array);assert.ok(n.sourcePartIds.every(id=>model.header.primitives.some(p=>p.id===id)),'real source primitive identity');}}
   graphs.push(JSON.stringify({ids:Array.from(o.cadStats.sourcePartIds),rulers:s.rulers,effects:s.nodes.filter(n=>n.effect)}));
   const ma=o.sceneFactory(k,2,'MA',ctx);assert.match(ma.note,/EA.*MA/,'MA reference geometry is disclosed');
  }

@@ -13,9 +13,7 @@ const roles=[
  {name:'chrome',ids:[799,806,1104,1105],style:{color:[.79,.81,.82],material:'steel',roughness:.16}},
  {name:'hopper',ids:[1070,1072],style:{color:[.87,.88,.89],material:'paint',roughness:.55}},
  {name:'level',ids:[1073],style:{color:[.08,.095,.10],material:'paint',roughness:.16,opacity:.9}},
- {name:'barrel-cover',ids:[1115,1116],style:{color:[0,.718,.704],material:'paint',roughness:.28}},
- {name:'nozzle-handle',ids:[903],style:{color:[.035,.04,.045],material:'paint',roughness:.28}},
- {name:'fixed-sleeve',ids:[848,849,850,1097,1098,1099,851,881],style:{color:[.23,.25,.26],material:'steel',roughness:.27}}
+ {name:'barrel-cover',ids:[1115,1116],style:{color:[0,.718,.704],material:'paint',roughness:.28}}
 ];
 function groups(header,input=[{key:'all',ids:header.primitives.map(p=>p.id)}]){
  const output=[];
