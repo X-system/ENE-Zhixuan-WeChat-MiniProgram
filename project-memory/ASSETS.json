@@ -6503,6 +6503,72 @@
           "CAD-002-GLB-COMPACT"
         ]
       }
+    },
+    {
+      "id": "R83-CONNECTION-CLOSED",
+      "kind": "user_reference_image",
+      "original_name": "a0059d9c82b3bb95e9637ee2fe7152c7.jpg",
+      "bytes": 216596,
+      "sha256": "f9100c83ab47a6ac4446f51563804f88d9b92d493856b593289a3950db640d46",
+      "source": {
+        "library_file_id": "libfile_7aa8e0269dd481919bc71f031ac0eb79"
+      },
+      "purpose": "closed green guard: platen hinge and fixed sleeve connection only; other-model photo, no blanket transplant",
+      "storage_status": "library_existing_identity",
+      "inspection_status": "local_original_hash_and_visual_inspection",
+      "approval_status": "limited_structural_reference_only_not_whole_model_approval",
+      "approval_evidence": "2026-11-03 user explicitly limits reference to needed circled parts; machines may differ by model"
+    },
+    {
+      "id": "R83-CONNECTION-OPEN",
+      "kind": "user_reference_image",
+      "original_name": "7929bf1e310572fee61ee0bd42546eea.jpg",
+      "bytes": 218420,
+      "sha256": "196d48eb26cf3ff118e80934b5a8fa2fa1fb8d9cdfa4a6fdbef75afccb32ed02",
+      "source": {
+        "library_file_id": "libfile_a0ad4f3440bc8191a97b9d59bce191b7"
+      },
+      "purpose": "opened green guard: hinge and dark sleeve/exposed silver piston connection only; other-model photo, no blanket transplant",
+      "storage_status": "library_existing_identity",
+      "inspection_status": "local_original_hash_and_visual_inspection",
+      "approval_status": "limited_structural_reference_only_not_whole_model_approval",
+      "approval_evidence": "2026-11-03 user explicitly limits reference to needed circled parts; machines may differ by model"
+    },
+    {
+      "id": "R83-ASSEMBLY-REVIEW",
+      "kind": "internal_validation_image",
+      "repo_path": "project-memory/references/cad/review-r83/assembly-review.jpg",
+      "bytes": 151837,
+      "sha256": "208ef823ce062ca6eb141cbf3523264439993624e6bbecb3e153c5cbefd30917",
+      "git_blob_sha": "97190e75b7bcbe43f0bd0a0dbff84cb34ce5dbf5",
+      "purpose": "Actual WebGL assembly connections or simultaneous dimensions review",
+      "storage_status": "repo_archived",
+      "inspection_status": "actual_WebGL_rendered_visually_inspected",
+      "approval_status": "internal_QA_not_native_or_user_acceptance",
+      "source": {
+        "model_source": "cad-ea-0/model.js and technical.js",
+        "parent_ids": [
+          "CAD-002-GLB-COMPACT"
+        ]
+      }
+    },
+    {
+      "id": "R83-DIMENSION-REVIEW",
+      "kind": "internal_validation_image",
+      "repo_path": "project-memory/references/cad/review-r83/dimension-review.jpg",
+      "bytes": 96541,
+      "sha256": "b84ac2a82634e23b5ed1bc7fcd2cc175b233e3b96c0d26d83ee57db449517488",
+      "git_blob_sha": "2a04c641febe1feae703df0e24dbc7a1518a0f8b",
+      "purpose": "Actual WebGL assembly connections or simultaneous dimensions review",
+      "storage_status": "repo_archived",
+      "inspection_status": "actual_WebGL_rendered_visually_inspected",
+      "approval_status": "internal_QA_not_native_or_user_acceptance",
+      "source": {
+        "model_source": "cad-ea-0/model.js and technical.js",
+        "parent_ids": [
+          "CAD-002-GLB-COMPACT"
+        ]
+      }
     }
   ],
   "historical_candidates": [
@@ -6580,5 +6646,5 @@
   "inventory_scope": "包含当前运行资源、本轮全新首页衍生图与导航资源，以及已登记的历史参考；不声称穷尽所有旧聊天素材。",
   "repository": "X-system/ENE-Zhixuan-WeChat-MiniProgram",
   "schema_version": 1,
-  "updated_at": "2026-11-01"
+  "updated_at": "2026-11-03"
 }

@@ -1,0 +1,30 @@
+{
+  "native": false,
+  "note": "Production components/helpers/CAD decoder/WebGL; simulated wx file/package callbacks; CJK font loaded; native performance and phone acceptance pending",
+  "report": [
+    {
+      "width": 320,
+      "dimensions": 3,
+      "angles": 72,
+      "glError": 0,
+      "simultaneous": true,
+      "screenLabelsNeverClipped": true
+    },
+    {
+      "width": 393,
+      "dimensions": 3,
+      "angles": 72,
+      "glError": 0,
+      "simultaneous": true,
+      "screenLabelsNeverClipped": true
+    },
+    {
+      "width": 430,
+      "dimensions": 3,
+      "angles": 72,
+      "glError": 0,
+      "simultaneous": true,
+      "screenLabelsNeverClipped": true
+    }
+  ]
+}

@@ -1,3 +1,9 @@
+## 2026-11-03 · R83当前规则
+
+R83新增局部结构参考：R83-CONNECTION-CLOSED = a0059d9c82b3bb95e9637ee2fe7152c7.jpg，libfile_7aa8e0269dd481919bc71f031ac0eb79；R83-CONNECTION-OPEN = 7929bf1e310572fee61ee0bd42546eea.jpg，libfile_a0ad4f3440bc8191a97b9d59bce191b7。两张均只参考圈出的翻盖、铰链、固定座及套筒/银色杆，不是同一型号，不能作为其它外观/结构批准。原件已实看核哈希，ASSETS.json保存身份。内部R83-ASSEMBLY-REVIEW、R83-DIMENSION-REVIEW为实际WebGL验证，非真机或用户验收。
+
+<!-- R83-END -->
+
 ## 2026-11-01 · R82 装配与技术示意修正（优先于历史）
 
 五张新反馈原件R82-FEEDBACK-1至5已本地打开、核大小/hash，复用用户上传的既有Library身份。图1/2是装配与滑轨缺陷，图3是中央安装面贴合问题，图4授权局部透明高亮与门透明，图5否决杂乱标尺；不是全版本验收。白底实机图也已实看作装配外观参照，设备效果图仍为20份独立原件，不恢复旧ZIP。
