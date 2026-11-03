@@ -13,6 +13,9 @@ const roles=[
  {name:'chrome',ids:[799,806,1104,1105],style:{color:[.79,.81,.82],material:'steel',roughness:.16}},
  {name:'hopper',ids:[1070,1072],style:{color:[.87,.88,.89],material:'paint',roughness:.55}},
  {name:'level',ids:[1073],style:{color:[.08,.095,.10],material:'paint',roughness:.16,opacity:.9}},
+ {name:'nozzle-guard',ids:[902],style:{color:[.48,.50,.52],material:'paint',roughness:.32}},
+ {name:'nozzle-handle',ids:[903],style:{color:[.28,.30,.31],material:'steel',roughness:.25}},
+ {name:'front-cylinder',ids:[848,849,850,1097,1098,1099],style:{color:[.27,.29,.30],material:'steel',roughness:.3}},
  {name:'barrel-cover',ids:[1115,1116],style:{color:[0,.718,.704],material:'paint',roughness:.28}}
 ];
 function groups(header,input=[{key:'all',ids:header.primitives.map(p=>p.id)}]){
@@ -48,9 +51,9 @@ function additions(){
  // Rectangular alpha decals preserve the full supplied ENE artwork and aspect.
  for(const [x,angle]of [[.7074,0],[-.576,Math.PI]])decal([x,1.463,4.66],.465,.465*1396/4493,[0,0,1,1],[0,angle,0],'logo');
  decal([.05,1.244,4.972],.60,.104,[0,.5,1,.22],[0,-Math.PI/2,0]);
- decal([.3395,1.238,.48],.415,.065,[.5,.79,.5,.21]).pos[0]+=injectionOffset;
+ const modelName=decal([.3395,1.238,.48],.415,.065,[.5,.79,.5,.21]);modelName.pos[0]+=injectionOffset;modelName.carriageTravel=true;
  // Actual CAD gauge bodies are retained; these are their dial faces and lenses.
- for(const z of [1.10,.99]){const n=decal([.339,1.235,z],.071,.071,[0,0,.5,.5]);n.pos[0]+=injectionOffset;}
+ for(const z of [1.10,.99]){const n=decal([.339,1.235,z],.071,.071,[0,0,.5,.5]);n.pos[0]+=injectionOffset;n.carriageTravel=true;}
  // Recessed lower cover visible in the supplied front and three-quarter views.
  for(const [x,angle]of [[.537,0],[-.417,Math.PI]]){
   box(x,.271,3.60,1.002,.453,.002,[.61,.63,.65]);

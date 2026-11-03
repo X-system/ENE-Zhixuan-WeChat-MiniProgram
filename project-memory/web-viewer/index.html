@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>ENE 数模检查台</title><meta name="description" content="EA实机数模，检查外观、射台联动与长宽高尺寸。"><link rel="stylesheet" href="./style.css"><script defer src="./model-runtime.js"></script><script defer src="./viewer.js"></script></head>
+<body><header><a class="brand" href="./" aria-label="ENE 数模检查台">ENE<span>数模检查台</span></a><span class="version">EA · 实机结构</span></header>
+<main><section class="workbench" aria-label="三维模型检查">
+ <div class="titlebar"><div><span class="eyebrow">EA SERIES</span><h1>EA168 <span>精密高速单缸注塑机</span></h1></div><button id="reset" type="button">复位视角 ↗</button></div>
+ <div class="view-tabs" role="group" aria-label="查看视图"><button type="button" data-view="whole" aria-pressed="true">整机外观</button><button type="button" data-view="injection" aria-pressed="false">射台连接</button><button type="button" data-view="dimension" aria-pressed="false">长 · 宽 · 高</button></div>
+ <div id="stage"><canvas id="model" aria-label="可旋转、缩放和平移的实机三维模型"></canvas><div id="marks" aria-hidden="true"></div><div id="loading" role="status" aria-live="polite"><div class="orbit"><strong id="percentage">0<span>%</span></strong></div><p id="load-title">正在加载3D模型，请稍后...</p><span id="detail">准备实机数模</span><button id="retry" type="button" hidden>重新加载</button></div></div>
+ <div class="gesture-note"><span>拖动旋转 · 滚轮缩放 · 右键或双指平移</span><button id="fit" type="button">居中查看</button></div>
+</section>
+<aside><div class="section-title"><span>查看设置</span><small>实时生效</small></div>
+ <label class="switch"><span>外壳半透明<small>查看罩壳内侧的部件</small></span><input id="shell" type="checkbox" role="switch"><i aria-hidden="true"></i></label>
+ <label class="switch"><span>自动旋转<small>保持水平环绕观察</small></span><input id="rotate" type="checkbox" role="switch"><i aria-hidden="true"></i></label>
+ <div class="section-title motion-title"><span>射台联动</span><button id="play" type="button" aria-pressed="false">播放演示 ▷</button></div>
+ <label class="range-label" for="position"><span>演示位置</span><output id="position-value">0%</output></label><input id="position" type="range" min="0" max="100" step="1" value="0"><div class="range-ends"><span>前进</span><span>后退</span></div>
+ <p class="motion-note">黑灰色缸体固定在铸件上；银色活动杆随射台前后移动。</p>
+ <div class="facts"><div><span>锁模力</span><strong>1680 <small>kN</small></strong></div><div><span>拉杆间距</span><strong>470 × 470 <small>mm</small></strong></div></div>
+ <p class="scope">数模用于外观与联动检查。演示位移便于观察，设备规格以对应技术文件为准。</p>
+</aside></main><footer><span>ENE · 让结构看得更清楚</span><span id="status">加载中</span></footer></body></html>
