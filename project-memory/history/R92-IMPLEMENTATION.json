@@ -1,0 +1,29 @@
+{
+  "revision": "R92",
+  "date": "2026-11-06",
+  "base_commit": "7aa06b283e3a37a0f5210110333852795af450a7",
+  "authorization": "尺寸参数模型移动严重卡顿，检查并修复；继续",
+  "scope": "KF dimensions annotation CPU and gesture scheduling only",
+  "diagnosis": [
+    "R91 tested every moving candidate against 862 projected CAD regions with repeated convex SAT and repeated identical extension checks",
+    "dimension view drew on each touchmove and on a separate 40ms mechanism timer despite no animated mechanism"
+  ],
+  "changes": [
+    "32px spatial broad phase, exact SAT axes reused and prepared lazily only for nearby regions",
+    "extension occlusion evaluated once per geometry instead of repeated per text variant",
+    "allocation-light exact box projection with unchanged perspective division",
+    "dimension-only 16ms coalesced latest-camera redraw, final release flush, static idle clock stopped, cancel on reset/hide/detach"
+  ],
+  "preserved": [
+    "option5 footprint and all three rulers/13px catalog values",
+    "original mesh buffers/materials/shaders/packet bytes",
+    "manual rotation/pinch/pan; no parameter auto rotation or restoration",
+    "other12 animated scenes and home",
+    "version snapshots, main and NAV-test01",
+    "R88 offline files and Site unchanged"
+  ],
+  "validation": "R92-VALIDATION.json to follow after complete checks",
+  "visual_parity": "R92-VISUAL-PARITY.json: 12 production projection and GPU command frames exactly match R91",
+  "preview": "pending matching CI",
+  "native_phone_FPS": "not measured; user reported regression is authoritative, desktop CPU benchmark is not native FPS"
+}

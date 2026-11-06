@@ -1,0 +1,117 @@
+{
+  "revision": "R92",
+  "date": "2026-11-06",
+  "local_suites": 37,
+  "local_passed": 37,
+  "local_seconds": 122.648,
+  "real_CAD_layout_CPU_benchmark": {
+    "before": {
+      "mean_ms": 34.29200385416675,
+      "p50_ms": 33.809471000000485,
+      "p95_ms": 52.846300000001065
+    },
+    "after": {
+      "mean_ms": 2.973709906250084,
+      "p50_ms": 2.6605949999993754,
+      "p95_ms": 4.914888999999675
+    }
+  },
+  "CPU_mean_reduction_percent": 91.33,
+  "benchmark_scope": "96 moving-view solver calls, 48 real CAD projections at 3 mobile widths; desktop Node CPU, not WeChat native FPS",
+  "visual_parity": {
+    "same_frames": 12,
+    "production_rulers_and_part_bounds_bytewise_equal": true,
+    "checks": [
+      {
+        "width": 288,
+        "view": "default",
+        "measurements_equal": true,
+        "bounds_equal": true
+      },
+      {
+        "width": 288,
+        "view": "rear",
+        "measurements_equal": true,
+        "bounds_equal": true
+      },
+      {
+        "width": 288,
+        "view": "end",
+        "measurements_equal": true,
+        "bounds_equal": true
+      },
+      {
+        "width": 288,
+        "view": "cropped",
+        "measurements_equal": true,
+        "bounds_equal": true
+      },
+      {
+        "width": 361,
+        "view": "default",
+        "measurements_equal": true,
+        "bounds_equal": true
+      },
+      {
+        "width": 361,
+        "view": "rear",
+        "measurements_equal": true,
+        "bounds_equal": true
+      },
+      {
+        "width": 361,
+        "view": "end",
+        "measurements_equal": true,
+        "bounds_equal": true
+      },
+      {
+        "width": 361,
+        "view": "cropped",
+        "measurements_equal": true,
+        "bounds_equal": true
+      },
+      {
+        "width": 398,
+        "view": "default",
+        "measurements_equal": true,
+        "bounds_equal": true
+      },
+      {
+        "width": 398,
+        "view": "rear",
+        "measurements_equal": true,
+        "bounds_equal": true
+      },
+      {
+        "width": 398,
+        "view": "end",
+        "measurements_equal": true,
+        "bounds_equal": true
+      },
+      {
+        "width": 398,
+        "view": "cropped",
+        "measurements_equal": true,
+        "bounds_equal": true
+      }
+    ],
+    "actual_GPU_command_frames_identical": 12
+  },
+  "geometry": "accepted R88/R89 buffers/materials and other 12 scene signatures unchanged; cad-approved-sync passed",
+  "interaction_checks": [
+    "24 touch events merge into one frame without lost deltas",
+    "final release flush",
+    "no static idle timer",
+    "pinch and pan retained",
+    "reset, hide and detach cancel gesture frame",
+    "stale callback cannot draw",
+    "animated parameter clocks, loading, retry, reduced motion retained"
+  ],
+  "source_packets": {
+    "bytes": 5228754,
+    "sha256": "76cdb08a2d96364d7c13bb2033e7c77e37112854896cd14e9de6d922ed1346c5",
+    "changed": false
+  },
+  "native_phone_validation": "pending user scan; no claim of native FPS",
+  "WeChat_CI": "pending matching runtime commit"
+}

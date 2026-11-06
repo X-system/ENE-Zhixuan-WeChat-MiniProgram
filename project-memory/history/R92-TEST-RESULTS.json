@@ -1,0 +1,261 @@
+[
+  {
+    "path": "project-memory/scripts/ui/arrows-catalog.test.cjs",
+    "code": 0,
+    "seconds": 0.11,
+    "stdout": "PASS preserved arrow geometry and rebuilt native catalog identity, action and reduced-motion guards\n",
+    "stderr": ""
+  },
+  {
+    "path": "project-memory/scripts/ui/cad-appearance.test.cjs",
+    "code": 0,
+    "seconds": 15.004,
+    "stdout": "PASS full ENE front/rear decals without clipping/mirroring, original CAD retained, coherent assembly, actual body finish and shared whole-machine appearance\n",
+    "stderr": ""
+  },
+  {
+    "path": "project-memory/scripts/ui/cad-approved-sync.test.cjs",
+    "code": 0,
+    "seconds": 23.299,
+    "stdout": "PASS accepted R88 parity: 2 whole-machine views + 13 parameter scenes; both seated piston heads through 5 poses; 855 parts / 551012 triangles unchanged; grazing normals 38267 → 0, cap 231 → 0, max AO delta 4.66037961555088e-8\n",
+    "stderr": ""
+  },
+  {
+    "path": "project-memory/scripts/ui/cad-assembly-seating.test.cjs",
+    "code": 0,
+    "seconds": 14.125,
+    "stdout": "PASS independent assembly seating: minimum nozzle clearance, fixed mounts/rails, stationary gray extensions / seated piston heads and rigid silver rods through five carriage poses, original gray guard and untouched teal cover, actual mold planes, selective power transparency and three simultaneous dimensions\n",
+    "stderr": ""
+  },
+  {
+    "path": "project-memory/scripts/ui/cad-dimension-performance.test.cjs",
+    "code": 0,
+    "seconds": 12.006,
+    "stdout": "PASS real CAD drag regression: 48 poses, all three mobile widths, identical footprint rulers/labels, {\"before\":{\"mean_ms\":34.29200385416675,\"p50_ms\":33.809471000000485,\"p95_ms\":52.846300000001065},\"after\":{\"mean_ms\":2.973709906250084,\"p50_ms\":2.6605949999993754,\"p95_ms\":4.914888999999675}}\n",
+    "stderr": ""
+  },
+  {
+    "path": "project-memory/scripts/ui/cad-footprint-dimensions.test.cjs",
+    "code": 0,
+    "seconds": 12.466,
+    "stdout": "PASS selected footprint: unchanged accepted CAD buffers/parts; actual ground footprint and four corners; L/W ground-only edges and upright H; 144 rotated/zoomed catalog projections with 3 full-ruler mobile defaults\n",
+    "stderr": ""
+  },
+  {
+    "path": "project-memory/scripts/ui/cad-native-loader.test.cjs",
+    "code": 0,
+    "seconds": 0.157,
+    "stdout": "PASS native binary order/SHA,root path compatibility,three-transfer bound,missing/truncated/stalled reads,module fallback,callback/Promise import,shared cache/retry and measured transfer fields\n",
+    "stderr": ""
+  },
+  {
+    "path": "project-memory/scripts/ui/cad-product.test.cjs",
+    "code": 0,
+    "seconds": 10.266,
+    "stdout": "PASS authentic CAD packet, 1126 parts / 1130 primitives, geometry bounds, normals/AO, material roles, async cache and calibrated camera\n",
+    "stderr": ""
+  },
+  {
+    "path": "project-memory/scripts/ui/cad-technical.test.cjs",
+    "code": 0,
+    "seconds": 20.041,
+    "stdout": "PASS 13 authentic CAD scenes; 190 rigid-joint poses; force after contact, inner rod tangents,160ms injection/no nozzle crossing,fixed A/B,rear adjustment,actual ejector/drop-floor,13 real heaters,whole power/LWH/gravity,MA reference disclosure\n",
+    "stderr": ""
+  },
+  {
+    "path": "project-memory/scripts/ui/cad-textures.test.cjs",
+    "code": 0,
+    "seconds": 0.197,
+    "stdout": "PASS native texture ready gate, path-resolution recovery, decode/upload exceptions, stalled decode timeout, stale callbacks and disposal cleanup\n",
+    "stderr": ""
+  },
+  {
+    "path": "project-memory/scripts/ui/cart.test.cjs",
+    "code": 0,
+    "seconds": 0.108,
+    "stdout": "3 cart replay scenarios passed: stale taps, route locking, hide/return/failure.\n",
+    "stderr": ""
+  },
+  {
+    "path": "project-memory/scripts/ui/catalog-motion.test.js",
+    "code": 0,
+    "seconds": 0.112,
+    "stdout": "[ENE_STARTUP] {\"stage\":\"home:load\",\"ms\":3}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":5}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":5}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":5}\nPASS series switches the full model set; nonexistent electric inventory stays empty\n[ENE_STARTUP] {\"stage\":\"home:load\",\"ms\":8}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":8}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":8}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":8}\nPASS each series restores its scroll offset and dock rect uses viewport coordinates\n[ENE_STARTUP] {\"stage\":\"home:load\",\"ms\":11}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":11}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":11}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":11}\nPASS NAV-test01 change handles four tabs and ignores invalid indexes\n[ENE_STARTUP] {\"stage\":\"home:load\",\"ms\":13}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":13}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":14}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":14}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":14}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":14}\n[ENE_STARTUP] {\"stage\":\"home:load\",\"ms\":17}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":17}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":17}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":17}\nPASS configure completion supports query tab and global shellTab return\n[ENE_STARTUP] {\"stage\":\"home:load\",\"ms\":19}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":19}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":19}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":19}\nPASS machine double tap opens exactly one real configure route\n[ENE_STARTUP] {\"stage\":\"home:load\",\"ms\":22}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":23}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":23}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":23}\nPASS late failure from an earlier route cannot cancel a retry\n[ENE_STARTUP] {\"stage\":\"home:load\",\"ms\":26}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":27}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":27}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":27}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":27}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":27}\nPASS hidden page ignores navigation and stale failure, returns without losing series\n[ENE_STARTUP] {\"stage\":\"home:load\",\"ms\":29}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":30}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":30}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":30}\nPASS settings keeps selected machine, invalid product IDs do not route\n[ENE_STARTUP] {\"stage\":\"home:load\",\"ms\":32}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":32}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":32}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":32}\nPASS separate EA photography never leaks beyond the R6 light surface or into other tabs\nPASS retired flight overlay cannot overlap the rebuilt homepage\n10 showroom navigation and lifecycle scenarios passed.\n",
+    "stderr": ""
+  },
+  {
+    "path": "project-memory/scripts/ui/company-assets.test.cjs",
+    "code": 0,
+    "seconds": 0.074,
+    "stdout": "company/showroom assets: all 16 original machine identities/specs, mapped series/parts and honest empty electric catalog verified\n",
+    "stderr": ""
+  },
+  {
+    "path": "project-memory/scripts/ui/configure.test.cjs",
+    "code": 0,
+    "seconds": 0.152,
+    "stdout": "PASS new selection starts with full device overview and three genuine pending choices\nPASS five pages confirm gray to blue to green without treating default values as chosen\nPASS empty materials block both advance and final save; valid custom materials are retained\nPASS old four-step drafts migrate to five-step locations without losing selected options\nPASS schema2 drafts restore exact step and new catalog starts overview independently\nPASS invalid draft indexes and foreign material codes cannot leak into display or save\nPASS all 176 technical detail values come from the selected model and close preserves configuration\nPASS completed choices show read-only details before explicit bottom reconfiguration\nPASS selected screw and industry are passed to their own 3D scene for every model\nPASS returning to screw retains industry/materials, changing industry clears only materials\nPASS screw focus replays without changing base image and stale timers cannot erase latest focus\nPASS screw guide follows exact photograph aspect and geometry callbacks cannot outlive the page\nPASS hidden and unloaded pages cancel transitions, highlights and delayed state writes\nPASS choice handlers reject invalid events, hidden pages and events for another step\nPASS material search preserves multi-select while expanding and filtering candidate list\nPASS cart saves remain idempotent and a successful new selection cannot resurrect its draft\nPASS editing preserves quantity, original draft and stable merge semantics\nPASS back from 3D closes it first; reduced motion pauses geometry, completion returns to wishlist\nPASS page layout has no full-width action background, nested industry scroll or configuration navigation\n19 five-page configuration flow, migration, detail and persistence scenarios passed.\n",
+    "stderr": ""
+  },
+  {
+    "path": "project-memory/scripts/ui/home-shell.test.cjs",
+    "code": 0,
+    "seconds": 0.143,
+    "stdout": "PASS every page WXML event resolves, including the dock change event\n[ENE_STARTUP] {\"stage\":\"home:load\",\"ms\":2}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":3}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":3}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":3}\nPASS wishlist retains material/custom text, updates by stable key and clamps quantity\n[ENE_STARTUP] {\"stage\":\"home:load\",\"ms\":7}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":8}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":8}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":8}\nPASS wishlist delete confirms, cancel preserves, stale confirm cannot delete another row\n[ENE_STARTUP] {\"stage\":\"home:load\",\"ms\":12}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":12}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":12}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":13}\nPASS wishlist edit passes encoded key and original machine through guarded configure route\n[ENE_STARTUP] {\"stage\":\"home:load\",\"ms\":17}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":17}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":17}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":17}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":18}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":18}\nPASS experience login validates, retains local identity, persists and supports logout\n[ENE_STARTUP] {\"stage\":\"home:load\",\"ms\":21}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":21}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":21}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":21}\nPASS mine, checkout and parts consultation remain explicit no-backend dialogs\n[ENE_STARTUP] {\"stage\":\"home:load\",\"ms\":27}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":28}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":28}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":28}\n[ENE_STARTUP] {\"stage\":\"home:load\",\"ms\":30}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":30}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":30}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":30}\nPASS draft continuation preserves stored draft and opens the stored model\n[ENE_STARTUP] {\"stage\":\"home:load\",\"ms\":32}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":32}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":32}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":32}\nPASS parts filter and details select actual mapped parts, invalid keys are inert\n[ENE_STARTUP] {\"stage\":\"home:load\",\"ms\":35}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":35}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":35}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":35}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":36}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":36}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":36}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":36}\nPASS R6 image and actions leave the next chapter visible and stay clear of the accepted dock\n[ENE_STARTUP] {\"stage\":\"home:load\",\"ms\":38}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":38}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":38}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":38}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":38}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":38}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":38}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":39}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":39}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":39}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":39}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":40}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":40}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":40}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":40}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":40}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":41}\nPASS series choices stay grouped at the left and clear changing native menu geometry\n[ENE_STARTUP] {\"stage\":\"home:load\",\"ms\":43}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":43}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":43}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":43}\nPASS campaign shortcuts target sections and parameter entry opens the real model catalog\n[ENE_STARTUP] {\"stage\":\"home:load\",\"ms\":45}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":46}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":46}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":46}\nPASS rapid series taps keep the latest destination despite late native change and finish events\n[ENE_STARTUP] {\"stage\":\"home:load\",\"ms\":48}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":48}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":48}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":49}\nPASS native gestures switch full pages and each outgoing scroll event retains its true owner\n[ENE_STARTUP] {\"stage\":\"home:load\",\"ms\":52}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":52}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":52}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":52}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":52}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":52}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":52}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":52}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":53}\nPASS series gesture guard releases on missing finish, hide, resize, tab change and reduced motion\n[ENE_STARTUP] {\"stage\":\"home:load\",\"ms\":54}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":54}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":54}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":54}\nPASS a series change invalidates old dock measurements and queries only the selected native page\n[ENE_STARTUP] {\"stage\":\"home:load\",\"ms\":57}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":57}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":57}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":57}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":57}\nPASS ordinary readable series names remain real text and all labels survive narrow capsule geometry\n16 rebuilt home shell behavior scenarios passed.\n",
+    "stderr": ""
+  },
+  {
+    "path": "project-memory/scripts/ui/ice-glass.test.cjs",
+    "code": 0,
+    "seconds": 0.085,
+    "stdout": "PASS R6 native WXML, light chrome, bounded press/reduced motion, device fallback and original NAV43 integration\n",
+    "stderr": ""
+  },
+  {
+    "path": "project-memory/scripts/ui/layout.test.cjs",
+    "code": 0,
+    "seconds": 0.075,
+    "stdout": "7 header layout boundary scenarios passed; no real-device rendering is claimed.\n",
+    "stderr": ""
+  },
+  {
+    "path": "project-memory/scripts/ui/liquid-dock-component.test.cjs",
+    "code": 0,
+    "seconds": 0.076,
+    "stdout": "PASS component: native DPR, safe inset, press/drag/cancel, event once, no texture upload on scroll, hide/resume/dispose, functional fallback, cached auto tone, image-region clipping, dynamic color\n",
+    "stderr": ""
+  },
+  {
+    "path": "project-memory/scripts/ui/liquid-dock-page-band.test.cjs",
+    "code": 0,
+    "seconds": 0.07,
+    "stdout": "PASS dock page band: measured viewport layers, image/text alignment, live scene and contrast-gated chromatic lens\n",
+    "stderr": ""
+  },
+  {
+    "path": "project-memory/scripts/ui/liquid-dock-renderer.test.cjs",
+    "code": 0,
+    "seconds": 0.075,
+    "stdout": "PASS renderer lifecycle/cache/resource checks\n",
+    "stderr": ""
+  },
+  {
+    "path": "project-memory/scripts/ui/machine-3d.test.cjs",
+    "code": 0,
+    "seconds": 0.188,
+    "stdout": "PASS shared effect meshes and six industry products; authentic-CAD async component handoff,texture gate,independent clock,pause/replay/reduced motion,hide/detach/stale callbacks,failed package/GPU retry,kind change,stationary first-open camera, pinch/pan, no automatic restoration and cleanup\n",
+    "stderr": ""
+  },
+  {
+    "path": "project-memory/scripts/ui/machine-dimensions.test.cjs",
+    "code": 0,
+    "seconds": 3.786,
+    "stdout": "PASS 1944 simultaneous L/W/H projections including exact end views; upright 13px footprint labels/no overlap/no clipping; 3702 ms\n",
+    "stderr": ""
+  },
+  {
+    "path": "project-memory/scripts/ui/model-loading.test.cjs",
+    "code": 0,
+    "seconds": 0.085,
+    "stdout": "PASS live slow download survives25/70seconds;90s inactivity failure;late callbacks;delayed/zero/cancelled canvas;honest transfer labels;white ring/percent/loading copy and no static machine fallback\n",
+    "stderr": ""
+  },
+  {
+    "path": "project-memory/scripts/ui/model-review-web.test.cjs",
+    "code": 0,
+    "seconds": 8.711,
+    "stdout": "PASS static viewer built from shared production modules; all seven original packets decoded; independent exterior shell, rigid motion roles, three dimensions and local textures\n",
+    "stderr": ""
+  },
+  {
+    "path": "project-memory/scripts/ui/nav-preservation.test.cjs",
+    "code": 0,
+    "seconds": 0.098,
+    "stdout": "PASS 20 accepted NAV43 component/icon files match the frozen V0.0.5 baseline byte for byte\n",
+    "stderr": ""
+  },
+  {
+    "path": "project-memory/scripts/ui/package-budget.test.cjs",
+    "code": 0,
+    "seconds": 0.096,
+    "stdout": "PASS package budgets {\"main\":{\"bytes\":1909467,\"count\":130},\"cad-ea-0\":{\"bytes\":969559,\"count\":21},\"cad-ea-1\":{\"bytes\":747015,\"count\":5},\"cad-ea-2\":{\"bytes\":747015,\"count\":5},\"cad-ea-3\":{\"bytes\":747015,\"count\":5},\"cad-ea-4\":{\"bytes\":747015,\"count\":5},\"cad-ea-5\":{\"bytes\":747015,\"count\":5},\"cad-ea-6\":{\"bytes\":747014,\"count\":5}} actual WeChat compilation still required\n",
+    "stderr": ""
+  },
+  {
+    "path": "project-memory/scripts/ui/product-stage.test.cjs",
+    "code": 0,
+    "seconds": 0.084,
+    "stdout": "PASS photo-relative perspective, stable room layer, complete-frame handoff and no alternate loading photo\n",
+    "stderr": ""
+  },
+  {
+    "path": "project-memory/scripts/ui/product-viewer.test.cjs",
+    "code": 0,
+    "seconds": 0.094,
+    "stdout": "[ENE_STARTUP] {\"stage\":\"home:load\",\"ms\":3}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":5}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":5}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":5}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":6}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":6}\nPASS data-only preparation;visible complete frame before reveal;no machine fallback; same-camera activation; immediate visible orbit; single clock; gestures/5s restore; cleanup and stale callback guards; default photos and series modes\n",
+    "stderr": ""
+  },
+  {
+    "path": "project-memory/scripts/ui/products-motion.test.js",
+    "code": 0,
+    "seconds": 0.08,
+    "stdout": "PASS fromSeries opens the filtered list without intermediate overlay or timer\nPASS machine double tap routes once; failure restores selection and retry\nPASS hide or unload cancels queued bottom navigation\nPASS return preserves filters and refreshes responsive header\nPASS invalid machine or series cannot break the catalog\nPASS tab failure restores selected nav and late failure after hide is ignored\nPASS every model parameter opens the exact current value without routing or choosing a machine\nPASS invalid, hidden and leaving parameter entries remain inert\nPASS parameter back closes detail before navigation and hide clears paused state\nPASS manual reduced motion keeps catalog parameter animation paused and locks the native background\n10 standalone product route scenarios passed.\n",
+    "stderr": ""
+  },
+  {
+    "path": "project-memory/scripts/ui/qr-delivery.test.cjs",
+    "code": 0,
+    "seconds": 0.132,
+    "stdout": "PASS 20-minute QR deadline, remaining signed lifetime, exact-byte image probe, expired/corrupt rejection and no URL logging\n",
+    "stderr": ""
+  },
+  {
+    "path": "project-memory/scripts/ui/render-quality.test.cjs",
+    "code": 0,
+    "seconds": 0.077,
+    "stdout": "PASS native DPR, bounded render allocation, edge resolve, failure fallback and GPU cleanup\n",
+    "stderr": ""
+  },
+  {
+    "path": "project-memory/scripts/ui/runtime-images.test.mjs",
+    "code": 0,
+    "seconds": 0.08,
+    "stdout": "Runtime image preflight: 47 valid JPEG/PNG/GIF/SVG files;4 product photos and4 technical resources explicitly included\nPASS runtime image guard catches unsupported image format and missing product photographs before preview\n",
+    "stderr": ""
+  },
+  {
+    "path": "project-memory/scripts/ui/settings.test.cjs",
+    "code": 0,
+    "seconds": 0.075,
+    "stdout": "PASS settings independent touch/motion storage, information dialogs, guarded back/dock routing and failure recovery\n",
+    "stderr": ""
+  },
+  {
+    "path": "project-memory/scripts/ui/showroom-layout.test.cjs",
+    "code": 0,
+    "seconds": 0.071,
+    "stdout": "PASS R6 shell: balanced native WXML, four persistent panes, one unchanged external NAV43, same-band series, distinct content/actions and final clearance\n",
+    "stderr": ""
+  },
+  {
+    "path": "project-memory/scripts/ui/startup-diagnostics.test.cjs",
+    "code": 0,
+    "seconds": 0.071,
+    "stdout": "PASS local/native startup diagnostics: bounded redacted events, deferred bridge calls, no failure loops, unverified delivery and preserved business state\n",
+    "stderr": ""
+  },
+  {
+    "path": "project-memory/scripts/ui/technical-annotations.test.cjs",
+    "code": 0,
+    "seconds": 0.134,
+    "stdout": "PASS 288 rotation/viewport dimension scenarios; smaller inline values, short true stroke, honest end view, persistent force labels and two synchronized downward chevron stacks\n",
+    "stderr": ""
+  },
+  {
+    "path": "project-memory/scripts/ui/technical-components.test.cjs",
+    "code": 0,
+    "seconds": 0.145,
+    "stdout": "PASS reused parameter component refreshes display spacing without changing values, units or detail data\nPASS every displayed machine parameter emits its own stable id and has an existing semantic icon\nPASS the full grid is persistent with a final odd card spanning both columns and readable labels\nPASS 3D detail pause is controlled, replay calls the live renderer and reset does not alter values\nPASS reduced motion suppresses automatic resume and reconfigure event is limited to configurable choices\nPASS parameter changes reset the detail scroll intent without modifying parameter data\n[ENE_STARTUP] {\"stage\":\"home:load\",\"ms\":2}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":3}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":3}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":4}\n[ENE_STARTUP] {\"stage\":\"home:load\",\"ms\":6}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":6}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":6}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":6}\n[ENE_STARTUP] {\"stage\":\"home:load\",\"ms\":8}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":8}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":8}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":8}\n[ENE_STARTUP] {\"stage\":\"home:load\",\"ms\":10}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":10}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":10}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":11}\n[ENE_STARTUP] {\"stage\":\"home:load\",\"ms\":13}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":13}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":13}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":13}\n[ENE_STARTUP] {\"stage\":\"home:load\",\"ms\":15}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":15}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":15}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":15}\n[ENE_STARTUP] {\"stage\":\"home:load\",\"ms\":18}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":18}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":18}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":18}\n[ENE_STARTUP] {\"stage\":\"home:load\",\"ms\":21}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":21}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":21}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":21}\n[ENE_STARTUP] {\"stage\":\"home:load\",\"ms\":22}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":23}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":23}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":23}\n[ENE_STARTUP] {\"stage\":\"home:load\",\"ms\":25}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":25}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":25}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":25}\n[ENE_STARTUP] {\"stage\":\"home:load\",\"ms\":26}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":27}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":27}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":27}\n[ENE_STARTUP] {\"stage\":\"home:load\",\"ms\":29}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":29}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":29}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":29}\n[ENE_STARTUP] {\"stage\":\"home:load\",\"ms\":31}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":31}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":31}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":31}\n[ENE_STARTUP] {\"stage\":\"home:load\",\"ms\":33}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":33}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":33}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":33}\n[ENE_STARTUP] {\"stage\":\"home:load\",\"ms\":35}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":36}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":36}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":36}\n[ENE_STARTUP] {\"stage\":\"home:load\",\"ms\":38}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":39}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":39}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":39}\nPASS all home model parameters open exact values without routing or replacing the selected model\n[ENE_STARTUP] {\"stage\":\"home:load\",\"ms\":43}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":43}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":43}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":43}\n[ENE_STARTUP] {\"stage\":\"home:show\",\"ms\":43}\n[ENE_STARTUP] {\"stage\":\"home:layout-ready\",\"ms\":43}\nPASS home parameter overlay closes on hide, model close and tab changes; reduced motion stays paused\nPASS detail content has explicit readable sizing, full native modal clearance and pause/reduced-motion contracts\n9 shared technical component and model-detail scenarios passed.\n",
+    "stderr": ""
+  }
+]

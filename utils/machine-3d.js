@@ -134,7 +134,11 @@ function createMachineRenderer(canvas,options={}){
   }
   start(source);return entry;
  }
- function dimensionObstacles(boxes){const signature=Array.from(lastVP).join(',');if(dimensionProjectionCache&&dimensionProjectionCache.boxes===boxes&&dimensionProjectionCache.signature===signature)return dimensionProjectionCache.result;const result=boxes.map(box=>{const points=Array.from({length:8},(_,i)=>projectPoint([0,1,2].map(k=>(i&(1<<k)?box.hi:box.lo)[k])));return {outline:points,left:Math.min(...points.map(p=>p.x)),right:Math.max(...points.map(p=>p.x)),top:Math.min(...points.map(p=>p.y)),bottom:Math.max(...points.map(p=>p.y))};});dimensionProjectionCache={boxes,signature,result};return result;}
+ function dimensionObstacles(boxes){const signature=Array.from(lastVP).join(',');if(dimensionProjectionCache&&dimensionProjectionCache.boxes===boxes&&dimensionProjectionCache.signature===signature)return dimensionProjectionCache.result;
+  const m=lastVP,result=boxes.map(box=>{const outline=[];let left=Infinity,right=-Infinity,top=Infinity,bottom=-Infinity;
+   for(let i=0;i<8;i++){const x=(i&1?box.hi:box.lo)[0],y=(i&2?box.hi:box.lo)[1],z=(i&4?box.hi:box.lo)[2],w=m[3]*x+m[7]*y+m[11]*z+m[15],p={x:((m[0]*x+m[4]*y+m[8]*z+m[12])/w+1)*50,y:(1-(m[1]*x+m[5]*y+m[9]*z+m[13])/w)*50};outline.push(p);left=Math.min(left,p.x);right=Math.max(right,p.x);top=Math.min(top,p.y);bottom=Math.max(bottom,p.y);}return {outline,left,right,top,bottom};});
+  dimensionProjectionCache={boxes,signature,result};return result;
+ }
  function projectPoint(p){const v=p.concat(1),clip=[0,0,0,0];for(let r=0;r<4;r++)for(let c=0;c<4;c++)clip[r]+=lastVP[c*4+r]*v[c];return {x:(clip[0]/clip[3]+1)*50,y:(1-clip[1]/clip[3])*50}}
  function resize(w,h,dpr=1){width=Math.max(1,w);height=Math.max(1,h);const size=drawingSize(width,height,dpr*(options.resolutionScale||1),maxSide);canvas.width=size.width;canvas.height=size.height;if(post)post.resize(canvas.width,canvas.height);gl.viewport(0,0,canvas.width,canvas.height)}
  resize(options.width||360,options.height||260,options.dpr||1);

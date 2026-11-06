@@ -1,0 +1,79 @@
+{
+  "same_frames": 12,
+  "production_rulers_and_part_bounds_bytewise_equal": true,
+  "checks": [
+    {
+      "width": 288,
+      "view": "default",
+      "measurements_equal": true,
+      "bounds_equal": true
+    },
+    {
+      "width": 288,
+      "view": "rear",
+      "measurements_equal": true,
+      "bounds_equal": true
+    },
+    {
+      "width": 288,
+      "view": "end",
+      "measurements_equal": true,
+      "bounds_equal": true
+    },
+    {
+      "width": 288,
+      "view": "cropped",
+      "measurements_equal": true,
+      "bounds_equal": true
+    },
+    {
+      "width": 361,
+      "view": "default",
+      "measurements_equal": true,
+      "bounds_equal": true
+    },
+    {
+      "width": 361,
+      "view": "rear",
+      "measurements_equal": true,
+      "bounds_equal": true
+    },
+    {
+      "width": 361,
+      "view": "end",
+      "measurements_equal": true,
+      "bounds_equal": true
+    },
+    {
+      "width": 361,
+      "view": "cropped",
+      "measurements_equal": true,
+      "bounds_equal": true
+    },
+    {
+      "width": 398,
+      "view": "default",
+      "measurements_equal": true,
+      "bounds_equal": true
+    },
+    {
+      "width": 398,
+      "view": "rear",
+      "measurements_equal": true,
+      "bounds_equal": true
+    },
+    {
+      "width": 398,
+      "view": "end",
+      "measurements_equal": true,
+      "bounds_equal": true
+    },
+    {
+      "width": 398,
+      "view": "cropped",
+      "measurements_equal": true,
+      "bounds_equal": true
+    }
+  ],
+  "actual_GPU_command_frames_identical": 12
+}
