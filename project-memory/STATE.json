@@ -11,7 +11,7 @@
   "code_baseline_commit": "27c88f993b7062f807e5bd7fde6e839c8ec2b24e",
   "implementation_status": "R89_accepted_R88_model_synced_35suites_preview90_success_QR_v62_Bark_image_API200",
   "main_baseline_commit": "b2459db55ea8a5d18fb99cf15a853b387a1086f9",
-  "next_action": "User scans preview90 to review the accepted model in the mini-program. Continue on KF using shared CAD source; do not deploy old private Site or promote version branches without explicit request.",
+  "next_action": "User selects one of five R90 dimension annotation concepts. Preserve R89 accepted model; only then implement chosen dimension direction on KF.",
   "phase": "r6_full_ui_rebuild",
   "platform_validation": "35local_and_cloud_suites;2whole_plus13technical_exact_R88_parity;5piston_poses_per_side;855part_surface_audit;native_not_claimed",
   "product_version": "V0.0.6-dev",
@@ -30,7 +30,7 @@
     "sensitive_data": "do_not_auto_upload"
   },
   "updated_at": "2026-11-06",
-  "user_acceptance_status": "R88_offline_MODEL_accepted_and_sync_authorized;mini_program_device_review_pending;R83_rejected_history",
+  "user_acceptance_status": "R88_offline_MODEL_accepted_and_synced_R89;machine_dimension_annotations_still_unsatisfactory;R90_options_unselected;mobile_device_acceptance_not_claimed",
   "working_branch": "KF",
   "current_feedback_batch": {
     "revision": "R89",
@@ -1579,7 +1579,7 @@
     "revision": "R89",
     "runtime_commit": "27c88f993b7062f807e5bd7fde6e839c8ec2b24e",
     "runtime_changes_complete": true,
-    "status": "completed_requested_sync_preview90;await_user_review",
+    "status": "R89 runtime unchanged;R90 dimension-design review pending selection",
     "further_implementation_authorized": "routine followup only on explicit feedback;no_unrequested_redesign"
   },
   "feedback_batch_R75": {
@@ -2696,5 +2696,13 @@
     "source_for_future_mobile_edits": "KF/cad-ea-0/model.js + assembly.js + assembly-base.js + surface-normals.js",
     "desktop_controls_ported": false,
     "old_Site_is_latest": false
+  },
+  "current_design_review": {
+    "revision": "R90",
+    "status": "five_separate_dimension_proposals_delivered_await_selection",
+    "user_accepted_option": null,
+    "manifest": "project-memory/history/R90-DIMENSION-PROPOSALS.json",
+    "runtime_changed": false,
+    "reference_runtime": "27c88f993b7062f807e5bd7fde6e839c8ec2b24e"
   }
 }

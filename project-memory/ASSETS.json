@@ -6661,6 +6661,101 @@
       "purpose": "Durable R88 assembly and surface repair source, now ported into KF shared CAD in R89. Preserve original seven source packets.",
       "approval_status": "approved",
       "approval_evidence": "Same 2026-11-06 explicit acceptance of R88 model and request to sync; not blanket application approval."
+    },
+    {
+      "id": "R90-DIMENSION-OPTION-01",
+      "title": "极简三向标尺",
+      "filename": "ENE-dimensions-01-minimal.png",
+      "bytes": 385967,
+      "sha256": "2d5c2e9749908cdcf230e9f45946a0320a1dd61de20a206eddc8a66787edabda",
+      "width": 1600,
+      "height": 1200,
+      "source": {
+        "library_file_id": "libfile_ac304063599c8191a01b23ca46d83298",
+        "library_version": 0,
+        "library_path": "/ENE-尺寸标注方案/ENE-dimensions-01-minimal.png"
+      },
+      "purpose": "Machine-dimension annotation concept, using accepted actual R89 CAD and deterministic projection. All three catalog dimensions displayed.",
+      "approval_status": "proposal_not_selected",
+      "storage_status": "library_archived",
+      "kind": "dimension_annotation_design_diagram",
+      "parent_model_runtime_commit": "27c88f993b7062f807e5bd7fde6e839c8ec2b24e"
+    },
+    {
+      "id": "R90-DIMENSION-OPTION-02",
+      "title": "外框包络标尺",
+      "filename": "ENE-dimensions-02-envelope.png",
+      "bytes": 415182,
+      "sha256": "c3aa0e954659978687543f28a0146854fc7026504093276a4eaa1c90e8b4ac8c",
+      "width": 1600,
+      "height": 1200,
+      "source": {
+        "library_file_id": "libfile_f4002328f3408191bc22eb971179656b",
+        "library_version": 0,
+        "library_path": "/ENE-尺寸标注方案/ENE-dimensions-02-envelope.png"
+      },
+      "purpose": "Machine-dimension annotation concept, using accepted actual R89 CAD and deterministic projection. All three catalog dimensions displayed.",
+      "approval_status": "proposal_not_selected",
+      "storage_status": "library_archived",
+      "kind": "dimension_annotation_design_diagram",
+      "parent_model_runtime_commit": "27c88f993b7062f807e5bd7fde6e839c8ec2b24e"
+    },
+    {
+      "id": "R90-DIMENSION-OPTION-03",
+      "title": "三视图分区",
+      "filename": "ENE-dimensions-03-orthographic.png",
+      "bytes": 305953,
+      "sha256": "729b9fd385930fb73af92a13b9bc7b3c94e7b086ca2293fea2054329e2364485",
+      "width": 1600,
+      "height": 1200,
+      "source": {
+        "library_file_id": "libfile_8f66449506a08191ac57f3e4247ce2a9",
+        "library_version": 0,
+        "library_path": "/ENE-尺寸标注方案/ENE-dimensions-03-orthographic.png"
+      },
+      "purpose": "Machine-dimension annotation concept, using accepted actual R89 CAD and deterministic projection. All three catalog dimensions displayed.",
+      "approval_status": "proposal_not_selected",
+      "storage_status": "library_archived",
+      "kind": "dimension_annotation_design_diagram",
+      "parent_model_runtime_commit": "27c88f993b7062f807e5bd7fde6e839c8ec2b24e"
+    },
+    {
+      "id": "R90-DIMENSION-OPTION-04",
+      "title": "屏幕固定标尺",
+      "filename": "ENE-dimensions-04-screen-rails.png",
+      "bytes": 376456,
+      "sha256": "0830c55b2ae205d55b954317168b6a7bb0904d8dae382ce0ca894175686eed00",
+      "width": 1600,
+      "height": 1200,
+      "source": {
+        "library_file_id": "libfile_d10bcaa6dc588191aaa6224fb0b12f9d",
+        "library_version": 0,
+        "library_path": "/ENE-尺寸标注方案/ENE-dimensions-04-screen-rails.png"
+      },
+      "purpose": "Machine-dimension annotation concept, using accepted actual R89 CAD and deterministic projection. All three catalog dimensions displayed.",
+      "approval_status": "proposal_not_selected",
+      "storage_status": "library_archived",
+      "kind": "dimension_annotation_design_diagram",
+      "parent_model_runtime_commit": "27c88f993b7062f807e5bd7fde6e839c8ec2b24e"
+    },
+    {
+      "id": "R90-DIMENSION-OPTION-05",
+      "title": "地台投影标尺",
+      "filename": "ENE-dimensions-05-footprint.png",
+      "bytes": 429388,
+      "sha256": "08d2ed1196eb466f67df79c5415d38862a6a6f6a5db36db662fe4ce8bbac6eb0",
+      "width": 1600,
+      "height": 1200,
+      "source": {
+        "library_file_id": "libfile_c5adc95c1da08191825839d2e5486f9d",
+        "library_version": 0,
+        "library_path": "/ENE-尺寸标注方案/ENE-dimensions-05-footprint.png"
+      },
+      "purpose": "Machine-dimension annotation concept, using accepted actual R89 CAD and deterministic projection. All three catalog dimensions displayed.",
+      "approval_status": "proposal_not_selected",
+      "storage_status": "library_archived",
+      "kind": "dimension_annotation_design_diagram",
+      "parent_model_runtime_commit": "27c88f993b7062f807e5bd7fde6e839c8ec2b24e"
     }
   ],
   "historical_candidates": [
