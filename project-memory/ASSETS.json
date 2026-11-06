@@ -6847,6 +6847,78 @@
         "runtime_commit": "5306a50aa9c70358f0d65dee183f77905dafb904",
         "selected_reference_asset": "R90-DIMENSION-OPTION-05"
       }
+    },
+    {
+      "id": "R93-PHONE-DIMENSION-FEEDBACK",
+      "kind": "user_native_WeChat_feedback",
+      "original_name": "IMG_5889.png",
+      "bytes": 613544,
+      "sha256": "2c250894c349fc1572c8876e4185d7677b499893a7f41ed1485c7f3561ee8a52",
+      "mime": "image/png",
+      "width": 1179,
+      "height": 2556,
+      "source": {
+        "library_file_id": "libfile_22a5dadd7ee48191a8564995e74ca01a"
+      },
+      "storage_status": "library_existing",
+      "purpose": "User screenshot of machine dimensions; reference for moving height to the rear and making only this parameter static. Preserve other styling and exact catalog values.",
+      "inspection_status": "original_opened",
+      "approval_status": "user_feedback_reference_not_visual_approval",
+      "consumers": [
+        "components/machine-demo",
+        "cad-ea-0/technical.js"
+      ]
+    },
+    {
+      "id": "R93-QA-288-STATIC-DIMENSIONS",
+      "kind": "GPU_geometry_and_projected_annotation_QA",
+      "repo_path": "project-memory/references/dimension-r93/review-cad-288-default.png",
+      "bytes": 86102,
+      "sha256": "52d9f51cedd416ddf33e6e5bd3a7d689f76d23235f6593a049952f7a776cb3e2",
+      "git_blob_sha": "dae6656a7c644e1dec23e121ef0f02e69afce008",
+      "storage_status": "repo_archived",
+      "purpose": "Verify fixed default dimensions: rear-left true H, front-right W and bottom L at the original scale; production CAD/GPU commands and projected labels, not a WeChat device screenshot.",
+      "approval_status": "internal_QA_not_user_approved",
+      "inspection_status": "production_GPU_render_reviewed",
+      "source": {
+        "base_commit": "781fdec34d976371f7c225f34045658a3d62fd6c",
+        "selected_reference_asset": "R90-DIMENSION-OPTION-05",
+        "user_feedback_asset": "R93-PHONE-DIMENSION-FEEDBACK"
+      }
+    },
+    {
+      "id": "R93-QA-361-STATIC-DIMENSIONS",
+      "kind": "GPU_geometry_and_projected_annotation_QA",
+      "repo_path": "project-memory/references/dimension-r93/review-cad-361-default.png",
+      "bytes": 131972,
+      "sha256": "a73cc6e1352158d43b9fdad699f9eca40bbe96047674e6c7d8e8951f86216f80",
+      "git_blob_sha": "84a85db277a32137c0a187f4824226ecb623be64",
+      "storage_status": "repo_archived",
+      "purpose": "Verify fixed default dimensions: rear-left true H, front-right W and bottom L at the original scale; production CAD/GPU commands and projected labels, not a WeChat device screenshot.",
+      "approval_status": "internal_QA_not_user_approved",
+      "inspection_status": "production_GPU_render_reviewed",
+      "source": {
+        "base_commit": "781fdec34d976371f7c225f34045658a3d62fd6c",
+        "selected_reference_asset": "R90-DIMENSION-OPTION-05",
+        "user_feedback_asset": "R93-PHONE-DIMENSION-FEEDBACK"
+      }
+    },
+    {
+      "id": "R93-QA-398-STATIC-DIMENSIONS",
+      "kind": "GPU_geometry_and_projected_annotation_QA",
+      "repo_path": "project-memory/references/dimension-r93/review-cad-398-default.png",
+      "bytes": 149725,
+      "sha256": "86f9e2f3aac2db8856c5e82a801003c89c69023ded43ab3494fe59c0bfc22d3e",
+      "git_blob_sha": "e09ea106f21f06858cee38054e51cdc371381106",
+      "storage_status": "repo_archived",
+      "purpose": "Verify fixed default dimensions: rear-left true H, front-right W and bottom L at the original scale; production CAD/GPU commands and projected labels, not a WeChat device screenshot.",
+      "approval_status": "internal_QA_not_user_approved",
+      "inspection_status": "production_GPU_render_reviewed",
+      "source": {
+        "base_commit": "781fdec34d976371f7c225f34045658a3d62fd6c",
+        "selected_reference_asset": "R90-DIMENSION-OPTION-05",
+        "user_feedback_asset": "R93-PHONE-DIMENSION-FEEDBACK"
+      }
     }
   ],
   "historical_candidates": [
@@ -6924,5 +6996,5 @@
   "inventory_scope": "包含当前运行资源、本轮全新首页衍生图与导航资源，以及已登记的历史参考；不声称穷尽所有旧聊天素材。",
   "repository": "X-system/ENE-Zhixuan-WeChat-MiniProgram",
   "schema_version": 1,
-  "updated_at": "2026-11-06"
+  "updated_at": "2026-11-07"
 }

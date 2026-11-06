@@ -1,7 +1,7 @@
 <view class="machine-demo kind-{{kind}} {{!ready?'is-loading':''}}">
   <view class="demo-stage {{kind!=='application'?'has-parameters':''}}">
     <model-loading wx:if="{{!ready}}" class="demo-loading" progress="{{loadProgress}}" detail="{{loadDetail}}" failed="{{failed}}" compact reduced-motion="{{reducedMotion}}" bindretry="retry"/>
-    <view class="demo-viewport"><canvas type="webgl" id="machineCanvas" class="machine-canvas" bindtouchstart="touchStart" catchtouchmove="touchMove" bindtouchend="touchEnd" bindtouchcancel="touchEnd" binderror="contextLost" bindwebglcontextlost="contextLost" bindwebglcontextrestored="contextRestored" aria-label="可单指旋转、双指缩放和平移的注塑机部件3D模型"/>
+    <view class="demo-viewport"><canvas type="webgl" id="machineCanvas" class="machine-canvas" bindtouchstart="touchStart" catchtouchmove="touchMove" bindtouchend="touchEnd" bindtouchcancel="touchEnd" binderror="contextLost" bindwebglcontextlost="contextLost" bindwebglcontextrestored="contextRestored" aria-label="{{kind==='dimension'?'静态注塑机尺寸数模，无法移动':'可单指旋转、双指缩放和平移的注塑机部件3D模型'}}"/>
     <block wx:if="{{ready}}">
       <block wx:for="{{measurements}}" wx:key="key" wx:for-item="measure">
         <view wx:for="{{measure.segments}}" wx:key="index" class="measurement-line tone-{{item.tone}} {{item.extension?'is-extension':''}}" style="left:{{item.x}}px;top:{{item.y}}px;width:{{item.length}}px;transform:rotate({{item.angle}}deg)"></view>
@@ -16,7 +16,7 @@
     <block wx:if="{{ready}}">
       <view class="demo-caption"><text>{{annotation}}</text></view>
       <view wx:if="{{metrics.length}}" class="demo-parameters"><view wx:for="{{metrics}}" wx:key="label" class="demo-parameter tone-{{item.tone}}"><text class="parameter-label">{{item.label}}</text><text class="parameter-number">{{item.value}}</text></view></view>
-      <text class="demo-view-note">单指旋转 · 双指缩放 / 平移</text>
+      <text class="demo-view-note">{{kind==='dimension'?'静态数模 · 无法移动':'单指旋转 · 双指缩放 / 平移'}}</text>
     </block>
   </view>
   <block wx:if="{{ready}}">

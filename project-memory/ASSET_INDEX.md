@@ -1,3 +1,10 @@
+## 2026-11-07 · R93 尺寸页反馈与核验
+
+- R93-PHONE-DIMENSION-FEEDBACK：IMG_5889.png，既有原件 libfile_22a5dadd7ee48191a8564995e74ca01a；只参考高度后移与固定尺寸视角的用户修改要求。
+- R93-QA-288-STATIC-DIMENSIONS：project-memory/references/dimension-r93/review-cad-288-default.png；内部GPU/生产标注核验，不是微信真机或用户审美验收。
+- R93-QA-361-STATIC-DIMENSIONS：project-memory/references/dimension-r93/review-cad-361-default.png；内部GPU/生产标注核验，不是微信真机或用户审美验收。
+- R93-QA-398-STATIC-DIMENSIONS：project-memory/references/dimension-r93/review-cad-398-default.png；内部GPU/生产标注核验，不是微信真机或用户审美验收。
+
 ## 2026-11-06 · R92：修复尺寸模型拖动卡顿（当前最高优先级）
 
 用户报告“尺寸这个参数，模型移动起来很卡顿”，要求检查修复并继续。按当前KF 7aa06b283e3a37a0f5210110333852795af450a7 局部修复，运行提交5724ade844c21e5410d6e3df7bd19a6c32b7a297。R91静态画面检查没有覆盖真实部件避让的拖动性能，本次用户报告作为已发生的回归，不把R91静态通过当作真机流畅证明。
