@@ -1,0 +1,92 @@
+{
+  "reference": {
+    "htmlSHA256": "cec2bd93552b12561f42aeb9747a6af61de17ddb516eece32edc3c7a40f14169",
+    "htmlLibraryId": "libfile_98209e2b068881918649970a7419cc0f",
+    "htmlVersion": 3,
+    "sourceLibraryId": "libfile_31e8fff179448191a7d3e1b43e56ae99",
+    "sourceVersion": 2,
+    "acceptedByUser": "2026-11-06",
+    "note": "Generated independently from the accepted standalone R88 HTML, before comparison to the mini-program port."
+  },
+  "ctx": {
+    "specValue": "1680 kN",
+    "diameter": 38
+  },
+  "cases": {
+    "whole": {
+      "meshCount": 36,
+      "meshes": "f55a58d45b2f261e12e46e598c506c83fc9fa6c0033419f3031990a3d65debd5",
+      "frames": "c3f6af60da748109f847cd1f80e86bb2a87f65c2e1d415c4eba16f7a535d0864"
+    },
+    "whole-shell": {
+      "meshCount": 40,
+      "meshes": "23b83df497cab6fa68b9108615af62e9f01d80e5587e9cd4b890667485fa5c63",
+      "frames": "f5899e1da6d1448469a6ea29e4173c886fc1e2179dd37b70e44442d3b673e9a8"
+    },
+    "clamp": {
+      "meshCount": 15,
+      "meshes": "9239b59cbf5809ddb65466f845fc2db028f41e258361378dc0c732a6728b5c1d",
+      "frames": "1987aa258fdc6d1e56036af18ad9e5b81f0d04f2ec10992adeb49424c548f627"
+    },
+    "spacing": {
+      "meshCount": 2,
+      "meshes": "872883bfdbfd98e20a6ba4cb30599e4909696dea3a83ef51ee82534e425d3c64",
+      "frames": "0897a6604ba3ad125c193340cbd2efe945d4efff05a1fc7c0b2d30d96d16d68e"
+    },
+    "speed": {
+      "meshCount": 22,
+      "meshes": "232d69e6d75a669dccbe95d899e2453edc6aed2246fd7e2df3922422780da9f3",
+      "frames": "e427c9c438a83c7c4ca9c5e1f9fa0c6b443b2f4ab2bbb9cd9b98f5055a5f788e"
+    },
+    "stroke": {
+      "meshCount": 17,
+      "meshes": "a94241afa9bfbf87563701897afca75a0f48b426e57bc3f6f2da497742159322",
+      "frames": "c0e1cdffe32b5d71acc157e1165ef7c24cddb86c69462b9de9457b5d34da10bd"
+    },
+    "clamp-stroke": {
+      "meshCount": 15,
+      "meshes": "9239b59cbf5809ddb65466f845fc2db028f41e258361378dc0c732a6728b5c1d",
+      "frames": "c6a8ee1fffc127fb16bb857780282db7ba689e13e353d96eb870069e34eb33ab"
+    },
+    "mold": {
+      "meshCount": 4,
+      "meshes": "b221d3fb38c23238a3e5756ecd167e471f390f34886cbe416f95f8f578125ccb",
+      "frames": "bb339813a33dfa5693d7824b78d8271305517cdbf9f4ab05f41baf4248b3d649"
+    },
+    "ejector": {
+      "meshCount": 3,
+      "meshes": "3bbcd3a0f144ff31402c70eb2ff55c636bc45506279d340ab91280b0f614b4ad",
+      "frames": "7d001a2490e78d0836388938a2880881b2bdabc7ab6ced7844bb0c7af64f59ef"
+    },
+    "power": {
+      "meshCount": 45,
+      "meshes": "84e9eba73331103d524f3e6b7def344b155ce18150b509bbbb250e385084b9bc",
+      "frames": "c003640dfa696aa56997f4967b31d2231f4414ca93d71b2e7959ca8fa1066c7e"
+    },
+    "heat": {
+      "meshCount": 4,
+      "meshes": "0f29c62c04c31dac77e41081ebe2cf1a84b599c85741185effb3177ba9b52bc7",
+      "frames": "f25fab9c5dc04557d66cd8514eef863cc711393475e625b45452e9600337b4c5"
+    },
+    "dimension": {
+      "meshCount": 36,
+      "meshes": "fbb0c04c9753bfab98500aa50a4b174a44496406d47b04b0872395db032de710",
+      "frames": "bfa1f2fd341e2fb022d3e8d4aa875b2dcecd60a80b3cd5d4fda06ff41243e799"
+    },
+    "weight": {
+      "meshCount": 36,
+      "meshes": "fbb0c04c9753bfab98500aa50a4b174a44496406d47b04b0872395db032de710",
+      "frames": "00e7fd678a359eb7dc88d8f1ee38fdd2b93ecde60c11eed6a05f351a8d9634be"
+    },
+    "screw": {
+      "meshCount": 1,
+      "meshes": "a6c54c19f1c6a034ef94b8b469c1957feea130ed03d41aea29aef3040e9a50f5",
+      "frames": "d143f2289045e24107a59b49cf9186115a1e6cb73b379467a2d20e25dab4db8f"
+    },
+    "material": {
+      "meshCount": 22,
+      "meshes": "232d69e6d75a669dccbe95d899e2453edc6aed2246fd7e2df3922422780da9f3",
+      "frames": "466eac24756dc146a0f5f0a758b965eb958394af48aea7bb454216295567f654"
+    }
+  }
+}

@@ -1,44 +1,76 @@
-// R85: retain source parts; restore the existing GRAY guard to the platen.
-// Dark stationary cylinder sleeves and polished travelling rods are separate.
-const fixedMoldFace=.2753983438014984,nozzleSourceTip=-.028537875041365623,nozzleClearance=.012;
-const injectionOffset=fixedMoldFace+nozzleClearance-nozzleSourceTip;
-const injection=id=>id>=816&&id<=1121;
-const mounts=[848,849,850,1097,1098,1099],rails=[1120,1121],shafts=[852,1117];
-const coverClips=[896,897,898,899,900,901];
-const guard=[902,903,...coverClips],seals=[851,881],pistons=[827,860];
-const carriageStroke=.36,pistonInset=.42;
-const frontMounts=[848,849,850],platenRearFace=.7154569625854492,mountSeat=platenRearFace-.8754233717918396;
-const stationary=id=>mounts.includes(id)||rails.includes(id)||guard.includes(id)||shafts.includes(id)||seals.includes(id);
-function groups(input){
- return input.flatMap(g=>{
-  if(!g.ids)return [g];
-  const fixed=g.ids.filter(id=>(!injection(id)||stationary(id))&&!shafts.includes(id)&&!seals.includes(id)&&!frontMounts.includes(id)),moving=g.ids.filter(id=>injection(id)&&!stationary(id)&&!pistons.includes(id)),rods=g.ids.filter(id=>shafts.includes(id)),out=[];
-  if(fixed.length)out.push({...g,ids:fixed});
-  const mounting=g.ids.filter(id=>frontMounts.includes(id));if(mounting.length)out.push({...g,key:g.key+'-platen-mount',tag:g.tag||g.key,ids:mounting,assemblyOffset:[mountSeat,0,0],mechanicalRole:'platen-mount'});
-  if(moving.length)out.push({...g,key:g.key+'-injection-seat',tag:g.tag||g.key,ids:moving,assemblyOffset:[injectionOffset,0,0],carriageTravel:true});
-  for(const id of rods)out.push({...g,key:g.key+'-sleeve-'+id,tag:g.tag||g.key,ids:[id],pistonExtension:injectionOffset,pistonStartOffset:id===852?mountSeat:0,mechanicalRole:'fixed-cylinder'});
-  for(const id of g.ids.filter(id=>seals.includes(id)))out.push({...g,key:g.key+'-gland-'+id,tag:g.tag||g.key,ids:[id],assemblyOffset:[injectionOffset,0,0],mechanicalRole:'fixed-gland'});
-  for(const id of g.ids.filter(id=>pistons.includes(id)))out.push({...g,key:g.key+'-rod-'+id,tag:g.tag||g.key,ids:[id],assemblyOffset:[injectionOffset,0,0],carriageTravel:true,pistonInset,mechanicalRole:'moving-piston'});
-  return out;
- });
+// R89: shared runtime matches the accepted R88 CAD review; source packets remain unchanged.
+const base = require('./assembly-base');
+const span = (a, b) => Array.from({length: b - a + 1}, (_, i) => a + i);
+const pistons = [827, 860];
+const pistonHeads = [826, 829, 830, 859, 862, 863];
+const extensions = [852, 1117];
+const collars = [851, 881];
+const cylinders = [...span(820, 847), ...span(853, 880)].filter(id => !pistons.includes(id) && !pistonHeads.includes(id));
+const motor = [...span(907, 1025), 1028, 1029, 1033];
+const cast = {color: [.455, .47, .485], material: 'paint', roughness: .36};
+const steel = {color: [.82, .85, .88], material: 'steel', roughness: .18};
+const seated = [base.mountSeat, 0, 0];
+const carriage = [base.injectionOffset, 0, 0];
+const affected = new Set([...base.mounts, ...extensions, ...collars, ...pistons, ...pistonHeads, ...cylinders, ...motor]);
+const hiddenPistonLength = .18;
+
+function groups(input) {
+  const output = [];
+  for (const group of input) {
+    if (!group.ids) { output.push(...base.groups([group])); continue; }
+    const remaining = group.ids.filter(id => !affected.has(id));
+    if (remaining.length) output.push(...base.groups([{...group, ids: remaining}]));
+    const add = (role, ids, finish, offset, moves = false) => {
+      const selected = group.ids.filter(id => ids.includes(id));
+      if (selected.length) output.push({...group, key: group.key + '-' + role,
+        tag: group.tag || group.key, ids: selected, finish, assemblyOffset: offset,
+        mechanicalRole: role, carriageTravel: moves});
+    };
+    add('platen-mount-seated', base.frontMounts, cast, seated);
+    add('platen-mount', base.mounts.filter(id => !base.frontMounts.includes(id)), cast);
+    add('fixed-extension-seated', [852], cast);
+    add('fixed-extension', [1117], cast);
+    add('fixed-extension-collar', collars, cast);
+    add('steel-piston', pistons, steel);
+    // The red-box head and its rings seat on the inner end of the anchored rod.
+    // They share the rod's pose, rather than the sliding cylinder's pose.
+    add('piston-head', pistonHeads, cast, [hiddenPistonLength, 0, 0]);
+    add('travel-cylinder-body', cylinders, cast, carriage, true);
+    add('review-motor', motor, {color: [.50, .525, .55], material: 'paint', roughness: .39}, carriage, true);
+  }
+  return output;
 }
-function finishMesh(node,vertices){
- if(node.pistonInset){
-  // Extend the hidden inserted end ONCE. This is a rigid rod throughout the
-  // stroke, not a rod that stretches each frame to disguise a disconnected joint.
-  let lo=Infinity,hi=-Infinity;for(let i=0;i<vertices.length;i+=6){lo=Math.min(lo,vertices[i]);hi=Math.max(hi,vertices[i]);}
-  const a=lo+.015,b=hi-.03,scale=1+node.pistonInset/(b-a);
-  for(let i=0;i<vertices.length;i+=6){const x=vertices[i];if(x<=a)vertices[i]-=node.pistonInset;else if(x<b){vertices[i]=b-(b-x)*scale;vertices[i+3]/=scale;}}
-  node.color=[.83,.86,.89];node.material='steel';node.roughness=.14;return;
- }
- if(node.mechanicalRole==='fixed-gland'){node.color=[.27,.29,.30];node.material='steel';node.roughness=.27;return;}
- if(!node.pistonExtension)return;
- // Extend only the exposed straight shaft; preserve both end details, the
- // casting-mounted end and radial dimensions. Source packet remains untouched.
- let lo=Infinity,hi=-Infinity;for(let i=0;i<vertices.length;i+=6){lo=Math.min(lo,vertices[i]);hi=Math.max(hi,vertices[i]);}
- const a=lo+.03,b=hi-.03,start=node.pistonStartOffset||0,scale=1+(node.pistonExtension-start)/(b-a);
- for(let i=0;i<vertices.length;i+=6){const x=vertices[i];if(x>=b)vertices[i]+=node.pistonExtension;else if(x<=a)vertices[i]+=start;else{vertices[i]=a+start+(x-a)*scale;vertices[i+3]/=scale;}}
- node.color=[.22,.24,.25];node.material='steel';node.roughness=.30;
+
+function reshapeOnce(v, startShift, endShift, endMargin = .025) {
+  let low = Infinity, high = -Infinity;
+  for (let i = 0; i < v.length; i += 6) { low = Math.min(low, v[i]); high = Math.max(high, v[i]); }
+  const a = low + .025, b = high - endMargin;
+  if (b <= a) throw new Error('Unexpected stroke mesh bounds');
+  const s = 1 + (endShift - startShift) / (b - a);
+  for (let i = 0; i < v.length; i += 6) {
+    const x = v[i];
+    if (x <= a) v[i] += startShift;
+    else if (x >= b) v[i] += endShift;
+    else { v[i] = a + startShift + (x - a) * s; v[i + 3] /= s; }
+  }
 }
-function pose(nodes,travel=0){const offset=Math.max(0,Math.min(carriageStroke,Number(travel)||0));for(const n of nodes)if(n.carriageTravel){if(!n.carriageRest)n.carriageRest=n.pos.slice();n.pos=n.carriageRest.map((v,i)=>v+(i===0?offset:0));}return offset;}
-module.exports={groups,finishMesh,pose,injection,injectionOffset,stationary,mounts,rails,shafts,coverClips,guard,seals,pistons,carriageStroke,pistonInset,frontMounts,mountSeat,platenRearFace,fixedMoldFace,nozzleSourceTip,nozzleClearance};
+
+function finishMesh(node, vertices) {
+  if (node.mechanicalRole === 'fixed-extension-seated') {
+    // Match the adjusted front clevis on this side, leaving the rod-end joint at its original X.
+    reshapeOnce(vertices, base.mountSeat, 0);
+  } else if (node.mechanicalRole === 'steel-piston') {
+    // The outer end is anchored to the fixed extension. Add insertion only inside the moving cylinder.
+    // No per-frame stretch or axial motion of this rod; the gland slides along it.
+    // Shift the entire head seat rigidly with the head, preserving its fit and profile.
+    reshapeOnce(vertices, 0, hiddenPistonLength, .12);
+  } else if (node.mechanicalRole === 'review-motor') {
+    // Preserve normal directions and detail; lift only the darkest baked occlusion on the casing.
+    for (let i = 3; i < vertices.length; i += 6) {
+      const ao = Math.hypot(vertices[i], vertices[i + 1], vertices[i + 2]);
+      if (ao > .01 && ao < .68) for (let j = 0; j < 3; j++) vertices[i + j] *= .68 / ao;
+    }
+  } else base.finishMesh(node, vertices);
+}
+
+module.exports = {...base, groups, finishMesh, pistons, pistonHeads, extensions, collars, cylinders, motor, hiddenPistonLength};

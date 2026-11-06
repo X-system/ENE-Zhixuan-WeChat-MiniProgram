@@ -16,7 +16,17 @@ const assert=require('node:assert/strict');
  const nozzle=single(1037),platen=single(418);assert.ok(nozzle.lo>platen.lo&&nozzle.lo<platen.lo+.02,'tip stays out of the mold cavity without retracting behind the entire casting');
  const originalNozzle=-.028537875041365623,shift=nozzle.lo-originalNozzle;assert.ok(shift>.30&&shift<.34);
  const mounts=[848,849,850,1097,1098,1099],rails=[1120,1121],shafts=[852,1117],clips=[896,897,898,899,900,901,902,903];
- for(const n of source.filter(n=>!n.effect&&n.sourcePartIds.some(id=>id>=816&&id<=1121))){const fixed=n.sourcePartIds.every(id=>id<816||id>1121||mounts.includes(id)||rails.includes(id)||clips.includes(id)||shafts.includes(id)),shaft=n.sourcePartIds.every(id=>shafts.includes(id));const mount=n.sourcePartIds.every(id=>[848,849,850].includes(id));assert.ok(Math.abs(n.pos[0]-(mount?(.7154569625854492-.8754233717918396):fixed||shaft?0:shift))<1e-6,'shared assembly keeps mounts/rails fixed and moves the carriage');if(shaft){assert.equal(n.material,'steel');assert.ok(n.color[0]<.3);assert.ok(n.pistonExtension>0)}if(n.sourcePartIds.every(id=>clips.includes(id)))assert.equal(n.pos[1],0);}
+ for(const n of source.filter(n=>!n.effect&&n.sourcePartIds.some(id=>id>=816&&id<=1121))){
+  const role=n.mechanicalRole,ids=n.sourcePartIds;
+  const head=role==='piston-head',mount=role==='platen-mount-seated';
+  const fixed=ids.every(id=>id<816||id>1121||mounts.includes(id)||rails.includes(id)||clips.includes(id)||shafts.includes(id)||[851,881,827,860].includes(id));
+  const expected=mount?(.7154569625854492-.8754233717918396):head?.18:fixed?0:shift;
+  assert.ok(Math.abs(n.pos[0]-expected)<1e-6,'approved rigid assembly installation offset '+role);
+  if(role?.startsWith('fixed-extension')||role==='travel-cylinder-body'||head){assert.equal(n.material,'paint');assert.ok(n.color[0]>.4&&n.color[0]<.55);}
+  if(role==='steel-piston'){assert.equal(n.material,'steel');assert.ok(n.color[0]>.8);assert.equal(n.carriageTravel,false);}
+  if(role==='review-motor'){assert.equal(n.material,'paint');assert.ok(n.color[0]>=.5);}
+  if(ids.every(id=>clips.includes(id)))assert.equal(n.pos[1],0);
+ }
  assert.ok(single(1120).hi<single(133).hi,'rail remains within the cabinet');
  console.log('PASS full ENE front/rear decals without clipping/mirroring, original CAD retained, coherent assembly, actual body finish and shared whole-machine appearance');
 })().catch(e=>{console.error(e);process.exitCode=1});

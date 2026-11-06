@@ -1,0 +1,62 @@
+{
+  "revision": "R89",
+  "date": "2026-11-06",
+  "scope": "User accepted R88 offline model and explicitly requested shared mini-program sync and compiled preview.",
+  "branch": "KF",
+  "base_commit": "3746abbe7befe41c1df2aa7e01d9a746af836cb1",
+  "reference": {
+    "htmlSHA256": "cec2bd93552b12561f42aeb9747a6af61de17ddb516eece32edc3c7a40f14169",
+    "htmlLibraryId": "libfile_98209e2b068881918649970a7419cc0f",
+    "htmlVersion": 3,
+    "sourceLibraryId": "libfile_31e8fff179448191a7d3e1b43e56ae99",
+    "sourceVersion": 2,
+    "acceptedByUser": "2026-11-06",
+    "note": "Generated independently from the accepted standalone R88 HTML, before comparison to the mini-program port."
+  },
+  "changes": [
+    "cad-ea-0/assembly.js",
+    "cad-ea-0/assembly-base.js",
+    "cad-ea-0/model.js",
+    "cad-ea-0/surface-normals.js",
+    "project-memory/scripts/build-model-review.cjs",
+    "project-memory/scripts/ui/cad-appearance.test.cjs",
+    "project-memory/scripts/ui/model-review-web.test.cjs",
+    "project-memory/scripts/ui/cad-product.test.cjs",
+    "project-memory/scripts/ui/cad-assembly-seating.test.cjs",
+    "project-memory/scripts/ui/cad-approved-sync.test.cjs",
+    "project-memory/scripts/cad/review-r89/accepted-r88.json"
+  ],
+  "affected_cad_scenes": [
+    "home-whole-machine",
+    "clamp",
+    "spacing",
+    "speed",
+    "stroke",
+    "clamp-stroke",
+    "mold",
+    "ejector",
+    "power",
+    "heat",
+    "dimension",
+    "weight",
+    "screw",
+    "material"
+  ],
+  "preserved": [
+    "all seven original CAD packets",
+    "all 1126 source parts and 1130 primitives",
+    "mobile touch behavior",
+    "home photo-first toggle and calibrated camera",
+    "manual parameter controls",
+    "navigation",
+    "V0.0.6 and all other branches"
+  ],
+  "changes_excluded": [
+    "desktop CAD mouse controls",
+    "desktop part selection UI",
+    "Site deployment",
+    "formal upload or publication"
+  ],
+  "implementation_status": "port_complete_reference_parity_passed;regression_and_CI_pending",
+  "verification_scope": "Automated checks do not assert WeChat-device visual approval."
+}
