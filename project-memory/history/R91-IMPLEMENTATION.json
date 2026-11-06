@@ -1,0 +1,77 @@
+{
+  "revision": "R91",
+  "date": "2026-11-06",
+  "user_instruction": "方案5吧 试试看",
+  "selection_status": "option5_selected_for_trial;not_final_mobile_acceptance",
+  "reference": {
+    "asset_id": "R90-DIMENSION-OPTION-05",
+    "library_file_id": "libfile_c5adc95c1da08191825839d2e5486f9d",
+    "sha256": "08d2ed1196eb466f67df79c5415d38862a6a6f6a5db36db662fe4ce8bbac6eb0"
+  },
+  "branch": "KF",
+  "base_commit": "eb6de75acef9e8bbd2f045d5a46c125d2221e5b1",
+  "scope": [
+    "dimension scene ground footprint",
+    "L/W grounded rulers; upright H",
+    "small direct numeric labels with physical spans",
+    "part-region-aware label placement and cached projections",
+    "responsive small viewport framing",
+    "recompile preview; QR inline and Bark image"
+  ],
+  "preserved": [
+    "accepted R88/R89 machine geometry and materials",
+    "seven original CAD packets",
+    "all unrelated 12 technical scenes",
+    "manual dimension gestures;no auto rotation/reset",
+    "homepage",
+    "navigation",
+    "V0.0.6 and all nine other branches"
+  ],
+  "source_packets_sha256": "76cdb08a2d96364d7c13bb2033e7c77e37112854896cd14e9de6d922ed1346c5",
+  "preview_status": "pending",
+  "qa_images": [
+    {
+      "path": "project-memory/references/dimension-r91/review-cad-288-default.png",
+      "bytes": 85906,
+      "sha256": "da69609636dab2335edf88c65d0dbaf67e92f9496b669c77465b11630a0d0777",
+      "git_blob_sha": "01e33e331c4c9c4698792011f5de9a81aa3edc99",
+      "status": "internal_GPU_plus_production_overlay_QA;not_WeChat_device_screenshot"
+    },
+    {
+      "path": "project-memory/references/dimension-r91/review-cad-361-default.png",
+      "bytes": 133124,
+      "sha256": "31c74288ed923ebc8448f6261c37dd9bf68cea4600df199689cc3d11eaa6558e",
+      "git_blob_sha": "78c52ba976ac13611294e149d6caa080aa1b8a89",
+      "status": "internal_GPU_plus_production_overlay_QA;not_WeChat_device_screenshot"
+    },
+    {
+      "path": "project-memory/references/dimension-r91/review-cad-398-default.png",
+      "bytes": 150196,
+      "sha256": "4b822a281c9a4688efca69f9b769c8d8bfe19a9562024d2ca228f085418900bb",
+      "git_blob_sha": "cbcada2bf39f125e34cdf8705bee8c0ae3a30728",
+      "status": "internal_GPU_plus_production_overlay_QA;not_WeChat_device_screenshot"
+    },
+    {
+      "path": "project-memory/references/dimension-r91/review-cad-361-end.png",
+      "bytes": 39961,
+      "sha256": "e3e0ce9e476e6f9133fdb6e2eec4a44e44a45d86f93bb8728f9aba1b8e7ed3cc",
+      "git_blob_sha": "952bceab3e5189836fa704c5b64033fff544701f",
+      "status": "internal_GPU_plus_production_overlay_QA;not_WeChat_device_screenshot"
+    },
+    {
+      "path": "project-memory/references/dimension-r91/review-cad-361-rear.png",
+      "bytes": 112648,
+      "sha256": "c19febe283f90c599f9c5a7297ab6c0ebf852c996781969bfa39d6552ca750b6",
+      "git_blob_sha": "bfc5694cf5b3bf660c80507a35c97e47e0d83aa7",
+      "status": "internal_GPU_plus_production_overlay_QA;not_WeChat_device_screenshot"
+    },
+    {
+      "path": "project-memory/references/dimension-r91/review-cad-361-cropped.png",
+      "bytes": 314936,
+      "sha256": "fa788d6a8fb86bf481669fa07093bb404bdc7f703d9aaf0b13e0c40316680b53",
+      "git_blob_sha": "8b900f6ba5dd70cd23fb7074788681e758faf69a",
+      "status": "internal_GPU_plus_production_overlay_QA;not_WeChat_device_screenshot"
+    }
+  ],
+  "validation_limit": "GPU QA and automated projections do not assert WeChat native performance or user visual acceptance."
+}

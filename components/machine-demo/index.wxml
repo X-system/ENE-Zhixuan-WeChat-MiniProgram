@@ -6,6 +6,7 @@
       <block wx:for="{{measurements}}" wx:key="key" wx:for-item="measure">
         <view wx:for="{{measure.segments}}" wx:key="index" class="measurement-line tone-{{item.tone}} {{item.extension?'is-extension':''}}" style="left:{{item.x}}px;top:{{item.y}}px;width:{{item.length}}px;transform:rotate({{item.angle}}deg)"></view>
         <view wx:for="{{measure.ticks}}" wx:key="index" class="measurement-tick tone-{{measure.tone}}" style="left:{{item.x}}px;top:{{item.y}}px;transform:rotate({{item.angle}}deg)"></view>
+        <view wx:for="{{measure.arrowheads}}" wx:key="index" class="measurement-arrow tone-{{measure.tone}}" style="left:{{item.x}}px;top:{{item.y}}px;transform:rotate({{item.angle}}deg)"></view>
         <text class="measurement-text tone-{{measure.tone}} {{measure.depth?'is-depth':''}}" style="left:{{measure.x}}px;top:{{measure.y}}px;font-size:{{measure.fontSize}}px;transform:translate(-50%,-50%) rotate({{measure.angle}}deg)">{{measure.text}}</text>
       </block>
       <view wx:for="{{loadCues}}" wx:key="side" class="weight-chevrons" style="left:{{item.x}}%;top:{{item.y}}%"><view wx:for="{{item.items}}" wx:key="id" class="weight-chevron" style="opacity:{{item.opacity}};transform:translateY({{item.offset}}px)"><view></view></view></view>
