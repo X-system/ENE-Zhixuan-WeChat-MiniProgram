@@ -22,8 +22,11 @@
     "version snapshots, main and NAV-test01",
     "R88 offline files and Site unchanged"
   ],
-  "validation": "R92-VALIDATION.json to follow after complete checks",
+  "validation": "R92-VALIDATION.json",
   "visual_parity": "R92-VISUAL-PARITY.json: 12 production projection and GPU command frames exactly match R91",
-  "preview": "pending matching CI",
-  "native_phone_FPS": "not measured; user reported regression is authoritative, desktop CPU benchmark is not native FPS"
+  "preview": "success",
+  "native_phone_FPS": "not measured;await user trial",
+  "runtime_commit": "5724ade844c21e5410d6e3df7bd19a6c32b7a297",
+  "preview_number": 92,
+  "ci_run_id": 42175996630
 }

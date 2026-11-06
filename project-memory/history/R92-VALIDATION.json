@@ -17,7 +17,7 @@
     }
   },
   "CPU_mean_reduction_percent": 91.33,
-  "benchmark_scope": "96 moving-view solver calls, 48 real CAD projections at 3 mobile widths; desktop Node CPU, not WeChat native FPS",
+  "benchmark_scope": "48 real CAD projections across 3 mobile widths; 96 timed moving-view calls for each solver, interleaved; desktop Node CPU, not WeChat native FPS",
   "visual_parity": {
     "same_frames": 12,
     "production_rulers_and_part_bounds_bytewise_equal": true,
@@ -113,5 +113,8 @@
     "changed": false
   },
   "native_phone_validation": "pending user scan; no claim of native FPS",
-  "WeChat_CI": "pending matching runtime commit"
+  "WeChat_CI": "success",
+  "cloud_suites": 37,
+  "ci_receipt": "R92-CI-RECEIPT.json",
+  "Bark_and_QR": "original dedicated-folder image plus Bark API200;phone not independently confirmed"
 }

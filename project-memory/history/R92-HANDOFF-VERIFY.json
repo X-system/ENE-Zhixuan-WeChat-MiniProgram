@@ -1,0 +1,503 @@
+{
+  "revision": "R92",
+  "runtime_commit": "5724ade844c21e5410d6e3df7bd19a6c32b7a297",
+  "checker_local_complete": false,
+  "checker_errors": [
+    "CORP-FOLDER-20261026: missing local original: project-memory/references/DEVICE_SOURCES.json",
+    "R6-SERIES-WORDMARKS-SOURCE: missing local original: project-memory/references/series-wordmarks-r50.svg",
+    "SRC-001: missing local original: project-memory/references/SRC-001-machine-original.jpg",
+    "SRC-002: missing local original: project-memory/references/SRC-002-logo-original.png",
+    "REF-001: missing local original: project-memory/references/REF-001-header-layout.jpg",
+    "REF-002: missing local original: project-memory/references/REF-002-solid-icons.jpg",
+    "REF-003: missing local original: project-memory/references/REF-003-hero-composition.jpg",
+    "FB-001: missing local original: project-memory/references/FB-001-header-style.jpeg",
+    "FB-002: missing local original: project-memory/references/FB-002-series-arrows.jpeg",
+    "FB-003: missing local original: project-memory/references/FB-003-recommendation-overlap.jpeg",
+    "FB-004: missing local original: project-memory/references/FB-004-configure-flash.jpeg",
+    "FB-005: missing local original: project-memory/references/FB-005-technical-alignment.jpeg",
+    "FB-006: missing local original: project-memory/references/FB-006-series-motion.jpeg",
+    "FB-007: missing local original: project-memory/references/FB-007-product-arrows.jpeg",
+    "FB-008: missing local original: project-memory/references/FB-008-screw-anchor.jpeg",
+    "FB-009: missing local original: project-memory/references/FB-009-material-badge.jpeg",
+    "FB-010: missing local original: project-memory/references/FB-010-spec-details.jpeg",
+    "FB-011: missing local original: project-memory/references/FB-011-series-arrow-repeat.jpg",
+    "FB-012: missing local original: project-memory/references/FB-012-featured-arrow-repeat.jpg",
+    "FB-013: missing local original: project-memory/references/FB-013-catalog-stagger.jpg",
+    "TECH3D-R61-REVIEW: missing local original: project-memory/references/TECH3D-R61-SCENES.jpg",
+    "TECH3D-R63-SCENES: missing local original: project-memory/references/r63/TECH3D-SCENES.jpg",
+    "TECH3D-R63-PHONE320: missing local original: project-memory/references/r63/PHONE-320.jpg",
+    "TECH3D-R63-PHONE393: missing local original: project-memory/references/r63/PHONE-393.jpg",
+    "R65-PRODUCT-PHOTO-REVIEW: missing local original: project-memory/references/r65/PRODUCT-PHOTOS.jpg",
+    "R67-ASSEMBLY-VIEWS: missing local original: project-memory/references/r67/ASSEMBLY-VIEWS.jpg",
+    "R67-UI-REVIEW: missing local original: project-memory/references/r67/UI-REVIEW.jpg",
+    "R70-HOME-MODE-REVIEW: missing local original: project-memory/references/r70/HOME-PHOTO-3D.jpg",
+    "R71-REVIEW-COMPARISON: missing local original: project-memory/references/r71/comparison.jpg",
+    "R71-REVIEW-DETAIL: missing local original: project-memory/references/r71/detail.jpg",
+    "R72-HOME-REFERENCE: missing local original: project-memory/references/r72/IMG-5709-home-reference.png",
+    "R72-FIRST-FRAME-REVIEW: missing local original: project-memory/references/r72/first-frame-comparison.jpg",
+    "R75-CAD-PRODUCT-REVIEW: missing local original: project-memory/references/cad/mobile-r75/product-review.jpg",
+    "R76-CAD-SCENE-REVIEW: missing local original: project-memory/references/cad/technical-r76/scene-review.jpg",
+    "R76-CAD-PHONE-REVIEW: missing local original: project-memory/references/cad/technical-r76/phone-review.jpg",
+    "R76-CI-STATIC-REVIEW: missing local original: project-memory/references/cad/technical-r76/cloud-static-review.jpg",
+    "R77-CAD-APPEARANCE-REVIEW: missing local original: project-memory/references/cad/finish-r77/appearance-review.jpg",
+    "R77-CLOUD-STATIC-REVIEW: missing local original: project-memory/references/cad/finish-r77/cloud-static-review.jpg",
+    "R78-LOADING-REVIEW: missing local original: project-memory/references/cad/loading-r78/loading-review.jpg",
+    "R78-RENDER-REVIEW: missing local original: project-memory/references/cad/loading-r78/render-review.jpg",
+    "R78-CI-CJK-REVIEW: missing local original: project-memory/references/cad/loading-r78/cloud-static-review.jpg",
+    "R79-QA-393-STROKE-LABELS: missing local original: project-memory/references/cad/review-r79/393-stroke-labels.png",
+    "R79-QA-WARNINGS-0: missing local original: project-memory/references/cad/review-r79/warnings-0.png",
+    "R79-QA-393-EJECTOR-LABELS: missing local original: project-memory/references/cad/review-r79/393-ejector-labels.png",
+    "R79-QA-393-POWER-LABELS: missing local original: project-memory/references/cad/review-r79/393-power-labels.png",
+    "R79-QA-FRONT-0: missing local original: project-memory/references/cad/review-r79/front-0.png",
+    "R79-QA-COMPONENT-REPORT: missing local original: project-memory/references/cad/review-r79/COMPONENT-REPORT.json",
+    "R79-QA-393-DIMENSION-LABELS: missing local original: project-memory/references/cad/review-r79/393-dimension-labels.png",
+    "R79-QA-SWITCH-0: missing local original: project-memory/references/cad/review-r79/switch-0.png",
+    "R79-QA-320-STROKE-LABELS: missing local original: project-memory/references/cad/review-r79/320-stroke-labels.png",
+    "R79-QA-SHELL-0: missing local original: project-memory/references/cad/review-r79/shell-0.png",
+    "R79-QA-393-SPACING-LABELS: missing local original: project-memory/references/cad/review-r79/393-spacing-labels.png",
+    "R79-QA-430-DIMENSION-LABELS: missing local original: project-memory/references/cad/review-r79/430-dimension-labels.png",
+    "R79-QA-393-HEAT-LABELS: missing local original: project-memory/references/cad/review-r79/393-heat-labels.png",
+    "R79-QA-393-CLAMP-LABELS: missing local original: project-memory/references/cad/review-r79/393-clamp-labels.png",
+    "R79-QA-HMI-0: missing local original: project-memory/references/cad/review-r79/hmi-0.png",
+    "R79-QA-393-WEIGHT-LABELS: missing local original: project-memory/references/cad/review-r79/393-weight-labels.png",
+    "R80-CAD-REVIEW: missing local original: project-memory/references/cad/review-r80/cad-review.jpg",
+    "R80-HOME-REVIEW: missing local original: project-memory/references/cad/review-r80/home-review.jpg",
+    "R80-COMPONENT-REVIEW: missing local original: project-memory/references/cad/review-r80/component-review.jpg",
+    "R81-CAD-REVIEW: missing local original: project-memory/references/cad/review-r81/cad-review.jpg",
+    "R81-HOME-REVIEW: missing local original: project-memory/references/cad/review-r81/home-review.jpg",
+    "R81-CLIP-BEFORE: missing local original: project-memory/references/cad/review-r81/clip-before.png",
+    "R81-CLIP-AFTER: missing local original: project-memory/references/cad/review-r81/clip-after.png",
+    "R82-ASSEMBLY-REVIEW: missing local original: project-memory/references/cad/review-r82/assembly-review.jpg",
+    "R82-TECHNICAL-REVIEW: missing local original: project-memory/references/cad/review-r82/technical-review.jpg",
+    "R83-ASSEMBLY-REVIEW: missing local original: project-memory/references/cad/review-r83/assembly-review.jpg",
+    "R83-DIMENSION-REVIEW: missing local original: project-memory/references/cad/review-r83/dimension-review.jpg",
+    "R85-GEOMETRY-FRONT: missing local original: project-memory/references/cad/review-r85/geometry-front.jpg",
+    "R85-GEOMETRY-BACK: missing local original: project-memory/references/cad/review-r85/geometry-back.jpg"
+  ],
+  "unmaterialized_historical_originals": 70,
+  "historical_originals_preserved_remote_verified": true,
+  "other_checker_errors": [],
+  "scope": "API workspace; do not claim full-local originals available. No historical deletion or overwrite.",
+  "checks": [
+    {
+      "path": "project-memory/references/DEVICE_SOURCES.json",
+      "git_blob_sha": "9fc67e560258cdf72340fdf4335b67af74ad5435",
+      "bytes": 7618,
+      "unchanged_in_verified_remote_tree": true
+    },
+    {
+      "path": "project-memory/references/series-wordmarks-r50.svg",
+      "git_blob_sha": "9aa0499b5695ca1d8ca127b1577df9c175f6aa80",
+      "bytes": 1196,
+      "unchanged_in_verified_remote_tree": true
+    },
+    {
+      "path": "project-memory/references/SRC-001-machine-original.jpg",
+      "git_blob_sha": "291374460c3d33e71df2ca4eaa267c476346b66a",
+      "bytes": 58389,
+      "unchanged_in_verified_remote_tree": true
+    },
+    {
+      "path": "project-memory/references/SRC-002-logo-original.png",
+      "git_blob_sha": "23d2949f457e4eafa1c08a3fc19248626fe0da5c",
+      "bytes": 763949,
+      "unchanged_in_verified_remote_tree": true
+    },
+    {
+      "path": "project-memory/references/REF-001-header-layout.jpg",
+      "git_blob_sha": "6c3f3fe4e8bb7ce19c23253e6ffc9b9a5bf04000",
+      "bytes": 285042,
+      "unchanged_in_verified_remote_tree": true
+    },
+    {
+      "path": "project-memory/references/REF-002-solid-icons.jpg",
+      "git_blob_sha": "d171d5f827041617f984c25a77292be53b07f5ed",
+      "bytes": 50669,
+      "unchanged_in_verified_remote_tree": true
+    },
+    {
+      "path": "project-memory/references/REF-003-hero-composition.jpg",
+      "git_blob_sha": "a7fdea71a8034edeb6724c5b7e4f3b66ae21cfb4",
+      "bytes": 196363,
+      "unchanged_in_verified_remote_tree": true
+    },
+    {
+      "path": "project-memory/references/FB-001-header-style.jpeg",
+      "git_blob_sha": "ed9f25048453858c0595a3a945b13956ec564de8",
+      "bytes": 436162,
+      "unchanged_in_verified_remote_tree": true
+    },
+    {
+      "path": "project-memory/references/FB-002-series-arrows.jpeg",
+      "git_blob_sha": "5f02f2a148e6279ebf5e8e1cb530ebece07c9c78",
+      "bytes": 382594,
+      "unchanged_in_verified_remote_tree": true
+    },
+    {
+      "path": "project-memory/references/FB-003-recommendation-overlap.jpeg",
+      "git_blob_sha": "9e1c2f1d71a6142116325c6841be32272d99eaff",
+      "bytes": 359415,
+      "unchanged_in_verified_remote_tree": true
+    },
+    {
+      "path": "project-memory/references/FB-004-configure-flash.jpeg",
+      "git_blob_sha": "fbcdfd74048fc60d7a701bd80edbda1c67b33e87",
+      "bytes": 278265,
+      "unchanged_in_verified_remote_tree": true
+    },
+    {
+      "path": "project-memory/references/FB-005-technical-alignment.jpeg",
+      "git_blob_sha": "6bb1953cb2a61133b0b018091d4e2f52fae14c42",
+      "bytes": 319632,
+      "unchanged_in_verified_remote_tree": true
+    },
+    {
+      "path": "project-memory/references/FB-006-series-motion.jpeg",
+      "git_blob_sha": "48b552fa1d60fd107338bbc7d0556255d283b3f6",
+      "bytes": 84521,
+      "unchanged_in_verified_remote_tree": true
+    },
+    {
+      "path": "project-memory/references/FB-007-product-arrows.jpeg",
+      "git_blob_sha": "06fd4e3cfe194d2acf61e0468f98b93199089126",
+      "bytes": 343236,
+      "unchanged_in_verified_remote_tree": true
+    },
+    {
+      "path": "project-memory/references/FB-008-screw-anchor.jpeg",
+      "git_blob_sha": "482f75e7b9e00dc51fd7b4cf6c3b8617da00ce16",
+      "bytes": 337794,
+      "unchanged_in_verified_remote_tree": true
+    },
+    {
+      "path": "project-memory/references/FB-009-material-badge.jpeg",
+      "git_blob_sha": "4cffea71726625d5142b536a22b66a3d0591bb72",
+      "bytes": 362084,
+      "unchanged_in_verified_remote_tree": true
+    },
+    {
+      "path": "project-memory/references/FB-010-spec-details.jpeg",
+      "git_blob_sha": "93f7a0ac544a6faad7276b98d94aaf0a5bfd160b",
+      "bytes": 178463,
+      "unchanged_in_verified_remote_tree": true
+    },
+    {
+      "path": "project-memory/references/FB-011-series-arrow-repeat.jpg",
+      "git_blob_sha": "5ab14894cee80f9a33f7704c1a23678518585362",
+      "bytes": 232964,
+      "unchanged_in_verified_remote_tree": true
+    },
+    {
+      "path": "project-memory/references/FB-012-featured-arrow-repeat.jpg",
+      "git_blob_sha": "b15d16ad192cded4291883d8f8a0bb22c83d5b90",
+      "bytes": 194407,
+      "unchanged_in_verified_remote_tree": true
+    },
+    {
+      "path": "project-memory/references/FB-013-catalog-stagger.jpg",
+      "git_blob_sha": "7c8ec33abec6241448ff1f0a42f774bb078d36d3",
+      "bytes": 234739,
+      "unchanged_in_verified_remote_tree": true
+    },
+    {
+      "path": "project-memory/references/TECH3D-R61-SCENES.jpg",
+      "git_blob_sha": "5e967bb967805a20aea560656281da856ed1f201",
+      "bytes": 84753,
+      "unchanged_in_verified_remote_tree": true
+    },
+    {
+      "path": "project-memory/references/r63/TECH3D-SCENES.jpg",
+      "git_blob_sha": "853386844453adb3cd47adff9e68f23443d87763",
+      "bytes": 218662,
+      "unchanged_in_verified_remote_tree": true
+    },
+    {
+      "path": "project-memory/references/r63/PHONE-320.jpg",
+      "git_blob_sha": "573cf5f4aaca372a622ba923b68d717e356e720b",
+      "bytes": 361140,
+      "unchanged_in_verified_remote_tree": true
+    },
+    {
+      "path": "project-memory/references/r63/PHONE-393.jpg",
+      "git_blob_sha": "8d5f1aeef1f98b9a7fe64828be1be157bfddd203",
+      "bytes": 562554,
+      "unchanged_in_verified_remote_tree": true
+    },
+    {
+      "path": "project-memory/references/r65/PRODUCT-PHOTOS.jpg",
+      "git_blob_sha": "2d629214e7500a46e27ca805d9ae7f2ceb48ff72",
+      "bytes": 230736,
+      "unchanged_in_verified_remote_tree": true
+    },
+    {
+      "path": "project-memory/references/r67/ASSEMBLY-VIEWS.jpg",
+      "git_blob_sha": "81ef8328b3a86f6a77869a164f29e0c61d9152af",
+      "bytes": 94010,
+      "unchanged_in_verified_remote_tree": true
+    },
+    {
+      "path": "project-memory/references/r67/UI-REVIEW.jpg",
+      "git_blob_sha": "076cd5314ecdcfa06294d0ecb819d8af40ad52b9",
+      "bytes": 114099,
+      "unchanged_in_verified_remote_tree": true
+    },
+    {
+      "path": "project-memory/references/r70/HOME-PHOTO-3D.jpg",
+      "git_blob_sha": "816303f2459fd9a8c1d428b483f24213ab733cab",
+      "bytes": 102777,
+      "unchanged_in_verified_remote_tree": true
+    },
+    {
+      "path": "project-memory/references/r71/comparison.jpg",
+      "git_blob_sha": "1774aa17be8a6a6f5f7394915976d82b713418e6",
+      "bytes": 129211,
+      "unchanged_in_verified_remote_tree": true
+    },
+    {
+      "path": "project-memory/references/r71/detail.jpg",
+      "git_blob_sha": "e96e7e4e00618fb42a61bac17458f59622a915f0",
+      "bytes": 116712,
+      "unchanged_in_verified_remote_tree": true
+    },
+    {
+      "path": "project-memory/references/r72/IMG-5709-home-reference.png",
+      "git_blob_sha": "ba4144b9656f799d9e6bb655aefbc764d1796ca2",
+      "bytes": 1391396,
+      "unchanged_in_verified_remote_tree": true
+    },
+    {
+      "path": "project-memory/references/r72/first-frame-comparison.jpg",
+      "git_blob_sha": "55cd222e56f43879375e5d15c1f60b81e5934551",
+      "bytes": 155870,
+      "unchanged_in_verified_remote_tree": true
+    },
+    {
+      "path": "project-memory/references/cad/mobile-r75/product-review.jpg",
+      "git_blob_sha": "307ffe21b75ec8b3c62e48409946fa86ac5f16d6",
+      "bytes": 124661,
+      "unchanged_in_verified_remote_tree": true
+    },
+    {
+      "path": "project-memory/references/cad/technical-r76/scene-review.jpg",
+      "git_blob_sha": "8912f58c9e8b34b7bba42fd6acab6945d8d3a250",
+      "bytes": 131328,
+      "unchanged_in_verified_remote_tree": true
+    },
+    {
+      "path": "project-memory/references/cad/technical-r76/phone-review.jpg",
+      "git_blob_sha": "52bc09211ff9818ad6dc476fc84f6c382ae9d796",
+      "bytes": 88488,
+      "unchanged_in_verified_remote_tree": true
+    },
+    {
+      "path": "project-memory/references/cad/technical-r76/cloud-static-review.jpg",
+      "git_blob_sha": "e93f52a080eb3b4a7bfadf4178f3c067790313f1",
+      "bytes": 114625,
+      "unchanged_in_verified_remote_tree": true
+    },
+    {
+      "path": "project-memory/references/cad/finish-r77/appearance-review.jpg",
+      "git_blob_sha": "0ea8c3b54082d0f8987c773be7c87e83216c9d71",
+      "bytes": 186299,
+      "unchanged_in_verified_remote_tree": true
+    },
+    {
+      "path": "project-memory/references/cad/finish-r77/cloud-static-review.jpg",
+      "git_blob_sha": "3a925a639862220e2efead3c5f0f350b925cc23d",
+      "bytes": 228377,
+      "unchanged_in_verified_remote_tree": true
+    },
+    {
+      "path": "project-memory/references/cad/loading-r78/loading-review.jpg",
+      "git_blob_sha": "64bdf5174a9e7f6ef2ff2c07f3e3ac2565b5f5c3",
+      "bytes": 83031,
+      "unchanged_in_verified_remote_tree": true
+    },
+    {
+      "path": "project-memory/references/cad/loading-r78/render-review.jpg",
+      "git_blob_sha": "79b806e6936107a3d75aa0445467b5413def651c",
+      "bytes": 67316,
+      "unchanged_in_verified_remote_tree": true
+    },
+    {
+      "path": "project-memory/references/cad/loading-r78/cloud-static-review.jpg",
+      "git_blob_sha": "572f999ce744b2ccdb0eeac2e96460a91bd7828c",
+      "bytes": 83244,
+      "unchanged_in_verified_remote_tree": true
+    },
+    {
+      "path": "project-memory/references/cad/review-r79/393-stroke-labels.png",
+      "git_blob_sha": "ab099e34cbbcf4bdcc4cc2170f0b44cea77a5451",
+      "bytes": 46188,
+      "unchanged_in_verified_remote_tree": true
+    },
+    {
+      "path": "project-memory/references/cad/review-r79/warnings-0.png",
+      "git_blob_sha": "8a8caa92f6bc47a1f367b10b4a0cc468c49ee642",
+      "bytes": 51855,
+      "unchanged_in_verified_remote_tree": true
+    },
+    {
+      "path": "project-memory/references/cad/review-r79/393-ejector-labels.png",
+      "git_blob_sha": "8ded518c600e2b526fd79c18ad195afb18bc8038",
+      "bytes": 40040,
+      "unchanged_in_verified_remote_tree": true
+    },
+    {
+      "path": "project-memory/references/cad/review-r79/393-power-labels.png",
+      "git_blob_sha": "f0aedcfbc2c65198ce6c57769f1cd739436039c8",
+      "bytes": 61032,
+      "unchanged_in_verified_remote_tree": true
+    },
+    {
+      "path": "project-memory/references/cad/review-r79/front-0.png",
+      "git_blob_sha": "d2f011f12997955ee574032eb9adfbf3356d4d20",
+      "bytes": 65377,
+      "unchanged_in_verified_remote_tree": true
+    },
+    {
+      "path": "project-memory/references/cad/review-r79/COMPONENT-REPORT.json",
+      "git_blob_sha": "259603a7d0796a94f28c4222f07b811280b098d4",
+      "bytes": 1316,
+      "unchanged_in_verified_remote_tree": true
+    },
+    {
+      "path": "project-memory/references/cad/review-r79/393-dimension-labels.png",
+      "git_blob_sha": "937f630309b3941a566dcb9b475465f535218157",
+      "bytes": 50162,
+      "unchanged_in_verified_remote_tree": true
+    },
+    {
+      "path": "project-memory/references/cad/review-r79/switch-0.png",
+      "git_blob_sha": "ebfb1ab0705d1c92b2362a105bf3ab2d4a16ade4",
+      "bytes": 24163,
+      "unchanged_in_verified_remote_tree": true
+    },
+    {
+      "path": "project-memory/references/cad/review-r79/320-stroke-labels.png",
+      "git_blob_sha": "a48418e8bb84a65dbb3b2d70bddbb2694b45aeb7",
+      "bytes": 40036,
+      "unchanged_in_verified_remote_tree": true
+    },
+    {
+      "path": "project-memory/references/cad/review-r79/shell-0.png",
+      "git_blob_sha": "fc61a457ff84d52273980340d8252d820ef0af83",
+      "bytes": 108083,
+      "unchanged_in_verified_remote_tree": true
+    },
+    {
+      "path": "project-memory/references/cad/review-r79/393-spacing-labels.png",
+      "git_blob_sha": "02793150c18115ac6c6a9ffef6fa6dd5dbb9416a",
+      "bytes": 28161,
+      "unchanged_in_verified_remote_tree": true
+    },
+    {
+      "path": "project-memory/references/cad/review-r79/430-dimension-labels.png",
+      "git_blob_sha": "d99851fa94fada6377fd5f72d865dc31fae71dbb",
+      "bytes": 52835,
+      "unchanged_in_verified_remote_tree": true
+    },
+    {
+      "path": "project-memory/references/cad/review-r79/393-heat-labels.png",
+      "git_blob_sha": "77469c41cbaa83d9d7e23cd67e2e5fb96d4f50f6",
+      "bytes": 32236,
+      "unchanged_in_verified_remote_tree": true
+    },
+    {
+      "path": "project-memory/references/cad/review-r79/393-clamp-labels.png",
+      "git_blob_sha": "bcad7e9687eebcc2e9f723b0e8321c4bee4bc2e3",
+      "bytes": 58137,
+      "unchanged_in_verified_remote_tree": true
+    },
+    {
+      "path": "project-memory/references/cad/review-r79/hmi-0.png",
+      "git_blob_sha": "4951959f6f7aea4e73473ed949da86d5bcef3d45",
+      "bytes": 259261,
+      "unchanged_in_verified_remote_tree": true
+    },
+    {
+      "path": "project-memory/references/cad/review-r79/393-weight-labels.png",
+      "git_blob_sha": "deeb53f663e8469c00a9b3cce3d6d59db1950464",
+      "bytes": 53907,
+      "unchanged_in_verified_remote_tree": true
+    },
+    {
+      "path": "project-memory/references/cad/review-r80/cad-review.jpg",
+      "git_blob_sha": "28d62967525791e94197e2cbbb8e2d384dc999b8",
+      "bytes": 69535,
+      "unchanged_in_verified_remote_tree": true
+    },
+    {
+      "path": "project-memory/references/cad/review-r80/home-review.jpg",
+      "git_blob_sha": "de33744aeba00c57b26726b670fcb10594833114",
+      "bytes": 290477,
+      "unchanged_in_verified_remote_tree": true
+    },
+    {
+      "path": "project-memory/references/cad/review-r80/component-review.jpg",
+      "git_blob_sha": "ff0f949995c2fd3db06edbd79d655ff93dd6abd8",
+      "bytes": 112893,
+      "unchanged_in_verified_remote_tree": true
+    },
+    {
+      "path": "project-memory/references/cad/review-r81/cad-review.jpg",
+      "git_blob_sha": "f8afa8f270ad0051ef84327aba9d3d72cc57940e",
+      "bytes": 88059,
+      "unchanged_in_verified_remote_tree": true
+    },
+    {
+      "path": "project-memory/references/cad/review-r81/home-review.jpg",
+      "git_blob_sha": "4f42979785be1585d263bd2a1d7e6fcf620ba581",
+      "bytes": 148514,
+      "unchanged_in_verified_remote_tree": true
+    },
+    {
+      "path": "project-memory/references/cad/review-r81/clip-before.png",
+      "git_blob_sha": "59dbe803e463e6f9eb6d08ddb75d8b1bd12f25a9",
+      "bytes": 36383,
+      "unchanged_in_verified_remote_tree": true
+    },
+    {
+      "path": "project-memory/references/cad/review-r81/clip-after.png",
+      "git_blob_sha": "29fe690620fe156aef5de888861921481c51f21a",
+      "bytes": 36055,
+      "unchanged_in_verified_remote_tree": true
+    },
+    {
+      "path": "project-memory/references/cad/review-r82/assembly-review.jpg",
+      "git_blob_sha": "99a75930a6db80056ef02bef06379892637c5f40",
+      "bytes": 152056,
+      "unchanged_in_verified_remote_tree": true
+    },
+    {
+      "path": "project-memory/references/cad/review-r82/technical-review.jpg",
+      "git_blob_sha": "0c8a18e459976d40ad2a0ddc11eedceb7c1939f2",
+      "bytes": 150091,
+      "unchanged_in_verified_remote_tree": true
+    },
+    {
+      "path": "project-memory/references/cad/review-r83/assembly-review.jpg",
+      "git_blob_sha": "97190e75b7bcbe43f0bd0a0dbff84cb34ce5dbf5",
+      "bytes": 151837,
+      "unchanged_in_verified_remote_tree": true
+    },
+    {
+      "path": "project-memory/references/cad/review-r83/dimension-review.jpg",
+      "git_blob_sha": "2a04c641febe1feae703df0e24dbc7a1518a0f8b",
+      "bytes": 96541,
+      "unchanged_in_verified_remote_tree": true
+    },
+    {
+      "path": "project-memory/references/cad/review-r85/geometry-front.jpg",
+      "git_blob_sha": "794d09c7baecf962ae185da915af0446c2cdc84c",
+      "bytes": 87879,
+      "unchanged_in_verified_remote_tree": true
+    },
+    {
+      "path": "project-memory/references/cad/review-r85/geometry-back.jpg",
+      "git_blob_sha": "247913984642f39be252b22f88e87c44fc05ff46",
+      "bytes": 88568,
+      "unchanged_in_verified_remote_tree": true
+    }
+  ]
+}
