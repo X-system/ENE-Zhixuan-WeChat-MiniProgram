@@ -1,0 +1,231 @@
+{
+  "revision": "R89",
+  "date": "2026-11-06",
+  "runtime_commit": "27c88f993b7062f807e5bd7fde6e839c8ec2b24e",
+  "user_acceptance": "Accepted R88 offline MODEL and requested sync. Mini-program visual review pending; not blanket UI approval.",
+  "accepted_reference": {
+    "htmlSHA256": "cec2bd93552b12561f42aeb9747a6af61de17ddb516eece32edc3c7a40f14169",
+    "htmlLibraryId": "libfile_98209e2b068881918649970a7419cc0f",
+    "htmlVersion": 3,
+    "sourceLibraryId": "libfile_31e8fff179448191a7d3e1b43e56ae99",
+    "sourceVersion": 2,
+    "acceptedByUser": "2026-11-06",
+    "note": "Generated independently from the accepted standalone R88 HTML, before comparison to the mini-program port."
+  },
+  "local_suites": 35,
+  "local_passed": 35,
+  "tests": [
+    {
+      "name": "arrows-catalog.test.cjs",
+      "exitCode": 0,
+      "seconds": 0.093
+    },
+    {
+      "name": "cad-appearance.test.cjs",
+      "exitCode": 0,
+      "seconds": 13.424
+    },
+    {
+      "name": "cad-approved-sync.test.cjs",
+      "exitCode": 0,
+      "seconds": 22.884
+    },
+    {
+      "name": "cad-assembly-seating.test.cjs",
+      "exitCode": 0,
+      "seconds": 13.246
+    },
+    {
+      "name": "cad-native-loader.test.cjs",
+      "exitCode": 0,
+      "seconds": 0.186
+    },
+    {
+      "name": "cad-product.test.cjs",
+      "exitCode": 0,
+      "seconds": 8.081
+    },
+    {
+      "name": "cad-technical.test.cjs",
+      "exitCode": 0,
+      "seconds": 17.382
+    },
+    {
+      "name": "cad-textures.test.cjs",
+      "exitCode": 0,
+      "seconds": 0.119
+    },
+    {
+      "name": "cart.test.cjs",
+      "exitCode": 0,
+      "seconds": 0.105
+    },
+    {
+      "name": "catalog-motion.test.js",
+      "exitCode": 0,
+      "seconds": 0.145
+    },
+    {
+      "name": "company-assets.test.cjs",
+      "exitCode": 0,
+      "seconds": 0.092
+    },
+    {
+      "name": "configure.test.cjs",
+      "exitCode": 0,
+      "seconds": 0.17
+    },
+    {
+      "name": "home-shell.test.cjs",
+      "exitCode": 0,
+      "seconds": 0.189
+    },
+    {
+      "name": "ice-glass.test.cjs",
+      "exitCode": 0,
+      "seconds": 0.092
+    },
+    {
+      "name": "layout.test.cjs",
+      "exitCode": 0,
+      "seconds": 0.102
+    },
+    {
+      "name": "liquid-dock-component.test.cjs",
+      "exitCode": 0,
+      "seconds": 0.09
+    },
+    {
+      "name": "liquid-dock-page-band.test.cjs",
+      "exitCode": 0,
+      "seconds": 0.103
+    },
+    {
+      "name": "liquid-dock-renderer.test.cjs",
+      "exitCode": 0,
+      "seconds": 0.085
+    },
+    {
+      "name": "machine-3d.test.cjs",
+      "exitCode": 0,
+      "seconds": 0.203
+    },
+    {
+      "name": "machine-dimensions.test.cjs",
+      "exitCode": 0,
+      "seconds": 2.413
+    },
+    {
+      "name": "model-loading.test.cjs",
+      "exitCode": 0,
+      "seconds": 0.091
+    },
+    {
+      "name": "model-review-web.test.cjs",
+      "exitCode": 0,
+      "seconds": 6.245
+    },
+    {
+      "name": "nav-preservation.test.cjs",
+      "exitCode": 0,
+      "seconds": 0.07
+    },
+    {
+      "name": "package-budget.test.cjs",
+      "exitCode": 0,
+      "seconds": 0.07
+    },
+    {
+      "name": "product-stage.test.cjs",
+      "exitCode": 0,
+      "seconds": 0.092
+    },
+    {
+      "name": "product-viewer.test.cjs",
+      "exitCode": 0,
+      "seconds": 0.099
+    },
+    {
+      "name": "products-motion.test.js",
+      "exitCode": 0,
+      "seconds": 0.088
+    },
+    {
+      "name": "qr-delivery.test.cjs",
+      "exitCode": 0,
+      "seconds": 0.076
+    },
+    {
+      "name": "render-quality.test.cjs",
+      "exitCode": 0,
+      "seconds": 0.07
+    },
+    {
+      "name": "runtime-images.test.mjs",
+      "exitCode": 0,
+      "seconds": 0.124
+    },
+    {
+      "name": "settings.test.cjs",
+      "exitCode": 0,
+      "seconds": 0.077
+    },
+    {
+      "name": "showroom-layout.test.cjs",
+      "exitCode": 0,
+      "seconds": 0.073
+    },
+    {
+      "name": "startup-diagnostics.test.cjs",
+      "exitCode": 0,
+      "seconds": 0.179
+    },
+    {
+      "name": "technical-annotations.test.cjs",
+      "exitCode": 0,
+      "seconds": 0.099
+    },
+    {
+      "name": "technical-components.test.cjs",
+      "exitCode": 0,
+      "seconds": 0.165
+    }
+  ],
+  "reference_parity": {
+    "whole_options": 2,
+    "technical_scenes": 13,
+    "geometry_normals_materials_and_three_motion_frames": "exact_sha256_match_to_accepted_R88_HTML",
+    "piston_poses_each_side": 5,
+    "source_parts_retained": 1126,
+    "source_primitives": 1130,
+    "source_triangles": 737684,
+    "display_parts": 855,
+    "display_triangles": 551012
+  },
+  "surface_audit": {
+    "grazing_triangles_before": 38267,
+    "grazing_triangles_after": 0,
+    "cap1080_before": 231,
+    "cap1080_after": 0,
+    "max_ao_magnitude_delta": 4.66037961555088e-08,
+    "positions_unchanged": true
+  },
+  "packets": {
+    "count": 7,
+    "bytes": 5228754,
+    "sha256": "76cdb08a2d96364d7c13bb2033e7c77e37112854896cd14e9de6d922ed1346c5",
+    "unchanged": true
+  },
+  "package_gate": "96KiB compiler reserve passed;main source unchanged1902480B/129files;cad0source968393B/21files",
+  "mobile_ui_and_gestures": "unchanged;existing loading/gesture/navigation regression passed",
+  "desktop_ui": "not_ported;no_site_deployment",
+  "verification_limitations": [
+    "No WeChat device visual or performance claim.",
+    "User reference photos from other models inform only specified local mechanism.",
+    "Model remains a display-layer correction over source CAD, not manufacturer engineering revision."
+  ],
+  "ci_status": "success",
+  "qr_and_bark_status": "original_saved_v62_dedicated_folder;Bark_image_HTTP200_API200",
+  "cloud_suites": 35,
+  "receipt": "R89-CI-RECEIPT.json"
+}

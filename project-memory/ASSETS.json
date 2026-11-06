@@ -6633,6 +6633,34 @@
         "runtime_commit": "902b926db4152638dac8144ac591e69d2c012fa7",
         "source_packets_unchanged": true
       }
+    },
+    {
+      "id": "R88-ACCEPTED-OFFLINE-HTML",
+      "kind": "offline_CAD_model_review",
+      "bytes": 7429607,
+      "sha256": "cec2bd93552b12561f42aeb9747a6af61de17ddb516eece32edc3c7a40f14169",
+      "storage_status": "library_archived",
+      "source": {
+        "library_file_id": "libfile_98209e2b068881918649970a7419cc0f",
+        "library_version": 3
+      },
+      "purpose": "Accepted model reference for R89 shared mobile CAD sync. Desktop CAD UI and mouse controls are outside the mobile port.",
+      "approval_status": "approved",
+      "approval_evidence": "2026-11-06 user: 可以了，把这个模型同步到小程序里…编译好后发给我。 Model acceptance and sync authorization only."
+    },
+    {
+      "id": "R88-ACCEPTED-OFFLINE-SOURCE",
+      "kind": "offline_CAD_source_archive",
+      "bytes": 5517871,
+      "sha256": "2a5c853289bf01674cbdf1ddb1063aa3d1886d7d10057b9291de0017c8df545e",
+      "storage_status": "library_archived",
+      "source": {
+        "library_file_id": "libfile_31e8fff179448191a7d3e1b43e56ae99",
+        "library_version": 2
+      },
+      "purpose": "Durable R88 assembly and surface repair source, now ported into KF shared CAD in R89. Preserve original seven source packets.",
+      "approval_status": "approved",
+      "approval_evidence": "Same 2026-11-06 explicit acceptance of R88 model and request to sync; not blanket application approval."
     }
   ],
   "historical_candidates": [
@@ -6710,5 +6738,5 @@
   "inventory_scope": "包含当前运行资源、本轮全新首页衍生图与导航资源，以及已登记的历史参考；不声称穷尽所有旧聊天素材。",
   "repository": "X-system/ENE-Zhixuan-WeChat-MiniProgram",
   "schema_version": 1,
-  "updated_at": "2026-11-03"
+  "updated_at": "2026-11-06"
 }

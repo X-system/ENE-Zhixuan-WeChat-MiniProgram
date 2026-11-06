@@ -57,6 +57,7 @@
     "Site deployment",
     "formal upload or publication"
   ],
-  "implementation_status": "port_complete_reference_parity_passed;regression_and_CI_pending",
-  "verification_scope": "Automated checks do not assert WeChat-device visual approval."
+  "implementation_status": "completed_35local_35cloud_preview90_Bark_image_accepted",
+  "verification_scope": "Automated checks do not assert WeChat-device visual approval.",
+  "runtime_commit": "27c88f993b7062f807e5bd7fde6e839c8ec2b24e"
 }
