@@ -1,0 +1,80 @@
+{
+  "source_commit": "4f59c3021ec5d09e15026f184b1bfc512fb8ac67",
+  "application_commit": "5724ade844c21e5410d6e3df7bd19a6c32b7a297",
+  "previous_head": "dc3f09c78cc79bb95add26c789cad6879833c6d0",
+  "preview_number": 93,
+  "ci_run_id": 42251824899,
+  "ci_job_id": 128008626718,
+  "qiniu_job_id": 128010564680,
+  "qr_artifact_id": 13521017293,
+  "private_image_link_artifact_id": 13521596287,
+  "pc_artifact_id": 13521036802,
+  "layout_artifact_id": 13519857909,
+  "artifacts": [
+    {
+      "id": 13521596287,
+      "name": "ENE-private-qr-link-42251824899",
+      "digest": "sha256:a8249244889d16502ff7ebc3953d1385a59e63743e3bebedd6db4d563951d6b9"
+    },
+    {
+      "id": 13521036802,
+      "name": "ENE-PC-preview-project-93",
+      "digest": "sha256:9a03b1ac32680cd9f9e67aefbea7ed318661f5d6c529a0e6c195b4c916962e66"
+    },
+    {
+      "id": 13521017293,
+      "name": "ENE微信预览二维码-93",
+      "digest": "sha256:0f330147582f14bb013a0a3e093e1d3894f7b6c4f7462f79cf2b06f29cf5fffa"
+    },
+    {
+      "id": 13519857909,
+      "name": "ENE-layout-review-93",
+      "digest": "sha256:b44dc53fc24898fdc3a8baf1687109a37d4bd2f67f421d1963ed25aba078edd2"
+    }
+  ],
+  "ci_status": "success",
+  "cloud_suites": 37,
+  "runtime_change": "None; one excluded CI script comment triggers fresh compile",
+  "formal_release": "not_uploaded_or_submitted_or_released",
+  "native_validation": "pending user R92 continuous drag/pinch/pan trial",
+  "bark": {
+    "status": "blocked_by_automatic_approval_review",
+    "service_accepted": false,
+    "reason": "Review did not verify authorization to send private signed QR image URL to external Bark intermediary",
+    "phone_acknowledgement": "not_available"
+  },
+  "revision": "R92-QR-REFRESH",
+  "date": "2026-11-07",
+  "created_at": "2026-11-06T16:26:16.155Z",
+  "estimated_expires_at": "2026-11-06T16:46:16.155Z",
+  "default_validity_minutes": 20,
+  "expires_label": "11月7日00:46（北京时间）",
+  "sdk_elapsed_ms": 25442,
+  "script_elapsed_ms": 25544,
+  "compiled_main_bytes": 2025935,
+  "compiled_full_bytes": 7534976,
+  "compile": {
+    "sdk": "2.1.31",
+    "useCOS": false,
+    "minify": false,
+    "postcss": true
+  },
+  "qr": {
+    "library_file_id": "libfile_73a7607277108191b8aea013d23248ee",
+    "file_id": "file_00000000f320821199a4a58d13d289f4",
+    "library_version": 65,
+    "library_path": "/ENE-预览二维码/fresh-preview.jpg",
+    "directory_id": "6ae3fbe34cd48191b4aa2430974100ef",
+    "mime": "image/jpeg",
+    "bytes": 46803,
+    "width": 470,
+    "height": 470,
+    "sha256": "e47777ac4154cdcf5a1a3d142f5b3895ee603b6d192566210ce35758835f70d3"
+  },
+  "inline_delivery": "exact original JPEG bytes, responsive base64 embed",
+  "cloud_layout_review": "auxiliary job succeeded; no new visual inspection or native validation claimed",
+  "handoff_validation": {
+    "status": "partial_local_archive",
+    "note": "Read-only checker ran; 70 historical reference originals were not materialized in this API workspace. Full remote tree and original blob identities preserved; no missing required runtime files or inventory mismatch reported."
+  }
+}
