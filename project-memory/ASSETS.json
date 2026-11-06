@@ -6752,10 +6752,101 @@
         "library_path": "/ENE-尺寸标注方案/ENE-dimensions-05-footprint.png"
       },
       "purpose": "Machine-dimension annotation concept, using accepted actual R89 CAD and deterministic projection. All three catalog dimensions displayed.",
-      "approval_status": "proposal_not_selected",
+      "approval_status": "selected_for_trial",
       "storage_status": "library_archived",
       "kind": "dimension_annotation_design_diagram",
-      "parent_model_runtime_commit": "27c88f993b7062f807e5bd7fde6e839c8ec2b24e"
+      "parent_model_runtime_commit": "27c88f993b7062f807e5bd7fde6e839c8ec2b24e",
+      "approval_evidence": "2026-11-06 user: 方案5吧 试试看; trial direction only, not final mobile acceptance."
+    },
+    {
+      "id": "R91-QA-288-DEFAULT",
+      "kind": "GPU_geometry_and_projected_annotation_QA",
+      "repo_path": "project-memory/references/dimension-r91/review-cad-288-default.png",
+      "bytes": 85906,
+      "sha256": "da69609636dab2335edf88c65d0dbaf67e92f9496b669c77465b11630a0d0777",
+      "git_blob_sha": "01e33e331c4c9c4698792011f5de9a81aa3edc99",
+      "storage_status": "repo_archived",
+      "purpose": "Verify selected footprint diagram with accepted actual CAD and production labels; internal QA, not a WeChat device screenshot.",
+      "approval_status": "internal_QA_not_user_approved",
+      "source": {
+        "runtime_commit": "5306a50aa9c70358f0d65dee183f77905dafb904",
+        "selected_reference_asset": "R90-DIMENSION-OPTION-05"
+      }
+    },
+    {
+      "id": "R91-QA-361-DEFAULT",
+      "kind": "GPU_geometry_and_projected_annotation_QA",
+      "repo_path": "project-memory/references/dimension-r91/review-cad-361-default.png",
+      "bytes": 133124,
+      "sha256": "31c74288ed923ebc8448f6261c37dd9bf68cea4600df199689cc3d11eaa6558e",
+      "git_blob_sha": "78c52ba976ac13611294e149d6caa080aa1b8a89",
+      "storage_status": "repo_archived",
+      "purpose": "Verify selected footprint diagram with accepted actual CAD and production labels; internal QA, not a WeChat device screenshot.",
+      "approval_status": "internal_QA_not_user_approved",
+      "source": {
+        "runtime_commit": "5306a50aa9c70358f0d65dee183f77905dafb904",
+        "selected_reference_asset": "R90-DIMENSION-OPTION-05"
+      }
+    },
+    {
+      "id": "R91-QA-398-DEFAULT",
+      "kind": "GPU_geometry_and_projected_annotation_QA",
+      "repo_path": "project-memory/references/dimension-r91/review-cad-398-default.png",
+      "bytes": 150196,
+      "sha256": "4b822a281c9a4688efca69f9b769c8d8bfe19a9562024d2ca228f085418900bb",
+      "git_blob_sha": "cbcada2bf39f125e34cdf8705bee8c0ae3a30728",
+      "storage_status": "repo_archived",
+      "purpose": "Verify selected footprint diagram with accepted actual CAD and production labels; internal QA, not a WeChat device screenshot.",
+      "approval_status": "internal_QA_not_user_approved",
+      "source": {
+        "runtime_commit": "5306a50aa9c70358f0d65dee183f77905dafb904",
+        "selected_reference_asset": "R90-DIMENSION-OPTION-05"
+      }
+    },
+    {
+      "id": "R91-QA-361-END",
+      "kind": "GPU_geometry_and_projected_annotation_QA",
+      "repo_path": "project-memory/references/dimension-r91/review-cad-361-end.png",
+      "bytes": 39961,
+      "sha256": "e3e0ce9e476e6f9133fdb6e2eec4a44e44a45d86f93bb8728f9aba1b8e7ed3cc",
+      "git_blob_sha": "952bceab3e5189836fa704c5b64033fff544701f",
+      "storage_status": "repo_archived",
+      "purpose": "Verify selected footprint diagram with accepted actual CAD and production labels; internal QA, not a WeChat device screenshot.",
+      "approval_status": "internal_QA_not_user_approved",
+      "source": {
+        "runtime_commit": "5306a50aa9c70358f0d65dee183f77905dafb904",
+        "selected_reference_asset": "R90-DIMENSION-OPTION-05"
+      }
+    },
+    {
+      "id": "R91-QA-361-REAR",
+      "kind": "GPU_geometry_and_projected_annotation_QA",
+      "repo_path": "project-memory/references/dimension-r91/review-cad-361-rear.png",
+      "bytes": 112648,
+      "sha256": "c19febe283f90c599f9c5a7297ab6c0ebf852c996781969bfa39d6552ca750b6",
+      "git_blob_sha": "bfc5694cf5b3bf660c80507a35c97e47e0d83aa7",
+      "storage_status": "repo_archived",
+      "purpose": "Verify selected footprint diagram with accepted actual CAD and production labels; internal QA, not a WeChat device screenshot.",
+      "approval_status": "internal_QA_not_user_approved",
+      "source": {
+        "runtime_commit": "5306a50aa9c70358f0d65dee183f77905dafb904",
+        "selected_reference_asset": "R90-DIMENSION-OPTION-05"
+      }
+    },
+    {
+      "id": "R91-QA-361-CROPPED",
+      "kind": "GPU_geometry_and_projected_annotation_QA",
+      "repo_path": "project-memory/references/dimension-r91/review-cad-361-cropped.png",
+      "bytes": 314936,
+      "sha256": "fa788d6a8fb86bf481669fa07093bb404bdc7f703d9aaf0b13e0c40316680b53",
+      "git_blob_sha": "8b900f6ba5dd70cd23fb7074788681e758faf69a",
+      "storage_status": "repo_archived",
+      "purpose": "Verify selected footprint diagram with accepted actual CAD and production labels; internal QA, not a WeChat device screenshot.",
+      "approval_status": "internal_QA_not_user_approved",
+      "source": {
+        "runtime_commit": "5306a50aa9c70358f0d65dee183f77905dafb904",
+        "selected_reference_asset": "R90-DIMENSION-OPTION-05"
+      }
     }
   ],
   "historical_candidates": [

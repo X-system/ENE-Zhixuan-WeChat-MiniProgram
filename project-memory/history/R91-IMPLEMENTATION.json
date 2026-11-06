@@ -28,7 +28,7 @@
     "V0.0.6 and all nine other branches"
   ],
   "source_packets_sha256": "76cdb08a2d96364d7c13bb2033e7c77e37112854896cd14e9de6d922ed1346c5",
-  "preview_status": "pending",
+  "preview_status": "success",
   "qa_images": [
     {
       "path": "project-memory/references/dimension-r91/review-cad-288-default.png",
@@ -73,5 +73,9 @@
       "status": "internal_GPU_plus_production_overlay_QA;not_WeChat_device_screenshot"
     }
   ],
-  "validation_limit": "GPU QA and automated projections do not assert WeChat native performance or user visual acceptance."
+  "validation_limit": "GPU QA and automated projections do not assert WeChat native performance or user visual acceptance.",
+  "runtime_commit": "5306a50aa9c70358f0d65dee183f77905dafb904",
+  "preview_number": 91,
+  "ci_run_id": 42150855919,
+  "user_acceptance": "pending_mobile_trial"
 }
