@@ -8,10 +8,10 @@
   ],
   "bootstrap_branch": "KF",
   "checkpoint_policy": "本技能执行期间新增普通项目素材与确认决策及时归档，结束时核验远端；失败如实标待同步；非后台监控",
-  "code_baseline_commit": "4f59c3021ec5d09e15026f184b1bfc512fb8ac67",
-  "implementation_status": "R93_static_dimension_rear_height_await_wechat_preview",
+  "code_baseline_commit": "8014dc60cf651f7f30dccfa8a0c82530ed299ef4",
+  "implementation_status": "R93_static_dimension_rear_height_preview94_delivered_await_native_trial",
   "main_baseline_commit": "b2459db55ea8a5d18fb99cf15a853b387a1086f9",
-  "next_action": "Await R93 runtime CI; deliver its new original QR in conversation. User verifies rear H, fixed camera and exact static-model modal. Other parameters remain interactive.",
+  "next_action": "User scans preview94: verify rear-left height ruler, unchanged catalog values, fixed dimensions view and exact modal text on attempted drag/pinch/pan. Other parameter gestures remain interactive.",
   "phase": "r6_full_ui_rebuild",
   "platform_validation": "37local_cloud_suites;48actualCAD_drag_poses;96interleaved_CPU_calls;12identical_GPU/projection_views;native_FPS_not_claimed",
   "product_version": "V0.0.6-dev",
@@ -30,7 +30,7 @@
     "sensitive_data": "do_not_auto_upload"
   },
   "updated_at": "2026-11-07",
-  "user_acceptance_status": "R93_dimension_static_view_implemented_pending_native_user_review",
+  "user_acceptance_status": "R93_dimension_static_view_pending_native_user_review",
   "working_branch": "KF",
   "current_feedback_batch": {
     "revision": "R92",
@@ -239,14 +239,14 @@
     "push_mode": "preview",
     "manual_mode": "preview_or_upload",
     "preview_artifact_retention_days": 7,
-    "status": "R93_preview_pending",
+    "status": "verified",
     "security": "private_key_temp_file_only_cleanup_verified",
     "node_version": "22",
     "miniprogram_ci_version": "2.1.31",
-    "verified_run_id": 42251824899,
-    "verified_commit": "4f59c3021ec5d09e15026f184b1bfc512fb8ac67",
-    "verified_artifact_id": 13521017293,
-    "verified_artifact_name": "ENE微信预览二维码-93",
+    "verified_run_id": 42257964320,
+    "verified_commit": "8014dc60cf651f7f30dccfa8a0c82530ed299ef4",
+    "verified_artifact_id": 13523622151,
+    "verified_artifact_name": "ENE微信预览二维码-94",
     "verified_at": "2026-11-07",
     "artifact_policy": "keep_latest_preview_only_max_7_days",
     "chat_delivery": "automatic_after_runtime_change_same_work_turn; also_on_request",
@@ -257,14 +257,14 @@
     "compile_settings_source": "project.config.json",
     "minify": false,
     "upload_zip_bytes": 7232712,
-    "preflight": "37local_and_cloud_suites;realCAD_862region_drag_regression_and96KiB_reserve",
+    "preflight": "37cloud_suites;9local_relevant_suites;48_fixed_catalog_defaults;3production_GPU_views",
     "latest_qr_library_file_id": "libfile_73a7607277108191b8aea013d23248ee",
-    "latest_qr_library_version": 65,
+    "latest_qr_library_version": 66,
     "latest_qr_file_name": "fresh-preview.jpg",
-    "latest_qr_library_runtime_commit": "4f59c3021ec5d09e15026f184b1bfc512fb8ac67",
-    "latest_qr_library_update_status": "saved_dedicated_folder;Bark_blocked_by_auto_review",
-    "latest_qr_sha256": "e47777ac4154cdcf5a1a3d142f5b3895ee603b6d192566210ce35758835f70d3",
-    "pc_preview_project_artifact_id": 13521036802,
+    "latest_qr_library_runtime_commit": "8014dc60cf651f7f30dccfa8a0c82530ed299ef4",
+    "latest_qr_library_update_status": "saved_dedicated_folder;conversation_original_image;Bark_not_attempted_prior_review_block",
+    "latest_qr_sha256": "84a80884873be91b2e8b312765f7e2b5abd5a9f110e898355a3df6b5ad8d2c4b",
+    "pc_preview_project_artifact_id": 13522519474,
     "supplemental_layout": {
       "successful78_artifact_id": 12880573696,
       "successful78_digest": "894d35ad1ce4e2587fd6e97148e3e91670abc364eac88fa7dd938c17d90758d9",
@@ -276,8 +276,8 @@
     },
     "postcss": true,
     "useCOS": false,
-    "compiled_main_bytes": 2025935,
-    "compiled_full_bytes": 7534976
+    "compiled_main_bytes": 2026841,
+    "compiled_full_bytes": 7536160
   },
   "branch_model": "KF daily development; V0.0.6 snapshot b865c571c2931c3d7fd3480ebb2f8e85f6c76033 saved by explicit user request before R80",
   "version_snapshot_policy": "KF daily development; V0.0.6 and other snapshots preserved unless user explicitly authorizes saving.",
@@ -1905,83 +1905,63 @@
     "formal_upload_audit_release": false
   },
   "latest_preview": {
-    "source_commit": "4f59c3021ec5d09e15026f184b1bfc512fb8ac67",
-    "application_commit": "5724ade844c21e5410d6e3df7bd19a6c32b7a297",
-    "previous_head": "dc3f09c78cc79bb95add26c789cad6879833c6d0",
-    "preview_number": 93,
-    "ci_run_id": 42251824899,
-    "ci_job_id": 128008626718,
-    "qiniu_job_id": 128010564680,
-    "qr_artifact_id": 13521017293,
-    "private_image_link_artifact_id": 13521596287,
-    "pc_artifact_id": 13521036802,
-    "layout_artifact_id": 13519857909,
-    "artifacts": [
-      {
-        "id": 13521596287,
-        "name": "ENE-private-qr-link-42251824899",
-        "digest": "sha256:a8249244889d16502ff7ebc3953d1385a59e63743e3bebedd6db4d563951d6b9"
-      },
-      {
-        "id": 13521036802,
-        "name": "ENE-PC-preview-project-93",
-        "digest": "sha256:9a03b1ac32680cd9f9e67aefbea7ed318661f5d6c529a0e6c195b4c916962e66"
-      },
-      {
-        "id": 13521017293,
-        "name": "ENE微信预览二维码-93",
-        "digest": "sha256:0f330147582f14bb013a0a3e093e1d3894f7b6c4f7462f79cf2b06f29cf5fffa"
-      },
-      {
-        "id": 13519857909,
-        "name": "ENE-layout-review-93",
-        "digest": "sha256:b44dc53fc24898fdc3a8baf1687109a37d4bd2f67f421d1963ed25aba078edd2"
-      }
-    ],
+    "revision": "R93",
+    "date": "2026-11-07",
+    "source_commit": "8014dc60cf651f7f30dccfa8a0c82530ed299ef4",
+    "preview_number": 94,
+    "ci_run_id": 42257964320,
+    "ci_job_id": 128030090098,
+    "qiniu_job_id": 128031995631,
+    "qr_artifact_id": 13523622151,
+    "qr_zip_sha256": "df27a08d235f3d7d063bd3fc0316d3503381669018d26b6b137fc1dca6188ee1",
+    "private_image_link_artifact_id": 13524430270,
+    "pc_artifact_id": 13522519474,
+    "layout_artifact_id": 13523631743,
     "ci_status": "success",
     "cloud_suites": 37,
-    "runtime_change": "None; one excluded CI script comment triggers fresh compile",
-    "formal_release": "not_uploaded_or_submitted_or_released",
-    "native_validation": "pending user R92 continuous drag/pinch/pan trial",
-    "bark": {
-      "status": "blocked_by_automatic_approval_review",
-      "service_accepted": false,
-      "reason": "Review did not verify authorization to send private signed QR image URL to external Bark intermediary",
-      "phone_acknowledgement": "not_available"
-    },
-    "revision": "R92-QR-REFRESH",
-    "date": "2026-11-07",
-    "created_at": "2026-11-06T16:26:16.155Z",
-    "estimated_expires_at": "2026-11-06T16:46:16.155Z",
-    "default_validity_minutes": 20,
-    "expires_label": "11月7日00:46（北京时间）",
-    "sdk_elapsed_ms": 25442,
-    "script_elapsed_ms": 25544,
-    "compiled_main_bytes": 2025935,
-    "compiled_full_bytes": 7534976,
+    "local_relevant_suites": 9,
+    "source_main_bytes": 1910087,
+    "source_cad0_bytes": 969811,
+    "sdk_elapsed_ms": 27844,
+    "script_elapsed_ms": 27970,
+    "compiled_main_bytes": 2026841,
+    "compiled_full_bytes": 7536160,
     "compile": {
       "sdk": "2.1.31",
       "useCOS": false,
       "minify": false,
       "postcss": true
     },
+    "created_at": "2026-11-06T17:06:05.494Z",
+    "estimated_expires_at": "2026-11-06T17:26:05.494Z",
+    "default_validity_minutes": 20,
+    "expires_label": "11月7日 01:26（北京时间）",
     "qr": {
       "library_file_id": "libfile_73a7607277108191b8aea013d23248ee",
-      "file_id": "file_00000000f320821199a4a58d13d289f4",
-      "library_version": 65,
+      "file_id": "file_0000000062cc82119fd6610cf097c5df",
+      "library_version": 66,
       "library_path": "/ENE-预览二维码/fresh-preview.jpg",
       "directory_id": "6ae3fbe34cd48191b4aa2430974100ef",
       "mime": "image/jpeg",
-      "bytes": 46803,
+      "bytes": 46257,
       "width": 470,
       "height": 470,
-      "sha256": "e47777ac4154cdcf5a1a3d142f5b3895ee603b6d192566210ce35758835f70d3"
+      "sha256": "84a80884873be91b2e8b312765f7e2b5abd5a9f110e898355a3df6b5ad8d2c4b"
     },
-    "inline_delivery": "exact original JPEG bytes, responsive base64 embed",
-    "cloud_layout_review": "auxiliary job succeeded; no new visual inspection or native validation claimed",
-    "handoff_validation": {
-      "status": "partial_local_archive",
-      "note": "Read-only checker ran; 70 historical reference originals were not materialized in this API workspace. Full remote tree and original blob identities preserved; no missing required runtime files or inventory mismatch reported."
+    "bark": {
+      "status": "not_attempted_prior_auto_review_block",
+      "service_accepted": false,
+      "reason": "Prior review rejected sending private signed QR URL to external Bark service; no forwarding retried in R93."
+    },
+    "inline_delivery": "exact original JPEG bytes embedded in current response",
+    "native_validation": "pending user scan: rear height placement, fixed dimensions camera, exact modal content; no native-device test claimed",
+    "selected_reference": "R93-PHONE-DIMENSION-FEEDBACK; selected proposal5 retained",
+    "formal_release": "not_uploaded_or_submitted_or_released",
+    "cloud_layout_review": "auxiliary browser job successful; three local production GPU renders inspected; no native layout claim",
+    "archive_validation": {
+      "remote_assets_hash_size_verified": 226,
+      "unrelated_base_blobs_preserved": 671,
+      "historical_local_originals_not_materialized": 70
     }
   },
   "qr_delivery_preferences": {
@@ -1999,8 +1979,8 @@
     "bark_private_config_library_version": 3,
     "latest_qr_path": "/ENE-预览二维码/fresh-preview.jpg",
     "previous_phone_image_route": "confirmed_by_user",
-    "current_push": "preview93_Bark_blocked_by_automatic_approval_review",
-    "latest_preview": 93
+    "current_push": "preview94_conversation_image;Bark_not_attempted_prior_auto_review_block",
+    "latest_preview": 94
   },
   "preview80_history_before_r79": {
     "date": "2026-10-30",
@@ -3003,8 +2983,15 @@
       }
     ],
     "native_validation": "not run; user scan and modal interaction still pending",
-    "wechat_preview": "pending this runtime commit CI",
+    "wechat_preview": {
+      "number": 94,
+      "run_id": 42257964320,
+      "status": "success",
+      "native_validation": "pending_user"
+    },
     "formal_release": "not_uploaded_or_submitted_or_released",
-    "bark": "not retried: prior automatic approval review blocked private signed QR link forwarding"
+    "bark": "not retried: prior automatic approval review blocked private signed QR link forwarding",
+    "runtime_commit": "8014dc60cf651f7f30dccfa8a0c82530ed299ef4",
+    "qr_delivery": "original image in conversation; Library identity v66"
   }
 }

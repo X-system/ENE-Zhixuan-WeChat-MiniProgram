@@ -1,0 +1,60 @@
+{
+  "revision": "R93",
+  "date": "2026-11-07",
+  "source_commit": "8014dc60cf651f7f30dccfa8a0c82530ed299ef4",
+  "preview_number": 94,
+  "ci_run_id": 42257964320,
+  "ci_job_id": 128030090098,
+  "qiniu_job_id": 128031995631,
+  "qr_artifact_id": 13523622151,
+  "qr_zip_sha256": "df27a08d235f3d7d063bd3fc0316d3503381669018d26b6b137fc1dca6188ee1",
+  "private_image_link_artifact_id": 13524430270,
+  "pc_artifact_id": 13522519474,
+  "layout_artifact_id": 13523631743,
+  "ci_status": "success",
+  "cloud_suites": 37,
+  "local_relevant_suites": 9,
+  "source_main_bytes": 1910087,
+  "source_cad0_bytes": 969811,
+  "sdk_elapsed_ms": 27844,
+  "script_elapsed_ms": 27970,
+  "compiled_main_bytes": 2026841,
+  "compiled_full_bytes": 7536160,
+  "compile": {
+    "sdk": "2.1.31",
+    "useCOS": false,
+    "minify": false,
+    "postcss": true
+  },
+  "created_at": "2026-11-06T17:06:05.494Z",
+  "estimated_expires_at": "2026-11-06T17:26:05.494Z",
+  "default_validity_minutes": 20,
+  "expires_label": "11月7日 01:26（北京时间）",
+  "qr": {
+    "library_file_id": "libfile_73a7607277108191b8aea013d23248ee",
+    "file_id": "file_0000000062cc82119fd6610cf097c5df",
+    "library_version": 66,
+    "library_path": "/ENE-预览二维码/fresh-preview.jpg",
+    "directory_id": "6ae3fbe34cd48191b4aa2430974100ef",
+    "mime": "image/jpeg",
+    "bytes": 46257,
+    "width": 470,
+    "height": 470,
+    "sha256": "84a80884873be91b2e8b312765f7e2b5abd5a9f110e898355a3df6b5ad8d2c4b"
+  },
+  "bark": {
+    "status": "not_attempted_prior_auto_review_block",
+    "service_accepted": false,
+    "reason": "Prior review rejected sending private signed QR URL to external Bark service; no forwarding retried in R93."
+  },
+  "inline_delivery": "exact original JPEG bytes embedded in current response",
+  "native_validation": "pending user scan: rear height placement, fixed dimensions camera, exact modal content; no native-device test claimed",
+  "selected_reference": "R93-PHONE-DIMENSION-FEEDBACK; selected proposal5 retained",
+  "formal_release": "not_uploaded_or_submitted_or_released",
+  "cloud_layout_review": "auxiliary browser job successful; three local production GPU renders inspected; no native layout claim",
+  "archive_validation": {
+    "remote_assets_hash_size_verified": 226,
+    "unrelated_base_blobs_preserved": 671,
+    "historical_local_originals_not_materialized": 70
+  }
+}
